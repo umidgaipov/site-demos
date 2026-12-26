@@ -73,6 +73,7 @@ const plans = [
 // Axonometric furniture sketch. Coordinates are relative, not production dimensions.
 function drawKitchen(index) {
   const svg = find('#sketch');
+  svg.setAttribute('viewBox', '0 -14 600 394');
   const tall = index === 4;
   const corner = index === 1 || index === 2;
   const depth = 54;
@@ -125,7 +126,8 @@ function drawKitchen(index) {
   }
   box(2,2,0,width-4,47,7,graphite,graphite);
   box(54,0,70,324,2,46,'#eee5d6');
-  for (let x = 54; x < width; x += 54) {
+  // Paint the farthest cabinets first so the adjoining side panels stay hidden.
+  for (let x = width - 54; x >= 54; x -= 54) {
     box(x,0,7,54,depth,61,oak);
     if (x === 108 || x === 270) {
       for (const z of [26,47]) path([[x,depth,z],[x+54,depth,z]]);
@@ -144,7 +146,7 @@ function drawKitchen(index) {
   path([[0,depth,60],[54,depth,60]]);
   box(2,54,76,50,1,43,graphite);
   path([[7,55,109],[47,55,109]],'none',stone,2);
-  if (tall) for (let x=0; x<width; x+=54) box(x,0,175,54,depth,34,cream,'#d2c2ac');
+  if (tall) for (let x=width-54; x>=0; x-=54) box(x,0,175,54,depth,34,cream,'#d2c2ac');
   function wing(x) {
     box(x+3,54,0,48,144,7,graphite,graphite);
     for (let y=54; y<201; y+=49) box(x,y,7,54,49,61,oak,'#c5a383');
