@@ -1,142 +1,163 @@
 "use strict";
 
-const byId = id => document.getElementById(id);
-const menu = document.querySelector(".menu");
-const nav = byId("nav");
+const one = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const menu = one(".menu");
+const nav = one("#nav");
 
-function toggleMenu(open) {
+function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   nav.classList.toggle("open", open);
 }
 
-menu.addEventListener("click", () => toggleMenu(!nav.classList.contains("open")));
+menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 document.addEventListener("click", event => {
-  if (!menu.contains(event.target)) toggleMenu(false);
+  if (!menu.contains(event.target)) setMenu(false);
+  if (!event.target.closest(".point")) closePoints();
 });
+
+// Подстройка ширины заголовка под системный шрифт устройства.
+const title = one("h1");
+function fitTitle() {
+  title.style.removeProperty("font-size");
+  const available = title.clientWidth;
+  if (available && title.scrollWidth > available) {
+    const size = parseFloat(getComputedStyle(title).fontSize);
+    title.style.fontSize = (size * (available - 3) / title.scrollWidth) + "px";
+  }
+}
+fitTitle();
+window.addEventListener("resize", fitTitle);
+
+const gallery = one(".gallery");
+const scenes = all(".scene");
+const thumbs = all(".thumbnails button");
+const points = all(".point");
+const viewer = one("dialog");
+const fullImage = viewer.querySelector("img");
+const captions = all(".caption");
+let current = 0;
+
+function closePoints() {
+  points.forEach(point => point.setAttribute("aria-expanded", "false"));
+}
+
+points.forEach(point => {
+  point.addEventListener("click", () => {
+    const open = point.getAttribute("aria-expanded") !== "true";
+    closePoints();
+    point.setAttribute("aria-expanded", String(open));
+  });
+});
+
+function showScene(index) {
+  current = (index + scenes.length) % scenes.length;
+  closePoints();
+  scenes.forEach((scene, i) => {
+    const selected = i === current;
+    scene.toggleAttribute("inert", !selected);
+    scene.setAttribute("aria-hidden", String(!selected));
+    thumbs[i].setAttribute("aria-pressed", String(selected));
+  });
+  const source = scenes[current].querySelector("img");
+  fullImage.src = source.src;
+  fullImage.alt = source.alt;
+  const number = n => String(n).padStart(2, "0");
+  captions.forEach(caption => {
+    const counter = caption.querySelector("span");
+    counter.textContent = number(current + 1) + " / " + number(scenes.length);
+    caption.replaceChildren(counter, thumbs[current].getAttribute("aria-label"));
+  });
+}
+
+thumbs.forEach((button, index) => button.addEventListener("click", () => showScene(index)));
+all("[data-step]").forEach(button => {
+  button.addEventListener("click", () => showScene(current + Number(button.dataset.step)));
+});
+one(".expand").addEventListener("click", () => viewer.showModal());
+one(".dismiss").addEventListener("click", () => viewer.close());
+showScene(0);
+
+[gallery, viewer, one(".thumbnails")].forEach(region => {
+  region.addEventListener("keydown", event => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    showScene(current + (event.key === "ArrowRight" ? 1 : -1));
+    if (region === gallery) gallery.focus({ preventScroll: true });
+    if (region === one(".thumbnails")) thumbs[current].focus({ preventScroll: true });
+  });
+});
+
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && nav.classList.contains("open")) {
-    toggleMenu(false);
+  if (event.key !== "Escape") return;
+  closePoints();
+  if (nav.classList.contains("open")) {
+    setMenu(false);
     menu.focus();
   }
 });
 
-const directions = Array.from(document.querySelectorAll("[data-view]"));
-const palettes = Array.from(document.querySelectorAll('input[name="palette"]'));
-const direction = byId("direction");
-const object = byId("object");
-const mood = byId("mood");
-const area = byId("area");
-const message = byId("message");
-const send = byId("send");
-const copy = byId("copy");
-const statusLine = byId("status");
-const whatsapp = send.href;
-let current = 0;
-let inRoom = false;
-let objectChosen = false;
-
-object.addEventListener("change", () => { objectChosen = true; });
-byId("compare").addEventListener("click", () => {
-  inRoom = !inRoom;
-  byId("samples").style.display = inRoom ? "none" : "";
-  byId("room").style.display = inRoom ? "" : "none";
-  byId("compare").textContent = inRoom ? "Показать материалы" : "Показать в пространстве";
-  showScene(current);
+[gallery, viewer].forEach(region => {
+  let start;
+  region.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 && !event.target.closest("button") ? event.touches[0] : null;
+  }, { passive: true });
+  region.addEventListener("touchend", event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) showScene(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 });
 
-function compose() {
-  const size = area.value.trim().replace(".", ",");
-  const valid = !size || (/^\d+(,\d{1,2})?$/.test(size) && Number(size.replace(",", ".")) > 0);
-  const error = valid ? "" : "Укажите площадь больше нуля, например 85,5.";
-  byId("error").textContent = error;
-  area.setCustomValidity(error);
-  area.setAttribute("aria-invalid", String(!valid));
-  const details = byId("details").value.trim();
-  const lines = [
-    "Здравствуйте! Хочу обсудить проект.",
-    "",
-    "Направление: " + direction.value,
-    "Объект: " + object.value,
-    "Площадь: " + (size && valid ? size + " м²" : "уточню позже"),
-    "Настроение: " + mood.value,
-    "Авторский надзор: " + byId("supervision").value
-  ];
-  if (details) lines.push("", details);
-  const text = lines.join("\n");
-  message.textContent = text;
-  statusLine.textContent = "";
-  copy.disabled = !valid;
-  send.setAttribute("aria-disabled", String(!valid));
-  if (valid) send.href = whatsapp + "?text=" + encodeURIComponent(text);
-  else send.removeAttribute("href");
+const form = one("#request");
+const messenger = one("[data-messenger]");
+const whatsapp = messenger.getAttribute("href");
+const preview = one("#preview");
+const feedback = one("#status");
+
+function compose(scopes, mood, notes) {
+  const topic = scopes.length
+    ? new Intl.ListFormat("ru").format(scopes)
+    : "проект с бюро «Вселенная интерьера»";
+  const lines = ["Здравствуйте! Хочу обсудить " + topic + "."];
+  if (mood) lines.push(mood);
+  if (notes.trim()) lines.push(notes.trim());
+  return lines.join("\n\n");
 }
 
-function showScene(index) {
-  current = index;
-  const selected = directions[index];
-  byId("view").setAttribute("href", "#" + selected.dataset.view);
-  byId("room").setAttribute("href", "#" + selected.dataset.view);
-  byId("number").textContent = "0" + (index + 1);
-  byId("caption").textContent = selected.dataset.label;
-  directions.forEach(button => {
-    const active = button === selected;
-    button.setAttribute("aria-pressed", String(active));
-    byId(button.getAttribute("aria-controls")).hidden = !active;
-    byId("plan-" + button.dataset.view).style.display = active ? "" : "none";
-  });
-  byId("scene-title").textContent = selected.dataset.label + " · " + mood.value;
-  byId("board").setAttribute("aria-label", (inRoom ? "Вид пространства. " : "Образцы и эскиз. ") + byId("scene-title").textContent);
+function refresh() {
+  const data = new FormData(form);
+  const message = compose(data.getAll("scope"), data.get("mood"), one("#notes").value);
+  preview.textContent = message;
+  messenger.href = whatsapp + "?text=" + encodeURIComponent(message);
+  feedback.textContent = "";
 }
 
-function chooseDirection(index) {
-  direction.value = directions[index].dataset.subject;
-  if (!objectChosen) object.selectedIndex = index;
-  showScene(index);
-  compose();
-}
-
-directions.forEach((button, i) => button.addEventListener("click", () => chooseDirection(i)));
-document.querySelectorAll("[data-step]").forEach(button => {
-  button.addEventListener("click", () => {
-    chooseDirection((current + Number(button.dataset.step) + directions.length) % directions.length);
+form.addEventListener("input", refresh);
+form.addEventListener("reset", () => queueMicrotask(refresh));
+form.addEventListener("submit", event => event.preventDefault());
+all("[data-choice]").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById(link.dataset.choice).checked = true;
+    refresh();
   });
 });
+window.addEventListener("pageshow", refresh);
+refresh();
 
-function choosePalette(index) {
-  const palette = palettes[index];
-  if (palette) {
-    palette.checked = true;
-    document.documentElement.dataset.palette = palette.value;
-  } else {
-    palettes.forEach(input => { input.checked = false; });
-  }
-  mood.selectedIndex = index;
-  showScene(current);
-  compose();
-}
-
-palettes.forEach((input, i) => input.addEventListener("change", () => choosePalette(i)));
-mood.addEventListener("change", () => choosePalette(mood.selectedIndex));
-direction.addEventListener("change", () => {
-  if (direction.selectedIndex < directions.length) chooseDirection(direction.selectedIndex);
-  else compose();
-});
-byId("project").addEventListener("input", compose);
-byId("project").addEventListener("submit", event => {
-  event.preventDefault();
-  if (!copy.disabled) send.click();
-});
-
-copy.addEventListener("click", async () => {
+one("#copy").addEventListener("click", async () => {
+  const message = preview.textContent;
   try {
-    await navigator.clipboard.writeText(message.textContent);
-    statusLine.textContent = "Сообщение скопировано.";
+    await navigator.clipboard.writeText(message);
+    if (message === preview.textContent) feedback.textContent = "Заявка скопирована";
   } catch {
     const selection = window.getSelection();
-    selection.selectAllChildren(message);
-    statusLine.textContent = "Текст выделен. Выберите «Копировать» в меню устройства.";
+    const range = document.createRange();
+    range.selectNodeContents(preview);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    feedback.textContent = "Текст выделен. Выберите «Копировать» в меню устройства.";
   }
 });
-
-showScene(direction.selectedIndex < directions.length ? direction.selectedIndex : 0);
-choosePalette(mood.selectedIndex);
