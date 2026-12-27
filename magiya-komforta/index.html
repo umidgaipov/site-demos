@@ -3,374 +3,221 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ee">
-  <meta name="description" content="Магия Комфорта в Нижнем Новгороде. Межкомнатные и входные двери, стеклянные и алюминиевые перегородки, фурнитура, замер и монтаж. Салон: жилой район Северный, Львовская ул., 21.">
-  <title>Магия Комфорта — двери и перегородки в Нижнем Новгороде</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#161618">
+  <title>Магия Комфорта — раздвижные перегородки и двери в Нижнем Новгороде</title>
+  <meta name="description" content="Раздвижные перегородки, межкомнатные и входные двери, фурнитура, замер и установка в Нижнем Новгороде. Салон «Магия Комфорта», жилой район Северный, Львовская ул., 21.">
+  <link rel="preload" href="assets/glass-partition.webp" as="image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body id="top">
-  <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <symbol id="mark" viewBox="0 0 42 48">
-        <path d="M2 46V8L24 2v43l-12-4V14l21-5v35h7" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      </symbol>
-      <symbol id="arrow" viewBox="0 0 24 24">
-        <path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      </symbol>
-      <symbol id="copy" viewBox="0 0 24 24">
-        <path d="M8 8h12v13H8zM4 16V3h11" stroke="currentColor" stroke-width="1.5" fill="none"/>
-      </symbol>
-      <symbol id="phone" viewBox="0 0 24 24">
-        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="pin" viewBox="0 0 24 24">
-        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
-        <circle cx="12" cy="10" r="2.5" stroke="currentColor" fill="none" stroke-width="1.5"/>
-      </symbol>
-      <!-- Surface materials shared by the room and the detail views. -->
-      <filter id="stone-noise" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feTurbulence baseFrequency=".38" numOctaves="3" stitchTiles="stitch" seed="14"/>
-        <feColorMatrix type="saturate" values="0"/>
-      </filter>
-      <filter id="grain-noise" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feTurbulence baseFrequency=".24 .004" numOctaves="4" stitchTiles="stitch" seed="7"/>
-        <feColorMatrix values="1.4 0 0 0 -.23  1.1 0 0 0 -.25  .8 0 0 0 -.24  0 0 0 0 1"/>
-      </filter>
-      <pattern id="stone" width="160" height="160" patternUnits="userSpaceOnUse">
-        <path fill="#888" filter="url(#stone-noise)" d="M0 0h160v160H0z"/>
-      </pattern>
-      <pattern id="grain" width="360" height="680" patternUnits="userSpaceOnUse">
-        <path fill="#87532f" filter="url(#grain-noise)" d="M0 0h360v680H0z"/>
-      </pattern>
-      <linearGradient id="wall" x2="1" y2=".44">
-        <stop stop-color="#191916"/><stop offset=".52" stop-color="#383630"/><stop offset=".89" stop-color="#6d6052"/><stop offset="1" stop-color="#43382d"/>
-      </linearGradient>
-      <linearGradient id="oak">
-        <stop stop-color="#53311f"/><stop offset=".19" stop-color="#794a2c"/><stop offset=".41" stop-color="#885333"/>
-        <stop offset=".57" stop-color="#704329"/><stop offset=".81" stop-color="#955f38"/><stop offset="1" stop-color="#5c341f"/>
-      </linearGradient>
-      <linearGradient id="rib">
-        <stop stop-color="#130f0b"/><stop offset=".3" stop-color="#392419"/><stop offset=".32" stop-color="#895530"/>
-        <stop offset=".75" stop-color="#ad7345"/><stop offset=".83" stop-color="#c39360"/><stop offset=".86" stop-color="#251711"/>
-      </linearGradient>
-      <pattern id="flutes" width="14" height="700" patternUnits="userSpaceOnUse">
-        <path d="M0 0h14v700H0z" fill="url(#rib)"/>
-      </pattern>
-      <linearGradient id="metal" x2=".16" y2="1">
-        <stop stop-color="#624532"/><stop offset=".24" stop-color="#ebd2a5"/><stop offset=".34" stop-color="#bc905d"/>
-        <stop offset=".71" stop-color="#846038"/><stop offset=".88" stop-color="#57391f"/><stop offset="1" stop-color="#bf986d"/>
-      </linearGradient>
-      <linearGradient id="iron">
-        <stop stop-color="#100f0d"/><stop offset=".18" stop-color="#302e29"/><stop offset=".65" stop-color="#151512"/><stop offset="1" stop-color="#62564a"/>
-      </linearGradient>
-      <linearGradient id="porcelain" x2="1" y2=".3">
-        <stop stop-color="#a8957b"/><stop offset=".35" stop-color="#d5c4aa"/><stop offset="1" stop-color="#f7e8ca"/>
-      </linearGradient>
-      <linearGradient id="floor" x2=".88" y2=".17">
-        <stop stop-color="#28231e"/><stop offset=".62" stop-color="#766453"/><stop offset="1" stop-color="#c3ac8e"/>
-      </linearGradient>
-      <linearGradient id="shade" x2="0" y2="1">
-        <stop stop-color="#110e0a" stop-opacity=".56"/><stop offset=".28" stop-color="#261b13" stop-opacity=".07"/>
-        <stop offset=".8" stop-color="#1c1009" stop-opacity="0"/><stop offset="1" stop-color="#100d0b" stop-opacity=".54"/>
-      </linearGradient>
-      <linearGradient id="pane" x2=".97" y2=".24">
-        <stop stop-color="#251e17" stop-opacity=".6"/><stop offset=".46" stop-color="#594736" stop-opacity=".16"/>
-        <stop offset=".48" stop-color="#fff5d8" stop-opacity=".19"/><stop offset=".55" stop-color="#fff5d8" stop-opacity=".09"/>
-        <stop offset=".91" stop-color="#332920" stop-opacity=".26"/><stop offset="1" stop-color="#fdf6e6" stop-opacity=".27"/>
-      </linearGradient>
-      <linearGradient id="clay">
-        <stop stop-color="#241c14"/><stop offset=".37" stop-color="#74513c"/><stop offset=".78" stop-color="#bc8f6a"/><stop offset="1" stop-color="#e1bc8e"/>
-      </linearGradient>
-      <radialGradient id="contact">
-        <stop stop-color="#090703" stop-opacity=".75"/><stop offset="1" stop-color="#140e04" stop-opacity="0"/>
-      </radialGradient>
-      <g id="lever">
-        <path d="M3 4h-67v9H4" fill="#170d05" opacity=".6" transform="translate(-6 4)"/>
-        <circle r="15" fill="#24180e"/><circle cx=".4" cy="-1" r="14" fill="url(#metal)"/>
-        <circle r="8" fill="#3c2a19"/><path d="M-3-6h12V6H-3z" fill="url(#metal)"/>
-        <rect x="-62" y="-7" width="72" height="11" rx="1.5" fill="url(#metal)"/>
-        <path d="M-61-6.5H9" stroke="#fff0c9" stroke-width=".8"/>
-        <path d="M-62 4h71" stroke="#291909" stroke-width="2"/>
-      </g>
-      <g id="pull">
-        <path d="M-7 8v249" stroke="#120c06" stroke-width="14" opacity=".55"/>
-        <path d="M-4 12h17M-4 232h17" stroke="#292018" stroke-width="12"/>
-        <rect width="13" height="246" fill="url(#metal)"/>
-        <path d="M12 1v244" stroke="#ffdead" opacity=".65"/>
-      </g>
-      <g id="twig" fill="#524c2d">
-        <path d="M0 0Q-5-48 12-111M1-60l-26-32M5-83l24-25" fill="none" stroke="#48361f" stroke-width="1.6"/>
-        <path d="M12-109q-5-15 13-31-3 22-13 31M7-91q-18-17-15-29Q5-109 7-91M25-103q5-18 23-21-6 14-23 21M-21-87q-16-5-23-23 16 6 23 23M-9-72q-26 0-31-13 19 3 31 13M-2-46q8-23 25-28-7 15-25 28"/>
-      </g>
-      <g id="vase">
-        <use href="#twig" transform="translate(5 -60) rotate(25) scale(1.13)"/>
-        <use href="#twig" transform="translate(0 -62) rotate(-35) scale(.9)"/>
-        <use href="#twig" transform="translate(-3 -58) rotate(-15) scale(1.4)"/>
-        <path d="M-17 0Q-52-46-13-70L-14-83H14L13-70Q52-46 17 0Z" fill="url(#clay)"/>
-        <ellipse cy="-83" rx="14" ry="2" fill="#4a3223"/>
-      </g>
-      <g id="room">
-        <path d="M0 0H800V670H0Z" fill="url(#porcelain)"/>
-        <path d="M0 0H800L645 124H0Z" fill="#93816c"/>
-        <path d="M0 124H645L0 497Z" fill="#947f6a" opacity=".55"/>
-        <path d="M645 124L800 0V670L645 581Z" fill="#fff5d9"/>
-        <path d="M0 581H645L800 670H0Z" fill="#ac9375"/>
-        <path d="M0 155L645 134V124H0Z" fill="#57402d" opacity=".28"/>
-        <path d="M680 0V670M715 0V670M752 0V670" stroke="#bca78a" stroke-width="9" opacity=".5"/>
-        <path d="M678 0V670M713 0V670M750 0V670" stroke="#fff8de" stroke-width="6"/>
-        <path d="M645 242L105 581H190L645 300ZM645 320L218 581H382L645 415Z" fill="#fff1c9" opacity=".64"/>
-        <path d="M0 581H645" stroke="#614e39" stroke-width="3"/>
-        <ellipse cx="383" cy="610" rx="332" ry="26" fill="url(#contact)"/>
-        <path d="M104 463H592V602H104Z" fill="#6b5239"/>
-        <path d="M113 472H605V595H113Z" fill="url(#oak)"/>
-        <path d="M113 472H605V595H113Z" fill="url(#grain)" opacity=".48"/>
-        <path d="M276 472V595M440 472V595" stroke="#311f11" stroke-width="2"/>
-        <path d="M105 464H606V477H105Z" fill="#d0ba99"/>
-        <path d="M105 464H606" stroke="#fff1ce" stroke-width="2"/>
-        <path d="M207 439H301V464H207Z" fill="#ded0b6"/>
-        <path d="M202 446H302M207 458H309" stroke="#6b4934" stroke-width="5"/>
-        <ellipse cx="481" cy="462" rx="56" ry="5" fill="url(#contact)"/>
-        <use href="#vase" x="488" y="462"/>
-        <path d="M0 0H800V670H0Z" fill="url(#stone)" opacity=".2"/>
-      </g>
-      <g id="glass">
-        <use href="#room"/>
-        <path d="M0 0H800V670H0Z" fill="url(#pane)"/>
-        <path d="M4 0V666H795V0M185 0V670M398 0V670M611 0V670" stroke="#181510" stroke-width="13" fill="none"/>
-        <path d="M10 0V662M191 0V662M404 0V662M617 0V662" stroke="#9b876a" stroke-width="1.6"/>
-        <path d="M0 162H800" stroke="#241e17" stroke-width="8"/>
-        <path d="M0 166H800" stroke="#e2c8a1" opacity=".7"/>
-        <use href="#pull" transform="translate(372 267) scale(.75)"/>
-      </g>
-      <g id="wood-door">
-        <path d="M0 0H316V592H0Z" fill="#120d08"/>
-        <path d="M6 5H311V587H6Z" fill="url(#oak)"/>
-        <path d="M6 5H311V587H6Z" fill="url(#grain)" opacity=".56"/>
-        <path d="M8 586V6H310" stroke="#efb778" stroke-opacity=".45" stroke-width="1.6" fill="none"/>
-        <path d="M83 5V587M159 5V587M235 5V587" stroke="#391c09" opacity=".28"/>
-        <path d="M231 5V587" stroke="#f0b278" stroke-width="6" opacity=".08"/>
-        <path d="M280 260V383" stroke="#281505" opacity=".14" stroke-width="14"/>
-        <use href="#lever" x="281" y="324"/>
-        <circle cx="281" cy="361" r="8" fill="url(#metal)"/>
-        <path d="M281 357v8" stroke="#241811" stroke-width="2"/>
-      </g>
-      <g id="entry-door">
-        <path d="M0 0H316V592H0Z" fill="#080706"/>
-        <path d="M4 4H312V590H4Z" fill="#514b42"/>
-        <path d="M12 13H304V586H12Z" stroke="#0b0a08" stroke-width="5" fill="url(#iron)"/>
-        <path d="M24 24H184V580H24Z" fill="url(#flutes)"/>
-        <path d="M13 14H302V586H13Z" fill="url(#stone)" opacity=".19"/>
-        <path d="M193 15V582" stroke="#93714c" stroke-width="2"/>
-        <use href="#pull" x="249" y="185"/>
-        <circle cx="281" cy="373" r="10" fill="url(#metal)"/>
-        <path d="M281 369v9" stroke="#16130f" stroke-width="3"/>
-      </g>
-      <g id="opening">
-        <path d="M0 0H490V670H0Z" fill="url(#flutes)"/>
-        <path d="M0 0H490V670H0Z" fill="url(#grain)" opacity=".21"/>
-        <path d="M74 0H390V78H74Z" fill="url(#oak)"/>
-        <path d="M74 0H390V78H74Z" fill="url(#grain)" opacity=".5"/>
-        <path d="M72 0V670M392 0V670" stroke="#17110c" stroke-width="5"/>
-      </g>
-      <g id="hardware">
-        <path d="M0 0H400V520H0Z" fill="url(#oak)"/>
-        <path d="M0 0H400V520H0Z" fill="url(#grain)" opacity=".55"/>
-        <path d="M334 0V520" stroke="#1b100a" stroke-width="9"/>
-        <path d="M342 0V520" stroke="#e2b380" stroke-width="2"/>
-        <use href="#lever" transform="translate(255 239) scale(2.9)"/>
-        <circle cx="255" cy="354" r="35" fill="#241709"/>
-        <circle cx="255" cy="351" r="34" fill="url(#metal)"/>
-        <circle cx="255" cy="351" r="23" fill="url(#metal)" stroke="#402612" stroke-width="2"/>
-        <path d="M255 337v28" stroke="#281a0b" stroke-width="4"/>
-      </g>
-    </defs>
+  <svg class="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 40 40">
+      <rect x="3" y="4" width="34" height="32" rx="1"/>
+      <line x1="15" y1="4" x2="15" y2="36"/>
+      <line x1="25" y1="4" x2="25" y2="36"/>
+      <path d="M9 12v16M31 12v16"/>
+      <line x1="15" y1="20" x2="25" y2="20"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M8 3H5q-2 0-2 3c0 7 8 15 15 15q3 0 3-2v-3l-5-2-2 2a17 17 0 0 1-6-6l2-2z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v2"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 3 3l-5 2Z"/><path fill="currentColor" stroke="none" d="M8 7q-2 1-1 4 2 5 7 6 3 0 3-2v-1l-3-1-1 1q-2-1-3-3l1-1-1-3z"/></symbol>
   </svg>
+
   <a class="skip" href="#main">К содержанию</a>
-  <header>
-    <div class="wrap header">
-      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Магия Комфорта</a>
-      <nav id="menu" aria-label="Основная навигация">
-        <a href="#catalog">Каталог</a>
-        <a href="#selection">Подбор</a>
-        <a href="#salon">Салон</a>
-        <a class="mobile-phone" href="tel:+79625177646">+7 (962) 517-76-46</a>
-      </nav>
-      <a class="phone" href="tel:+79625177646">+7 (962) 517-76-46</a>
-      <a class="header-link" href="#salon">Связаться <svg class="up"><use href="#arrow"/></svg></a>
-      <button class="menu-button" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
+  <header class="mast wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Магия Комфорта</a>
+    <button class="menu round" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Меню"><span></span></button>
+    <nav id="navigation" aria-label="По странице">
+      <a href="#solutions">Решения</a>
+      <a href="#selection">Подбор</a>
+      <a href="#salon">Салон</a>
+    </nav>
+    <div class="contact-bar">
+      <a class="number" href="tel:+79625177646" aria-label="Позвонить +7 (962) 517-76-46">
+        <svg aria-hidden="true"><use href="#phone"/></svg><span>+7 (962) 517-76-46</span>
+      </a>
+      <a class="round social" href="https://wa.me/79625177646" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
     </div>
   </header>
+
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title" aria-roledescription="карусель">
-      <svg class="interior" viewBox="0 0 1600 800" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H1600V800H0Z" fill="url(#wall)"/>
-        <path d="M0 0H1600V670H0Z" fill="url(#stone)" opacity=".26"/>
-        <path d="M0 664H1600V670H0Z" fill="#17140f"/>
-        <path d="M0 670H1600V800H0Z" fill="url(#floor)"/>
-        <path d="M0 670H1600V800H0Z" fill="url(#stone)" opacity=".3"/>
-        <path d="M0 707H1600M0 773H1600M655 670L401 800M1008 670L1068 800M1345 670L1596 800" stroke="#342b21" opacity=".53"/>
-        <ellipse cx="942" cy="672" rx="742" ry="24" fill="url(#contact)"/>
-        <g class="scene active">
-          <use href="#glass" x="934"/>
-          <use href="#opening" x="776"/>
-          <use href="#wood-door" x="850" y="78"/>
-        </g>
-        <g class="scene">
-          <use href="#glass" x="769"/>
-          <path d="M1564 0H1600V670H1564Z" fill="url(#flutes)"/>
-        </g>
-        <g class="scene">
-          <use href="#opening" x="776"/>
-          <use href="#entry-door" x="850" y="78"/>
-          <path d="M1266 0H1600V670H1266Z" fill="url(#porcelain)"/>
-          <path d="M1266 0H1600V670H1266Z" fill="url(#stone)" opacity=".36"/>
-          <path d="M1318 505H1600V670H1318Z" fill="url(#iron)"/>
-          <path d="M1318 505H1600" stroke="#ccaf82" stroke-width="6"/>
-          <use href="#vase" transform="translate(1440 503) scale(1.36)"/>
-        </g>
-        <path d="M765 0H783V670H765Z" fill="#110d09" opacity=".38"/>
-        <path d="M0 0H1600V670H0Z" fill="url(#shade)" opacity=".76"/>
-        <path d="M1510 0H1600V143L850 670H560ZM1600 204V313L1113 670H936Z" fill="#ffcf85" opacity=".21"/>
-        <path d="M560 670H850L624 800H181ZM936 670H1113L998 800H740ZM1266 670H1510L1600 800H1160Z" fill="#ffdfac" opacity=".33"/>
-      </svg>
-      <div class="wrap hero-content">
+    <section class="hero" data-photo="glass" aria-label="Раздвижные перегородки и двери" aria-roledescription="Карусель">
+      <div class="stage">
+        <img class="frame active" data-photo="glass" src="assets/glass-partition.webp" alt="Рифлёное стекло в чёрном профиле между гостиной и столовой" width="1344" height="756" fetchpriority="high">
+        <img class="frame" data-photo="doors" src="assets/hero-doors.webp" alt="Высокие двери из тёмного ореха с латунными ручками" width="1344" height="756" aria-hidden="true">
+        <img class="frame" data-photo="entrance" src="assets/entrance-door.webp" alt="Входная дверь с дубовыми рейками и подсветкой портала" width="1344" height="756" aria-hidden="true">
+      </div>
+      <div class="wrap hero-grid">
         <div class="intro">
-          <p class="kicker">Салон в Нижнем Новгороде</p>
-          <h1 id="hero-title">Двери и<br>перегородки</h1>
-          <p class="lead">Межкомнатные и входные двери, перегородки из&nbsp;стекла и&nbsp;алюминия. Замер и&nbsp;монтаж.</p>
-          <a class="button light" href="#selection">Подобрать решение <svg class="up"><use href="#arrow"/></svg></a>
-        </div>
-        <div class="hero-bottom">
-          <div class="controls">
-            <button type="button" data-move="-1" aria-label="Предыдущий интерьер"><svg class="back"><use href="#arrow"/></svg></button>
-            <button type="button" data-move="1" aria-label="Следующий интерьер"><svg><use href="#arrow"/></svg></button>
+          <p class="eyebrow">Салон в Нижнем Новгороде</p>
+          <h1>Свет, тишина<br>и <em>перегородки</em></h1>
+          <p class="lead">Раздвижные перегородки, межкомнатные и входные двери с подбором фурнитуры, замером и&nbsp;установкой.</p>
+          <div class="actions">
+            <a class="primary" id="start" href="#selection">Подобрать решение <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <button class="view" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#expand"/></svg>Смотреть фото</button>
           </div>
-          <div class="counter" aria-hidden="true"><span id="number">01</span><span class="track"></span>03</div>
-          <button class="caption" type="button" aria-live="polite"><span>Межкомнатные двери</span> <svg class="up"><use href="#arrow"/></svg></button>
         </div>
+        <button class="point" type="button" aria-haspopup="dialog">
+          <span class="target" aria-hidden="true">+</span><span id="material">Рифлёное стекло</span>
+        </button>
+        <div class="rail">
+          <div class="switches" role="group" aria-label="Выберите кадр">
+            <button type="button" class="scene" aria-pressed="true" data-product-key="glass" data-detail="Рифлёное стекло" data-caption="Раздвижная перегородка в тонком алюминиевом профиле">
+              <img src="assets/glass-partition.webp" alt="" width="88" height="58">
+              <span><small>01</small>Перегородки</span>
+            </button>
+            <button type="button" class="scene" aria-pressed="false" data-product-key="doors" data-detail="Тёмный орех" data-caption="Скрытые двери с латунными ручками">
+              <img src="assets/hero-doors.webp" alt="" width="88" height="58">
+              <span><small>02</small>Межкомнатные<span class="suffix"> двери</span></span>
+            </button>
+            <button type="button" class="scene" aria-pressed="false" data-product-key="entrance" data-detail="Графит и дуб" data-caption="Входная дверь с подсветкой портала">
+              <img src="assets/entrance-door.webp" alt="" width="88" height="58">
+              <span><small>03</small>Входные<span class="suffix"> двери</span></span>
+            </button>
+          </div>
+          <div class="arrows">
+            <button class="round" type="button" data-step="-1" aria-label="Предыдущий кадр"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button class="round" type="button" data-step="1" aria-label="Следующий кадр"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <span id="announce" class="sr" aria-live="polite"></span>
       </div>
     </section>
-    <section class="wrap catalog section" id="catalog" aria-labelledby="catalog-title">
-      <div class="section-head">
-        <h2 id="catalog-title">Каталог</h2>
-        <a class="rating" href="https://yandex.ru/maps/org/magiya_komforta/15888572905/" target="_blank" rel="noopener">
-          <strong>5,0</strong><span aria-hidden="true">★★★★★</span>204 оценки на Яндекс Картах <svg class="up"><use href="#arrow"/></svg>
-        </a>
+
+    <section class="wrap solutions section" id="solutions" aria-labelledby="solution-title">
+      <div class="crop" data-crop="glass">
+        <img id="detail-image" src="assets/glass-partition.webp" alt="" width="1344" height="756" loading="lazy">
+        <span id="detail-name">01 &nbsp; / &nbsp; Рифлёное стекло</span>
       </div>
-      <div class="collection">
-        <button type="button" class="category" aria-haspopup="dialog">
-          <svg class="detail" viewBox="0 0 400 520" aria-hidden="true">
-            <path d="M0 0H400V520H0Z" fill="url(#porcelain)"/>
-            <use href="#wood-door" transform="translate(68 42) scale(.8)"/>
-            <path d="M320 0H400V520H320Z" fill="url(#flutes)"/>
-            <path d="M0 0H400V520H0Z" fill="url(#shade)"/>
-            <path d="M0 337L400 81V248L0 485Z" fill="#ffdea0" opacity=".21"/>
-          </svg>
-          <span>Межкомнатные двери</span><svg class="up"><use href="#arrow"/></svg>
-        </button>
-        <button type="button" class="category" aria-haspopup="dialog">
-          <svg class="detail" viewBox="0 0 400 520" aria-hidden="true">
-            <use href="#glass" transform="translate(-146 0) scale(.8)"/>
-            <path d="M0 0H400V520H0Z" fill="url(#shade)" opacity=".7"/>
-          </svg>
-          <span>Перегородки</span><svg class="up"><use href="#arrow"/></svg>
-        </button>
-        <button type="button" class="category" aria-haspopup="dialog">
-          <svg class="detail" viewBox="0 0 400 520" aria-hidden="true">
-            <path d="M0 0H400V520H0Z" fill="url(#wall)"/>
-            <path d="M0 0H400V520H0Z" fill="url(#stone)" opacity=".32"/>
-            <use href="#entry-door" transform="translate(-36 6) scale(1.08)"/>
-            <path d="M0 0H400V520H0Z" fill="url(#shade)"/>
-            <path d="M0 397L400 134V307L0 519Z" fill="#fce3b4" opacity=".16"/>
-          </svg>
-          <span>Входные двери</span><svg class="up"><use href="#arrow"/></svg>
-        </button>
-        <button type="button" class="category" aria-haspopup="dialog">
-          <svg class="detail" viewBox="0 0 400 520" aria-hidden="true">
-            <use href="#hardware"/>
-            <path d="M0 0H400V520H0Z" fill="url(#shade)"/>
-          </svg>
-          <span>Фурнитура</span><svg class="up"><use href="#arrow"/></svg>
-        </button>
+      <div class="guide">
+        <p class="eyebrow">Решения</p>
+        <h2 id="solution-title">Пространство <br><em>в деталях</em></h2>
+        <details open data-crop="glass" data-image="assets/glass-partition.webp" data-label="Рифлёное стекло" data-product-key="glass">
+          <summary>Раздвижные перегородки</summary>
+          <p>Рифлёное стекло пропускает дневной свет и деликатно зонирует комнаты. Для расчёта перегородки в алюминиевом профиле укажите ширину проёма и направление сдвига створок.</p>
+          <a href="#selection">Подобрать перегородку <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </details>
+        <details data-crop="doors" data-image="assets/hero-doors.webp" data-label="Тёмный орех" data-product-key="doors">
+          <summary>Межкомнатные двери</summary>
+          <p>Скрытая дверь вровень со стеной оставляет на виду только контур полотна и ручку. Для такого решения важны толщина стены и уровень чистового пола.</p>
+          <a href="#selection">Подобрать двери <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </details>
+        <details data-crop="entrance" data-image="assets/entrance-door.webp" data-label="Графит и дуб" data-product-key="entrance">
+          <summary>Входные двери</summary>
+          <p>Дубовые рейки на графитовом фоне подчёркивают высоту входа. Расскажите, куда выходит дверь — на улицу или в подъезд — и какую отделку хотите видеть изнутри.</p>
+          <a href="#selection">Подобрать дверь <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </details>
+        <details data-crop="hardware" data-image="assets/hero-doors.webp" data-label="Тёплая бронза и латунь" data-product-key="hardware">
+          <summary>Фурнитура</summary>
+          <p>Бронза и латунь мягко поддерживают тёплые фактуры шпона и стекла. Для подбора ручек, петель и замков укажите тип двери, цвет полотна и сторону открывания.</p>
+          <a href="#selection">Подобрать фурнитуру <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </details>
       </div>
     </section>
+
     <section class="selection section" id="selection" aria-labelledby="choose-title">
-      <div class="wrap chooser">
-        <div>
-          <p class="kicker">Подбор под проём</p>
-          <h2 id="choose-title">Что вам нужно?</h2>
-          <form id="options">
+      <div class="wrap">
+        <p class="eyebrow">Подбор</p>
+        <h2 id="choose-title">Соберите <em>заявку</em></h2>
+        <div class="builder">
+          <form id="options" autocomplete="off">
             <fieldset>
-              <legend>Направление</legend>
-              <div class="chips" id="types"></div>
-            </fieldset>
-            <fieldset>
-              <legend id="finish-label">Пожелания к отделке</legend>
-              <div class="chips" id="finishes"></div>
-            </fieldset>
-            <div class="quantity">
-              <label for="count">Количество проёмов</label>
-              <div class="stepper">
-                <button type="button" id="less" aria-label="Уменьшить количество">−</button>
-                <input type="number" id="count" name="count" value="1" inputmode="numeric" min="1" required>
-                <button type="button" id="more" aria-label="Увеличить количество">+</button>
+              <legend>Количество проёмов</legend>
+              <div class="item" data-product="Раздвижные перегородки" data-product-key="glass">
+                <span>Раздвижные перегородки</span>
+                <div class="quantity">
+                  <button type="button" aria-label="Раздвижные перегородки — убрать проём">−</button>
+                  <output>0</output>
+                  <button type="button" aria-label="Раздвижные перегородки — добавить проём">+</button>
+                </div>
               </div>
-            </div>
-            <label class="check"><input type="checkbox" id="measure" checked>Нужен замер</label>
+              <div class="item" data-product="Межкомнатные двери" data-product-key="doors">
+                <span>Межкомнатные двери</span>
+                <div class="quantity">
+                  <button type="button" aria-label="Межкомнатные двери — убрать проём">−</button>
+                  <output>0</output>
+                  <button type="button" aria-label="Межкомнатные двери — добавить проём">+</button>
+                </div>
+              </div>
+              <div class="item" data-product="Входные двери" data-product-key="entrance">
+                <span>Входные двери</span>
+                <div class="quantity">
+                  <button type="button" aria-label="Входные двери — убрать проём">−</button>
+                  <output>0</output>
+                  <button type="button" aria-label="Входные двери — добавить проём">+</button>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="extras">
+              <legend>Дополнительно</legend>
+              <label><input type="checkbox" value="Фурнитура">Фурнитура</label>
+              <label><input type="checkbox" value="Замер">Замер</label>
+              <label><input type="checkbox" value="Установка">Установка</label>
+            </fieldset>
+            <label class="note">Комментарий
+              <textarea id="note" rows="3" maxlength="400" placeholder="Например, размеры проёмов, цвет профиля или отделка"></textarea>
+            </label>
           </form>
-        </div>
-        <div class="preview">
-          <h3>Ваша заявка</h3>
-          <p id="message" aria-live="polite"></p>
-          <button class="copy" type="button"><svg><use href="#copy"/></svg>Скопировать текст</button>
-          <span class="feedback" role="status"></span>
-          <div class="send">
-            <a class="button light" id="wa" href="https://wa.me/79625177646" target="_blank" rel="noopener">WhatsApp <svg class="up"><use href="#arrow"/></svg></a>
-            <a class="button outline" href="tel:+79625177646">Позвонить <svg aria-hidden="true"><use href="#phone"/></svg></a>
+          <div class="letter">
+            <div class="letter-head"><h3>Текст заявки</h3><button type="reset" form="options">Сбросить</button></div>
+            <p id="message" tabindex="-1"></p>
+            <p class="hint">Проверьте текст, отправьте его в WhatsApp или позвоните в салон.</p>
+            <div class="send">
+              <a data-messenger href="https://wa.me/79625177646" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+              <a class="call" href="tel:+79625177646"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить</a>
+            </div>
+            <div class="secondary">
+              <button id="copy-request" type="button"><svg aria-hidden="true"><use href="#copy"/></svg>Скопировать заявку</button>
+              <a href="https://yandex.ru/maps/org/magiya_komforta/15888572905/" target="_blank" rel="noopener">Яндекс Карты <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div id="feedback" role="status"></div>
           </div>
-          <small>Проверьте текст и отправьте его в чате. Если сообщение не подставилось, скопируйте его вручную.</small>
         </div>
       </div>
     </section>
+
     <section class="wrap section salon" id="salon" aria-labelledby="salon-title">
       <div>
-        <p class="kicker">Магия Комфорта</p>
-        <h2 id="salon-title">Салон в Нижнем Новгороде</h2>
-        <p>Согласуйте время визита по телефону<br>или в WhatsApp.</p>
-      </div>
-      <div class="contacts">
-        <a class="address" href="https://yandex.ru/maps/org/magiya_komforta/15888572905/" target="_blank" rel="noopener">
-          <svg><use href="#pin"/></svg>жилой район Северный, Львовская ул., 21 <svg class="up"><use href="#arrow"/></svg>
+        <p class="eyebrow">Салон «Магия Комфорта»</p>
+        <h2 id="salon-title">Львовская ул., <em>21</em></h2>
+        <p>Нижний Новгород, жилой район Северный</p>
+        <a class="map" href="https://yandex.ru/maps/org/magiya_komforta/15888572905/" target="_blank" rel="noopener">
+          <strong>5,0 <span aria-hidden="true">★</span></strong>204 оценки на Яндекс Картах <svg aria-hidden="true"><use href="#out"/></svg>
         </a>
-        <a class="big-phone" href="tel:+79625177646">+7 (962) 517-76-46</a>
-        <div class="messengers">
-          <a href="https://wa.me/79625177646" target="_blank" rel="noopener">WhatsApp <svg class="up"><use href="#arrow"/></svg></a>
-          <a href="https://yandex.ru/maps/org/magiya_komforta/15888572905/" target="_blank" rel="noopener">Яндекс Карты <svg class="up"><use href="#arrow"/></svg></a>
-        </div>
+      </div>
+      <div class="links">
+        <a href="tel:+79625177646">+7 (962) 517-76-46</a>
+        <a href="https://wa.me/79625177646" target="_blank" rel="noopener">WhatsApp <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a href="https://yandex.ru/maps/org/magiya_komforta/15888572905/" target="_blank" rel="noopener">Яндекс Карты <svg aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </section>
   </main>
+
   <footer class="wrap">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Магия Комфорта</a>
     <small>Демо-концепт сайта для салона «Магия Комфорта» (Нижний Новгород)</small>
-    <a href="#top">Наверх <svg class="vertical"><use href="#arrow"/></svg></a>
+    <a class="round" href="#top" aria-label="Наверх"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
-  <dialog aria-labelledby="dialog-title">
-    <div class="modal">
-      <button type="button" class="close" aria-label="Закрыть">×</button>
-      <div class="picture"></div>
-      <div class="description">
-        <div class="controls">
-          <button type="button" data-move="-1" aria-label="Предыдущая категория"><svg class="back"><use href="#arrow"/></svg></button>
-          <button type="button" data-move="1" aria-label="Следующая категория"><svg><use href="#arrow"/></svg></button>
-        </div>
-        <div aria-live="polite">
-          <h3 id="dialog-title"></h3>
-          <p id="dialog-text"></p>
-        </div>
-        <a href="#selection" class="button" id="choose">Перейти к подбору <svg class="up"><use href="#arrow"/></svg></a>
+
+  <dialog id="gallery" aria-label="Просмотр фотографий">
+    <div class="gallery-head">
+      <span id="counter"></span>
+      <button class="round close" aria-label="Закрыть" type="button" autofocus>×</button>
+    </div>
+    <img id="full" width="1344" height="756" src="assets/glass-partition.webp" alt="">
+    <div class="gallery-foot">
+      <p id="caption" aria-live="polite"></p>
+      <div class="arrows">
+        <button class="round" type="button" data-step="-1" aria-label="Предыдущий кадр"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="round" type="button" data-step="1" aria-label="Следующий кадр"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
+      <a class="primary" href="#selection" id="choose">Хочу как на фото <svg aria-hidden="true"><use href="#out"/></svg></a>
     </div>
   </dialog>
 </body>
