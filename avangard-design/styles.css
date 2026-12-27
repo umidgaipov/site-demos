@@ -317,3 +317,70 @@ address { font-size: clamp(19px, 1.78vw, 32px); font-style: normal; margin-botto
   .advance:hover .icon { transform: translateX(5px); }
   label:hover input:not(:checked) + span { background: #ffffff35; }
 }
+
+@media (max-width: 1024px) {
+  .city { display: none; }
+  .phone { margin-right: 16px; }
+  .study, .contacts, .inquiry { grid-template-columns: 1fr; gap: 40px; }
+  .board { grid-template-columns: 1fr; }
+  .work-heading { flex-direction: column; align-items: start; }
+}
+
+@media (max-width: 768px) {
+  .site-head { gap: 12px; }
+  .brand { margin-right: auto; }
+  .phone, .site-head .button { display: none; }
+  .menu {
+    display: grid;
+    place-content: center;
+    width: 44px;
+    height: 44px;
+    position: relative;
+  }
+  .menu span, .menu span::before, .menu span::after {
+    content: "";
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: currentColor;
+    transition: transform .2s, opacity .2s;
+  }
+  .menu span::before { transform: translateY(-7px); }
+  .menu span::after { transform: translateY(5px); }
+  .menu[aria-expanded="true"] span { background: transparent; }
+  .menu[aria-expanded="true"] span::before { transform: translateY(0) rotate(45deg); }
+  .menu[aria-expanded="true"] span::after { transform: translateY(-2px) rotate(-45deg); }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0 20px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--ink);
+  }
+  nav.open { display: flex; }
+  nav a { padding: 14px 4px; font-size: 20px; border-top: 1px solid var(--line); }
+  .masthead { height: auto; padding-block: 14px 10px; grid-template-columns: minmax(0, 1fr) 16%; }
+  .slide { min-height: 430px; padding: 22px 20px 84px; }
+  .hero h2 { font-size: clamp(40px, 11vw, 62px); margin: 14px 0 22px; }
+  .hero .button { width: 100%; gap: 16px; min-height: 52px; }
+  .controls { left: 20px; right: 20px; bottom: 20px; justify-content: flex-end; }
+  .controls button { width: 44px; height: 44px; }
+  .counter { margin-right: auto; }
+  .counter i { width: 32px; }
+  .section h2 { font-size: clamp(38px, 10.5vw, 56px); }
+  .spot { width: 36px; font-size: 13px; }
+  .send { grid-template-columns: 1fr; }
+  .big-phone { font-size: clamp(28px, 8.2vw, 44px); }
+  .bottom { flex-wrap: wrap; gap: 12px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
