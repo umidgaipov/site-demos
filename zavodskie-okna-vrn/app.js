@@ -1,124 +1,174 @@
 'use strict';
 
 const find = selector => document.querySelector(selector);
-const menu = find('.menu');
+const all = selector => Array.from(document.querySelectorAll(selector));
+
+const scenes = [
+  {
+    caption: 'Панорамные окна',
+    label: 'Антрацитовый профиль',
+    detail: 'Тёмные вертикали подчёркивают геометрию проёма. При подборе обсудите цвет профиля со стороны комнаты и фасада.'
+  },
+  {
+    caption: 'Балкон и лоджия',
+    label: 'Угловое остекление',
+    detail: 'В этой лоджии свет идёт с двух сторон. Если рядом с окном будет кресло или стол, заранее продумайте, куда откроются створки.'
+  },
+  {
+    caption: 'Окно в комнату',
+    label: 'Три створки',
+    detail: 'Здесь центральная часть шире боковых. Подумайте, какие створки удобно открывать для проветривания и мытья окна.'
+  }
+];
+
+const stage = find('.stage');
+const photos = all('.scene');
+const choices = all('[data-scene]');
+const point = find('.point');
+const viewer = find('#viewer');
+const fullPhoto = find('#full-photo');
+const form = find('#options');
+const kinds = all('[name="kind"]');
+const preview = find('#preview');
+const previewPhoto = find('#preview-photo');
+const messengers = all('[data-messenger]').map(el => ({
+  el,
+  base: el.getAttribute('href')
+}));
+const feedback = find('#feedback');
+const hint = feedback.textContent;
+const burger = find('.burger');
 const nav = find('#nav');
+let current = 0;
+
+function buildMessage(kind, place, wishes, note) {
+  const lines = [
+    'Здравствуйте, «Заводские окна»! Помогите, пожалуйста, с подбором.',
+    '',
+    'Запрос: ' + kind + '.',
+    'Объект: ' + place + '.'
+  ];
+  if (wishes.length) lines.push('Важно: ' + wishes.join(', ') + '.');
+  if (note.trim()) lines.push('Детали: ' + note.trim());
+  return lines.join('\n');
+}
+
+function updateDraft() {
+  const data = new FormData(form);
+  const message = buildMessage(data.get('kind'), data.get('place'), data.getAll('wish'), data.get('note'));
+  preview.textContent = message;
+  messengers.forEach(({ el, base }) => {
+    el.href = base + '?text=' + encodeURIComponent(message);
+  });
+  previewPhoto.hidden = !kinds[current].checked;
+  previewPhoto.src = photos[current].src;
+  feedback.textContent = hint;
+}
+
+function setDetail(open) {
+  point.setAttribute('aria-expanded', String(open));
+  find('#detail').hidden = !open;
+}
+
+function selectScene(index) {
+  current = (index + scenes.length) % scenes.length;
+  const scene = scenes[current];
+  setDetail(false);
+  stage.dataset.index = String(current);
+  photos.forEach((photo, i) => {
+    photo.classList.toggle('active', i === current);
+    photo.setAttribute('aria-hidden', String(i !== current));
+    choices[i].setAttribute('aria-pressed', String(i === current));
+  });
+  find('[data-current]').textContent = '0' + (current + 1);
+  all('[data-caption]').forEach(caption => { caption.textContent = scene.caption; });
+  find('#detail-name').textContent = scene.label;
+  find('#detail-body').textContent = scene.detail;
+  fullPhoto.src = photos[current].src;
+  fullPhoto.alt = photos[current].alt;
+  kinds[current].checked = true;
+  updateDraft();
+}
+
+choices.forEach(button => {
+  button.addEventListener('click', () => {
+    selectScene(Number(button.dataset.scene));
+    if (stage.getBoundingClientRect().bottom < stage.clientHeight * .65) {
+      stage.scrollIntoView({ block: 'center' });
+    }
+  });
+});
+
+all('[data-step]').forEach(button => {
+  button.addEventListener('click', () => selectScene(current + Number(button.dataset.step)));
+});
+
+form.addEventListener('input', event => {
+  const index = kinds.indexOf(event.target);
+  if (index >= 0 && index < scenes.length) selectScene(index);
+  else updateDraft();
+});
+
+point.addEventListener('click', () => setDetail(find('#detail').hidden));
+find('.detail a').addEventListener('click', () => selectScene(current));
+
+find('.enlarge').addEventListener('click', () => {
+  setDetail(false);
+  viewer.showModal();
+});
+find('.close').addEventListener('click', () => viewer.close());
+
+all('[data-swipe]').forEach(surface => {
+  let start = null;
+  surface.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  surface.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) {
+      selectScene(current + (dx < 0 ? 1 : -1));
+    }
+  });
+});
 
 function setMenu(open) {
   nav.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-expanded', String(open));
 }
 
-menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) setMenu(false);
+  if (!burger.contains(event.target)) setMenu(false);
+  if (!find('.annotation').contains(event.target)) setDetail(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+  if (event.key === 'Escape') {
+    if (nav.classList.contains('open')) burger.focus();
+    if (!find('#detail').hidden) point.focus();
+    setDetail(false);
     setMenu(false);
-    menu.focus();
+  }
+  if (viewer.open || find('.showcase').contains(event.target)) {
+    if (event.key === 'ArrowRight') selectScene(current + 1);
+    if (event.key === 'ArrowLeft') selectScene(current - 1);
   }
 });
 
-const view = find('.view');
-const slides = ['Две створки', 'Три створки', 'Остекление лоджии'];
-document.querySelectorAll('[data-step]').forEach(button => {
-  button.addEventListener('click', () => {
-    const next = (Number(view.dataset.slide) + Number(button.dataset.step) + slides.length) % slides.length;
-    view.dataset.slide = next;
-    find('#caption').textContent = slides[next];
-  });
-});
-
-const modes = document.querySelectorAll('button[data-mode]');
-function showMode(mode) {
-  find('.explore').dataset.mode = mode;
-  modes.forEach(button => {
-    const active = button.dataset.mode === mode;
-    button.setAttribute('aria-expanded', String(active));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
-  });
-}
-modes.forEach(button => button.addEventListener('click', () => showMode(button.dataset.mode)));
-document.querySelectorAll('[data-show]').forEach(link => {
-  link.addEventListener('click', () => showMode(link.dataset.show));
-});
-
-const picker = find('#picker');
-const count = find('#count');
-const minus = find('#minus');
-const plus = find('#plus');
-const message = find('#message');
-const statusLine = find('.status');
-const copy = find('.copy');
-const send = find('#send');
-const chat = send.href;
-
-function updateRequest() {
-  const amount = count.valueAsNumber;
-  const valid = Number.isSafeInteger(amount) && amount > 0;
-  minus.disabled = !valid || amount === 1;
-  plus.disabled = amount === Number.MAX_SAFE_INTEGER;
-  copy.disabled = !valid;
-  statusLine.textContent = '';
-
-  if (!valid) {
-    message.textContent = 'Укажите целое количество проёмов от 1.';
-    send.removeAttribute('href');
-    send.setAttribute('aria-disabled', 'true');
-    return;
-  }
-
-  const fields = new FormData(picker);
-  const object = fields.get('object');
-  const parts = object === 'Замена комплектующих';
-  const extras = fields.getAll('extra');
-  const lines = [
-    parts ? 'Здравствуйте, «Заводские окна»! Хочу обсудить замену комплектующих (Воронеж).' : 'Здравствуйте, «Заводские окна»! Хочу договориться о замере (Воронеж).',
-    '',
-    ...(parts ? [] : ['Объект: ' + object.toLowerCase() + '.']),
-    (parts ? 'Сейчас стоит: ' : 'Конструкция: ') + fields.get('type').toLowerCase() + '.',
-    'Количество проёмов: ' + amount + '.'
-  ];
-  if (extras.length) lines.push('Дополнительно: ' + extras.join(', ').toLowerCase() + '.');
-  lines.push('', parts ? 'Подскажите, нужен ли замер и какие данные прислать?' : 'Когда можно провести замер?');
-
-  message.textContent = lines.join('\n');
-  send.removeAttribute('aria-disabled');
-  send.href = chat + '?text=' + encodeURIComponent(message.textContent);
-}
-
-picker.addEventListener('submit', event => event.preventDefault());
-picker.addEventListener('input', event => {
-  if (event.target.name === 'object') {
-    const types = picker.elements.namedItem('type');
-    if (event.target.value === 'Балкон или лоджия') types[3].checked = true;
-    else if (event.target.value !== 'Замена комплектующих' && types[3].checked) types[0].checked = true;
-  }
-  updateRequest();
-});
-
-function changeCount(step) {
-  const current = count.valueAsNumber;
-  count.value = Number.isSafeInteger(current) ? Math.max(1, current + step) : 1;
-  updateRequest();
-}
-minus.addEventListener('click', () => changeCount(-1));
-plus.addEventListener('click', () => changeCount(1));
-
-copy.addEventListener('click', async () => {
+find('#copy-request').addEventListener('click', async () => {
+  const message = preview.textContent;
   try {
-    await navigator.clipboard.writeText(message.textContent);
-    statusLine.textContent = 'Текст скопирован';
+    await navigator.clipboard.writeText(message);
+    if (preview.textContent === message) feedback.textContent = 'Заявка скопирована.';
   } catch {
+    if (preview.textContent !== message) return;
+    preview.focus();
     const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(message);
-    selection.removeAllRanges();
-    selection.addRange(range);
-    statusLine.textContent = 'Текст выделен. Выберите «Копировать».';
+    selection.selectAllChildren(preview);
+    feedback.textContent = 'Текст выделен. Выберите «Копировать» в меню или нажмите Ctrl+C.';
   }
 });
 
-window.addEventListener('pageshow', updateRequest);
-updateRequest();
+selectScene(0);
