@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#133a32">
+  <title>Gas Centr — автосервис в Ташкенте | Диагностика, ТО и ремонт</title>
+  <meta name="description" content="Автотехцентр Gas Centr в Ташкенте: диагностика, техобслуживание, двигатель, ходовая, тормоза и электрика. Подготовьте заявку на сервис.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M5 5l14 14M6 19h13V6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M8 3 4 3Q2 3 3 8c2 7 6 11 13 13q5 1 5-1v-4l-5-2-2 2a16 16 0 0 1-6-6l2-2Z"/></symbol>
+    <symbol id="place" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 10.7 20.7 3q2.2-.8 1.7 1.6l-3.2 15.2q-.4 1.9-2 1l-7-5.2q-1-.8.1-1.8l7-6.4q.6-.7-.3-.3L8 13q-1.1.7-2.3.3L2 12.1q-1.6-.6 0-1.4Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Gas Centr, в начало">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="21" cy="21" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M11 26a12 12 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M21 22l7-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="21" cy="22" r="2.6" fill="currentColor"/>
+        </svg>
+        <span>Gas Centr</span>
+      </a>
+      <nav id="nav" aria-label="Разделы">
+        <a href="#services">Услуги</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="phone" href="tel:+998901873110"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 90 187-31-10</span></a>
+      <a href="#booking" class="btn pine">Записаться <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <button type="button" id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="stage">
+        <div class="scene bay">
+          <img src="assets/service-bay.webp" width="1344" height="756" alt="Автомобиль на подъёмнике в светлом сервисном боксе" fetchpriority="high">
+          <a class="pin rear" href="#services" data-work="brakes" aria-label="Выбрать услугу «Тормоза»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Тормоза <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+          <a class="pin front" href="#services" data-work="suspension" aria-label="Выбрать услугу «Ходовая»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Ходовая <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+          <a class="pin hood" href="#services" data-work="engine" aria-label="Выбрать услугу «Двигатель»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Двигатель <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+        </div>
+        <div class="scene detail" hidden>
+          <img src="assets/diagnostics.webp" width="1344" height="756" alt="Подвеска и тормозной диск крупным планом">
+          <a class="pin spring" href="#services" data-work="suspension" aria-label="Выбрать услугу «Ходовая»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Ходовая <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+          <a class="pin disc" href="#services" data-work="brakes" aria-label="Выбрать услугу «Тормоза»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Тормоза <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+        </div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="eyebrow">Автотехцентр Gas Centr</p>
+          <h1 id="hero-title">Автосервис<br>в Ташкенте<span>.</span></h1>
+          <p class="lead">Диагностика, техобслуживание, двигатель,<br>ходовая, тормоза и электрика.</p>
+          <a class="btn amber" href="#booking">Записаться на сервис <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <a class="rating" href="https://yandex.ru/maps/org/gas_center/103822078663/" target="_blank" rel="noopener noreferrer">
+          <strong>5,0</strong><span class="stars" aria-hidden="true">★★★★★</span>
+          <span>199 оценок на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+        </a>
+      </div>
+      <div class="gallery" role="group" aria-label="Фотографии сервиса">
+        <span class="counter" aria-live="polite" aria-atomic="true"><span id="frame">01</span><i></i>02</span>
+        <button type="button" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section class="city-strip" aria-label="Расположение">
+      <div class="wrap strip-row">
+        <p><svg class="icon" aria-hidden="true"><use href="#place"/></svg> Ташкент · Автотехцентр Gas Centr</p>
+        <a class="map" href="https://yandex.ru/maps/org/gas_center/103822078663/" target="_blank" rel="noopener noreferrer">Открыть на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+
+    <section id="services" class="wrap section">
+      <div class="heading">
+        <p class="eyebrow">Сервис и ремонт</p>
+        <h2>Услуги<span>.</span></h2>
+      </div>
+      <div class="works">
+        <figure>
+          <img src="assets/diagnostics.webp" width="1344" height="756" alt="Тормозной диск, суппорт и пружина подвески" loading="lazy">
+          <figcaption><span id="work-number">01 / 06</span><span id="work-label">Диагностика</span></figcaption>
+        </figure>
+        <div class="list">
+          <article>
+            <h3><button type="button" data-work="check" aria-expanded="true" aria-controls="about-check"><small>01</small>Диагностика<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-check">
+              <p>На панели загорелся индикатор или появился незнакомый звук? Если причина пока непонятна, начните с диагностики.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="maintenance" aria-expanded="false" aria-controls="about-maintenance"><small>02</small>Техобслуживание<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-maintenance" hidden>
+              <p>Для планового ТО укажите автомобиль и текущий пробег. Если помните, напишите, какие расходники меняли в прошлый раз.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="engine" aria-expanded="false" aria-controls="about-engine"><small>03</small>Двигатель<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-engine" hidden>
+              <p>Двигатель работает неровно, трудно запускается или теряет тягу? Уточните, проявляется ли это на холодном или прогретом моторе.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="suspension" aria-expanded="false" aria-controls="about-suspension"><small>04</small>Ходовая<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-suspension" hidden>
+              <p>Слышен стук на неровностях или машину тянет в сторону? При записи опишите, в каких условиях это происходит.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="brakes" aria-expanded="false" aria-controls="about-brakes"><small>05</small>Тормоза<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-brakes" hidden>
+              <p>Скрип, вибрация на педали или изменение хода педали — повод проверить тормозную систему.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="electric" aria-expanded="false" aria-controls="about-electric"><small>06</small>Электрика<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-electric" hidden>
+              <p>Укажите, что перестало работать и как часто возникает сбой. Если на панели есть ошибка, добавьте её в заявку.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="section">
+      <div class="wrap">
+        <div class="heading">
+          <p class="eyebrow">Заявка в Gas Centr</p>
+          <h2>Запись на сервис<span>.</span></h2>
+        </div>
+        <div class="booking-grid">
+          <div class="fields">
+            <label>Вид работ
+              <select id="work">
+                <option value="check">Диагностика</option>
+                <option value="maintenance">Техобслуживание</option>
+                <option value="engine">Двигатель</option>
+                <option value="suspension">Ходовая</option>
+                <option value="brakes">Тормоза</option>
+                <option value="electric">Электрика</option>
+              </select>
+            </label>
+            <label>Автомобиль <span>по желанию</span>
+              <input type="text" id="vehicle" maxlength="100" placeholder="Марка, модель и год выпуска">
+            </label>
+            <label>Комментарий <span>по желанию</span>
+              <textarea id="note" rows="4" maxlength="450" placeholder="Что беспокоит или когда удобно приехать?"></textarea>
+            </label>
+          </div>
+          <div class="ticket">
+            <div class="ticket-head">
+              <h3>Ваша заявка</h3>
+              <button type="button" id="copy-request" aria-label="Скопировать заявку"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg> Скопировать</button>
+            </div>
+            <p id="preview" aria-live="polite"></p>
+            <p class="tip">Выберите Telegram или WhatsApp — текст заявки подставится автоматически. Время визита подтверждается с сервисом.</p>
+            <div class="actions">
+              <a href="https://t.me/+998901873110" data-messenger="telegram" class="btn pine" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg> Telegram</a>
+              <a href="https://wa.me/998901873110" data-messenger="whatsapp" class="btn amber" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <a class="call" href="tel:+998901873110"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg> Позвонить в сервис</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="contact-row">
+        <a class="brand" href="#top" aria-label="Gas Centr, в начало">
+          <svg viewBox="0 0 42 42" aria-hidden="true">
+            <circle cx="21" cy="21" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/>
+            <path d="M11 26a12 12 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M21 22l7-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="21" cy="22" r="2.6" fill="currentColor"/>
+          </svg>
+          <span>Gas Centr</span>
+        </a>
+        <div><h2>Позвонить</h2><a class="phone" href="tel:+998901873110">+998 90 187-31-10</a></div>
+        <div><h2>Telegram</h2><a href="https://t.me/+998901873110" data-messenger="telegram" target="_blank" rel="noopener noreferrer">+998 90 187-31-10 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div><h2>WhatsApp</h2><a href="https://wa.me/998901873110" data-messenger="whatsapp" target="_blank" rel="noopener noreferrer">+998 90 187-31-10 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+      </div>
+      <div class="footnote">
+        <p>Демо-концепт сайта для автотехцентра Gas Centr (Ташкент)</p>
+        <a href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <aside id="notice" hidden>
+    <button type="button" aria-label="Закрыть подсказку"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    <p role="status"></p>
+    <textarea rows="5" aria-label="Текст для ручного копирования" readonly hidden></textarea>
+  </aside>
+</body>
+</html>

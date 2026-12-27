@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#111418">
+  <title>Vodnik servis — автосервис в Ташкенте | АКПП, электрика и диагностика</title>
+  <meta name="description" content="Автотехцентр Vodnik servis в Ташкенте: ремонт АКПП, автоэлектрика, диагностика, ТО, ходовая и тормозная система. Подготовьте заявку онлайн.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M5 5l14 14M6 19h13V6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M8 3 4 3Q2 3 3 8c2 7 6 11 13 13q5 1 5-1v-4l-5-2-2 2a16 16 0 0 1-6-6l2-2Z"/></symbol>
+    <symbol id="place" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="18" cy="6.3" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 10.7 20.7 3q2.2-.8 1.7 1.6l-3.2 15.2q-.4 1.9-2 1l-7-5.2q-1-.8.1-1.8l7-6.4q.6-.7-.3-.3L8 13q-1.1.7-2.3.3L2 12.1q-1.6-.6 0-1.4Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Vodnik servis, в начало">
+        <svg viewBox="0 0 44 40" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" d="M4 6l14 28h8L40 6"/>
+          <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M14 6l8 16 8-16"/>
+        </svg>
+        <span>Vodnik<small>servis</small></span>
+      </a>
+      <nav id="nav" aria-label="Разделы">
+        <a href="#services">Услуги</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="phone" href="tel:+998998375435"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 99 837-54-35</span></a>
+      <a href="#booking" class="btn cyan">Записаться <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <button type="button" id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="stage">
+        <div class="scene detail">
+          <img src="assets/diagnostics.webp" width="1344" height="756" alt="Подвеска и тормозной диск на диагностике в автосервисе" fetchpriority="high">
+          <a class="pin spring" href="#services" data-work="suspension" aria-label="Выбрать услугу «Ходовая»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Ходовая <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+          <a class="pin disc" href="#services" data-work="brakes" aria-label="Выбрать услугу «Тормозная система»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Тормоза <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+        </div>
+        <div class="scene bay" hidden>
+          <img src="assets/service-bay.webp" width="1344" height="756" alt="Автомобиль на подъёмнике в сервисном боксе">
+          <a class="pin rear" href="#services" data-work="brakes" aria-label="Выбрать услугу «Тормозная система»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Тормоза <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+          <a class="pin front" href="#services" data-work="at" aria-label="Выбрать услугу «Ремонт АКПП»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Ремонт АКПП <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+          <a class="pin hood" href="#services" data-work="electric" aria-label="Выбрать услугу «Автоэлектрика»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Электрика <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+        </div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="eyebrow">Автотехцентр Vodnik servis</p>
+          <h1 id="hero-title">Автосервис<br>в Ташкенте<span>.</span></h1>
+          <p class="lead">Ремонт АКПП, автоэлектрика, точная диагностика,<br>ТО, ходовая и тормозная система.</p>
+          <a class="btn cyan" href="#booking">Записаться на сервис <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <a class="rating" href="https://yandex.ru/maps/org/vodnik_servis/226104282262/" target="_blank" rel="noopener noreferrer">
+          <strong>5,0</strong><span class="stars" aria-hidden="true">★★★★★</span>
+          <span>251 оценка на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+        </a>
+      </div>
+      <div class="gallery" role="group" aria-label="Фотографии сервиса">
+        <span class="counter" aria-live="polite" aria-atomic="true"><span id="frame">01</span><i></i>02</span>
+        <button type="button" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section class="city-strip" aria-label="Расположение">
+      <div class="wrap strip-row">
+        <p><svg class="icon" aria-hidden="true"><use href="#place"/></svg> Ташкент · Автотехцентр Vodnik servis</p>
+        <a class="map" href="https://yandex.ru/maps/org/vodnik_servis/226104282262/" target="_blank" rel="noopener noreferrer">Открыть на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+
+    <section id="services" class="wrap section">
+      <div class="heading">
+        <p class="eyebrow">Сервис и ремонт</p>
+        <h2>Услуги<span>.</span></h2>
+      </div>
+      <div class="works">
+        <figure>
+          <img src="assets/service-bay.webp" width="1344" height="756" alt="Сервисный бокс с автомобилем на подъёмнике" loading="lazy">
+          <figcaption><span id="work-number">01 / 06</span><span id="work-label">Ремонт АКПП</span></figcaption>
+        </figure>
+        <div class="list">
+          <article>
+            <h3><button type="button" data-work="at" aria-expanded="true" aria-controls="about-at"><small>01</small>Ремонт АКПП<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-at">
+              <p>Появились толчки, пробуксовка или задержка при переключении передач? Опишите в заявке модель авто и поведение коробки.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="electric" aria-expanded="false" aria-controls="about-electric"><small>02</small>Автоэлектрика<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-electric" hidden>
+              <p>Поиск утечек, ошибок на приборной панели и сбоев в проводке. Укажите, какие симптомы появляются и как часто.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="check" aria-expanded="false" aria-controls="about-check"><small>03</small>Диагностика<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-check" hidden>
+              <p>Если причина неисправности пока не ясна, начните с комплексной диагностики систем автомобиля.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="maintenance" aria-expanded="false" aria-controls="about-maintenance"><small>04</small>Техническое обслуживание<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-maintenance" hidden>
+              <p>Для планового ТО укажите автомобиль и текущий пробег. Если помните, напишите, что меняли на прошлом обслуживании.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="suspension" aria-expanded="false" aria-controls="about-suspension"><small>05</small>Ходовая<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-suspension" hidden>
+              <p>Стук на неровностях, люфт руля или увод машины в сторону — опишите, при какой скорости это заметно.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="brakes" aria-expanded="false" aria-controls="about-brakes"><small>06</small>Тормозная система<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-brakes" hidden>
+              <p>Скрип, биение или изменение хода педали — повод проверить диски, колодки и суппорты.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="section">
+      <div class="wrap">
+        <div class="heading">
+          <p class="eyebrow">Заявка в Vodnik servis</p>
+          <h2>Запись на сервис<span>.</span></h2>
+        </div>
+        <div class="booking-grid">
+          <div class="fields">
+            <label>Вид работ
+              <select id="work">
+                <option value="at">Ремонт АКПП</option>
+                <option value="electric">Автоэлектрика</option>
+                <option value="check">Диагностика</option>
+                <option value="maintenance">Техническое обслуживание</option>
+                <option value="suspension">Ходовая</option>
+                <option value="brakes">Тормозная система</option>
+              </select>
+            </label>
+            <label>Автомобиль <span>по желанию</span>
+              <input type="text" id="vehicle" maxlength="100" placeholder="Марка, модель и год выпуска">
+            </label>
+            <label>Комментарий <span>по желанию</span>
+              <textarea id="note" rows="4" maxlength="450" placeholder="Опишите симптомы или удобное время визита"></textarea>
+            </label>
+          </div>
+          <div class="ticket">
+            <div class="ticket-head">
+              <h3>Ваша заявка</h3>
+              <button type="button" id="copy-request" aria-label="Скопировать заявку"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg> Скопировать</button>
+            </div>
+            <p id="preview" aria-live="polite"></p>
+            <p class="tip">Отправьте заявку в Telegram или вставьте скопированный текст в директ <b>@Riskitullaev01</b>. Время визита подтверждается с сервисом.</p>
+            <div class="actions">
+              <a href="https://t.me/Riskitullaev01" data-messenger="telegram" class="btn cyan" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg> Telegram</a>
+              <a href="https://www.instagram.com/Riskitullaev01/" data-messenger="instagram" class="btn outline" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg> Instagram</a>
+            </div>
+            <a class="call" href="tel:+998998375435"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg> Позвонить в сервис</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="contact-row">
+        <a class="brand" href="#top" aria-label="Vodnik servis, в начало">
+          <svg viewBox="0 0 44 40" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" d="M4 6l14 28h8L40 6"/>
+            <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M14 6l8 16 8-16"/>
+          </svg>
+          <span>Vodnik<small>servis</small></span>
+        </a>
+        <div><h2>Позвонить</h2><a class="phone" href="tel:+998998375435">+998 99 837-54-35</a></div>
+        <div><h2>Telegram</h2><a href="https://t.me/Riskitullaev01" data-messenger="telegram" target="_blank" rel="noopener noreferrer">@Riskitullaev01 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div><h2>Instagram</h2><a href="https://www.instagram.com/Riskitullaev01/" data-messenger="instagram" target="_blank" rel="noopener noreferrer">@Riskitullaev01 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+      </div>
+      <div class="footnote">
+        <p>Демо-концепт сайта для автотехцентра Vodnik servis (Ташкент)</p>
+        <a href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <aside id="notice" hidden>
+    <button type="button" aria-label="Закрыть подсказку"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    <p role="status"></p>
+    <textarea rows="5" aria-label="Текст для ручного копирования" readonly hidden></textarea>
+  </aside>
+</body>
+</html>
