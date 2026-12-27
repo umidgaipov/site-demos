@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25221e">
+  <title>Potolkivip — натяжные потолки и освещение в Ижевске</title>
+  <meta name="description" content="Натяжные потолки и освещение, теневой и бесщелевой профиль, световые линии, треки и скрытые карнизы в Ижевске. Сравните свет в интерьере и отправьте заявку на замер в Potolkivip.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="mark" viewBox="0 0 44 48">
+        <path d="M22 4 42 15v18L22 44 2 33V15zM7 22l15 8 15-8M22 30v14" stroke-width="2.1"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.1 9.1 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20m0-16-2.3 2.3M6.3 17.7 4 20"/></symbol>
+      <symbol id="tracks" viewBox="0 0 28 24"><path d="M1 5h26M8 5v4m12-4v4M6 8l5 2-3 8-5-2zM17 10l5-2 3 8-5 2z"/></symbol>
+      <symbol id="lines" viewBox="0 0 28 24"><path d="M2 15 22 4M6 20 26 9"/></symbol>
+      <symbol id="float" viewBox="0 0 28 24"><path d="m1 7 13 6 13-6M1 12l13 6 13-6M14 18v4"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <section class="hero" id="light" aria-labelledby="hero-title" data-scene="lines" data-time="evening">
+      <div class="room" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="none" id="interior">
+          <defs>
+            <linearGradient id="ceiling" x2=".2" y2="1">
+              <stop stop-color="#443f39"/><stop offset="1" stop-color="#958676"/>
+            </linearGradient>
+            <linearGradient id="wood">
+              <stop stop-color="#211b18"/><stop offset=".58" stop-color="#44362a"/><stop offset="1" stop-color="#745844"/>
+            </linearGradient>
+            <pattern id="veneer" width="83" height="400" patternUnits="userSpaceOnUse">
+              <path d="M1 0v400" stroke="#1b110c" stroke-width="3"/><path d="M3 0v400" stroke="#b09976" opacity=".36"/>
+              <path d="M5 0v400m4 0V0m2 0v400m4 0V0m7 0v400m1 0V0m9 0v400m5 0V0m3 0v400m1 0V0m7 0v400m6 0V0m4 0v400m1 0V0m3 0v400m6 0V0m9 0v400m2 0V0" stroke="#120d09" opacity=".18"/>
+            </pattern>
+            <linearGradient id="stone">
+              <stop stop-color="#665b4e"/><stop offset=".1" stop-color="#a08e7c"/><stop offset=".67" stop-color="#bbaa94"/><stop offset="1" stop-color="#776656"/>
+            </linearGradient>
+            <linearGradient id="fall" x2="0" y2="1">
+              <stop stop-color="#271a10" stop-opacity=".64"/><stop offset=".46" stop-color="#715844" stop-opacity="0"/><stop offset="1" stop-color="#251c16" stop-opacity=".83"/>
+            </linearGradient>
+            <radialGradient id="lightPool">
+              <stop stop-color="#ffdfb1"/><stop offset="1" stop-color="#ffbd73" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="floor" x2=".9" y2=".13">
+              <stop stop-color="#231b16"/><stop offset=".7" stop-color="#7d6045"/><stop offset="1" stop-color="#d8b689"/>
+            </linearGradient>
+            <linearGradient id="shade">
+              <stop stop-color="#4f4133"/><stop offset=".17" stop-color="#78685a"/><stop offset=".34" stop-color="#b6a38d"/><stop offset=".45" stop-color="#cfbba0"/><stop offset=".64" stop-color="#988471"/><stop offset=".93" stop-color="#504336"/><stop offset="1" stop-color="#4f4133"/>
+            </linearGradient>
+            <linearGradient id="voile">
+              <stop stop-color="#8a7969"/><stop offset=".29" stop-color="#e4d0b4"/><stop offset=".55" stop-color="#ffefcf"/><stop offset=".78" stop-color="#f6dfbe"/><stop offset="1" stop-color="#8a7969"/>
+            </linearGradient>
+            <linearGradient id="glass" x2=".08" y2="1">
+              <stop stop-color="#9e8c7b"/><stop offset=".48" stop-color="#fff1d3"/><stop offset=".68" stop-color="#ded3bc"/><stop offset="1" stop-color="#907d66"/>
+            </linearGradient>
+            <linearGradient id="upholstery" x2=".14" y2="1">
+              <stop stop-color="#f0daba"/><stop offset=".045" stop-color="#d5bea1"/><stop offset=".19" stop-color="#b39d85"/><stop offset=".72" stop-color="#856d55"/><stop offset="1" stop-color="#44342a"/>
+            </linearGradient>
+            <linearGradient id="seat" x2=".04" y2="1">
+              <stop stop-color="#685340"/><stop offset=".39" stop-color="#cfb99c"/><stop offset=".47" stop-color="#e3cdae"/><stop offset=".54" stop-color="#b09981"/><stop offset=".96" stop-color="#6c5745"/><stop offset="1" stop-color="#392d24"/>
+            </linearGradient>
+            <linearGradient id="cushion" x1="1" x2="0" y2=".85">
+              <stop stop-color="#ffe8c3"/><stop offset=".21" stop-color="#d6bc99"/><stop offset=".78" stop-color="#8e765d"/><stop offset="1" stop-color="#473629"/>
+            </linearGradient>
+            <linearGradient id="charcoal" x1="1" x2=".1" y2="1">
+              <stop stop-color="#827365"/><stop offset=".28" stop-color="#413830"/><stop offset=".89" stop-color="#251f1b"/><stop offset="1" stop-color="#100e0c"/>
+            </linearGradient>
+            <linearGradient id="table">
+              <stop stop-color="#211b17"/><stop offset=".25" stop-color="#100e0d"/><stop offset=".63" stop-color="#382c23"/><stop offset=".94" stop-color="#614735"/><stop offset="1" stop-color="#2e241f"/>
+            </linearGradient>
+            <linearGradient id="ceramic">
+              <stop stop-color="#322a24"/><stop offset=".34" stop-color="#53453a"/><stop offset=".83" stop-color="#ad9274"/><stop offset="1" stop-color="#76614c"/>
+            </linearGradient>
+            <filter id="blur3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="blur12" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
+            <filter id="blur35" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="35"/></filter>
+            <clipPath id="window"><path d="M1180 301 1600 91V793l-420-86Z"/></clipPath>
+            <g id="spot">
+              <path d="M-5 0v18h10V0" fill="#141311"/>
+              <g transform="rotate(18 0 19)">
+                <rect x="-11" y="10" width="22" height="39" rx="3" fill="url(#charcoal)"/>
+                <ellipse cy="48" rx="11" ry="4" fill="#191614"/><ellipse cy="48" rx="8" ry="2.9" fill="#fff8e4"/>
+              </g>
+            </g>
+            <path id="luminaire" d="M113-30 1080 230 1422-30"/>
+            <path id="perimeter" d="M-30 64 1180 300 1630 75"/>
+            <path id="pillow" d="M0 0Q10 5 35 2Q76-5 96 2L105-1Q99 13 105 31Q111 50 105 72L109 90Q98 85 79 89Q45 96 14 89L-3 93Q1 81-3 66Q-10 34 0 16Z"/>
+          </defs>
+          <!-- Shell and window recess -->
+          <path fill="url(#floor)" d="M0 0h1600v960H0z"/>
+          <path d="M0 58 790 211V746L0 829Z" fill="url(#wood)"/>
+          <path d="M0 58 790 211V746L0 829Z" fill="url(#veneer)"/>
+          <path d="M790 210 1180 290V708l-390 38Z" fill="url(#stone)"/>
+          <path d="M0 67 1180 298V711L0 825Z" fill="url(#fall)"/>
+          <path d="M790 212v533" stroke="#281a12" stroke-width="7"/>
+          <path d="M803 226v476" stroke="#21160c" opacity=".8" stroke-width="15" filter="url(#blur12)"/>
+          <g clip-path="url(#window)">
+            <path fill="url(#glass)" d="M1178 90h428v714h-428z"/>
+            <path d="M1451 152v540m123-610v629" stroke="#6d6253" stroke-width="12" opacity=".58"/>
+            <path d="M1340 485h270m-271 24h270" stroke="#8e8270" stroke-width="3" opacity=".35"/>
+            <g opacity=".71" fill="url(#voile)">
+              <path d="M1310 134h29l3 609h-37z"/><path d="M1339 134h30l5 609h-33z"/>
+              <path d="M1368 134h27l9 609h-31z"/><path d="M1395 134h34l10 609h-36z"/>
+              <path d="M1429 134h29l19 609h-38z"/><path d="M1458 134h42l16 609h-40z"/>
+              <path d="M1500 110h33l31 653h-49z"/><path d="M1533 90h49l29 700h-47z"/>
+              <path d="M1582 82h45v715h-16z"/>
+            </g>
+            <g fill="url(#shade)">
+              <path d="M1174 287h38l-7 452h-31z"/><path d="M1210 265h33l-1 465h-40z"/>
+              <path d="M1242 240h38l-3 491h-40z"/><path d="M1279 223h35l7 514h-47z"/>
+              <path d="M1310 194h39l16 552h-48z"/>
+            </g>
+            <path d="M1173 298 1610 79v585h-437Z" fill="url(#fall)" opacity=".48"/>
+            <path d="M1177 302 1613 81" stroke="#241e16" stroke-width="25" filter="url(#blur12)"/>
+          </g>
+          <path fill="url(#ceiling)" d="M0 0h1600v90l-420 210L0 70Z"/>
+          <path fill="#2e2722" opacity=".22" d="M0 68 1180 300 1600 90 1180 270Z" filter="url(#blur12)"/>
+          <use href="#perimeter" stroke="#211b16" stroke-width="7" fill="none"/>
+          <path d="M1180 301 1600 91" stroke="#1b1511" stroke-width="13"/>
+          <!-- Three independent lighting circuits -->
+          <g class="circuit circuit-lines">
+            <ellipse cx="932" cy="369" rx="260" ry="310" fill="url(#lightPool)" opacity=".51"/>
+            <g fill="none" stroke-linejoin="round">
+              <use href="#luminaire" stroke="#ffc57c" stroke-width="86" opacity=".35" filter="url(#blur35)"/>
+              <use href="#luminaire" stroke="#ffe4b2" stroke-width="31" opacity=".79" filter="url(#blur12)"/>
+              <use href="#luminaire" stroke="#ffe0a4" stroke-width="14" filter="url(#blur3)"/>
+              <use href="#luminaire" stroke="#fffef3" stroke-width="10"/>
+            </g>
+          </g>
+          <g class="circuit circuit-tracks" opacity="0">
+            <path d="M193-15 1080 226 1398-16l22 1-339 251L146-14Z" fill="#161513"/>
+            <path d="M915 205 761 507l254 19zM1080 268 954 505l180 17zM1293 151 1117 545l163-21z" fill="#ffdb99" opacity=".36" filter="url(#blur35)"/>
+            <ellipse cx="890" cy="428" rx="110" ry="167" fill="url(#lightPool)"/>
+            <ellipse cx="1054" cy="421" rx="90" ry="122" fill="url(#lightPool)"/>
+            <use href="#spot" transform="translate(594 97) scale(1.38)"/>
+            <use href="#spot" transform="translate(655 114) scale(1.31)"/>
+            <use href="#spot" transform="translate(902 180)"/>
+            <use href="#spot" transform="translate(1042 219) scale(-.94 .94)"/>
+            <use href="#spot" transform="translate(1190 148) scale(1.15)"/>
+            <use href="#spot" transform="translate(1240 111) scale(1.27)"/>
+          </g>
+          <g class="circuit circuit-float" opacity="0">
+            <g fill="none" stroke-linejoin="round">
+              <use href="#perimeter" stroke="#ffc17d" opacity=".72" stroke-width="103" filter="url(#blur35)"/>
+              <use href="#perimeter" stroke="#ffde9f" stroke-width="40" filter="url(#blur12)"/>
+              <use href="#perimeter" stroke="#fff7da" stroke-width="13" filter="url(#blur3)"/>
+              <use href="#perimeter" stroke="#fffce7" stroke-width="6"/>
+            </g>
+            <ellipse cx="1280" cy="282" rx="105" ry="280" opacity=".77" fill="url(#lightPool)"/>
+          </g>
+          <!-- Gallery wall and rug -->
+          <g transform="translate(866 335) skewY(6)">
+            <path d="M-7 5h191v198H-7z" fill="#1f150c" opacity=".63" filter="url(#blur12)"/>
+            <path d="M0 0h181v193L0 209Z" fill="#2a211b"/>
+            <path d="M5 4h172v185L5 204Z" fill="#d9c8af"/>
+            <path d="M49 29h101v49q-9 40-67 44H33V71q2-36 16-42" fill="#45362a"/>
+            <path d="M24 112q51 23 84-24l48 8-18 70-104 16Z" fill="#a28165"/>
+            <path d="M35 189C38 42 158 213 149 19" stroke="#e8d9c3" stroke-width="3" fill="none"/>
+          </g>
+          <path d="M0 755 1178 701 1600 804v156H0z" fill="#837263"/>
+          <path d="M180 846 1198 719 1600 822v138H0Z" fill="#9f8c78"/>
+          <ellipse cx="1132" cy="759" rx="584" ry="63" fill="#13110f" opacity=".82" filter="url(#blur35)"/>
+          <!-- Modular sofa -->
+          <path d="m629 648 751-41 220 31v163l-699-38-310-35z" fill="#2f231b"/>
+          <path d="M639 556q0-18 19-18l174 6q16 1 19 20l9 86-222 16Z" fill="url(#upholstery)"/>
+          <path d="M852 561q0-19 19-19l193-2q13 1 18 18l7 89-223 6Z" fill="url(#upholstery)"/>
+          <path d="M1083 557q1-18 19-18l192-4q19 1 21 17l22 92-242 4Z" fill="url(#upholstery)"/>
+          <path d="M1314 552q-2-16 15-18l172-5q20 0 25 19l26 99-206-6Z" fill="url(#upholstery)"/>
+          <path d="M1003 632q162-20 489-8" stroke="#322318" fill="none" stroke-width="21" filter="url(#blur12)"/>
+          <g transform="translate(728 559) rotate(-10)">
+            <use href="#pillow" fill="url(#charcoal)"/><path d="M6 7Q29 17 36 52L28 21ZM104 71 77 53 100 80" fill="#2c231b" opacity=".5"/>
+          </g>
+          <g transform="translate(802 560) rotate(8) scale(.93 .85)">
+            <use href="#pillow" fill="url(#cushion)"/><path d="M0 19 24 43 3 8M16 89 37 69 22 88" fill="#5b493c" opacity=".4"/>
+          </g>
+          <path d="M675 641 865 635l30 19q8 8 7 25l-2 53-278-12v-42q-1-21 16-26z" fill="url(#seat)"/>
+          <path d="M867 635 1083 630l63 24q9 4 9 19l-2 71-250-12-1-59q-1-12-9-20z" fill="url(#seat)"/>
+          <path d="M1087 630 1331 622l83 39q10 7 10 24v71l-266-12-1-72q0-13-10-18z" fill="url(#seat)"/>
+          <path d="M1335 622 1548 616l69 14v142l-188-15v-72q0-17-10-25z" fill="url(#seat)"/>
+          <path d="M599 617q0-17 20-18l76-5q17 1 20 13l-9 99q-1 18-15 19l-82-3q-16-2-15-17Z" fill="url(#upholstery)"/>
+          <g transform="translate(1263 540) rotate(8) scale(1.03 1.02)">
+            <use href="#pillow" fill="url(#charcoal)"/>
+            <path d="M3 4q23 5 47 3M3 8q7 23-1 43M103 81q-23 7-47 6" stroke="#a6927d" fill="none" opacity=".46"/>
+          </g>
+          <g transform="translate(1374 545) rotate(-8) scale(1.04 1.12)">
+            <use href="#pillow" fill="url(#cushion)"/>
+            <path d="M4 3q23 5 64 0M3 13q-4 17-3 32" stroke="#ebd8bc" fill="none"/>
+            <path d="M7 14 32 51 4 24M95 68 69 53 95 73" opacity=".22" fill="#5a442e"/>
+          </g>
+          <path d="M1550 578q-31 0-39 21l-17 63q-2 29 30 30l76 4v-119z" fill="url(#upholstery)"/>
+          <path d="m1290 670 310 13v153l-201-17q-25-2-36-18l-103-97q-19-33 30-34" fill="url(#seat)"/>
+          <path d="M1264 708q80 13 143 12l193 10" stroke="#fff0cc" opacity=".48" fill="none"/>
+          <g class="daylight" opacity="0" filter="url(#blur3)" fill="#fff7dd">
+            <path opacity=".24" d="M1180 385 801 504v66l379-117zm0 81L933 542h61l186-58z"/>
+            <path opacity=".15" d="M1485 532 1131 675l75 3 343-139z"/>
+            <path opacity=".29" d="M1600 683 1363 799l57 15 180-93zm0 60-146 72 51 4 95-44z"/>
+          </g>
+          <!-- Travertine table, books, ceramic and branches -->
+          <ellipse cx="996" cy="817" rx="276" ry="38" fill="#1d1712" opacity=".8" filter="url(#blur12)"/>
+          <path d="M790 713v84c0 53 406 57 406 1v-85Z" fill="url(#table)"/>
+          <path d="M737 706v16c0 66 512 62 512 0v-16Z" fill="#1e1813"/>
+          <ellipse cx="993" cy="706" rx="256" ry="43" fill="#806852"/>
+          <ellipse cx="991" cy="705" rx="255" ry="42" fill="url(#charcoal)"/>
+          <ellipse cx="972" cy="707" rx="146" ry="11" fill="#100d0b" opacity=".88" filter="url(#blur3)"/>
+          <path d="m987 693 91-5 53 9v11l-99 5-45-10Z" fill="#1c1714"/>
+          <path d="m991 692 92-6 48 10v9l-98 5-42-9z" fill="#c5b8a0"/>
+          <path d="m988 690 90-7 56 12-101 6Z" fill="#443831"/>
+          <path d="m1001 687 87-2 31 9v5l-90 3-28-9Z" fill="#ae997b"/>
+          <path d="m1000 686 87-3 33 10-90 3Z" fill="#e6d9c5"/>
+          <g stroke="#30271f" fill="none" stroke-linecap="round">
+            <path stroke-width="2.6" d="M928 653q-14-72-44-117l-45-54-13-32M929 650q13-70 48-104l19-27M926 645l-3-83-24-65"/>
+            <path stroke-width="1.5" d="m872 521-9-51-18-43m18 45 4-27m45 91 1-49m-6 32-28-43m66 77 29-44m-8 27 39-22m-57 74 38-20 29-32m-131 2-51-30-40-38m52 44-52-12"/>
+          </g>
+          <g fill="#3f3927">
+            <path d="M847 435q-19-8-16-28 15 6 16 28m15 36q-20-3-20-18 13 3 20 18m-35-18q-20-5-22-24 18 10 22 24m31 64q-11-16-33-14 5 10 33 14m7-58q-1-20 17-31-3 18-17 31m14 16q6-13-10-23 0 9 10 23"/>
+            <path d="M913 491q-7-9 9-27 2 14-9 27m-14 9q-13-5-17-21 16 6 17 21m78 46q2-17 19-23-1 12-19 23m14-24q-3-15 12-25 2 15-12 25m-21 27q-12-10-7-25 10 8 7 25m17 10q7-15 28-16-8 11-28 16m-195-79q-22-5-27-18 22 4 27 18"/>
+          </g>
+          <path d="M909 619v15q0 6-13 14-25 15-11 42 7 16 21 17 22 3 43-1 17-4 22-24 5-20-14-34-13-8-13-16v-13Z" fill="url(#ceramic)"/>
+          <ellipse cx="926.5" cy="619" rx="17.5" ry="3" fill="#271f19"/>
+        </svg>
+      </div>
+      <header class="wrap masthead">
+        <a class="brand" href="#light"><svg aria-hidden="true"><use href="#mark"/></svg>Potolkivip</a>
+        <button class="menu" type="button" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+        <nav id="navigation" aria-label="Основная навигация">
+          <a href="#scenarios">Сценарии света</a>
+          <a href="#details">Решения</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <a class="phone" href="tel:+79127437755">+7&nbsp;(912)&nbsp;743&#8209;77&#8209;55</a>
+        <a class="button outline" href="https://wa.me/79127437755" target="_blank" rel="noopener">Написать <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+
+      </header>
+
+      <div class="wrap intro">
+        <p class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Ижевск</p>
+        <h1 id="hero-title">Натяжные<br>потолки и свет</h1>
+        <p class="subtitle">Подберём профиль и освещение под ваш интерьер. От&nbsp;замера до&nbsp;монтажа.</p>
+        <div class="actions">
+          <a href="#request" class="button solid">Рассчитать потолок <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="rating" href="https://yandex.ru/maps/org/potolikivip/50590135333/" target="_blank" rel="noopener">
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L1 7.6l6.2-.9z"/></svg>5,0 <small>· 184 оценки</small></span>
+            Яндекс Карты
+          </a>
+        </div>
+      </div>
+
+      <div id="scenarios" class="wrap controls">
+        <div class="control-title"><i></i>Сценарии света</div>
+        <div class="schemes" role="group" aria-label="Сценарии света">
+          <button type="button" data-mode="tracks" aria-label="Теневой профиль + треки" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#tracks"/></svg><span><span class="wide">Теневой профиль + </span>треки</span>
+          </button>
+          <button type="button" data-mode="lines" aria-pressed="true">
+            <svg aria-hidden="true"><use href="#lines"/></svg>Световые линии
+          </button>
+          <button type="button" data-mode="float" aria-label="Парящий контур + скрытый карниз" aria-pressed="false">
+            <svg aria-hidden="true"><use href="#float"/></svg>Парящий контур
+          </button>
+        </div>
+        <div class="times" role="group" aria-label="Время суток">
+          <button type="button" data-time="evening" aria-label="Тёплый вечерний свет" aria-pressed="true"><svg aria-hidden="true"><use href="#moon"/></svg>Вечер</button>
+          <button type="button" data-time="day" aria-label="Дневной свет" aria-pressed="false"><svg aria-hidden="true"><use href="#sun"/></svg>День</button>
+        </div>
+        <p class="sr" id="scene-description" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="details" class="wrap block" aria-labelledby="detail-title">
+      <p class="eyebrow">Решения</p>
+      <h2 id="detail-title">Потолок в деталях</h2>
+      <div class="gallery">
+        <article>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 326" aria-hidden="true">
+            <defs>
+              <linearGradient id="plaster" x2=".9" y2=".6"><stop stop-color="#857965"/><stop offset="1" stop-color="#d6c8b5"/></linearGradient>
+              <linearGradient id="linen" x2=".93" y2=".42"><stop stop-color="#aca193"/><stop offset="1" stop-color="#f7efe1"/></linearGradient>
+              <linearGradient id="gap" x2=".12" y2="1"><stop stop-color="#150f09"/><stop offset=".28" stop-color="#4b3929"/><stop offset="1" stop-color="#ae8c6a"/></linearGradient>
+            </defs>
+            <path fill="url(#plaster)" d="M0 0h420v326H0z"/>
+            <path fill="url(#gap)" d="M0 0h420v71L143 188 0 144Z"/>
+            <path fill="url(#linen)" d="M0 0h420v54L143 173 0 129Z"/>
+            <path fill="#605545" d="M0 143 143 188v138H0z"/>
+            <path fill="none" stroke="#463e34" stroke-width="2" d="M20 150v176m21-170v170m20-164v164m19-158v158m17-153v153m16-148v148m16-143v143"/>
+            <path fill="#fff1d5" opacity=".32" d="m420 120-175 206h131l44-53z"/>
+          </svg>
+          <h3>Теневой профиль</h3>
+          <p>Узкий зазор по периметру оставляет чёткую тёмную линию между потолком и стеной.</p>
+        </article>
+        <article>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 326" aria-hidden="true">
+            <defs>
+              <linearGradient id="matte" x2=".8" y2=".65"><stop stop-color="#fdf8ee"/><stop offset="1" stop-color="#bdb4a5"/></linearGradient>
+              <linearGradient id="wall" x2=".42" y2=".9"><stop stop-color="#84796a"/><stop offset="1" stop-color="#ebe2d3"/></linearGradient>
+            </defs>
+            <path d="M0 0h420v326H0z" fill="url(#wall)"/>
+            <path d="m297 126 123-49v249H297Z" fill="#a19584"/>
+            <path d="M0 0h420v77l-123 49L0 42Z" fill="url(#matte)"/>
+            <path d="M0 221 247 112l50 14v28L0 297zm0 96 297-147v11L17 326H0Z" fill="#fff7dc" opacity=".58"/>
+            <path d="m297 126 123-49v105l-123-28zm0 44 123 34v14l-123-37z" fill="#e0cdb0" opacity=".65"/>
+          </svg>
+          <h3>Бесщелевой профиль</h3>
+          <p>Полотно подходит вплотную к стене. Подойдёт, если хочется оставить стык почти незаметным.</p>
+        </article>
+        <article>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 326" aria-hidden="true">
+            <defs>
+              <linearGradient id="drape">
+                <stop stop-color="#614936"/><stop offset=".34" stop-color="#bca387"/><stop offset=".57" stop-color="#d6c0a1"/><stop offset="1" stop-color="#614936"/>
+              </linearGradient>
+              <linearGradient id="lit" x2=".3" y2="1">
+                <stop stop-color="#504538"/><stop offset=".82" stop-color="#af9d84"/><stop offset="1" stop-color="#efd2a4"/>
+              </linearGradient>
+              <pattern id="fold" width="43" height="326" patternUnits="userSpaceOnUse"><path fill="url(#drape)" d="M0 0h43v326H0z"/></pattern>
+              <filter id="glow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="13"/></filter>
+            </defs>
+            <path fill="url(#fold)" d="M0 0h420v326H0z"/>
+            <path fill="#fff1d9" opacity=".57" d="M238 0h182v326H220z"/>
+            <path d="M0 0h420v33L0 172Z" fill="url(#lit)"/>
+            <path d="M0 176 420 37" stroke="#ffc576" stroke-width="33" filter="url(#glow)"/>
+            <path d="M0 173 420 34" stroke="#fff8dc" stroke-width="6"/>
+          </svg>
+          <h3>Скрытый карниз</h3>
+          <p>Крепление уходит в нишу, и шторы спускаются прямо от потолка. Вдоль ткани можно добавить подсветку.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="request" id="request" aria-labelledby="form-title">
+      <div class="wrap block">
+        <p class="eyebrow">Расчёт и замер</p>
+        <h2 id="form-title">Какой у вас проект?</h2>
+        <form id="brief" class="planner">
+          <div>
+            <div class="fields">
+              <label>Помещение
+                <select name="room">
+                  <option>Гостиная</option><option>Кухня-гостиная</option><option>Спальня</option><option>Санузел</option><option>Вся квартира</option>
+                </select>
+              </label>
+              <label>Примерная площадь
+                <span class="unit"><input type="text" name="area" inputmode="decimal" maxlength="10" placeholder="Пока не знаю" aria-describedby="area-note"><span>м²</span></span>
+                <span id="area-note" class="error" aria-live="polite"></span>
+              </label>
+            </div>
+            <fieldset>
+              <legend>Примыкание к стене</legend>
+              <label><input type="radio" name="edge" value="Теневой профиль"><span>Теневое</span></label>
+              <label><input type="radio" name="edge" value="Бесщелевой профиль"><span>Бесщелевое</span></label>
+              <label><input type="radio" name="edge" value="Парящий контур"><span>Парящее</span></label>
+              <label><input type="radio" name="edge" value="Нужен совет" checked><span>Нужен совет</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Освещение</legend>
+              <label><input type="radio" name="lighting" value="Трековые светильники"><span>Треки</span></label>
+              <label><input type="radio" name="lighting" value="Световые линии" checked><span>Световые линии</span></label>
+              <label><input type="radio" name="lighting" value="Подсветка по контуру"><span>По контуру</span></label>
+              <label><input type="radio" name="lighting" value="Нужен совет"><span>Нужен совет</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Нужен скрытый карниз?</legend>
+              <label><input type="radio" name="cornice" value="Да"><span>Да</span></label>
+              <label><input type="radio" name="cornice" value="Нет"><span>Нет</span></label>
+              <label><input type="radio" name="cornice" value="Пока не знаю" checked><span>Пока не знаю</span></label>
+            </fieldset>
+          </div>
+          <div class="summary">
+            <h3>Ваша заявка</h3>
+            <p id="message"></p>
+            <button id="copy-message" type="submit"><svg aria-hidden="true"><use href="#copy"/></svg>Скопировать текст</button>
+            <span class="feedback" role="status" id="feedback"></span>
+            <div class="send">
+              <a class="button solid" id="whatsapp" data-messenger href="https://wa.me/79127437755" target="_blank" rel="noopener">WhatsApp <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="button outline" id="call" href="tel:+79127437755">Позвонить <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+            <p class="hint">Отправьте заявку в WhatsApp или позвоните. Перед отправкой можно изменить текст сообщения.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="contacts">
+        <a class="brand" href="#light"><svg aria-hidden="true"><use href="#mark"/></svg>Potolkivip</a>
+        <a href="https://yandex.ru/maps/org/potolikivip/50590135333/" target="_blank" rel="noopener">Ижевск<br>Удмуртская ул., 304К <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="phone" href="tel:+79127437755">+7&nbsp;(912)&nbsp;743&#8209;77&#8209;55</a>
+        <div><a href="https://wa.me/79127437755" target="_blank" rel="noopener">WhatsApp <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://yandex.ru/maps/org/potolikivip/50590135333/" target="_blank" rel="noopener">Яндекс Карты <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </div>
+      <p>Демо-концепт сайта для «Potolkivip» (Ижевск)</p>
+    </div>
+  </footer>
+</body>
+</html>
