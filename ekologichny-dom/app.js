@@ -1,160 +1,181 @@
 'use strict';
 
-const designs = [
-  {
-    title: 'Коттедж для постоянного проживания',
-    roof: [56, 30, 'Для дома со вторым светом стоит обсудить утепление скатов и доступ к кровле для обслуживания.'],
-    shell: [34, 58, 'Панорамные окна влияют на теплопотери. Для расчёта важно знать размеры проёмов и ориентацию дома на участке.'],
-    systems: [75, 54, 'Где будут кухня, санузлы и котельная? От их расположения зависят длина труб и места ввода коммуникаций.'],
-    base: [51, 81, 'Для выбора основания нужны данные о грунте и нагрузке от дома. Отметьте на плане перепады высот участка.']
-  },
-  {
-    title: 'Дачный дом для сезонного отдыха',
-    roof: [53, 36, 'Если нужна жилая мансарда, заранее обсудите высоту под скатами и место для лестницы.'],
-    shell: [37, 61, 'До какого месяца будете приезжать на дачу? От сезона использования зависит выбор утепления стен и пола.'],
-    systems: [71, 57, 'Для дачи без зимнего отопления стоит заранее предусмотреть возможность слить воду из системы.'],
-    base: [53, 81, 'На участке с уклоном стоит проверить, на какой высоте окажется вход и как устроить ступени к террасе.']
-  },
-  {
-    title: 'Гостевой дом с террасой',
-    roof: [56, 41, 'Для дома с печью заранее обсудите расположение дымохода и его проход через перекрытие и кровлю.'],
-    shell: [30, 63, 'Утепление стен и пола подбирают с учётом того, будете ли вы приезжать только летом или в холодный сезон.'],
-    systems: [69, 61, 'Отметьте на плане печь, воду и санузел. Так проще продумать разводку, вентиляцию и вывод коммуникаций.'],
-    base: [50, 80, 'При выборе основания учитывают грунт, нагрузку от стен и печи, а также отвод воды от фундамента.']
+const one = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const form = one('#builder');
+const fields = form.elements;
+const details = all('[name="detail"]');
+const preview = one('#preview');
+const statusLine = one('#status');
+const hint = statusLine.textContent;
+const messenger = one('[data-messenger]');
+const whatsapp = messenger.getAttribute('href');
+const copyButton = one('#copy-request');
+
+function composeRequest() {
+  const timber = one('#timber').checked;
+  const area = fields.area.value.trim().replace(',', '.');
+  const invalid = !timber && area !== '' &&
+    (!/^\d+(?:\.\d{1,2})?$/.test(area) || Number(area) <= 0);
+  const lines = ['Здравствуйте!'];
+
+  if (timber) {
+    lines.push('Прошу рассчитать стоимость пиломатериалов.');
+    const size = fields.size.value.trim();
+    const amount = fields.amount.value.trim();
+    if (size) lines.push('Вид и размеры: ' + size + '.');
+    if (amount) lines.push('Количество: ' + amount + '.');
+    if (!size) lines.push('Помогите подобрать материал и размеры.');
+  } else {
+    lines.push('Прошу рассчитать стоимость строительства.');
+    lines.push('Тип дома: ' + fields.kind.value.toLowerCase() + '.');
+    if (area && !invalid) lines.push('Площадь: ' + area.replace('.', ',') + ' м².');
+    const scope = fields.scope.value;
+    lines.push(scope ? 'Комплектация: ' + scope.toLowerCase() + '.' : 'Нужен совет по комплектации.');
+    const selected = details.filter(item => item.checked).map(item => item.value.toLowerCase());
+    if (selected.length) lines.push('Хочу обсудить: ' + selected.join(', ') + '.');
   }
-];
 
-const form = document.querySelector('#brief');
-const types = [...document.querySelectorAll('[data-type]')];
-const nodes = [...document.querySelectorAll('[data-node]')];
-const detail = document.querySelector('#detail');
-const figure = document.querySelector('figure');
-const area = form.elements.area;
-const message = document.querySelector('#message');
-const send = document.querySelector('#send');
-const whatsapp = send.href;
-const copy = document.querySelector('#copy');
-const statusText = document.querySelector('#status');
-let current = 0;
-let opened = null;
-
-function closeNode(returnFocus = false) {
-  if (!opened) return;
-  opened.setAttribute('aria-expanded', 'false');
-  detail.hidden = true;
-  if (returnFocus) opened.focus();
-  opened = null;
+  const wish = fields.wish.value.trim();
+  if (wish) lines.push('Пожелания: ' + wish);
+  return { message: lines.join('\n'), invalid };
 }
 
-function showDesign(index) {
-  closeNode();
-  current = index;
-  const design = designs[index];
-  types.forEach((button, i) => {
-    button.setAttribute('aria-pressed', String(i === index));
-    document.querySelector('#building-' + i).style.display = i === index ? '' : 'none';
-  });
-  for (const button of nodes) {
-    const [x, y] = design[button.dataset.node];
-    button.style.setProperty('--x', x + '%');
-    button.style.setProperty('--y', y + '%');
+function updateRequest() {
+  const { message, invalid } = composeRequest();
+  one('#building').hidden = one('#timber').checked;
+  one('#lumber').hidden = !one('#timber').checked;
+  one('#area-message').textContent = invalid ? 'Укажите число больше нуля, до двух знаков после запятой.' : '';
+  fields.area.setAttribute('aria-invalid', String(invalid));
+  preview.textContent = message;
+  statusLine.textContent = invalid ? 'Проверьте площадь или оставьте поле пустым.' : hint;
+  copyButton.disabled = invalid;
+  if (invalid) {
+    messenger.removeAttribute('href');
+    messenger.setAttribute('aria-disabled', 'true');
+  } else {
+    messenger.removeAttribute('aria-disabled');
+    messenger.href = whatsapp + '?text=' + encodeURIComponent(message);
   }
-  const caption = figure.querySelector('figcaption');
-  caption.querySelector('span').textContent = 'Рис. 0' + (index + 1);
-  caption.lastChild.textContent = ' ' + design.title;
 }
 
-types.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    showDesign(index);
-    form.elements.project[index].checked = true;
-    updateMessage();
-  });
+form.addEventListener('input', updateRequest);
+form.addEventListener('submit', event => event.preventDefault());
+window.addEventListener('pageshow', updateRequest);
+updateRequest();
+
+copyButton.addEventListener('click', async () => {
+  const message = preview.textContent;
+  try {
+    await navigator.clipboard.writeText(message);
+    if (message === preview.textContent) statusLine.textContent = 'Заявка скопирована.';
+  } catch {
+    preview.focus();
+    const selection = window.getSelection();
+    selection.selectAllChildren(preview);
+    statusLine.textContent = 'Текст выделен. Скопируйте его через меню устройства или Ctrl+C.';
+  }
 });
 
-for (const node of nodes) {
-  node.addEventListener('click', () => {
-    const wasOpen = node === opened;
-    closeNode();
-    if (wasOpen) return;
-    opened = node;
-    const [ , y, description] = designs[current][node.dataset.node];
-    detail.classList.toggle('below', y < 50);
-    detail.querySelector('strong').textContent = node.getAttribute('aria-label');
-    detail.querySelector('p').textContent = description;
-    detail.hidden = false;
-    node.setAttribute('aria-expanded', 'true');
-    detail.querySelector('button').focus({preventScroll: true});
-  });
+const hero = one('.hero');
+const scenes = all('.scene');
+const frames = all('.frame');
+const gallery = one('#gallery');
+const full = one('#full');
+const marker = one('#marker');
+const note = one('#note');
+const include = one('#include');
+const notes = [
+  'Стекло огибает угол гостиной. Если вам нравится такой вид, укажите, куда хочется смотреть из окон.',
+  'Крыша продолжается над террасой. Подумайте, что разместить под ней — обеденный стол или кресла у сада.',
+  'Балки остались на виду, а потолок повторяет скаты крыши. Такой объём можно обсудить для общей гостиной.'
+];
+let index = 0;
+
+function toggleNote(open) {
+  note.hidden = !open;
+  marker.setAttribute('aria-expanded', String(open));
+  if (open) {
+    one('#note-title').textContent = details[index].value;
+    one('#note-body').textContent = notes[index];
+    include.firstChild.textContent = one('#timber').checked
+      ? 'К заявке на коттедж '
+      : details[index].checked ? 'К заявке ' : 'Добавить в заявку ';
+  }
 }
-detail.querySelector('button').addEventListener('click', () => closeNode(true));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') closeNode(true);
+
+function showScene(next) {
+  index = (next + scenes.length) % scenes.length;
+  toggleNote(false);
+  hero.dataset.scene = String(index);
+  scenes.forEach((scene, i) => {
+    scene.classList.toggle('current', i === index);
+    scene.setAttribute('aria-hidden', String(i !== index));
+    frames[i].setAttribute('aria-pressed', String(i === index));
+  });
+  one('#current').textContent = String(index + 1).padStart(2, '0');
+  one('#marker-label').textContent = details[index].value;
+  marker.setAttribute('aria-label', 'Деталь кадра: ' + details[index].value);
+  full.src = scenes[index].src;
+  full.alt = scenes[index].alt;
+  one('#caption').textContent = full.alt;
+}
+
+marker.addEventListener('click', () => toggleNote(note.hidden));
+one('#note .dismiss').addEventListener('click', () => {
+  toggleNote(false);
+  marker.focus();
 });
 document.addEventListener('click', event => {
-  if (!figure.contains(event.target)) closeNode();
+  if (!event.target.closest('.feature')) toggleNote(false);
+});
+include.addEventListener('click', () => {
+  if (one('#timber').checked) fields.kind.value = 'Коттедж';
+  details[index].checked = true;
+  updateRequest();
+  toggleNote(false);
+  details[index].focus({ preventScroll: true });
+  one('#request').scrollIntoView();
 });
 
-function updateMessage() {
-  const {project, floors, plot, scope} = form.elements;
-  const raw = area.value.trim();
-  const valid = !raw || (/^\d+(?:[,.]\d+)?$/.test(raw) && Number(raw.replace(',', '.')) > 0);
-  const size = valid && raw ? raw.replace('.', ',') + ' м²' : 'уточню позже';
-  area.setAttribute('aria-invalid', String(!valid));
-  document.querySelector('#error').hidden = valid;
-  statusText.textContent = '';
-  message.textContent = [
-    'Здравствуйте! Хочу запросить расчёт в Кемерове.',
-    '',
-    'Вариант — ' + project.value.toLowerCase(),
-    'Этажность — ' + floors.value.toLowerCase(),
-    'Примерная площадь — ' + size,
-    'Участок — ' + plot.value.toLowerCase(),
-    'Что нужно — ' + scope.value.toLowerCase(),
-    '',
-    'Подскажите, какие ещё данные понадобятся для расчёта?'
-  ].join('\n');
-  send.href = whatsapp + '?text=' + encodeURIComponent(message.textContent);
-  send.setAttribute('aria-disabled', String(!valid));
-  copy.disabled = !valid;
+frames.forEach((frame, i) => frame.addEventListener('click', () => showScene(i)));
+all('[data-step]').forEach(button => {
+  button.addEventListener('click', () => showScene(index + Number(button.dataset.step)));
+});
+all('[data-expand]').forEach(button => {
+  button.addEventListener('click', () => {
+    toggleNote(false);
+    gallery.showModal();
+  });
+});
+one('#gallery .dismiss').addEventListener('click', () => gallery.close());
+gallery.addEventListener('click', event => {
+  if (event.target === gallery) gallery.close();
+});
+document.addEventListener('keydown', event => {
+  if (!note.hidden && event.key === 'Escape') {
+    toggleNote(false);
+    marker.focus();
+  }
+  if (!gallery.open && !event.target.closest('.film')) return;
+  if (event.key === 'ArrowRight') showScene(index + 1);
+  if (event.key === 'ArrowLeft') showScene(index - 1);
+});
+
+function enableSwipe(element) {
+  let start = null;
+  element.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  element.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 1.6 * Math.abs(dy)) showScene(index + (dx < 0 ? 1 : -1));
+    start = null;
+  }, { passive: true });
 }
 
-form.addEventListener('input', event => {
-  if (event.target.name === 'project') {
-    const index = [...form.elements.project].indexOf(event.target);
-    if (index < designs.length) showDesign(index);
-  }
-  updateMessage();
-});
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (area.getAttribute('aria-invalid') === 'true') {
-    area.focus();
-    return;
-  }
-  message.focus();
-  message.scrollIntoView({block: 'center'});
-});
-send.addEventListener('click', event => {
-  if (send.getAttribute('aria-disabled') === 'true') {
-    event.preventDefault();
-    area.focus();
-  }
-});
-
-copy.addEventListener('click', async () => {
-  const draft = message.textContent;
-  try {
-    await navigator.clipboard.writeText(draft);
-    if (message.textContent === draft) statusText.textContent = 'Заявка скопирована.';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(message);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    statusText.textContent = 'Текст выделен. Выберите «Копировать» или нажмите Ctrl+C.';
-  }
-});
-
-updateMessage();
+enableSwipe(hero);
+enableSwipe(full);
+showScene(0);
