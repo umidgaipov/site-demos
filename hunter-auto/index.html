@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f6f6f3">
+  <title>Hunter — автосервис в Ташкенте | Диагностика, ТО и ремонт</title>
+  <meta name="description" content="Автотехцентр Hunter в Ташкенте. Выберите услугу и филиал на Олмачи или Янги Сергели, чтобы подготовить заявку на сервис.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M5 5l14 14M6 19h13V6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M8 3 4 3Q2 3 3 8c2 7 6 11 13 13q5 1 5-1v-4l-5-2-2 2a16 16 0 0 1-6-6l2-2Z"/></symbol>
+    <symbol id="place" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="18" cy="6.3" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 10.7 20.7 3q2.2-.8 1.7 1.6l-3.2 15.2q-.4 1.9-2 1l-7-5.2q-1-.8.1-1.8l7-6.4q.6-.7-.3-.3L8 13q-1.1.7-2.3.3L2 12.1q-1.6-.6 0-1.4Z"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Hunter, в начало">
+        <svg viewBox="0 0 60 36" aria-hidden="true"><path fill="currentColor" d="M12 1h15l-4 12h16l4-12h15L46 35H31l5-14H20l-5 14H0z"/></svg>Hunter
+      </a>
+      <nav id="nav" aria-label="Разделы">
+        <a href="#services">Услуги</a>
+        <a href="#locations">Филиалы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="phone" href="tel:+998951966068"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 95 196-60-68</span></a>
+      <a href="#booking" class="btn dark">Записаться <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <button type="button" id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="stage">
+        <div class="scene bay">
+          <img src="assets/service-bay.webp" width="1344" height="756" alt="Автомобиль на подъёмнике в светлом сервисном боксе" fetchpriority="high">
+          <a class="pin rear" href="#services" data-work="brakes" aria-label="Выбрать услугу «Тормоза»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Тормоза <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+          <a class="pin front" href="#services" data-work="suspension" aria-label="Выбрать услугу «Ходовая»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Ходовая <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+          <a class="pin hood" href="#services" data-work="engine" aria-label="Выбрать услугу «Двигатель»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Двигатель <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+        </div>
+        <div class="scene detail" hidden>
+          <img src="assets/diagnostics.webp" width="1344" height="756" alt="Подвеска и тормозной диск крупным планом">
+          <a class="pin spring" href="#services" data-work="suspension" aria-label="Выбрать услугу «Ходовая»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Ходовая <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+          <a class="pin disc" href="#services" data-work="brakes" aria-label="Выбрать услугу «Тормоза»"><span class="target"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><span class="tag">Тормоза <svg class="icon" aria-hidden="true"><use href="#down"/></svg></span></a>
+        </div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="eyebrow">Автотехцентр Hunter</p>
+          <h1 id="hero-title">Автосервис<br>в Ташкенте<span>.</span></h1>
+          <p class="lead">Диагностика, техническое обслуживание<br>и ремонт автомобилей в двух филиалах.</p>
+          <a class="btn hot" href="#booking">Записаться на сервис <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <a class="rating" href="https://yandex.ru/maps/org/hunter/23479826084/" target="_blank" rel="noopener noreferrer">
+          <strong>5,0</strong><span class="stars" aria-hidden="true">★★★★★</span>
+          <span>316 оценок на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+        </a>
+      </div>
+      <div class="gallery" role="group" aria-label="Фотографии и выбор узла автомобиля">
+        <span class="counter" aria-live="polite" aria-atomic="true"><span id="frame">01</span><i></i>02</span>
+        <button type="button" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section id="locations" aria-label="Филиалы">
+      <div class="wrap branches">
+        <h2><svg class="icon" aria-hidden="true"><use href="#place"/></svg> Выберите филиал</h2>
+        <div class="branch-options" role="radiogroup" aria-label="Филиал в Ташкенте">
+          <label><input type="radio" name="branch" value="olma" checked><span>ул. Олмачи, 45</span></label>
+          <label><input type="radio" name="branch" value="sergeli"><span>ул. Янги Сергели, 14</span></label>
+        </div>
+        <a class="map" href="https://yandex.ru/maps/org/hunter/23479826084/" target="_blank" rel="noopener noreferrer">Hunter на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+
+    <section id="services" class="wrap section">
+      <div class="heading">
+        <p class="eyebrow">Сервис и ремонт</p>
+        <h2>Услуги<span>.</span></h2>
+      </div>
+      <div class="works">
+        <figure>
+          <img src="assets/diagnostics.webp" width="1344" height="756" alt="Тормозной диск, суппорт и пружина подвески" loading="lazy">
+          <figcaption><span id="work-number">01 / 06</span><span id="work-label">Диагностика</span></figcaption>
+        </figure>
+        <div class="list">
+          <article>
+            <h3><button type="button" data-work="check" aria-expanded="true" aria-controls="about-check"><small>01</small>Диагностика<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-check">
+              <p>На панели загорелся индикатор или появился незнакомый звук? Если причина пока непонятна, начните с диагностики.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="maintenance" aria-expanded="false" aria-controls="about-maintenance"><small>02</small>Техническое обслуживание<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-maintenance" hidden>
+              <p>Для планового ТО укажите в заявке автомобиль и текущий пробег. Если помните, напишите, что меняли в прошлый раз.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="suspension" aria-expanded="false" aria-controls="about-suspension"><small>03</small>Ходовая<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-suspension" hidden>
+              <p>Слышен стук на неровностях или машину тянет в сторону? При записи уточните, в каких условиях это происходит.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="brakes" aria-expanded="false" aria-controls="about-brakes"><small>04</small>Тормозная система<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-brakes" hidden>
+              <p>Скрип, вибрация на педали или изменение хода педали — повод проверить тормозную систему. Опишите, что вы заметили.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="engine" aria-expanded="false" aria-controls="about-engine"><small>05</small>Ремонт двигателя<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-engine" hidden>
+              <p>Двигатель работает неровно, трудно запускается или теряет тягу? Отметьте, проявляется ли это на холодном или прогретом моторе.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <h3><button type="button" data-work="electric" aria-expanded="false" aria-controls="about-electric"><small>06</small>Ремонт электрики<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            <div id="about-electric" hidden>
+              <p>Укажите, что перестало работать и как часто возникает сбой. Если на панели есть сообщение об ошибке, добавьте его в заявку.</p>
+              <a href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="section">
+      <div class="wrap">
+        <div class="heading">
+          <p class="eyebrow">Заявка в Hunter</p>
+          <h2>Запись на сервис<span>.</span></h2>
+        </div>
+        <div class="booking-grid">
+          <div class="fields">
+            <label>Филиал
+              <select id="location">
+                <option value="olma">ул. Олмачи, 45</option>
+                <option value="sergeli">ул. Янги Сергели, 14</option>
+              </select>
+            </label>
+            <label>Вид работ
+              <select id="work">
+                <option value="check">Диагностика</option>
+                <option value="maintenance">Техническое обслуживание</option>
+                <option value="suspension">Ходовая</option>
+                <option value="brakes">Тормозная система</option>
+                <option value="engine">Ремонт двигателя</option>
+                <option value="electric">Ремонт электрики</option>
+              </select>
+            </label>
+            <label>Автомобиль <span>по желанию</span>
+              <input type="text" id="vehicle" maxlength="100" placeholder="Марка, модель и год выпуска">
+            </label>
+            <label>Комментарий <span>по желанию</span>
+              <textarea id="note" rows="3" maxlength="450" placeholder="Что беспокоит или когда удобно приехать?"></textarea>
+            </label>
+          </div>
+          <div class="ticket">
+            <div class="ticket-head">
+              <h3>Ваша заявка</h3>
+              <button type="button" id="copy-request" aria-label="Скопировать заявку"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg> Скопировать</button>
+            </div>
+            <p id="preview" aria-live="polite"></p>
+            <p class="tip">Отправьте заявку в Telegram или вставьте скопированный текст в директ <b>@hunter_avtoservis</b>. Подтвердите время визита с сервисом.</p>
+            <div class="actions">
+              <a href="https://t.me/+998951956068" data-messenger="telegram" class="btn hot" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg> Telegram</a>
+              <a href="https://www.instagram.com/hunter_avtoservis/" data-messenger="instagram" class="btn outline" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg> Instagram</a>
+            </div>
+            <a class="call" href="tel:+998951966068"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg> Позвонить в сервис</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="contact-row">
+        <a class="brand" href="#top" aria-label="Hunter, в начало">
+        <svg viewBox="0 0 60 36" aria-hidden="true"><path fill="currentColor" d="M12 1h15l-4 12h16l4-12h15L46 35H31l5-14H20l-5 14H0z"/></svg>Hunter
+      </a>
+        <div><h2>Позвонить</h2><a class="phone" href="tel:+998951966068"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 95 196-60-68</span></a></div>
+        <div><h2>Telegram</h2><a href="https://t.me/+998951956068" data-messenger="telegram" target="_blank" rel="noopener noreferrer">+998 95 195-60-68 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+        <div><h2>Instagram</h2><a href="https://www.instagram.com/hunter_avtoservis/" data-messenger="instagram" target="_blank" rel="noopener noreferrer">@hunter_avtoservis <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+      </div>
+      <div class="footnote">
+        <p>Демо-концепт сайта для автотехцентра Hunter (Ташкент)</p>
+        <a href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <aside id="notice" hidden>
+    <button type="button" aria-label="Закрыть подсказку"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    <p role="status"></p>
+    <textarea rows="5" aria-label="Текст для ручного копирования" readonly hidden></textarea>
+  </aside>
+</body>
+</html>
