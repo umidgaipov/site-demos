@@ -1,189 +1,179 @@
 'use strict';
 
-const find = selector => document.querySelector(selector);
+const one = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
-const menu = find('#menu');
-const toggle = find('.menu-button');
 
-function showMenu(open) {
-  toggle.setAttribute('aria-expanded', String(open));
-  menu.classList.toggle('open', open);
+const menu = one('.menu');
+const nav = one('#navigation');
+
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('visible', open);
 }
 
-toggle.addEventListener('click', () => showMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('visible')));
 document.addEventListener('click', event => {
-  if (!toggle.contains(event.target)) showMenu(false);
+  if (!menu.contains(event.target)) toggleMenu(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.classList.contains('open')) {
-    showMenu(false);
-    toggle.focus();
+  if (event.key === 'Escape' && nav.classList.contains('visible')) {
+    toggleMenu(false);
+    menu.focus();
   }
-});
-window.matchMedia('(max-width: 930px)').addEventListener('change', () => showMenu(false));
-
-const catalog = [
-  {
-    text: 'Для спальни, гостиной или кабинета. При подборе обсудим отделку полотна, направление открывания и то, как дверь будет сочетаться с полом и стенами.',
-    label: 'Пожелания к отделке',
-    choices: ['Шпон', 'Эмаль']
-  },
-  {
-    text: 'Для квартиры, дома или офиса. При подборе обсудим тип покрытия, оттенок под интерьер и то, как оно стыкуется с дверями и плинтусом.',
-    label: 'Пожелания к покрытию',
-    choices: ['Ламинат', 'Кварцвинил', 'Инженерная доска']
-  },
-  {
-    text: 'Уточните, куда выходит дверь — в подъезд или на улицу. Это поможет обсудить требования к конструкции, внутренней отделке и монтажу.',
-    label: 'Куда выходит дверь',
-    choices: ['В подъезд', 'На улицу']
-  },
-  {
-    text: 'Для подбора ручек, петель или замка важно знать тип двери. Если меняете фурнитуру, приложите в чате фотографию полотна и старой детали.',
-    label: 'Какая фурнитура нужна',
-    choices: ['Ручки', 'Петли', 'Замок']
-  }
-];
-
-const categories = all('.category');
-categories.forEach((button, index) => {
-  catalog[index].title = button.querySelector('span').textContent;
-  button.addEventListener('click', () => openCategory(index));
 });
 
 const scenes = all('.scene');
-let slide = 0;
-const wrap = (n, length) => (n + length) % length;
-all('.hero [data-move]').forEach(button => {
-  button.addEventListener('click', () => {
-    slide = wrap(slide + Number(button.dataset.move), scenes.length);
-    scenes.forEach((scene, i) => scene.classList.toggle('active', i === slide));
-    find('#number').textContent = String(slide + 1).padStart(2, '0');
-    find('.track').style.setProperty('--position', slide * 100 + '%');
-    find('.caption span').textContent = catalog[slide].title;
-  });
-});
-find('.caption').addEventListener('click', () => openCategory(slide));
+const showcase = one('.showcase');
+const dialog = one('dialog');
+const fullImage = one('dialog img');
+let active = 0;
 
-const dialog = find('dialog');
-let current = 0;
-function openCategory(index) {
-  current = index;
-  find('.picture').replaceChildren(categories[index].querySelector('.detail').cloneNode(true));
-  find('#dialog-title').textContent = catalog[index].title;
-  find('#dialog-text').textContent = catalog[index].text;
-  if (!dialog.open) dialog.showModal();
+function fullPhoto() {
+  const photo = scenes[active].querySelector('img');
+  fullImage.src = photo.src;
+  fullImage.alt = photo.alt;
 }
 
-all('dialog [data-move]').forEach(button => {
-  button.addEventListener('click', () => openCategory(wrap(current + Number(button.dataset.move), catalog.length)));
+function changeScene(step) {
+  const previous = scenes[active];
+  if (previous.contains(document.activeElement)) showcase.focus({ preventScroll: true });
+  active = (active + step + scenes.length) % scenes.length;
+  scenes.forEach((scene, index) => {
+    scene.inert = active !== index;
+    scene.classList.toggle('active', active === index);
+  });
+  one('#current').textContent = String(active + 1).padStart(2, '0');
+  one('#scene-title').textContent = scenes[active].dataset.title;
+  if (dialog.open) fullPhoto();
+}
+
+all('[data-step]').forEach(button => {
+  button.addEventListener('click', () => changeScene(Number(button.dataset.step)));
 });
-find('.close').addEventListener('click', () => dialog.close());
+
+[showcase, dialog].forEach(view => {
+  view.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') changeScene(-1);
+    if (event.key === 'ArrowRight') changeScene(1);
+  });
+  let start;
+  view.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  view.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      changeScene(dx < 0 ? 1 : -1);
+    }
+    start = null;
+  });
+});
+one('.enlarge').addEventListener('click', () => {
+  fullPhoto();
+  dialog.showModal();
+});
+one('.close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 
-const form = find('#options');
-const count = find('#count');
-const message = find('#message');
-const feedback = find('.feedback');
-const whatsapp = find('#wa');
-const waLink = whatsapp.href;
-const advice = 'Нужен совет';
-let selected = 0;
+const details = all('.choices details');
+const fragment = one('.fragment img');
+const zoom = one('#zoom');
+const products = all('input[name="product"]');
 
-function choices(container, name, items) {
-  container.replaceChildren(...items.map((text, i) => {
-    const label = document.createElement('label');
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = name;
-    input.value = text;
-    input.checked = i === 0;
-    label.append(input, text);
-    return label;
-  }));
+function magnify() {
+  fragment.style.setProperty('--zoom', zoom.value / 100);
+  one('#scale').textContent = zoom.value + '%';
 }
 
-function selectCategory(index) {
-  selected = index;
-  const item = catalog[index];
-  form.elements.direction[index].checked = true;
-  find('#finish-label').textContent = item.label;
-  choices(find('#finishes'), 'finish', [advice, ...item.choices]);
-  update();
+function showDetail(item) {
+  details.forEach(other => { other.open = other === item; });
+  const point = one('[data-detail="' + item.id + '"]');
+  fragment.src = point.closest('.scene').querySelector('img').src;
+  fragment.alt = item.querySelector('summary').textContent + ' крупным планом';
+  const [x, y] = item.dataset.focus.split(' ');
+  fragment.style.setProperty('--focus', x + '% ' + y + '%');
+  zoom.value = item.id === 'hardware' ? '210' : '140';
+  magnify();
 }
 
-function validCount() {
-  return Number.isSafeInteger(count.valueAsNumber) && count.valueAsNumber > 0;
-}
-
-function update() {
-  const item = catalog[selected];
-  const finish = form.elements.finish.value;
-  const amount = validCount() ? count.valueAsNumber : 1;
-  const measure = find('#measure').checked;
-  find('#less').disabled = amount <= 1;
-  find('#more').disabled = amount === Number.MAX_SAFE_INTEGER;
-  feedback.textContent = '';
-  const isFlooring = item.title === 'Напольные покрытия';
-  const isHardware = item.title === 'Фурнитура';
-  find('label[for="count"]').textContent = isFlooring
-    ? 'Площадь пола, м²'
-    : (isHardware ? 'Количество комплектов' : 'Количество проёмов');
-  const amountLine = isFlooring
-    ? 'Площадь пола — ' + amount + ' м².'
-    : (isHardware ? 'Количество комплектов — ' + amount + '.' : 'Количество проёмов — ' + amount + '.');
-  message.textContent = [
-    'Здравствуйте! Помогите с подбором.',
-    '',
-    'Направление — ' + item.title.toLowerCase() + '.',
-    finish === advice ? 'Нужна консультация по вариантам.' : item.label + ' — ' + finish.toLowerCase() + '.',
-    amountLine,
-    measure ? 'Нужен замер.' : 'Пока без замера.',
-    '',
-    measure ? 'Подскажите, когда можно согласовать замер в Махачкале?' : 'Подскажите, какие варианты можно рассмотреть?'
-  ].join('\n');
-  const text = encodeURIComponent(message.textContent);
-  whatsapp.href = waLink + '?text=' + text;
-}
-
-find('#choose').addEventListener('click', () => {
-  selectCategory(current);
-  dialog.close();
+zoom.addEventListener('input', magnify);
+all('.point').forEach(point => {
+  point.addEventListener('click', () => showDetail(document.getElementById(point.dataset.detail)));
 });
-form.addEventListener('change', event => {
-  if (event.target.name === 'direction') {
-    selectCategory(catalog.findIndex(item => item.title === event.target.value));
-  } else {
-    update();
-  }
+
+details.forEach(item => {
+  item.addEventListener('toggle', () => {
+    if (item.open) showDetail(item);
+  });
+  item.querySelector('a').addEventListener('click', () => {
+    products.forEach(product => {
+      if (product.value === item.id) product.checked = true;
+      else if (item.id !== 'hardware' && product.value !== 'hardware') product.checked = false;
+    });
+    updateRequest();
+  });
 });
-form.addEventListener('submit', event => event.preventDefault());
-count.addEventListener('input', update);
-count.addEventListener('blur', () => {
-  if (!validCount()) count.value = '1';
-  update();
-});
-function changeQuantity(step) {
-  count.value = String(Math.max(1, (validCount() ? count.valueAsNumber : 1) + step));
-  update();
+
+const messenger = one('[data-messenger]');
+const whatsappBase = messenger.href;
+const qty = one('#qty');
+const note = one('#note');
+const preview = one('#preview');
+const statusLine = one('#status');
+const less = one('#less');
+let count = 1;
+const names = {
+  inside: 'межкомнатных дверей',
+  entry: 'входных дверей',
+  flooring: 'напольных покрытий',
+  hardware: 'фурнитуры'
+};
+
+function updateRequest() {
+  const selected = products.filter(product => product.checked).map(product => names[product.value]);
+  const lines = ['Здравствуйте! Хочу договориться о замере в Махачкале.'];
+  if (selected.length) lines.push('Интересует подбор ' + selected.join(', ') + '.');
+  lines.push('Количество проёмов и зон — ' + count + '.');
+  if (note.value.trim()) lines.push(note.value.trim());
+  lines.push('Когда возможен замер?');
+
+  const message = lines.join('\n');
+  qty.textContent = count;
+  less.disabled = count <= 1;
+  preview.textContent = message;
+  statusLine.textContent = '';
+  messenger.href = whatsappBase + '?text=' + encodeURIComponent(message);
 }
-find('#less').addEventListener('click', () => changeQuantity(-1));
-find('#more').addEventListener('click', () => changeQuantity(1));
-find('.copy').addEventListener('click', async () => {
+
+one('#request').addEventListener('input', updateRequest);
+less.addEventListener('click', () => {
+  count = Math.max(1, count - 1);
+  updateRequest();
+});
+one('#more').addEventListener('click', () => {
+  count += 1;
+  updateRequest();
+});
+
+one('#copy').addEventListener('click', async () => {
+  const message = preview.textContent;
   try {
-    await navigator.clipboard.writeText(message.textContent);
-    feedback.textContent = 'Текст скопирован';
+    await navigator.clipboard.writeText(message);
+    if (message === preview.textContent) statusLine.textContent = 'Заявка скопирована';
   } catch {
+    preview.focus();
     const range = document.createRange();
-    range.selectNodeContents(message);
+    range.selectNodeContents(preview);
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    feedback.textContent = 'Текст выделен. Выберите «Копировать» или нажмите Ctrl+C.';
+    statusLine.textContent = 'Текст выделен. Скопируйте его через меню или Ctrl+C.';
   }
 });
 
-choices(find('#types'), 'direction', catalog.map(item => item.title));
-selectCategory(0);
+updateRequest();
+window.addEventListener('pageshow', updateRequest);
