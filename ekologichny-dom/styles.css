@@ -1,0 +1,280 @@
+:root {
+  --paper: #f8f5ed;
+  --ink: #153b31;
+  --pine: #194638;
+  --wood: #99623a;
+  --line: #d7d7c9;
+  --muted: #53625a;
+  --serif: Georgia, "Times New Roman", serif;
+  --edge: max(5.6vw, (100vw - 1320px) / 2);
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.5 Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+* {box-sizing: border-box}
+body, p, h1, h2, h3, figure, fieldset, legend {margin: 0}
+a {color: inherit; text-decoration: none}
+input, button {color: inherit; font: inherit}
+button, fieldset, legend {padding: 0; border: 0; background: none; min-width: 0}
+button {cursor: pointer}
+a, button, label {touch-action: manipulation}
+a, button, .choices label {transition: color .2s, background-color .2s, border-color .2s, box-shadow .2s}
+a:focus-visible, button:focus-visible, input:focus-visible, .choices label:has(:focus-visible) {
+  outline: 3px solid #d48b46; outline-offset: 4px;
+}
+[hidden] {display: none !important}
+.wrap {width: min(88.8%, 1320px); margin-inline: auto}
+.symbols {position: absolute; width: 0; height: 0}
+.icon {width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none}
+header {border-bottom: 1px solid var(--line)}
+.header-row, .connections, nav, .brand, .phone, .social, .button, .rating,
+.eyebrow, .types button, .actions, .actions > *, .links a, footer .wrap, footer a, .preview-title {display: flex; align-items: center}
+.header-row {height: clamp(78px, 6.2vw, 98px); justify-content: space-between}
+.brand {gap: 10px; font-weight: 700; font-size: clamp(20px, 1.85vw, 28px); letter-spacing: -.04em; line-height: 1; white-space: nowrap}
+.brand svg {width: 38px; height: 38px; flex: none}
+nav {gap: clamp(22px, 3.1vw, 50px); font-size: 15px}
+.connections {gap: 23px}
+.phone {gap: 9px; font-weight: 600; font-size: 17px; letter-spacing: -.025em; white-space: nowrap}
+.social {justify-content: center; border: 1px solid #a9b6aa; border-radius: 50%; width: 44px; height: 44px; flex: none}
+nav a:hover, .phone:hover, .rating:hover, .links a:hover, footer a:hover {color: var(--wood)}
+.social:hover {background: var(--ink); color: white}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(540px, 42.575vw, 731px);
+}
+.intro {position: relative; z-index: 1; padding: 48px 0; width: fit-content}
+.eyebrow {color: var(--wood); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; gap: 14px}
+.eyebrow::before {content: ""; width: 34px; height: 1px; background: currentColor}
+h1, h2, h3 {font-family: var(--serif); font-weight: 400}
+h1 {font-size: clamp(55px, 5.95vw, 100px); letter-spacing: -.055em; line-height: .99; margin: 26px 0 24px}
+h1 em {font-weight: inherit; letter-spacing: -.058em}
+.lead {font-size: clamp(17px, 1.35vw, 21px); width: min(27vw, 406px); color: #42544a; line-height: 1.55; text-wrap: balance}
+.button {font-weight: 600; justify-content: center; font-size: 16px; min-height: 58px; border-radius: 7px; gap: 16px; padding: 14px 26px}
+.primary {background: var(--pine); margin-top: 32px; width: fit-content; color: white; gap: 36px}
+.primary:hover {background: #285c47}
+.primary .icon {width: 24px; height: 24px; transition: transform .2s}
+.primary:hover .icon {transform: translateX(4px)}
+.rating {margin-top: clamp(30px, 3.1vw, 51px); gap: 10px; width: fit-content}
+.rating b {font-size: 19px; letter-spacing: -.04em}
+.rating svg {width: 91px; height: 18px; fill: #c88132}
+.rating span {padding-left: 13px; margin-left: 3px; border-left: 1px solid #bbbeae; font-size: 14px; color: var(--muted)}
+
+figure {
+  width: min(65.5%, 1124px);
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+.illustration {position: relative}
+.landscape {
+  width: 100%; height: auto; display: block;
+  mask-image: linear-gradient(to right, transparent, #000 18%), linear-gradient(to top, transparent, #000 17%, #000 89%, transparent);
+  mask-composite: intersect;
+}
+figcaption {
+  position: absolute; bottom: 4.5%; right: var(--edge); background: #fbf8efd9;
+  border-radius: 4px; font-size: 14px; padding: 7px 13px; color: #243e31;
+}
+figcaption span {font: 12px Consolas, monospace; text-transform: uppercase; letter-spacing: .07em; margin-right: 10px; color: #784524}
+.markers button {
+  position: absolute; left: var(--x); top: var(--y);
+  transform: translate(-50%, -50%); width: 37px; height: 37px;
+  border-radius: 50%; background: var(--paper);
+  box-shadow: 0 0 0 6px #ffffff45, 0 3px 12px #112d2877;
+}
+.markers button::before, .markers button::after {
+  content: ""; position: absolute; inset: 50% auto auto 50%; width: 15px; height: 2px;
+  transform: translate(-50%, -50%); background: currentColor;
+}
+.markers button::after {transform: translate(-50%, -50%) rotate(90deg)}
+.markers button:hover, .markers button[aria-expanded="true"] {background: var(--pine); color: white}
+.markers button[aria-expanded="true"]::after {display: none}
+[data-node="roof"] {--x: 56%; --y: 30%}
+[data-node="shell"] {--x: 34%; --y: 58%}
+[data-node="systems"] {--x: 75%; --y: 54%}
+[data-node="base"] {--x: 51%; --y: 81%}
+#detail {
+  position: absolute; width: min(315px, 65%); left: 50%; transform: translateX(-50%); top: 6%;
+  background: var(--paper); box-shadow: 0 12px 36px #0e241f40; padding: 20px 24px; border-radius: 8px;
+}
+#detail.below {top: auto; bottom: 16%}
+#detail button {position: absolute; top: 3px; right: 3px; width: 40px; height: 40px; font-size: 23px}
+#detail strong {font-size: 18px}
+#detail p {font-size: 15px; color: var(--muted); margin-top: 6px}
+.chooser {border-block: 1px solid var(--line); background: #faf8f1}
+.types {display: grid; grid-template-columns: repeat(3, 1fr)}
+.types button {
+  position: relative; justify-content: center; gap: clamp(15px, 1.7vw, 30px);
+  border-inline-start: 1px solid var(--line); min-height: clamp(100px, 8vw, 128px);
+  font: 400 clamp(23px, 1.9vw, 31px) var(--serif); letter-spacing: -.035em;
+}
+.types button:last-child {border-inline-end: 1px solid var(--line)}
+.types button:hover {background: #edeee2}
+.types button[aria-pressed="true"] {background: var(--pine); color: var(--paper)}
+.elevation {width: clamp(65px, 6vw, 93px); height: auto; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round}
+[aria-pressed="true"] .elevation {color: #e6be8d}
+.types button:focus-visible {outline-offset: -5px}
+
+.request {
+  padding-block: clamp(72px, 7.5vw, 130px);
+  display: grid; grid-template-columns: 1.44fr 1fr; gap: 6%; align-items: center;
+}
+h2 {font-size: clamp(42px, 4vw, 66px); letter-spacing: -.045em; line-height: 1.1; margin-top: 17px}
+.note {margin: 15px 0 34px; color: var(--muted)}
+form {display: grid; gap: 25px}
+.to-preview {color: var(--pine); text-decoration: underline; text-underline-offset: 4px; padding-block: 8px}
+@media (min-width: 901px) {
+  .to-preview:not(:focus) {position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden}
+}
+#message:focus-visible {outline: 1px solid #e5b987; outline-offset: 5px}
+legend, .area label {display: block; margin-bottom: 10px; font-weight: bold; font-size: 15px}
+.choices, .dimensions {display: flex; flex-wrap: wrap; gap: 8px}
+.choices label, .area div {
+  position: relative; border-radius: 6px; border: 1px solid #bfc4b5; padding: 11px clamp(12px, 1.2vw, 22px);
+  font-size: 15px; min-height: 46px; cursor: pointer; display: flex; align-items: center;
+}
+.choices label:hover, .area div:focus-within {border-color: var(--ink)}
+.choices label:has(:checked) {color: white; background: var(--pine); border-color: var(--pine)}
+.choices input {position: absolute; margin: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0}
+.dimensions {column-gap: 30px; row-gap: 25px}
+.area {width: 194px}
+.area div {gap: 5px; cursor: text; padding-block: 0}
+.area input {background: none; border: none; padding: 0; width: 100%; min-width: 0; font-size: 16px; height: 44px}
+.area input:focus-visible {outline-offset: 0}
+.area span {color: var(--muted)}
+#error {display: block; color: #973715; margin-top: 6px}
+aside {
+  border-radius: 12px; padding: clamp(26px, 3vw, 52px);
+  background: var(--ink); color: var(--paper); position: relative;
+}
+.preview-title {justify-content: space-between; border-bottom: 1px solid #ffffff45; padding-bottom: 20px}
+h3 {font-size: clamp(30px, 2.5vw, 42px); line-height: 1.1; letter-spacing: -.035em}
+.preview-title svg {width: 38px; height: 38px; color: #e5b987}
+#message {margin: 23px 0; font-size: 16px; line-height: 1.65; white-space: pre-line; user-select: all; overflow-wrap: anywhere}
+.send {background: #f0d0a7; color: #17392e}
+.send[aria-disabled="true"], #copy:disabled {opacity: .65; cursor: not-allowed}
+.send:hover {background: #f9dfbd}
+.hint {color: #ccd8ce; font-size: 14px; margin: 13px 0 20px}
+.actions {justify-content: space-between; border-top: 1px solid #ffffff45; padding-top: 10px}
+.actions > * {gap: 9px; font-size: 15px; min-height: 44px}
+.actions > *:hover {color: #f0d0a7}
+#status {font-size: 14px; color: #f0d0a7}
+#status:not(:empty) {margin-top: 9px}
+.contacts, footer {background: #ebe9dd}
+.contacts .wrap {display: grid; grid-template-columns: 1.44fr 1fr; gap: 6%; align-items: center; padding-block: 64px}
+.links a {width: fit-content; min-height: 44px; gap: 12px; font-size: 18px}
+.links .icon {color: var(--wood)}
+footer .wrap {justify-content: space-between; gap: 20px; font-size: 14px; padding-block: 23px; color: var(--muted); border-top: 1px solid #c8cabb}
+footer a {gap: 8px}
+footer .icon {transform: rotate(-90deg)}
+
+@media (min-width: 1720px) {
+  figure {right: calc((100vw - 1720px) / 2)}
+  .landscape {mask-image: linear-gradient(to right, transparent, #000 18%, #000 88%, transparent), linear-gradient(to top, transparent, #000 17%, #000 89%, transparent)}
+  figcaption {right: 18%}
+}
+@media (max-width: 1100px) {
+  .wrap {width: 92%}
+  .header-row {height: 76px}
+  .brand {font-size: 22px}
+  .brand svg {width: 32px; height: 32px}
+  nav {gap: 18px; font-size: 14px}
+  .connections {gap: 14px}
+  .intro {padding: 36px 0}
+  .lead {width: 32vw}
+  .stage {min-height: 495px}
+  .rating {gap: 7px}
+  .rating svg {width: 78px}
+  .rating span {font-size: 13px; padding-left: 9px}
+  .request, .contacts .wrap {gap: 4%; grid-template-columns: 1.22fr 1fr}
+  .dimensions {gap: 20px}
+  .choices label {padding-inline: 11px}
+}
+@media (max-width: 900px) {
+  .header-row {flex-wrap: wrap; height: auto; padding-top: 14px}
+  nav {order: 3; width: 100%; justify-content: space-between; padding-block: 14px; gap: 0}
+  .brand {font-size: 22px}
+  .brand svg {width: 30px; height: 30px}
+  .stage {min-height: 425px}
+  h1 {font-size: 6.25vw; margin-block: 19px}
+  .eyebrow {font-size: 10px; gap: 8px}
+  .eyebrow::before {width: 24px}
+  .lead {width: 35vw; font-size: 16px}
+  .primary {margin-top: 21px; min-height: 50px}
+  .rating {margin-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 0 9px}
+  .rating span {padding: 0; border: 0; margin: 0; grid-column: 1/-1}
+  .markers button {width: 34px; height: 34px}
+  figcaption {right: 4vw; font-size: 12px; bottom: 1%; padding: 4px 8px}
+  .types button {min-height: 86px; gap: 12px; font-size: 21px}
+  .elevation {width: 55px}
+  .request, .contacts .wrap {grid-template-columns: 1fr; gap: 36px; width: min(88%, 670px)}
+  .contacts .wrap {gap: 20px}
+  .request {padding-block: 62px}
+  .choices label {padding-inline: 15px}
+  aside {padding: 34px}
+}
+@media (max-width: 720px) {
+  .wrap, .request, .contacts .wrap {width: 90%}
+  .phone {font-size: 13px; gap: 5px}
+  .phone .icon {display: none}
+  .connections {gap: 8px}
+  .social {width: 35px; height: 35px}
+  .brand {gap: 6px; font-size: 15.5px}
+  .brand svg {width: 24px; height: 24px}
+  nav {font-size: 13px; padding-block: 12px}
+  .stage {display: block}
+  .intro {width: 100%; text-align: center; padding: 32px 0 0}
+  .intro .eyebrow {justify-content: center}
+  .intro .eyebrow::after {content: ""; width: 24px; height: 1px; background: currentColor}
+  h1 {font-size: clamp(46px, 13vw, 72px); margin: 15px 0}
+  .lead {width: min(100%, 370px); margin-inline: auto; font-size: 16px}
+  .primary {margin: 21px auto 0}
+  .rating {display: flex; justify-content: center; margin: 16px auto 0}
+  .rating span {font-size: 12px}
+  .rating b {font-size: 16px}
+  .rating svg {width: 72px}
+  figure {position: relative; top: auto; width: 100%; transform: none; margin-top: 7px}
+  .landscape {mask-image: linear-gradient(to top, transparent, #000 15%, #000 88%, transparent)}
+  figcaption {position: static; text-align: center; background: transparent; margin: 0 auto 16px; padding: 0 3vw}
+  figcaption span {font-size: 10px; margin-right: 5px}
+  #detail {padding: 14px 18px; width: min(85%, 325px)}
+  #detail p {font-size: 14px}
+  #detail.below {bottom: 4%}
+  .types {width: 100%}
+  .types button {flex-direction: column; gap: 3px; font: 500 clamp(13px, 3.65vw, 17px) Arial, sans-serif; letter-spacing: -.025em; min-height: 91px}
+  .elevation {width: 59px}
+  .request {padding-block: 48px; gap: 27px}
+  h2 {font-size: clamp(35px, 9vw, 43px); margin-top: 12px}
+  .note {font-size: 15px; margin: 12px 0 23px}
+  .choices {display: grid; grid-template-columns: repeat(2, 1fr)}
+  .dimensions, .dimensions fieldset, .area {width: 100%}
+  .dimensions .choices, form > fieldset:last-child .choices {grid-template-columns: auto auto auto}
+  .choices label {padding-inline: 6px; justify-content: center; font-size: 14px}
+  form {gap: 20px}
+  aside {padding: 23px 19px}
+  #message {font-size: 15px}
+  .actions > * {font-size: 14px; gap: 6px}
+  .button {padding-inline: 20px}
+  .contacts .wrap {padding-block: 41px}
+  .links a {font-size: 16px; gap: 8px}
+  footer .wrap {align-items: flex-start; font-size: 12px; gap: 14px}
+}
+@media (max-width: 380px) {
+  .brand {font-size: 14px}
+  .brand svg {width: 22px; height: 22px}
+  .phone {font-size: 12px}
+  .social {width: 33px; height: 33px}
+  .choices label {font-size: 13px}
+  .button {font-size: 15px}
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {scroll-behavior: auto}
+  *, *::before, *::after {transition: none !important}
+}
