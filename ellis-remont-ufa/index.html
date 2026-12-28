@@ -4,218 +4,190 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#5e2928">
-  <title>Эллис — студия дизайна интерьеров и ремонта в Уфе</title>
-  <meta name="description" content="Дизайн интерьеров и ремонт квартир под ключ в Уфе. Подготовьте заявку на расчёт сметы.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Golos+Text:wght@400;500;600;700&display=swap">
+  <meta name="theme-color" content="#191d1c">
+  <title>Ремонт квартир под ключ и дизайн интерьеров в Уфе — Эллис</title>
+  <meta name="description" content="Эллис в Уфе. Ремонт квартир под ключ, строительные и отделочные работы, дизайн интерьеров. Посмотрите этапы ремонта и запросите смету.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
-<body id="top">
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="mark" viewBox="0 0 48 48">
-      <ellipse cx="24" cy="24" rx="18" ry="20" fill="none" stroke="currentColor" stroke-width="2.6"/>
-      <path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M16 18c2.2-3 5.2-4.6 8.8-4.6 6 0 10.2 4.6 10.2 10.6s-4.2 10.6-10.2 10.6c-3.6 0-6.6-1.6-8.8-4.6"/>
-      <path fill="none" stroke="#8a6835" stroke-width="2.6" stroke-linecap="round" d="M19 24h16"/>
-    </symbol>
-    <symbol id="plane" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M2.2 10.8 20.5 3c1.5-.6 2.1.2 1.8 1.9l-3 15c-.3 1.6-1.3 1.8-2.5 1l-6.1-4.6c-.8-.6-.9-1.1 0-2l7-6.6c.4-.4.1-.6-.4-.3L8 13.2c-.8.5-1.5.6-2.5.3l-3.2-1c-1.6-.5-1.4-1.1-.1-1.7Z"/>
-    </symbol>
-    <symbol id="whatsapp" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M12.04 2a9.86 9.86 0 0 0-8.43 14.99L2.2 22l5.17-1.36A9.86 9.86 0 1 0 12.04 2Zm0 17.95a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-2.99-.2-.31a8.1 8.1 0 1 1 6.88 3.81Zm4.45-6.06c-.24-.12-1.44-.71-1.66-.79s-.39-.12-.55.12-.63.79-.77.95-.29.18-.53.06a6.65 6.65 0 0 1-1.96-1.21 7.36 7.36 0 0 1-1.36-1.69c-.14-.24-.01-.37.11-.49.11-.11.24-.29.36-.43s.16-.24.24-.4.04-.3-.02-.42-.55-1.32-.75-1.81c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31 2.75 2.75 0 0 0-.86 2.04c0 1.2.88 2.37 1 2.53s1.72 2.63 4.18 3.69c.58.25 1.04.4 1.39.51.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.64-1.16s.2-1.06.14-1.16-.22-.16-.46-.28Z"/>
-    </symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
-    <symbol id="phone" viewBox="0 0 24 24"><path d="m4 3 4-1 2 6-3 2q2 5 7 7l2-3 6 2-1 4c-2 6-23-8-17-17Z"/></symbol>
-    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-  </svg>
-  <a class="skip" href="#main">К содержанию</a>
-  <header class="header wrap">
-    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Эллис</a>
-    <nav id="menu" aria-label="Разделы сайта">
-      <a href="#interiors">Интерьеры</a>
-      <a href="#stages">Этапы работы</a>
-      <a href="#estimate">Смета</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <div class="header-actions">
-      <a class="header-phone" href="tel:+79373506220" aria-label="Позвонить +7 (937) 350-62-20">
-        <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+7 (937) 350-62-20</span>
-      </a>
-      <a class="social social-tg" href="https://t.me/design843" target="_blank" rel="noopener" aria-label="Telegram @design843">
-        <svg class="icon" aria-hidden="true"><use href="#plane"/></svg><span>Telegram</span>
-      </a>
-      <a class="social social-wa" href="https://wa.me/79191527235" target="_blank" rel="noopener" aria-label="WhatsApp +7 (919) 152-72-35">
-        <svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg><span>WhatsApp</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="headline">
-      <div class="hero-copy">
-        <p class="eyebrow location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Уфа</p>
-        <h1 id="headline">Дизайн <br>и ремонт<br><em>под ключ</em></h1>
-        <p class="intro">Интерьеры с выверенной геометрией и спокойной палитрой</p>
-        <a class="pill primary" href="#estimate">Рассчитать смету<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="rating" href="https://yandex.ru/maps/org/ellis/65293416311/" target="_blank" rel="noopener">
-          <strong>5,0</strong><span class="stars" aria-hidden="true">★★★★★</span>
-          <span class="score">43 оценки на Яндекс Картах</span><svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-      </div>
-      <div class="gallery" id="interiors" role="region" aria-label="Интерьеры и детали ремонта" aria-roledescription="Карусель" tabindex="0">
-        <div class="frames">
-          <img class="frame current" src="assets/repair-craft.webp" width="1344" height="756" fetchpriority="high"
-               alt="Стык паркета, теневого плинтуса и скрытой двери в боковом свете" data-name="Детали отделки">
-          <img class="frame" src="assets/repair-living.webp" width="1344" height="756" aria-hidden="true"
-               alt="Светлая гостиная с дубовым паркетом, рифлёными фасадами и обеденной зоной" data-name="Гостиная-столовая">
-          <img class="frame" src="assets/repair-bath.webp" width="1344" height="756" aria-hidden="true"
-               alt="Санузел с отделкой из травертина, стеклянной перегородкой и подвесной тумбой" data-name="Санузел">
-        </div>
-        <button type="button" class="round enlarge" aria-label="Посмотреть фото целиком" aria-haspopup="dialog">
-          <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
-        </button>
-        <div class="points"></div>
-        <div class="note" id="note" aria-live="polite" hidden>
-          <strong></strong><p></p>
-          <button type="button" class="close" aria-label="Закрыть пояснение"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
-        </div>
-        <div class="gallery-bar">
-          <div class="caption" aria-live="polite" aria-atomic="true">
-            <span class="counter"><b>01</b><i></i>03</span>
-            <span class="scene">Детали отделки</span>
+<body>
+  <main>
+    <section class="hero" id="top" aria-labelledby="title">
+      <img class="hero-photo" src="assets/repair-living.webp" width="1344" height="756" fetchpriority="high" alt="Светлая гостиная со столовой, дубовым полом и встроенными шкафами">
+      <div class="wrap hero-layout">
+        <header>
+          <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Эллис</a>
+          <nav aria-label="Разделы страницы">
+            <a href="#plan">Этапы ремонта</a>
+            <a href="#finish">Отделка</a>
+            <a href="#contacts">Контакты</a>
+          </nav>
+          <div class="quick">
+            <a class="phone" href="tel:+79373506220">+7 (937) 350-62-20</a>
+            <a class="tg-icon" href="https://t.me/design843" aria-label="Написать Эллис в Telegram"></a>
+            <a class="wa-icon" href="https://wa.me/79191527235" aria-label="Написать Эллис в WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.86 9.86 0 0 0-8.43 14.99L2.2 22l5.17-1.36A9.86 9.86 0 1 0 12.04 2Zm0 17.95a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-2.99-.2-.31a8.1 8.1 0 1 1 6.88 3.81Zm4.45-6.06c-.24-.12-1.44-.71-1.66-.79s-.39-.12-.55.12-.63.79-.77.95-.29.18-.53.06a6.65 6.65 0 0 1-1.96-1.21 7.36 7.36 0 0 1-1.36-1.69c-.14-.24-.01-.37.11-.49.11-.11.24-.29.36-.43s.16-.24.24-.4.04-.3-.02-.42-.55-1.32-.75-1.81c-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31 2.75 2.75 0 0 0-.86 2.04c0 1.2.88 2.37 1 2.53s1.72 2.63 4.18 3.69c.58.25 1.04.4 1.39.51.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.64-1.16s.2-1.06.14-1.16-.22-.16-.46-.28Z"/></svg>
+            </a>
           </div>
-          <div class="arrows">
-            <button type="button" class="round" data-step="-1" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <button type="button" class="round" data-step="1" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          </div>
+        </header>
+        <div class="intro">
+          <p class="label">Уфа</p>
+          <h1 id="title">Ремонт квартир<br>под ключ<span class="dot" aria-hidden="true"></span></h1>
+          <p class="summary">Дизайн интерьеров,<br> строительные и отделочные работы</p>
+          <a class="action" href="https://t.me/design843" data-request>Запросить смету <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="hero-base">
+          <a class="rating" href="https://yandex.ru/maps/org/ellis/65293416311/">
+            <strong><span aria-hidden="true">★</span> 5,0</strong>
+            <span>43 оценки на Яндекс Картах</span>
+            <span class="arrow" aria-hidden="true"></span>
+          </a>
+          <a class="plan-jump" href="#plan">
+            <span class="mini" aria-hidden="true"></span>
+            <span>Этапы ремонта<small>на плане квартиры</small></span>
+            <span class="arrow" aria-hidden="true"></span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="stages" class="wrap section" aria-labelledby="stages-title">
-      <h2 id="stages-title">Этапы <em>работы</em></h2>
-      <div class="process">
-        <figure class="sample">
-          <img src="assets/repair-craft.webp" alt="Скрытая дверь в плоскости стены и теневой плинтус" width="1344" height="756" loading="lazy">
-          <figcaption>Скрытая дверь и теневой плинтус</figcaption>
-        </figure>
-        <div class="stage-list">
-          <details open data-photo="0" data-caption="Скрытая дверь и теневой плинтус">
-            <summary><span>01</span>Дизайн-проект и смета</summary>
-            <p>Скрытая дверь начинается с чертежа. Чтобы полотно встало вровень со стеной, ещё до отделки нужно учесть толщину покрытия и высоту пола. В смете отдельно прописываются короб, монтаж и отделка полотна.</p>
-          </details>
-          <details data-photo="2" data-caption="Смеситель скрытого монтажа">
-            <summary><span>02</span>Подготовка и коммуникации</summary>
-            <p>Для встроенного смесителя важна глубина монтажа с учётом клея и плитки. До облицовки все узлы проверяются под давлением, а схема расположения труб сохраняется в фотоотчёте.</p>
-          </details>
-          <details data-photo="1" data-caption="Паркет с укладкой ёлочкой">
-            <summary><span>03</span>Чистовая отделка</summary>
-            <p>В гостиной рисунок паркета связывает обеденную зону и место отдыха. До укладки выбирают ось рисунка и проверяют, как пройдёт подрезка вдоль стен и встроенной мебели.</p>
-          </details>
-          <details data-photo="0" data-caption="Стык стены и паркета при боковом свете">
-            <summary><span>04</span>Контроль и приёмка</summary>
-            <p>При боковом свете хорошо видны ровность стен и аккуратность стыков. Вместе с заказчиком проверяем зазор вдоль пола, работу света, сантехники и плавный ход дверей.</p>
-          </details>
+    <section class="wrap section" id="plan" aria-labelledby="plan-title">
+      <div class="section-head">
+        <div>
+          <p class="label">План квартиры</p>
+          <h2 id="plan-title">Этапы ремонта</h2>
+        </div>
+        <p>Выберите помещение на схеме. Для каждого мы собрали вопросы, которые стоит обсудить до расчёта сметы.</p>
+      </div>
+      <div class="workshop">
+        <div class="drawing">
+          <div class="floor" role="group" aria-label="Выбор помещения">
+            <button type="button" class="lounge" aria-pressed="true" aria-controls="living">
+              <i class="sofa"></i><i class="table"></i><i class="door"></i>
+              <span>Гостиная</span>
+            </button>
+            <button type="button" class="kitchen" aria-pressed="false" aria-controls="kitchen">
+              <i class="counter"></i><i class="door"></i>
+              <span>Кухня</span>
+            </button>
+            <button type="button" class="bath" aria-pressed="false" aria-controls="bath">
+              <i class="tub"></i><i class="door"></i>
+              <span>Ванная</span>
+            </button>
+            <button type="button" class="hall" aria-pressed="false" aria-controls="hall">
+              <i class="closet"></i><i class="door"></i>
+              <span>Прихожая</span>
+            </button>
+          </div>
+        </div>
+        <div class="guide">
+          <div aria-live="polite" aria-atomic="true">
+            <article id="living">
+              <h3>Гостиная</h3>
+              <ol>
+                <li><b>Планировка</b>Где встанут диван и обеденный стол? От этого зависит расположение светильников и розеток.</li>
+                <li><b>Подготовка</b>Нужно ли выровнять пол и стены? Особенно важны углы в местах, где встанут встроенные шкафы.</li>
+                <li><b>Чистовая отделка</b>Как уложить напольное покрытие и оформить стык со стеной у двери?</li>
+              </ol>
+            </article>
+            <article id="kitchen" hidden>
+              <h3>Кухня</h3>
+              <ol>
+                <li><b>Планировка</b>Где будут мойка, плита и холодильник? Отметьте размеры техники и направление открывания дверец.</li>
+                <li><b>Коммуникации</b>Куда вывести воду и электричество? Сверьте точки подключения с чертежом кухни.</li>
+                <li><b>Чистовая отделка</b>Где закончится фартук и как он будет примыкать к столешнице?</li>
+              </ol>
+            </article>
+            <article id="bath" hidden>
+              <h3>Ванная</h3>
+              <ol>
+                <li><b>Планировка</b>Ванна или душевая? Проверьте, останется ли место перед раковиной и стиральной машиной.</li>
+                <li><b>Подготовка</b>Где пройдут трубы и как сохранить доступ к ним? Обсудите гидроизоляцию до укладки плитки.</li>
+                <li><b>Облицовка</b>Как совместить швы плитки с краями ниши и выводами под смеситель?</li>
+              </ol>
+            </article>
+            <article id="hall" hidden>
+              <h3>Прихожая</h3>
+              <ol>
+                <li><b>Планировка</b>Хватит ли места для шкафа и открывания входной двери? Измерьте ширину прохода.</li>
+                <li><b>Подготовка</b>Где разместить выключатели и подсветку зеркала? Уточните высоту пола в соседних комнатах.</li>
+                <li><b>Чистовая отделка</b>Где встретятся плитка и покрытие гостиной? Выберите линию перехода и способ соединения.</li>
+              </ol>
+            </article>
+          </div>
+          <a href="https://t.me/design843" class="text-link" data-request="room">Запросить смету для комнаты <span class="arrow" aria-hidden="true"></span></a>
         </div>
       </div>
     </section>
 
-    <section id="estimate" class="wrap section" aria-labelledby="estimate-title">
-      <h2 id="estimate-title">Заявка <em>на смету</em></h2>
-      <div class="estimate-grid">
-        <form id="builder" autocomplete="off">
-          <fieldset>
-            <legend>Тип жилья</legend>
-            <div class="choices">
-              <label><input type="radio" name="housing" value="Новостройка" checked><span>Новостройка</span></label>
-              <label><input type="radio" name="housing" value="Вторичное жильё"><span>Вторичное жильё</span></label>
-            </div>
-          </fieldset>
-          <div class="area">
-            <div class="area-top">
-              <label for="area">Площадь квартиры</label>
-              <div class="number">
-                <input id="area" name="area" type="text" inputmode="decimal" maxlength="10" value="65" aria-describedby="unit area-error"><span id="unit">м²</span>
-              </div>
-            </div>
-            <input type="range" id="range" min="1" max="200" step="any" value="65" aria-label="Площадь в квадратных метрах">
-            <p id="area-error" role="alert" hidden>Введите площадь больше нуля, например 62,5.</p>
-          </div>
-          <fieldset>
-            <legend>Формат работ</legend>
-            <div class="choices">
-              <label><input type="radio" name="service" value="Ремонт под ключ" checked><span>Ремонт под ключ</span></label>
-              <label><input type="radio" name="service" value="Капитальный ремонт"><span>Капитальный ремонт</span></label>
-              <label><input type="radio" name="service" value="Косметический ремонт"><span>Косметический ремонт</span></label>
-              <label><input type="radio" name="service" value="Дизайн-проект"><span>Дизайн-проект</span></label>
-            </div>
-          </fieldset>
-        </form>
-        <div class="draft">
-          <h3 class="eyebrow">Текст заявки</h3>
-          <p id="preview" aria-live="polite" aria-atomic="true" tabindex="0"></p>
-          <div class="send-group">
-            <a class="pill send" data-messenger href="https://t.me/design843" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Telegram
-            </a>
-            <a class="pill send-alt" data-messenger href="https://wa.me/79191527235" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp
-            </a>
-          </div>
-          <p class="channel-note">WhatsApp студии: +7 (919) 152-72-35</p>
-          <div class="draft-actions">
-            <button type="button" id="copy"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg>Скопировать заявку</button>
-            <a href="tel:+79373506220"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить</a>
-          </div>
-          <p class="feedback" role="status"></p>
+    <section class="details" id="finish" aria-labelledby="finish-title">
+      <div class="wrap section">
+        <p class="label">Отделочные работы</p>
+        <h2 id="finish-title">Что решить до отделки</h2>
+        <div class="examples">
+          <figure>
+            <img src="assets/repair-bath.webp" alt="Ванная со стеклянной перегородкой и нишей в облицованной плиткой стене" width="1344" height="756" loading="lazy">
+            <figcaption>
+              <h3>Раскладка плитки</h3>
+              <p>Если начать укладку от угла, у ниши может остаться узкая полоска плитки. Сначала разложите ряды на чертеже стены и проверьте, где пройдут швы.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="assets/repair-craft.webp" alt="Скрытая дверь в плоскости стены и теневая линия над паркетом" width="1344" height="756" loading="lazy">
+            <figcaption>
+              <h3>Стык стены и пола</h3>
+              <p>Для ровной теневой линии вдоль стены нужно заранее выбрать толщину покрытия и профиль плинтуса. Тогда у скрытой двери линия продолжится на той же высоте.</p>
+            </figcaption>
+          </figure>
         </div>
       </div>
+    </section>
+
+    <section class="wrap section contact" id="contacts" aria-labelledby="contact-title">
+      <div>
+        <p class="label">Эллис · Уфа</p>
+        <h2 id="contact-title">Обсудим ремонт?</h2>
+        <a class="action" href="https://t.me/design843" data-request>Запросить смету <span class="arrow" aria-hidden="true"></span></a>
+      </div>
+      <address>
+        <a href="tel:+79373506220">+7 (937) 350-62-20</a>
+        <a class="text-link" href="https://t.me/design843">Написать в Telegram <span class="arrow" aria-hidden="true"></span></a>
+        <a class="text-link" href="https://wa.me/79191527235">Написать в WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+        <p>Уфа, Коммунистическая ул., 107<br>этаж 1, офис 3</p>
+        <a class="text-link" href="https://yandex.ru/maps/org/ellis/65293416311/">Яндекс Карты <span class="arrow" aria-hidden="true"></span></a>
+      </address>
     </section>
   </main>
-
-  <footer id="contacts" class="wrap">
-    <h2>Контакты</h2>
-    <div class="contact-grid">
-      <div class="contact-item">
-        <span class="contact-label">Телефон</span>
-        <a href="tel:+79373506220">+7 (937) 350-62-20</a>
-      </div>
-      <div class="contact-item">
-        <span class="contact-label">Мессенджеры</span>
-        <div class="contact-links">
-          <a href="https://t.me/design843" target="_blank" rel="noopener">@design843<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="wa-link" href="https://wa.me/79191527235" target="_blank" rel="noopener">WhatsApp +7 (919) 152-72-35<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
-      </div>
-      <address>Уфа, Коммунистическая ул., 107, этаж 1, офис 3
-        <a href="https://yandex.ru/maps/org/ellis/65293416311/" target="_blank" rel="noopener">Яндекс Карты<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </address>
-    </div>
-    <div class="signature">
-      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Эллис</a>
-      <small>Демо-концепт сайта для студии «Эллис» (Уфа)</small>
-      <a class="round up" href="#top" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
+  <footer class="wrap">
+    <span>Демо-концепт сайта для Эллис</span>
+    <a href="#top">Наверх <span class="arrow" aria-hidden="true"></span></a>
   </footer>
 
-  <dialog id="viewer" aria-label="Интерьеры крупным планом">
-    <div class="viewer-body">
-      <button class="round close" type="button" aria-label="Закрыть фото" autofocus><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
-      <img alt="">
-      <div class="gallery-bar">
-        <span class="scene" aria-live="polite"></span>
-        <div class="arrows">
-          <button type="button" class="round" data-step="-1" aria-label="Предыдущее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button type="button" class="round" data-step="1" aria-label="Следующее фото"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
+  <dialog aria-labelledby="request-title">
+    <form>
+      <button type="button" class="close" aria-label="Закрыть"></button>
+      <h2 id="request-title">Запрос сметы</h2>
+      <div class="fields">
+        <label>Помещение
+          <select name="room">
+            <option value="all">Вся квартира</option>
+          </select>
+        </label>
+        <label>Площадь, м²
+          <input name="area" inputmode="decimal" maxlength="10" placeholder="Если знаете" autocomplete="off">
+        </label>
       </div>
-    </div>
+      <fieldset>
+        <legend>Какие работы нужны?</legend>
+        <label><input type="checkbox" name="work" value="Ремонт под ключ" checked>Ремонт под ключ</label>
+        <label><input type="checkbox" name="work" value="Отделочные работы">Отделочные работы</label>
+        <label><input type="checkbox" name="work" value="Дизайн интерьера">Дизайн интерьера</label>
+      </fieldset>
+      <p id="preview" aria-live="polite"></p>
+      <button class="action" type="submit">Открыть Telegram <span class="arrow" aria-hidden="true"></span></button>
+      <button class="action alt" type="submit" value="whatsapp">Открыть WhatsApp <span class="arrow" aria-hidden="true"></span></button>
+      <p class="hint">В чате с Эллис проверьте текст и нажмите «Отправить».</p>
+    </form>
   </dialog>
 </body>
 </html>
