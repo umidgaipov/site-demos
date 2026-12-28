@@ -1,170 +1,116 @@
 'use strict';
 
-const find = selector => document.querySelector(selector);
-const all = selector => Array.from(document.querySelectorAll(selector));
+const selection = document.querySelector('.selection');
+const request = document.querySelector('#request');
+const telegram = request.getAttribute('href');
+const draft = document.querySelector('#draft');
+const copy = document.querySelector('#copy');
+const interior = document.querySelector('#interior');
+const vista = document.querySelector('.vista');
+const scenes = {
+  room: { src: interior.getAttribute('src'), alt: interior.alt },
+  panoramic: { src: vista.getAttribute('src'), alt: vista.alt },
+  loggia: { src: 'assets/windows-loggia.webp', alt: 'Светлая лоджия с белыми оконными рамами' }
+};
+const subjects = {
+  room: 'Окна в комнату',
+  balcony: 'Остекление балкона',
+  loggia: 'Остекление лоджии',
+  parts: 'Комплектующие'
+};
 
-const scenes = [
-  {
-    caption: 'Панорамные окна',
-    label: 'Антрацитовый профиль',
-    detail: 'Тёмные вертикали подчёркивают высоту окон. При подборе обсудите цвет профиля со стороны комнаты и фасада.'
-  },
-  {
-    caption: 'Балкон и лоджия',
-    label: 'Угловое остекление',
-    detail: 'В этой лоджии свет идёт с двух сторон. Если рядом с окном будет кресло или стол, заранее продумайте, куда откроются створки.'
-  },
-  {
-    caption: 'Окно в комнату',
-    label: 'Три створки',
-    detail: 'Здесь центральная часть шире боковых. Подумайте, какие створки удобно открывать для проветривания и мытья окна.'
-  }
-];
-
-const stage = find('.stage');
-const photos = all('.scene');
-const choices = all('[data-scene]');
-const point = find('.point');
-const viewer = find('#viewer');
-const fullPhoto = find('#full-photo');
-const form = find('#options');
-const kinds = all('[name="kind"]');
-const preview = find('#preview');
-const previewPhoto = find('#preview-photo');
-const messenger = find('[data-messenger]');
-const telegram = messenger.getAttribute('href');
-const feedback = find('#feedback');
-const hint = feedback.textContent;
-const burger = find('.burger');
-const nav = find('#nav');
-let current = 0;
-
-function buildMessage(kind, place, wishes, note) {
-  const lines = [
-    'Здравствуйте, Новокон! Помогите, пожалуйста, с подбором.',
-    '',
-    'Запрос: ' + kind + '.',
-    'Объект: ' + place + '.'
-  ];
-  if (wishes.length) lines.push('Важно: ' + wishes.join(', ') + '.');
-  if (note.trim()) lines.push('Детали: ' + note.trim());
-  return lines.join('\n');
-}
-
-function updateDraft() {
-  const data = new FormData(form);
-  const message = buildMessage(data.get('kind'), data.get('place'), data.getAll('wish'), data.get('note'));
-  preview.textContent = message;
-  messenger.href = telegram + '?text=' + encodeURIComponent(message);
-  previewPhoto.hidden = !kinds[current].checked;
-  previewPhoto.src = photos[current].src;
-  feedback.textContent = hint;
-}
-
-function setDetail(open) {
-  point.setAttribute('aria-expanded', String(open));
-  find('#detail').hidden = !open;
-}
-
-function selectScene(index) {
-  current = (index + scenes.length) % scenes.length;
-  const scene = scenes[current];
-  setDetail(false);
-  stage.dataset.index = String(current);
-  photos.forEach((photo, i) => {
-    photo.classList.toggle('active', i === current);
-    photo.setAttribute('aria-hidden', String(i !== current));
-    choices[i].setAttribute('aria-pressed', String(i === current));
-  });
-  find('[data-current]').textContent = '0' + (current + 1);
-  all('[data-caption]').forEach(caption => { caption.textContent = scene.caption; });
-  find('#detail-name').textContent = scene.label;
-  find('#detail-body').textContent = scene.detail;
-  fullPhoto.src = photos[current].src;
-  fullPhoto.alt = photos[current].alt;
-  kinds[current].checked = true;
-  updateDraft();
-}
-
-choices.forEach(button => {
-  button.addEventListener('click', () => {
-    selectScene(Number(button.dataset.scene));
-    if (stage.getBoundingClientRect().bottom < stage.clientHeight * .65) {
-      stage.scrollIntoView({ block: 'center' });
+function messageFor(topic, windowType, glass, extras) {
+  const lines = ['Здравствуйте!'];
+  if (topic === 'parts') {
+    lines.push('Хочу подобрать комплектующие для окна.');
+  } else {
+    if (topic === 'room') {
+      lines.push(windowType ? 'Планирую поставить ' + windowType + ' в комнате.' : 'Нужна помощь с выбором окон для комнаты.');
+    } else {
+      const place = topic === 'balcony' ? 'балкон' : 'лоджию';
+      lines.push('Хочу остеклить ' + place + '.');
+      lines.push(glass ? 'Рассматриваю ' + glass + ' остекление.' : 'Подскажите, какой тип остекления выбрать.');
     }
-  });
-});
-
-all('[data-step]').forEach(button => {
-  button.addEventListener('click', () => selectScene(current + Number(button.dataset.step)));
-});
-
-form.addEventListener('input', event => {
-  const index = kinds.indexOf(event.target);
-  if (index >= 0 && index < scenes.length) selectScene(index);
-  else updateDraft();
-});
-
-point.addEventListener('click', () => setDetail(find('#detail').hidden));
-find('.detail a').addEventListener('click', () => selectScene(current));
-
-find('.enlarge').addEventListener('click', () => {
-  setDetail(false);
-  viewer.showModal();
-});
-find('.close').addEventListener('click', () => viewer.close());
-
-all('[data-swipe]').forEach(surface => {
-  let start = null;
-  surface.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 ? event.touches[0] : null;
-  }, { passive: true });
-  surface.addEventListener('touchend', event => {
-    if (!start) return;
-    const dx = event.changedTouches[0].clientX - start.clientX;
-    const dy = event.changedTouches[0].clientY - start.clientY;
-    start = null;
-    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) {
-      selectScene(current + (dx < 0 ? 1 : -1));
-    }
-  });
-});
-
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  burger.setAttribute('aria-expanded', String(open));
+    lines.push('Можно договориться о замере?');
+  }
+  if (extras.length) {
+    lines.push('Есть ли у вас ' + extras.join(' и ') + '?');
+  }
+  if (topic === 'parts') lines.push('Какие размеры или фото вам прислать?');
+  return lines.join(' ');
 }
 
-burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-document.addEventListener('click', event => {
-  if (!burger.contains(event.target)) setMenu(false);
-  if (!find('.annotation').contains(event.target)) setDetail(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    if (nav.classList.contains('open')) burger.focus();
-    if (!find('#detail').hidden) point.focus();
-    setDetail(false);
-    setMenu(false);
-  }
-  if (viewer.open || find('.showcase').contains(event.target)) {
-    if (event.key === 'ArrowRight') selectScene(current + 1);
-    if (event.key === 'ArrowLeft') selectScene(current - 1);
-  }
-});
+function selected(name) {
+  return selection.querySelector('input[name="' + name + '"]:checked').value;
+}
 
-find('#copy-request').addEventListener('click', async () => {
-  const message = preview.textContent;
-  try {
-    await navigator.clipboard.writeText(message);
-    if (preview.textContent === message) feedback.textContent = 'Заявка скопирована.';
-  } catch {
-    if (preview.textContent !== message) return;
-    preview.focus();
-    const selection = window.getSelection();
-    selection.selectAllChildren(preview);
-    feedback.textContent = 'Текст выделен. Выберите «Копировать» в меню или нажмите Ctrl+C.';
+function updateSelection() {
+  const topic = selected('topic');
+  const windowType = selected('window');
+  const extras = Array.from(selection.querySelectorAll('[name="extra"]:checked'), input => input.value);
+  const partsOnly = topic === 'parts';
+  document.querySelector('#subject').textContent = subjects[topic];
+  document.querySelector('#room-options').hidden = topic !== 'room';
+  document.querySelector('#glass-options').hidden = topic !== 'balcony' && topic !== 'loggia';
+  document.querySelector('#extra-title').textContent = partsOnly ? 'О чём спросить?' : 'Что ещё учесть при замере?';
+
+  let scene = 'loggia';
+  if (topic === 'room') scene = windowType === 'панорамные окна' ? 'panoramic' : 'room';
+  if (partsOnly) scene = 'room';
+  interior.parentElement.dataset.scene = partsOnly ? 'detail' : scene;
+  if (interior.getAttribute('src') !== scenes[scene].src) {
+    interior.src = scenes[scene].src;
+    interior.alt = scenes[scene].alt;
+  }
+
+  draft.textContent = messageFor(topic, windowType, selected('glass'), extras);
+  copy.textContent = 'Скопировать';
+  request.href = telegram + '?text=' + encodeURIComponent(draft.textContent);
+  request.querySelector('span').textContent = partsOnly ? 'Уточнить в Telegram' : 'Запросить замер в Telegram';
+}
+
+selection.addEventListener('change', updateSelection);
+document.querySelectorAll('[data-pick]').forEach(link => {
+  link.addEventListener('click', () => {
+    selection.querySelector('input[value="' + link.dataset.pick + '"]').checked = true;
+    updateSelection();
+  });
+});
+document.querySelector('.intro .action').addEventListener('click', () => {
+  if (selected('topic') === 'parts') {
+    selection.querySelector('input[value="room"]').checked = true;
+    updateSelection();
   }
 });
+updateSelection();
+selection.hidden = false;
+window.addEventListener('pageshow', updateSelection);
 
-selectScene(0);
+if (navigator.clipboard && navigator.clipboard.writeText) {
+  copy.hidden = false;
+  copy.addEventListener('click', () => {
+    const message = draft.textContent;
+    navigator.clipboard.writeText(message).then(() => {
+      if (draft.textContent === message) copy.textContent = 'Скопировано';
+    }).catch(() => {
+      copy.textContent = 'Выделите и скопируйте текст вручную';
+    });
+  });
+}
+
+const preview = document.querySelector('dialog');
+if (typeof preview.showModal === 'function') {
+  const photo = preview.querySelector('img');
+  document.querySelectorAll('.zoom').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const source = button.parentElement.querySelector('img');
+      photo.src = source.src;
+      photo.alt = source.alt;
+      preview.showModal();
+    });
+  });
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+  });
+}
