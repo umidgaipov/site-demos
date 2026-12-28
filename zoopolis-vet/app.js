@@ -1,159 +1,163 @@
 (() => {
-  'use strict';
+  const byId = id => document.getElementById(id);
+  const reason = byId('reason');
+  const pet = byId('pet');
+  const list = byId('tasks');
+  const meter = document.querySelector('.meter');
+  const progress = meter.querySelector('progress');
+  const done = new Set();
+  const medicine = byId('medicine');
+  const strength = byId('strength');
+  const photo = byId('photo');
 
-  const services = {
-    "exam": {
-      "hello": "Здравствуйте! Хочу записать питомца на приём.",
-      "ask": "Когда можно прийти?",
-      "tipTitle": "Перед приёмом",
-      "tip": "Вспомните, когда заметили первые изменения.",
-      "placeholder": "Что вас беспокоит?",
-      "step": "Проверьте текст и отправьте сообщение. Время приёма согласуйте с клиникой."
+  const visits = {
+    concern: {
+      request: 'Хочу показать питомца врачу. Меня беспокоят изменения в его самочувствии.',
+      tasks: [
+        'Записать, что изменилось и когда вы впервые это заметили',
+        'Найти фото или видео изменений, если они есть'
+      ]
     },
-    "vaccine": {
-      "hello": "Здравствуйте! Хочу записать питомца на приём.",
-      "ask": "Когда можно прийти?",
-      "tipTitle": "Перед приёмом",
-      "tip": "Если есть ветпаспорт, возьмите его с собой. Если нет, уточните даты прошлых прививок.",
-      "placeholder": "Что вас беспокоит?",
-      "step": "Проверьте текст и отправьте сообщение. Время приёма согласуйте с клиникой."
+    checkup: {
+      request: 'Хочу записать питомца на плановый осмотр.',
+      tasks: [
+        'Найти ветеринарный паспорт, если он есть',
+        'Записать вопросы о питании, привычках и уходе'
+      ]
     },
-    "pulse": {
-      "hello": "Здравствуйте! Хочу записать питомца на приём.",
-      "ask": "Когда можно прийти?",
-      "tipTitle": "Перед приёмом",
-      "tip": "Захватите результаты прошлых обследований. Подготовку уточните у врача заранее.",
-      "placeholder": "Что вас беспокоит?",
-      "step": "Проверьте текст и отправьте сообщение. Время приёма согласуйте с клиникой."
-    },
-    "home": {
-      "hello": "Здравствуйте! Хочу вызвать ветеринарного врача на дом.",
-      "ask": "Когда врач сможет приехать?",
-      "tipTitle": "Перед выездом",
-      "tip": "Укажите в комментарии район и что беспокоит питомца. Точный адрес сообщите клинике в переписке.",
-      "placeholder": "Район и что случилось",
-      "step": "Проверьте текст и отправьте сообщение. Дождитесь подтверждения выезда."
-    },
-    "pill": {
-      "hello": "Здравствуйте! Хочу уточнить наличие препарата в ветаптеке.",
-      "ask": "",
-      "tipTitle": "Для ветаптеки",
-      "tip": "Укажите название препарата и дозировку из назначения. Фото назначения можно приложить в переписке.",
-      "placeholder": "Название препарата и дозировка",
-      "step": "Проверьте текст и отправьте сообщение. Перед поездкой дождитесь ответа о наличии."
-    },
-    "shop": {
-      "hello": "Здравствуйте! Хочу уточнить наличие товара в зоомагазине.",
-      "ask": "",
-      "tipTitle": "Для зоомагазина",
-      "tip": "Напишите марку, размер или вес упаковки. Так проще проверить наличие.",
-      "placeholder": "Что ищете: марка, размер, вес",
-      "step": "Проверьте текст и отправьте сообщение. Перед поездкой дождитесь ответа о наличии."
+    followup: {
+      request: 'Хочу записать питомца на повторный приём.',
+      tasks: [
+        'Найти дату прошлого визита и назначения врача',
+        'Отметить, что изменилось в самочувствии с прошлого приёма'
+      ]
     }
   };
 
-  const fields = document.querySelector('.fields');
-  const reason = document.querySelector('#reason');
-  const petName = document.querySelector('#pet-name');
-  const comment = document.querySelector('#comment');
-  const message = document.querySelector('#message');
-  const messengers = Array.from(document.querySelectorAll('[data-messenger]'),
-    link => ({ link, base: link.getAttribute('href') }));
-  const copyStatus = document.querySelector('#copy-status');
-  const notice = document.querySelector('#notice');
-  let redirect;
-  let clearNotice;
-
-  function updateRequest() {
-    const pet = fields.querySelector('input[name="pet"]:checked').value;
-    const service = services[reason.value];
-    const name = petName.value.trim();
-    const note = comment.value.trim();
-    const lines = [
-      service.hello,
-      'Питомец: ' + pet.toLowerCase() + (name ? ', ' + name : ''),
-      'Повод: ' + reason.options[reason.selectedIndex].textContent,
-      note ? 'Комментарий: ' + note : '',
-      service.ask
-    ];
-    const text = lines.filter(Boolean).join('\n');
-    message.textContent = text;
-    messengers.forEach(({ link, base }) => {
-      link.href = base + '?text=' + encodeURIComponent(text);
-    });
-    copyStatus.textContent = '';
-    document.querySelector('#tip-title').textContent = service.tipTitle;
-    const travel = service.tipTitle !== 'Перед приёмом' ? ''
-      : pet === 'Кошка' ? 'Подготовьте переноску со знакомой подстилкой. ' : 'Возьмите поводок для собаки. ';
-    document.querySelector('#tip-text').textContent = travel + service.tip;
-    comment.placeholder = service.placeholder;
-    document.querySelector('#next-step').textContent = service.step;
+  function updateProgress() {
+    const count = list.querySelectorAll('input:checked').length;
+    progress.max = list.children.length;
+    progress.value = count;
+    meter.querySelector('span').textContent = count === progress.max
+      ? 'Всё готово' : count + ' из ' + progress.max;
   }
 
-  async function copyRequest() {
-    const text = message.textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      const selection = window.getSelection();
+  function showTasks() {
+    const tasks = [
+      'Согласовать время визита с клиникой',
+      ...visits[reason.value].tasks,
+      'Подготовить переноску или поводок для поездки'
+    ];
+    list.textContent = '';
+    tasks.forEach(task => {
+      const item = document.createElement('li');
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      const text = document.createElement('span');
+      text.textContent = task;
+      box.type = 'checkbox';
+      box.checked = done.has(task);
+      box.addEventListener('change', () => {
+        if (box.checked) done.add(task);
+        else done.delete(task);
+        updateProgress();
+      });
+      label.append(box, text);
+      item.append(label);
+      list.append(item);
+    });
+    updateProgress();
+  }
+
+  function prepareChat(id) {
+    const block = byId(id);
+    const preview = block.querySelector('.preview');
+    const notice = block.querySelector('.notice');
+    const links = [...block.querySelectorAll('[data-channel]')];
+    const idle = links.map(link => link.querySelector('span').textContent);
+    let manual = false;
+
+    function selectText(chat) {
+      manual = true;
       const range = document.createRange();
-      range.selectNodeContents(message);
+      range.selectNodeContents(preview);
+      const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      let copied = false;
-      try {
-        copied = document.execCommand('copy');
-      } catch {
-        // При запрете на копирование оставляем текст выделенным.
-      }
-      if (copied) selection.removeAllRanges();
-      return copied;
+      chat.querySelector('span').textContent = 'Открыть ' + chat.dataset.channel;
+      notice.textContent = 'Скопируйте выделенный текст вручную, затем откройте ' + chat.dataset.channel + ' и вставьте его в чат.';
+    }
+
+    links.forEach(chat => {
+      // WhatsApp принимает текст в ссылке, остальным каналам нужен буфер обмена.
+      if (chat.dataset.channel === 'WhatsApp') return;
+      chat.addEventListener('click', event => {
+        if (manual || !preview.textContent) return;
+        event.preventDefault();
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          selectText(chat);
+          return;
+        }
+        navigator.clipboard.writeText(preview.textContent).then(() => {
+          notice.textContent = 'Текст скопирован. Вставьте его в чат и отправьте.';
+          window.location.assign(chat.href);
+        }, () => selectText(chat));
+      });
+    });
+
+    return (message, hint) => {
+      manual = false;
+      preview.textContent = message;
+      preview.hidden = !message;
+      links.forEach((chat, index) => {
+        const name = chat.dataset.channel;
+        const whatsapp = name === 'WhatsApp';
+        if (whatsapp) {
+          const base = chat.getAttribute('href').split('?')[0];
+          chat.setAttribute('href', message ? base + '?text=' + encodeURIComponent(message) : base);
+        }
+        chat.querySelector('span').textContent = !message ? idle[index]
+          : whatsapp ? 'Открыть WhatsApp с текстом' : 'Скопировать и открыть ' + name;
+      });
+      notice.textContent = hint;
+    };
+  }
+
+  const visitChat = prepareChat('visit-chat');
+  const medicineChat = prepareChat('medicine-chat');
+
+  function updateVisit() {
+    const details = pet.value.trim();
+    const summary = details ? '\nМой питомец — ' + details + '.' : '';
+    visitChat('Здравствуйте! ' + visits[reason.value].request + summary +
+      '\nКогда можно прийти на приём?', 'В WhatsApp текст подставится сам, в Telegram и Instagram вставьте его из буфера.');
+  }
+
+  function updateMedicine() {
+    medicine.disabled = strength.disabled = photo.checked;
+    if (photo.checked) {
+      medicineChat('Здравствуйте! Подскажите, пожалуйста, есть ли в зоомагазине товар с фото?',
+        'Отправьте этот текст в чат и прикрепите фотографию товара.');
+    } else if (medicine.value.trim()) {
+      const description = [medicine.value.trim(), strength.value.trim()].filter(Boolean).join(', ');
+      medicineChat('Здравствуйте! Подскажите, пожалуйста, есть ли в зоомагазине ' + description + '?',
+        'В WhatsApp текст подставится сам, в Telegram и Instagram вставьте его из буфера.');
+    } else {
+      medicineChat('', 'Для готового сообщения напишите название или выберите вариант с фото.');
     }
   }
 
-  function inform(text, href) {
-    clearTimeout(clearNotice);
-    notice.textContent = text;
-    if (href) {
-      const link = document.createElement('a');
-      link.href = href;
-      link.textContent = 'Открыть Instagram';
-      notice.append(link);
-    }
-    clearNotice = setTimeout(() => { notice.textContent = ''; }, href ? 12000 : 4000);
-  }
-
-  fields.addEventListener('input', updateRequest);
-  fields.addEventListener('change', updateRequest);
-  document.querySelectorAll('[data-service]').forEach(link => {
-    link.addEventListener('click', () => {
-      reason.value = link.dataset.service;
-      updateRequest();
-    });
+  reason.addEventListener('change', () => {
+    showTasks();
+    updateVisit();
   });
-
-  document.querySelector('#copy-request').addEventListener('click', async () => {
-    copyStatus.textContent = await copyRequest()
-      ? 'Заявка скопирована'
-      : 'Текст выделен. Выберите «Копировать» на устройстве.';
-  });
-
-  document.querySelectorAll('[data-instagram]').forEach(link => {
-    link.addEventListener('click', async event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      clearTimeout(redirect);
-      if (await copyRequest()) {
-        inform('Заявка скопирована. Вставьте её в Директ Instagram.');
-        redirect = setTimeout(() => window.location.assign(link.href), 1500);
-      } else {
-        message.scrollIntoView({ block: 'center' });
-        inform('Скопируйте выделенный текст и вставьте его в Директ.', link.href);
-      }
-    });
-  });
-
-  updateRequest();
-  window.addEventListener('pageshow', updateRequest);
+  pet.addEventListener('input', updateVisit);
+  medicine.addEventListener('input', updateMedicine);
+  strength.addEventListener('input', updateMedicine);
+  photo.addEventListener('change', updateMedicine);
+  showTasks();
+  updateVisit();
+  updateMedicine();
+  document.querySelectorAll('.fields').forEach(fields => { fields.hidden = false; });
+  meter.hidden = false;
 })();
