@@ -1,228 +1,214 @@
 'use strict';
 
-const TG_BASE = 'https://t.me/+998977003766';
-const IG_HANDLE = '@osiyomedcentr';
+const channels = document.querySelector('.channels');
+document.addEventListener('click', event => {
+  if (!channels.contains(event.target) || event.target.closest('a')) channels.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && channels.open) {
+    channels.open = false;
+    channels.querySelector('summary').focus();
+  }
+});
+channels.addEventListener('focusout', event => {
+  if (event.relatedTarget && !channels.contains(event.relatedTarget)) channels.open = false;
+});
 
+const options = document.querySelector('#options');
+const form = document.querySelector('#custom');
+const input = form.querySelector('input');
+const hint = document.querySelector('#hint');
+const topics = document.querySelector('fieldset');
+const message = document.querySelector('#message');
+const feedback = document.querySelector('#feedback');
+const initialHint = hint.textContent;
+const initialFeedback = feedback.textContent;
 const questions = {
-  basic: 'Можно ли сдать у вас базовые анализы?',
-  hormones: 'Можно ли сдать у вас анализы на гормоны и биохимию?',
-  profile: 'Какие комплексные профили у вас есть и что в них входит?',
-  doctor: 'Хочу уточнить, какие анализы из направления врача можно сдать у вас. Как прислать список?'
+  visit: ['Один визит', 'Можно ли сдать всё за один визит и нужна ли запись?'],
+  prep: ['Еда и время сдачи', 'Нужно ли приходить натощак и в какое время лучше приехать?'],
+  results: ['Получение результатов', 'Когда и как можно получить результаты?']
 };
+const list = new Intl.ListFormat('ru', { type: 'conjunction' });
+let manual = false;
+let copying = false;
+let revision = 0;
 
-function buildMessage({ direction, patient, time, comment, extra }) {
-  return [
-    'Здравствуйте! ' + questions[direction],
-    'Интересует вариант ' + patient + '.',
-    time.trim() && 'Удобное время визита: ' + time.trim(),
-    comment.trim(),
-    ...extra,
-    extra.length ? 'Подскажите, пожалуйста, стоимость.' : 'Подскажите, пожалуйста, стоимость и как подготовиться.'
-  ].filter(Boolean).join('\n');
+function render() {
+  const names = Array.from(options.querySelectorAll('[aria-pressed="true"]'), item => item.textContent);
+  const interests = Array.from(topics.querySelectorAll('input:checked:not([data-extra])'), item => item.value);
+  const extra = Array.from(topics.querySelectorAll('[data-extra]:checked'), item => questions[item.value][1]);
+  const request = names.length
+    ? 'Подскажите, пожалуйста, можно ли сдать у вас ' + (names.length === 1 ? 'этот анализ?' : 'эти анализы?') +
+      '\n' + names.map(name => '• ' + name).join('\n')
+    : 'Подскажите, пожалуйста, можно ли прислать вам список анализов?';
+  const details = interests.length ? 'Хочу уточнить ' + list.format(interests) + '.' : '';
+  message.textContent = ['Здравствуйте!', request, [details, ...extra].filter(Boolean).join(' ')].filter(Boolean).join('\n\n');
+  message.scrollTop = 0;
+  feedback.textContent = initialFeedback;
+  hint.textContent = initialHint;
+  manual = false;
+  revision++;
 }
 
-function telegramLink(text) {
-  return TG_BASE + '?text=' + encodeURIComponent(text);
+options.addEventListener('click', event => {
+  const item = event.target.closest('button');
+  if (!item) return;
+  if (item.hasAttribute('data-custom')) {
+    item.remove();
+    input.focus({ preventScroll: true });
+  } else {
+    item.setAttribute('aria-pressed', String(item.getAttribute('aria-pressed') !== 'true'));
+  }
+  render();
+});
+
+function addName() {
+  const name = input.value.trim().replace(/\s+/g, ' ');
+  if (!name) {
+    input.value = '';
+    hint.textContent = 'Введите название анализа.';
+    input.focus();
+    return false;
+  }
+  let item = Array.from(options.children).find(button =>
+    button.textContent.localeCompare(name, 'ru', { sensitivity: 'accent' }) === 0
+  );
+  if (!item) {
+    item = document.createElement('button');
+    item.type = 'button';
+    item.dataset.custom = '';
+    item.textContent = name;
+    item.setAttribute('aria-label', 'Убрать из списка — ' + name);
+    options.append(item);
+  }
+  item.setAttribute('aria-pressed', 'true');
+  input.value = '';
+  render();
+  return true;
 }
 
-async function copyMessage(text) {
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (addName()) input.focus({ preventScroll: true });
+});
+topics.addEventListener('change', render);
+
+document.querySelectorAll('[data-question]').forEach(link => {
+  link.addEventListener('click', () => {
+    const key = link.dataset.question;
+    let checkbox = topics.querySelector('[value="' + key + '"]');
+    if (!checkbox) {
+      const label = document.createElement('label');
+      checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.value = key;
+      checkbox.dataset.extra = '';
+      label.append(checkbox, questions[key][0]);
+      topics.append(label);
+    }
+    checkbox.checked = true;
+    render();
+    hint.textContent = 'Вопрос добавлен. Чтобы убрать его, снимите отметку «' + questions[key][0] + '».';
+  });
+});
+
+document.querySelector('#clear').addEventListener('click', () => {
+  options.querySelectorAll('[data-custom]').forEach(item => item.remove());
+  options.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', 'false'));
+  topics.querySelectorAll('[data-extra]').forEach(item => item.parentElement.remove());
+  topics.querySelectorAll('input').forEach(item => { item.checked = item.defaultChecked; });
+  input.value = '';
+  render();
+});
+render();
+
+function selectMessage() {
+  message.focus({ preventScroll: true });
+  const selection = window.getSelection();
+  const range = document.createRange();
+  range.selectNodeContents(message);
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
+// Never include the analysis list in a URL. Only leave the page after copying.
+async function copyDraft(event) {
+  const link = event.currentTarget.closest('a');
+  if (link && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+  if (manual && link && !input.value.trim()) return;
+  event.preventDefault();
+  if (copying) return;
+  if (input.value.trim()) addName();
+  const version = revision;
+  copying = true;
   try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const field = document.createElement('textarea');
-    field.value = text;
-    field.readOnly = true;
-    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
-    const previous = document.activeElement;
-    document.body.append(field);
     try {
-      field.focus({ preventScroll: true });
-      field.select();
-      field.setSelectionRange(0, text.length);
-      return document.execCommand('copy');
+      await navigator.clipboard.writeText(message.textContent);
     } catch {
-      return false;
-    } finally {
-      field.remove();
-      previous?.focus({ preventScroll: true });
+      if (version !== revision) return;
+      selectMessage();
+      if (!document.execCommand?.('copy')) throw new Error('Clipboard unavailable');
+      window.getSelection().removeAllRanges();
     }
+    if (version !== revision) return;
+    manual = false;
+    feedback.textContent = 'Скопировано. Вставьте текст в чат и проверьте его перед отправкой.';
+    if (link) {
+      const tab = window.open('about:blank', '_blank');
+      if (tab) {
+        tab.opener = null;
+        tab.location.replace(link.href);
+      } else {
+        manual = true;
+        feedback.textContent = 'Текст скопирован. Нажмите на нужный мессенджер ещё раз, чтобы открыть его.';
+      }
+    }
+  } catch {
+    if (version !== revision) return;
+    manual = true;
+    selectMessage();
+    feedback.textContent = 'Скопируйте выделенный текст вручную, затем нажмите Telegram или Instagram.';
+  } finally {
+    copying = false;
   }
 }
+document.querySelector('#copy-text').addEventListener('click', copyDraft);
+document.querySelectorAll('.send a').forEach(link => link.addEventListener('click', copyDraft));
 
-const find = selector => document.querySelector(selector);
-
-function initRequest() {
-  const form = find('#request');
-  const preview = find('#preview');
-  const status = find('#status');
-  const hint = status.textContent;
-  const telegram = document.querySelectorAll('a[data-messenger="telegram"]');
-  const extras = new Set();
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.hidden = true;
-  toast.setAttribute('role', 'status');
-  document.body.append(toast);
-  let timer;
-
-  function refresh() {
-    const message = buildMessage({
-      direction: form.elements.direction.value,
-      patient: form.elements.patient.value,
-      time: find('#time').value,
-      comment: find('#comment').value,
-      extra: [...extras]
-    });
-    preview.textContent = message;
-    telegram.forEach(link => { link.href = telegramLink(message); });
-    status.textContent = hint;
-    status.classList.remove('active');
-    toast.hidden = true;
-  }
-
-  function showTip(message) {
-    toast.textContent = message;
-    toast.hidden = false;
-    clearTimeout(timer);
-    timer = setTimeout(() => { toast.hidden = true; }, 6000);
-  }
-
-  async function copy(instagram) {
-    const message = preview.textContent;
-    const copied = await copyMessage(message);
-    if (message !== preview.textContent) return;
-    if (!copied) {
-      preview.focus();
-      const range = document.createRange();
-      range.selectNodeContents(preview);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
+// Draw once per size, with tighter rows towards the crest of the wave.
+const wave = document.querySelector('#wave');
+const pen = wave.getContext('2d');
+function drawWave() {
+  const { width, height } = wave.getBoundingClientRect();
+  if (!width || !height) return;
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  wave.width = Math.round(width * scale);
+  wave.height = Math.round(height * scale);
+  pen.scale(scale, scale);
+  const step = width < 560 ? 5 : 7;
+  const rows = Math.floor(height / 8);
+  const gradient = pen.createLinearGradient(0, 0, width, 0);
+  gradient.addColorStop(0, 'rgba(93, 66, 217, 0)');
+  gradient.addColorStop(.4, 'rgba(95, 73, 220, .65)');
+  gradient.addColorStop(.72, 'rgba(73, 53, 190, .87)');
+  gradient.addColorStop(1, 'rgba(111, 76, 228, .65)');
+  pen.fillStyle = gradient;
+  for (let row = 0; row < rows; row++) {
+    const t = row / rows;
+    pen.globalAlpha = .95 - .55 * t;
+    pen.beginPath();
+    for (let x = 0; x <= width; x += step) {
+      const u = x / width;
+      const y = height * (.83 + .42 * t - .48 * u + .23 * Math.sin(8.3 * u - 2.9 * t - .55));
+      const radius = (1.5 - .67 * t) * step / 7;
+      pen.moveTo(x + radius, y);
+      pen.arc(x, y, radius, 0, 2 * Math.PI);
     }
-    const tip = copied
-      ? (instagram ? `Текст скопирован. Вставьте его в директ ${IG_HANDLE}.` : 'Сообщение скопировано.')
-      : 'Не удалось скопировать автоматически. Скопируйте выделенный текст вручную.'
-        + (instagram ? ` Вставьте его в директ ${IG_HANDLE}.` : '');
-    status.textContent = tip;
-    status.classList.add('active');
-    if (instagram) showTip(tip);
-  }
-
-  form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('input', refresh);
-  find('#copy-btn').addEventListener('click', () => copy(false));
-  document.querySelectorAll('a[data-messenger="instagram"]').forEach(link => {
-    link.addEventListener('click', () => copy(true));
-  });
-  document.querySelectorAll('details button').forEach(button => {
-    const question = button.parentElement.querySelector('p').textContent;
-    button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => {
-      if (extras.has(question)) extras.delete(question);
-      else extras.add(question);
-      const added = extras.has(question);
-      button.setAttribute('aria-pressed', String(added));
-      button.textContent = added ? '✓ В сообщении · Убрать' : 'Добавить вопрос';
-      refresh();
-    });
-  });
-  window.addEventListener('pageshow', event => {
-    if (event.persisted) refresh();
-  });
-  refresh();
-}
-
-function initGallery() {
-  const gallery = find('.gallery');
-  const shots = gallery.querySelectorAll('.shot');
-  const lens = find('.lens');
-  let current = 0;
-  let start;
-
-  function move(step) {
-    current = (current + step + shots.length) % shots.length;
-    shots.forEach((shot, i) => shot.setAttribute('aria-hidden', String(i !== current)));
-    gallery.classList.toggle('macro', current === 0);
-    find('#count').textContent = String(current + 1).padStart(2, '0');
-    find('#caption').textContent = current ? 'Лаборатория' : 'Крупный план';
-  }
-
-  find('.next').addEventListener('click', () => move(1));
-  find('.previous').addEventListener('click', () => move(-1));
-  gallery.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      move(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-  });
-  gallery.addEventListener('pointerdown', event => {
-    if (event.isPrimary && !event.target.closest('button')) start = event.clientX;
-  });
-  gallery.addEventListener('pointerup', event => {
-    if (start !== undefined && Math.abs(start - event.clientX) > 45) {
-      move(start > event.clientX ? 1 : -1);
-    }
-    start = undefined;
-  });
-  gallery.addEventListener('pointercancel', () => { start = undefined; });
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  gallery.addEventListener('pointermove', event => {
-    if (!current || event.pointerType !== 'mouse' || reduced.matches) return;
-    const box = gallery.getBoundingClientRect();
-    lens.style.setProperty('--x', (event.clientX - box.left - box.width / 2) * .24 + 'px');
-    lens.style.setProperty('--y', (event.clientY - box.top - box.height / 2) * .17 + 'px');
-  });
-  gallery.addEventListener('pointerleave', () => {
-    start = undefined;
-    lens.style.removeProperty('--x');
-    lens.style.removeProperty('--y');
-  });
-}
-
-function initMenu() {
-  const menu = find('#menu');
-  const close = () => menu.setAttribute('aria-expanded', 'false');
-  menu.addEventListener('click', () => {
-    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
-  });
-  document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) close();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-      close();
-      menu.focus();
-    }
-  });
-}
-
-// Линейные рисунки направлений в общей системе координат.
-function drawSymbols() {
-  function line(id, path, transform) {
-    const element = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    element.setAttribute('d', path);
-    element.setAttribute('transform', transform);
-    find(id).append(element);
-  }
-  for (let i = 0; i < 11; i++) {
-    const scale = 1 - i * .075;
-    line('#drop', 'M0 -45C-10 -27 -34 -6 -34 10a34 34 0 0 0 68 0C34 -6 10 -27 0 -45Z',
-      `translate(${50 + i * 1.25} ${50 + i * 1.7}) scale(${scale})`);
-    line('#profile', 'M-40 0a40 14 0 1 0 80 0a40 14 0 1 0 -80 0',
-      `translate(50 ${20 + i * 6}) rotate(-16)`);
-    line('#medical', 'M-14 -42H14V-14H42V14H14V42H-14V14H-42V-14H-14Z',
-      `translate(50 50) rotate(${i * 4}) scale(${scale})`);
-  }
-  for (let i = 0; i <= 28; i++) {
-    const y = i * 3 - 42;
-    const x = 27 * Math.cos(i * Math.PI / 14);
-    line('#helix', `M${-x} ${y}Q0 ${y + 10} ${x} ${y}`, 'translate(50 47) rotate(32)');
+    pen.fill();
   }
 }
-
-initMenu();
-initGallery();
-initRequest();
-drawSymbols();
+if (pen) {
+  drawWave();
+  if ('ResizeObserver' in window) new ResizeObserver(drawWave).observe(wave);
+  else window.addEventListener('resize', drawWave);
+}

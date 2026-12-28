@@ -1,137 +1,156 @@
-(() => {
-  'use strict';
+'use strict';
 
-  const menuBtn = document.querySelector('.menu');
-  const nav = document.getElementById('navigation');
-  if (menuBtn && nav) {
-    const closeMenu = () => {
-      menuBtn.setAttribute('aria-expanded', 'false');
-      nav.classList.remove('open');
-    };
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!open));
-      nav.classList.toggle('open', !open);
-    });
-    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#navigation');
+
+function setMenu(open) {
+  nav.classList.toggle('visible', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+
+menu.addEventListener('click', event => {
+  const open = !nav.classList.contains('visible');
+  setMenu(open);
+  if (open && event.detail === 0) nav.querySelector('a').focus();
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('visible')) {
+    setMenu(false);
+    menu.focus();
   }
+});
+document.addEventListener('focusin', event => {
+  if (event.target !== menu && !nav.contains(event.target)) setMenu(false);
+});
 
-  // Hero carousel
-  const slides = Array.from(document.querySelectorAll('.hero .slide'));
-  const slideIndexEl = document.getElementById('slide-index');
-  let activeSlide = 0;
-  const setSlide = (idx) => {
-    if (!slides.length) return;
-    activeSlide = (idx + slides.length) % slides.length;
-    slides.forEach((s, i) => { s.hidden = i !== activeSlide; });
-    if (slideIndexEl) slideIndexEl.textContent = String(activeSlide + 1).padStart(2, '0');
-  };
-  document.querySelectorAll('.controls [data-step]').forEach((btn) => {
-    btn.addEventListener('click', () => setSlide(activeSlide + Number(btn.dataset.step || 1)));
+const board = document.querySelector('.board');
+const markers = Array.from(board.querySelectorAll('[data-material]'));
+const sample = document.querySelector('#sample');
+const tip = document.querySelector('#tip');
+
+// Области на исходной фотографии в пикселях. Верхние образцы перекрывают нижние.
+const materials = {
+  wood: {
+    areas: [[394, 183, 570, 399], [749, 465, 924, 682]],
+    tip: 'Попробуйте поставить тёмную тумбу на фоне светлого камня. Если контраст слишком резкий, добавьте рядом льняную корзину промежуточного тона.'
+  },
+  wool: {
+    areas: [[717, 139, 920, 419]],
+    tip: 'У букле рельефная поверхность. Поставьте кресло с такой обивкой рядом с гладким каменным столиком. При боковом свете разница фактур станет заметнее.'
+  },
+  linen: {
+    areas: [[436, 497, 694, 687]],
+    tip: 'Сравните лён с гладкой латунью. На матовой ткани блик металла особенно заметен. Попробуйте эту пару в абажуре и основании настольной лампы.'
+  },
+  brass: {
+    areas: [[326, 501, 405, 624], [966, 112, 1010, 678]],
+    tip: 'Оставьте латунь для небольшой детали. Представьте тонкую ручку на фасаде из тёмного дерева. Повторите её тёплый оттенок в светильнике над столом.'
+  },
+  stone: {
+    areas: [[251, 108, 477, 456], [530, 73, 853, 288], [530, 342, 853, 611], [1048, 296, 1191, 456]],
+    tip: tip.textContent
+  }
+};
+
+let current = 0;
+function selectSample(index) {
+  current = (index + markers.length) % markers.length;
+  markers.forEach((marker, i) => marker.setAttribute('aria-pressed', String(i === current)));
+  const active = markers[current];
+  sample.textContent = active.getAttribute('aria-label');
+  tip.textContent = materials[active.dataset.material].tip;
+}
+
+markers.forEach((marker, index) => {
+  marker.addEventListener('click', () => selectSample(index));
+});
+document.querySelectorAll('[data-step]').forEach(button => {
+  button.addEventListener('click', () => selectSample(current + Number(button.dataset.step)));
+});
+
+function matchSample(event) {
+  const image = event.target;
+  const rect = image.getBoundingClientRect();
+  const x = (event.clientX - rect.left) * image.naturalWidth / rect.width;
+  const y = (event.clientY - rect.top) * image.naturalHeight / rect.height;
+  return Object.keys(materials).find(name =>
+    materials[name].areas.some(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b)
+  );
+}
+
+const photo = board.querySelector('img');
+photo.addEventListener('pointermove', event => {
+  photo.style.cursor = matchSample(event) ? 'pointer' : '';
+});
+photo.addEventListener('click', event => {
+  const name = matchSample(event);
+  if (name) selectSample(markers.findIndex(marker => marker.dataset.material === name));
+});
+
+const dialog = document.querySelector('dialog');
+const question = document.querySelector('#question');
+const feedback = document.querySelector('#status');
+const links = Array.from(dialog.querySelectorAll('.send a'), link => ({ link, url: link.href }));
+const drafts = new Map();
+let draftKey;
+const prompts = {
+  general: 'Интересует обучение дизайну интерьера в «Авангарде». Какие курсы и мастер-классы сейчас можно выбрать?',
+  profession: 'Хочу освоить профессию дизайнера интерьера. Какой курс подойдёт для старта? Можно узнать программу и какие практические задания в неё входят?',
+  home: 'Хочу самостоятельно оформить свой дом. Есть ли обучение, где можно разобрать свою планировку и подобрать материалы?',
+  workshop: 'Хочу попробовать себя в дизайне интерьера. Какие мастер-классы планируются и что нужно подготовить для участия?'
+};
+
+function refreshLinks() {
+  const text = question.value.trim();
+  feedback.textContent = '';
+  for (const { link, url } of links) {
+    link.href = text ? url + '?text=' + encodeURIComponent(text) : url;
+  }
+}
+
+document.querySelectorAll('[data-ask]').forEach(trigger => {
+  trigger.addEventListener('click', event => {
+    if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const goal = trigger.dataset.ask;
+    const practice = goal === 'practice';
+    draftKey = practice ? goal + current : goal;
+    const prompt = practice
+      ? 'В практикуме мне понравился образец «' + sample.textContent + '». Есть ли у вас мастер-класс по сочетанию материалов в интерьере?'
+      : prompts[goal];
+    question.value = drafts.get(draftKey) ?? 'Здравствуйте! ' + prompt;
+    refreshLinks();
+    dialog.showModal();
   });
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    let startX = null;
-    hero.addEventListener('pointerdown', (e) => { startX = e.clientX; });
-    hero.addEventListener('pointerup', (e) => {
-      if (startX === null) return;
-      const dx = e.clientX - startX;
-      startX = null;
-      if (Math.abs(dx) > 40) setSlide(activeSlide + (dx < 0 ? 1 : -1));
-    });
+});
+
+question.addEventListener('input', () => {
+  drafts.set(draftKey, question.value);
+  refreshLinks();
+});
+dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});
+document.querySelector('#copy').addEventListener('click', async () => {
+  const text = question.value.trim();
+  if (!text) {
+    feedback.textContent = 'Введите вопрос';
+    question.focus();
+    return;
   }
-
-  // Interactive moodboard samples
-  const spots = Array.from(document.querySelectorAll('.spot[data-sample]'));
-  const articles = Array.from(document.querySelectorAll('.notes article[id]'));
-  const sampleOrder = spots.map((s) => s.dataset.sample);
-  let activeSample = sampleOrder[0] || 'stone';
-  const setSample = (key) => {
-    activeSample = key;
-    spots.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.sample === key)));
-    articles.forEach((art) => { art.hidden = art.id !== key; });
-  };
-  spots.forEach((btn) => {
-    btn.addEventListener('click', () => setSample(btn.dataset.sample));
-  });
-  const advanceBtn = document.querySelector('.advance');
-  if (advanceBtn && sampleOrder.length) {
-    advanceBtn.addEventListener('click', () => {
-      const next = (sampleOrder.indexOf(activeSample) + 1) % sampleOrder.length;
-      setSample(sampleOrder[next]);
-    });
+  try {
+    await navigator.clipboard.writeText(text);
+    feedback.textContent = 'Скопировано';
+  } catch {
+    question.focus();
+    question.select();
+    feedback.textContent = 'Выделено. Выберите «Копировать»';
   }
-
-  // Inquiry builder
-  const goalTexts = {
-    start: 'Хочу освоить дизайн интерьера с нуля.',
-    career: 'Хочу обучиться дизайну интерьера для перехода в профессию.',
-    home: 'Хочу пройти обучение дизайну интерьера для своего ремонта.',
-    skills: 'Хочу повысить навыки в дизайне интерьера.',
-  };
-  const formatTexts = {
-    local: 'Мне удобнее заниматься очно — подскажите, доступна ли такая группа и какая программа подойдёт?',
-    online: 'Мне удобнее заниматься онлайн — подскажите, доступен ли такой формат и какая программа подойдёт?',
-    discuss: 'Подскажите, какая программа мне подойдёт и какие есть форматы обучения?',
-  };
-
-  const previewEl = document.getElementById('preview');
-  const statusEl = document.querySelector('.status');
-  const messengerLinks = Array.from(document.querySelectorAll('.send a[data-messenger]'));
-  const baseUrls = new Map(messengerLinks.map((a) => [a, a.getAttribute('href').split('?')[0]]));
-
-  const buildMessage = () => {
-    const goal = document.querySelector('input[name="goal"]:checked')?.value || 'start';
-    const format = document.querySelector('input[name="format"]:checked')?.value || 'discuss';
-    return `Здравствуйте! ${goalTexts[goal] || goalTexts.start} ${formatTexts[format] || formatTexts.discuss}`;
-  };
-
-  const updateInquiry = () => {
-    const text = buildMessage();
-    if (previewEl) previewEl.textContent = text;
-    const encoded = encodeURIComponent(text);
-    messengerLinks.forEach((a) => {
-      const base = baseUrls.get(a);
-      if (base && (base.startsWith('https://t.me/') || base.startsWith('https://wa.me/'))) {
-        a.setAttribute('href', `${base}?text=${encoded}`);
-      }
-    });
-  };
-
-  document.querySelectorAll('input[name="goal"], input[name="format"]').forEach((inp) => {
-    inp.addEventListener('change', updateInquiry);
-  });
-  updateInquiry();
-
-  const copyBtn = document.querySelector('.copy');
-  if (copyBtn && previewEl) {
-    copyBtn.addEventListener('click', async () => {
-      const text = previewEl.textContent.trim();
-      const setStatus = (msg) => { if (statusEl) statusEl.textContent = msg; };
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          setStatus('Текст заявки скопирован — вставьте его в чат.');
-          return;
-        }
-      } catch (_) {}
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        setStatus('Текст заявки скопирован — вставьте его в чат.');
-      } catch (_) {
-        setStatus('Выделите текст выше и скопируйте вручную.');
-      }
-    });
-  }
-})();
+});
