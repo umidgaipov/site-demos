@@ -4,179 +4,123 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#080e12">
+  <meta name="theme-color" content="#faf8f1">
   <title>Iwash — детейлинг-центр в Ташкенте</title>
-  <meta name="description" content="Детейлинг-мойка, полировка кузова, защитные покрытия и химчистка салона в Ташкенте. Подберите уход и отправьте заявку в Iwash.">
-  <link rel="preload" as="image" href="assets/detailing-hero.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <meta name="description" content="Отметьте на фото, какой уход нужен автомобилю, и обсудите стоимость и удобное время с Iwash в Ташкенте.">
+  <link rel="canonical" href="https://umidgaipov.github.io/site-demos/iwash-detailing/">
   <link rel="stylesheet" href="styles.css">
-  <script defer src="app.js"></script>
+  <script src="app.js" defer></script>
 </head>
-<body id="top">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="mark" viewBox="0 0 44 44">
-      <path fill="currentColor" d="M27 1C24 10 5 17 5 28c0 8 6 14 15 14 14 0 23-15 16-26-1 12-9 19-16 19-6 0-9-5-6-10C17 19 28 14 27 1Z"/>
-      <path fill="currentColor" d="M32 8c2 10-2 20-10 22-4 1-6-2-3-5 4-4 10-7 13-17Z"/>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="drop" viewBox="0 0 46 52">
+      <path fill="currentColor" d="M23 1C18 10 3 23 3 32a20 19 0 0 0 40 0C43 23 28 10 23 1Z"/>
+      <path fill="var(--paper)" d="M23 16Q24 30 38 31Q24 32 23 46Q22 32 8 31Q22 30 23 16Z"/>
     </symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
-    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16Q3 16 3 14V6a3 3 0 0 1 3-3h8q2 0 2 2"/></symbol>
-    <symbol id="plane" viewBox="0 0 24 24"><path d="M2 11 22 3l-4 18-7-6-4 3v-5l10-7-8 8Z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="camera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.7" r=".6"/></symbol>
+    <symbol id="plane" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M2 10.8 20.7 3c1.1-.5 1.8.1 1.5 1.5l-3 15.2c-.2 1.4-1.2 1.7-2.3.8l-6.2-4.6q-1.2-.9.1-2l7-6.6c.6-.6 0-.7-.4-.4L8 13c-.8.5-1.3.6-2.1.3l-4-1.2q-1.8-.6.1-1.3Z"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r=".65"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></symbol>
   </svg>
-
-  <header class="header">
-    <div class="wrap bar">
-      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Iwash</a>
-      <nav aria-label="Навигация">
-        <a href="#care">Услуги</a>
-        <a href="#gallery" data-open>Галерея</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-      <a class="phone" href="tel:+998917954444">+998 91 795-44-44</a>
-      <a class="pill outline" href="#booking">Записаться <svg class="icon up"><use href="#arrow"/></svg></a>
+  <header class="shell mast">
+    <a href="#care" class="logo" aria-label="Iwash"><svg aria-hidden="true"><use href="#drop"/></svg>Iwash</a>
+    <nav aria-label="Навигация">
+      <a href="#care">Выбрать уход</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+998917954444">+998 91 795-44-44</a>
+    <div class="social">
+      <a href="https://t.me/iwash" target="_blank" rel="noopener noreferrer" aria-label="Telegram Iwash"><svg aria-hidden="true"><use href="#plane"/></svg></a>
+      <a href="https://www.instagram.com/iwash_tashkent/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Iwash"><svg aria-hidden="true"><use href="#camera"/></svg></a>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="gallery" aria-label="Iwash, фотогалерея">
-      <div class="gallery-frame" id="stage">
-        <div class="photo">
-          <img src="assets/detailing-hero.webp" width="1344" height="756" fetchpriority="high" draggable="false" alt="Чёрный внедорожник под световыми сотами в боксе">
-          <img src="assets/detailing-polish.webp" width="1344" height="756" draggable="false" alt="Капли воды и отражения света на синем капоте" aria-hidden="true">
-          <div class="lens" aria-hidden="true"><span>×2</span></div>
-        </div>
-        <div class="controls wrap">
-          <div class="paging">
-            <button type="button" class="round" data-step="-1" aria-label="Предыдущее фото"><svg class="icon back"><use href="#arrow"/></svg></button>
-            <button type="button" class="round" data-step="1" aria-label="Следующее фото"><svg class="icon"><use href="#arrow"/></svg></button>
-            <div class="count" aria-hidden="true"><span id="number">01</span><i></i>02</div>
-          </div>
-          <span class="caption" aria-live="polite" aria-atomic="true">Общий план</span>
-          <button type="button" class="glass" id="magnify" aria-pressed="true" title="Включить или выключить лупу">
-            <svg class="icon"><use href="#zoom"/></svg>Лупа
-          </button>
-          <button type="button" class="round" id="enlarge" aria-label="На весь экран" data-open><svg class="icon"><use href="#expand"/></svg></button>
-        </div>
+    <section class="shell inspection" id="care" aria-labelledby="title">
+      <div class="intro">
+        <a class="rating" href="https://yandex.ru/maps/org/iwash/134245071000/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z"/></svg>
+          <b>4,8</b><span>104 оценки на Яндекс Картах</span>
+          <svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <h1 id="title">Детейлинг<br>в Ташкенте</h1>
+        <p id="instruction">Что хочется привести в порядок? Отметьте на фото одну или несколько зон.</p>
       </div>
-      <div class="hero-body wrap">
-        <div class="intro">
-          <p class="eyebrow"><svg class="icon"><use href="#pin"/></svg>Ташкент <i></i> Детейлинг-центр</p>
-          <h1>Чистота<br><em>до блика<span class="bead">.</span></em></h1>
-          <p class="summary">Детейлинг-мойка, полировка и защита кузова. <br>Бережный уход за салоном.</p>
-        </div>
-        <div class="actions">
-          <a class="pill primary" href="#booking">Подобрать уход <svg class="icon down"><use href="#arrow"/></svg></a>
-          <a class="rating" href="https://yandex.ru/maps/org/iwash/134245071000/" target="_blank" rel="noopener">
-            <strong><span>★</span> 4,8</strong>
-            <span>104 оценки на Яндекс Картах</span>
-          </a>
-        </div>
+
+      <div class="car" role="group" aria-label="Выбор ухода за автомобилем" aria-describedby="instruction">
+        <img class="overview" src="assets/detailing-hero.webp" alt="Чёрный внедорожник под световыми сотами" width="1344" height="756" fetchpriority="high">
+        <button class="spot bodywork" type="button" data-zone="body" aria-pressed="false"><span>Кузов</span></button>
+        <button class="spot interior" type="button" data-zone="interior" aria-pressed="false"><span>Салон</span></button>
+        <button class="spot rims" type="button" data-zone="rims" aria-pressed="false"><span>Диски</span></button>
+        <button class="lens" type="button" data-zone="polish" aria-pressed="false">
+          <img src="assets/detailing-polish.webp" alt="" width="1344" height="756">
+          <span>Полировка</span>
+        </button>
+      </div>
+
+      <div class="invitation">
+        <button class="action" id="discuss" type="button" aria-haspopup="dialog">
+          Обсудить уход
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 11c0 4.6-3.8 8-8.5 8-1.1 0-2.1-.2-3-.5L3 21l1.4-5.2A7.5 7.5 0 0 1 3.5 11a8.5 8 0 0 1 17 0Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>
+        </button>
+        <p id="selection" role="status">Можно попросить совет по уходу</p>
       </div>
     </section>
 
-    <section class="care" id="care">
-      <div class="wrap columns">
-        <div class="detail">
-          <img src="assets/detailing-polish.webp" width="1344" height="756" loading="lazy" alt="Макросъёмка поверхности кузова с каплями воды">
-          <button type="button" class="glass" data-open="1">Рассмотреть ближе <svg class="icon"><use href="#expand"/></svg></button>
-        </div>
-        <div class="services">
-          <p class="eyebrow"><i></i> Услуги Iwash</p>
-          <h2>С чего <em>начать?</em></h2>
-          <details open>
-            <summary><small>01</small>Детейлинг-мойка<svg class="icon"><use href="#plus"/></svg></summary>
-            <p>Если на кузове остались дорожная пыль и следы дождя, начните с мойки. На чистой поверхности легче оценить состояние лака.</p>
-            <a class="add" href="#booking" data-service="wash">Выбрать мойку <svg class="icon down"><use href="#arrow"/></svg></a>
-          </details>
-          <details>
-            <summary><small>02</small>Полировка кузова<svg class="icon"><use href="#plus"/></svg></summary>
-            <p>В свете фонарей видна паутинка мелких царапин? Обсудите полировку. Укажите в заявке, на каких деталях вы заметили следы.</p>
-            <a class="add" href="#booking" data-service="polish">Выбрать полировку <svg class="icon down"><use href="#arrow"/></svg></a>
-          </details>
-          <details>
-            <summary><small>03</small>Защитное покрытие<svg class="icon"><use href="#plus"/></svg></summary>
-            <p>Капли на фото собираются в бусины. Так выглядит гидрофобный эффект. Если хотите, чтобы вода легче скатывалась с кузова, обсудите выбор покрытия.</p>
-            <a class="add" href="#booking" data-service="protect">Выбрать покрытие <svg class="icon down"><use href="#arrow"/></svg></a>
-          </details>
-          <details>
-            <summary><small>04</small>Уход за салоном<svg class="icon"><use href="#plus"/></svg></summary>
-            <p>Для химчистки уточните, что требует внимания. Например, пятно на сиденье, следы на ковролине или весь салон.</p>
-            <a class="add" href="#booking" data-service="interior">Выбрать уход за салоном <svg class="icon down"><use href="#arrow"/></svg></a>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="booking wrap" id="booking">
-      <p class="eyebrow"><i></i> Запись в Iwash</p>
-      <h2>Подберите <em>уход</em></h2>
-      <div class="columns">
-        <form id="builder" autocomplete="off">
-          <fieldset>
-            <legend>Класс автомобиля</legend>
-            <div class="cars">
-              <label><input type="radio" name="car" value="Седан" checked><span>Седан</span></label>
-              <label><input type="radio" name="car" value="Кроссовер"><span>Кроссовер</span></label>
-              <label><input type="radio" name="car" value="Внедорожник"><span>Внедорожник</span></label>
-              <label><input type="radio" name="car" value="Купе"><span>Купе</span></label>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Услуги <small>Можно выбрать несколько</small></legend>
-            <div class="options">
-              <label><input type="checkbox" name="service" id="wash" value="Детейлинг-мойка" checked><span>Детейлинг-мойка</span></label>
-              <label><input type="checkbox" name="service" id="polish" value="Полировка кузова"><span>Полировка кузова</span></label>
-              <label><input type="checkbox" name="service" id="protect" value="Защитное покрытие"><span>Защитное покрытие</span></label>
-              <label><input type="checkbox" name="service" id="interior" value="Уход за салоном"><span>Уход за салоном</span></label>
-            </div>
-          </fieldset>
-          <label class="field">Удобное время
-            <input type="text" name="when" maxlength="80" placeholder="Например, в субботу утром">
-          </label>
-          <label class="field">Комментарий
-            <textarea name="note" rows="3" maxlength="400" placeholder="Модель авто, пожелания или вопрос мастеру"></textarea>
-          </label>
-        </form>
-        <div class="ticket">
-          <div class="ticket-head">
-            <h3>Ваша заявка</h3>
-            <button id="copy-message" type="button"><svg class="icon"><use href="#copy"/></svg>Копировать</button>
-          </div>
-          <p id="message" aria-live="polite" aria-atomic="true" tabindex="0"></p>
-          <div class="send">
-            <a class="pill primary" id="telegram" href="https://t.me/iwash" target="_blank" rel="noopener"><svg class="icon"><use href="#plane"/></svg>В Telegram</a>
-            <a class="pill outline" data-instagram href="https://instagram.com/iwash_tashkent" target="_blank" rel="noopener"><svg class="icon"><use href="#camera"/></svg>В Instagram</a>
-          </div>
-          <p class="note">В Telegram текст откроется в чате. Для Instagram скопируем его, чтобы вы вставили в директ. Отправьте сообщение и дождитесь подтверждения времени.</p>
-          <a class="call" href="tel:+998917954444">Позвонить <b>+998 91 795-44-44</b></a>
-          <noscript>Для сборки текста включите JavaScript или позвоните в Iwash.</noscript>
-        </div>
-      </div>
-    </section>
+    <aside class="shell photo-note" aria-labelledby="note-title">
+      <svg class="focus" aria-hidden="true" viewBox="0 0 64 64">
+        <path d="M6 22V11q0-5 5-5h11m20 0h11q5 0 5 5v11m0 20v11q0 5-5 5H42m-20 0H11q-5 0-5-5V42"/>
+        <path d="M30 15q1 16 16 17-15 1-16 17-1-16-16-17 15-1 16-17Z" fill="currentColor" stroke="none"/>
+        <path d="M45 13v10m-5-5h10"/>
+      </svg>
+      <h2 id="note-title">Как снять деталь</h2>
+      <p id="tip" aria-live="polite">Сделайте общий кадр, затем подойдите ближе. Прикрепите оба снимка в чате, чтобы показать, где именно нужен уход.</p>
+    </aside>
   </main>
 
-  <footer id="contacts">
-    <div class="wrap">
-      <div class="footer-main">
-        <a class="brand" href="#top" aria-label="Iwash, наверх"><svg aria-hidden="true"><use href="#mark"/></svg>Iwash</a>
-        <a href="https://yandex.ru/maps/org/iwash/134245071000/" target="_blank" rel="noopener">Ташкент · Яндекс Карты <svg class="icon up"><use href="#arrow"/></svg></a>
-        <a href="https://t.me/iwash" target="_blank" rel="noopener">Telegram · @iwash</a>
-        <a href="https://instagram.com/iwash_tashkent" data-instagram target="_blank" rel="noopener">Instagram · @iwash_tashkent</a>
-        <a class="phone" href="tel:+998917954444">+998 91 795-44-44</a>
+  <footer class="shell" id="contacts">
+    <div class="directory">
+      <div>
+        <h2>Детейлинг-центр Iwash</h2>
+        <a class="map" href="https://yandex.ru/maps/org/iwash/134245071000/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#location"/></svg>Ташкент · Яндекс Карты<svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
       </div>
-      <p>Демо-концепт сайта для детейлинг-центра Iwash (Ташкент)</p>
+      <a class="contact" href="tel:+998917954444"><span>Телефон</span>+998 91 795-44-44</a>
+      <a class="contact" href="https://t.me/iwash" target="_blank" rel="noopener noreferrer"><span>Telegram</span>@iwash</a>
+      <a class="contact" href="https://www.instagram.com/iwash_tashkent/" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@iwash_tashkent</a>
     </div>
+    <p class="signature">Демо-концепт сайта для Iwash</p>
   </footer>
 
-  <dialog id="viewer" aria-label="Галерея Iwash">
-    <button type="button" class="round" id="close" aria-label="Закрыть галерею" autofocus><svg class="icon"><use href="#plus"/></svg></button>
+  <dialog id="inquiry" aria-labelledby="inquiry-title">
+    <button class="close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <h2 id="inquiry-title">Обсудить уход</h2>
+    <div class="chosen">
+      <p id="subject"></p>
+      <button id="edit" type="button">Изменить</button>
+    </div>
+    <label for="vehicle">Класс автомобиля</label>
+    <select id="vehicle">
+      <option value="">Не указывать</option>
+      <option>Седан</option><option>Кроссовер</option><option>Внедорожник</option>
+      <option>Хэтчбек</option><option>Минивэн</option><option>Другой</option>
+    </select>
+    <label for="question">Что вы заметили?</label>
+    <textarea id="question" rows="2" maxlength="320" placeholder="Например, на солнце видны мелкие царапины"></textarea>
+    <label for="visit">Когда удобно приехать?</label>
+    <input id="visit" type="text" maxlength="90" placeholder="Укажите день или время по желанию">
+    <p class="guide">В Telegram откроется черновик. Для Instagram скопируем текст, чтобы вы могли вставить его в чат. Фото можно добавить перед отправкой.</p>
+    <div class="channels">
+      <a class="action" id="telegram" href="https://t.me/iwash" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#plane"/></svg>Telegram</a>
+      <a class="action" id="instagram" href="https://www.instagram.com/iwash_tashkent/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#camera"/></svg>Instagram</a>
+    </div>
+    <p id="feedback" role="status"></p>
+    <textarea id="manual" aria-label="Сообщение для копирования" rows="4" readonly hidden></textarea>
   </dialog>
-  <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
