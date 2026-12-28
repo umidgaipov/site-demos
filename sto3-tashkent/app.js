@@ -1,142 +1,92 @@
-'use strict';
+"use strict";
 
-const one = selector => document.querySelector(selector);
-const all = selector => Array.from(document.querySelectorAll(selector));
-const work = one('#work');
-const workButtons = all('article button');
-const vehicle = one('#vehicle');
-const note = one('#note');
-const preview = one('#preview');
-const telegram = all('[data-messenger="telegram"]');
-const telegramBase = telegram[0].getAttribute('href').split('?')[0];
-const selectedText = select => select.selectedOptions[0].textContent;
+const booking = document.querySelector("#booking");
+const details = document.querySelector("#details");
+const review = document.querySelector("#review");
+const topic = document.querySelector("#topic");
+const car = document.querySelector("#car");
+const comment = document.querySelector("#comment");
+const time = document.querySelector("#time");
+const message = document.querySelector("#message");
+const statusLine = document.querySelector("#status");
+const telegram = document.querySelector("#telegram");
+const telegramBase = telegram.href;
 
-function renderRequest() {
-  const lines = [
-    'Здравствуйте! Хочу записаться в СТО 3.',
-    'Услуга: ' + selectedText(work)
-  ];
-  if (vehicle.value.trim()) lines.push('Автомобиль: ' + vehicle.value.trim());
-  if (note.value.trim()) lines.push('Комментарий: ' + note.value.trim());
-  lines.push('Подскажите, пожалуйста, когда можно приехать?');
-  const message = lines.join('\n');
-  preview.textContent = message;
-  const url = telegramBase + '?text=' + encodeURIComponent(message);
-  telegram.forEach(link => { link.href = url; });
+// Local display fonts vary in width. Keep both lines clear of the photo controls.
+const headline = document.querySelector("#headline");
+function fitHeadline() {
+  for (const line of headline.children) {
+    line.style.setProperty("--fit", headline.clientWidth / line.offsetWidth);
+  }
+}
+fitHeadline();
+if ("ResizeObserver" in window) {
+  new ResizeObserver(fitHeadline).observe(headline);
+} else {
+  window.addEventListener("resize", fitHeadline);
 }
 
-function chooseWork(value) {
-  work.value = value;
-  workButtons.forEach(button => {
-    const active = button.dataset.work === value;
-    button.setAttribute('aria-expanded', String(active));
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+const topics = {
+  visit: ["Хочу записаться на осмотр.", "Что хотите проверить?"],
+  suspension: ["Хочу проверить подвеску.", "Что заметили на ходу или на неровностях?"],
+  brakes: ["Хочу проверить тормоза.", "Что происходит при торможении?"],
+  noise: ["Слышу посторонний звук.", "Откуда слышен звук и когда он появляется?"],
+  vibration: ["Чувствую вибрацию.", "Где ощущается вибрация и на какой скорости?"],
+  warning: ["На панели загорелся индикатор.", "Как выглядит значок и какого он цвета?"],
+  other: ["Хочу проконсультироваться.", "Задайте вопрос сервису"]
+};
+
+function updatePrompt() {
+  comment.placeholder = topics[topic.value][1];
+}
+
+function showDetails() {
+  review.hidden = true;
+  details.hidden = false;
+  booking.scrollTop = 0;
+  topic.focus({ preventScroll: true });
+}
+
+for (const button of document.querySelectorAll("[data-topic]")) {
+  button.addEventListener("click", () => {
+    topic.value = button.dataset.topic;
+    updatePrompt();
+    showDetails();
+    booking.showModal();
   });
-  const twoDigits = n => ('0' + n).slice(-2);
-  one('#work-number').textContent = twoDigits(work.selectedIndex + 1) + ' / ' + twoDigits(work.options.length);
-  one('#work-label').textContent = selectedText(work);
-  renderRequest();
 }
-
-work.addEventListener('change', () => chooseWork(work.value));
-all('.pin').forEach(pin => pin.addEventListener('click', () => chooseWork(pin.dataset.work)));
-workButtons.forEach(button => button.addEventListener('click', () => {
-  if (button.getAttribute('aria-expanded') === 'true') {
-    button.setAttribute('aria-expanded', 'false');
-    document.getElementById(button.getAttribute('aria-controls')).hidden = true;
-  } else {
-    chooseWork(button.dataset.work);
-  }
-}));
-[vehicle, note].forEach(field => field.addEventListener('input', renderRequest));
-
-const scenes = all('.scene');
-let frame = 0;
-function changeFrame(step) {
-  frame = (frame + step + scenes.length) % scenes.length;
-  scenes.forEach((scene, index) => { scene.hidden = frame !== index; });
-  one('#frame').textContent = '0' + (frame + 1);
-  one('.gallery').classList.toggle('second', frame === 1);
-}
-all('.gallery button').forEach((button, i) => {
-  button.addEventListener('click', () => changeFrame(i ? 1 : -1));
+topic.addEventListener("change", updatePrompt);
+booking.querySelector(".close").addEventListener("click", () => booking.close());
+booking.addEventListener("click", event => {
+  if (event.target === booking) booking.close();
 });
+booking.querySelector(".back").addEventListener("click", showDetails);
 
-const toggle = one('#toggle');
-const nav = one('#nav');
-function menu(open) {
-  toggle.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('open', open);
+function updateLinks() {
+  const text = message.value.trim();
+  statusLine.textContent = "";
+  message.setCustomValidity(text ? "" : "Введите текст сообщения.");
+  const url = new URL(telegramBase);
+  if (text) url.searchParams.set("text", text);
+  telegram.href = url.href;
 }
-toggle.addEventListener('click', () => menu(toggle.getAttribute('aria-expanded') !== 'true'));
-document.addEventListener('click', event => {
-  if (!toggle.contains(event.target)) menu(false);
+
+details.addEventListener("submit", event => {
+  event.preventDefault();
+  const lines = ["Здравствуйте! " + topics[topic.value][0]];
+  if (car.value.trim()) lines.push("Автомобиль — " + car.value.trim() + ".");
+  if (comment.value.trim()) lines.push(comment.value.trim());
+  if (time.value.trim()) lines.push("Удобно приехать — " + time.value.trim() + ".");
+  if (topic.value !== "other") lines.push("Подскажите, куда и когда можно подъехать?");
+  message.value = lines.join("\n");
+  updateLinks();
+  details.hidden = true;
+  review.hidden = false;
+  booking.scrollTop = 0;
+  message.focus({ preventScroll: true });
 });
+message.addEventListener("input", updateLinks);
 
-const notice = one('#notice');
-const manual = one('#notice textarea');
-let timer;
-function closeNotice() {
-  clearTimeout(timer);
-  notice.hidden = true;
-  manual.value = '';
-}
-one('#notice button').addEventListener('click', closeNotice);
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  if (nav.classList.contains('open')) {
-    menu(false);
-    toggle.focus();
-  }
-  closeNotice();
+telegram.addEventListener("click", event => {
+  if (!message.reportValidity()) event.preventDefault();
 });
-
-function legacyCopy(message) {
-  const area = document.createElement('textarea');
-  const previous = document.activeElement;
-  area.value = message;
-  area.readOnly = true;
-  area.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px';
-  document.body.appendChild(area);
-  try {
-    area.focus();
-    area.select();
-    area.setSelectionRange(0, message.length);
-    return document.execCommand('copy');
-  } catch {
-    return false;
-  } finally {
-    area.remove();
-    if (previous) previous.focus({ preventScroll: true });
-  }
-}
-
-async function copyRequest() {
-  const message = preview.textContent;
-  let copied = false;
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(message);
-      copied = true;
-    }
-  } catch {
-    // Some browsers restrict clipboard writes once a new tab is opened.
-  }
-  if (!copied) copied = legacyCopy(message);
-
-  closeNotice();
-  manual.hidden = copied;
-  one('#notice p').textContent = copied ? 'Заявка скопирована.' : 'Скопируйте текст вручную.';
-  notice.hidden = false;
-  if (!copied) {
-    manual.value = message;
-    manual.focus({ preventScroll: true });
-    manual.select();
-  } else {
-    timer = setTimeout(closeNotice, 3500);
-  }
-}
-
-one('#copy-request').addEventListener('click', () => copyRequest());
-
-chooseWork(work.value);
