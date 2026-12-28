@@ -4,158 +4,171 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="theme-color" content="#223fdf">
   <title>Поток — коворкинг в Ташкенте</title>
-  <meta name="description" content="Посмотрите общий зал, переговорную и лаунж коворкинга «Поток» в Ташкенте. Подберите место и уточните свободные даты в Telegram.">
+  <meta name="description" content="Посмотрите пространство коворкинга «Поток» в Ташкенте и уточните в Telegram, есть ли места на нужный день.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body id="top">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="wave" viewBox="0 0 48 36">
-      <path d="M1 17C14 17 13 3 26 3H47M1 25H10C23 25 22 11 35 11H47M1 33H19C32 33 31 19 44 19H47" stroke="currentColor" stroke-width="5.6" fill="none"/>
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="mark" viewBox="0 0 52 38">
+      <g stroke="currentColor" stroke-width="5.2" fill="none">
+        <path d="M2 15C13-8 35 26 50 2"/>
+        <path d="M2 25C13 2 35 36 50 12"/>
+        <path d="M2 35C13 12 35 46 50 22"/>
+      </g>
     </symbol>
-    <symbol id="sun" viewBox="0 0 100 100">
-      <path id="ray" d="M50 0V34M50 66V100M0 50H34M66 50H100" stroke="currentColor" stroke-width="6.5"/>
-      <use href="#ray" transform="rotate(18 50 50)"/><use href="#ray" transform="rotate(36 50 50)"/>
-      <use href="#ray" transform="rotate(54 50 50)"/><use href="#ray" transform="rotate(72 50 50)"/>
+    <symbol id="plane" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M21.9 3.5c.7.5.2 2.6.1 3.3L19.5 20c-.2 1.1-1 1.5-2 1l-6.9-5c-1.1-.8-.5-1.5.1-2.1l6.7-6.4c.4-.5.1-.7-.4-.4L8.1 13c-.6.4-1.3.5-2 .3l-4-1.3c-1.2-.4-1.2-1.1.2-1.7l17.3-6.8c1-.4 1.8-.5 2.3 0Z"/>
     </symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20"/></symbol>
-    <symbol id="call" viewBox="0 0 24 24"><path d="M3 4Q3 2 5 2H8L10 8L7.5 10.5Q9 14.5 13.5 16.5L16 14L22 16V19Q22 21 20 21C11 22 2 13 3 4Z"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16Q3 16 3 14V6Q3 3 6 3H14Q16 3 16 4"/></symbol>
-    <symbol id="plane" viewBox="0 0 24 24"><path d="M2 10L21 3L18 21L11 16L8 19V14L17 7L6 13Z" fill="currentColor" stroke-width="1.4"/></symbol>
-    <symbol id="desk" viewBox="0 0 24 24"><path d="M2 11H22M4 11V20M20 11V20M6 11V4H18V11M13 15H20"/></symbol>
-    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3V7M17 3V7M3 10H21M8 15L11 18L16 13"/></symbol>
-    <symbol id="room" viewBox="0 0 24 24"><path d="M2 21H22M5 21V4H19V21M5 4L14 7V21M11 14V15"/></symbol>
-    <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21V19C2 12 16 12 16 19V21M16 4C20 4 21 11 16 12M18 15Q22 16 22 21"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+    </symbol>
   </svg>
 
-  <header class="wrap header">
-    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#wave"/></svg>Поток</a>
-    <nav aria-label="Навигация">
+  <header class="mast wrap">
+    <a class="brand" href="#top" aria-label="Поток, в начало">
+      <svg aria-hidden="true"><use href="#mark"/></svg>Поток
+    </a>
+    <nav aria-label="По странице">
       <a href="#space">Пространство</a>
-      <a href="#request">Заявка</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <div class="local"><span class="clock" aria-hidden="true"></span>Ташкент <time id="time"></time></div>
-    <a class="header-phone" href="tel:+998500068881"><svg class="icon" aria-hidden="true"><use href="#call"/></svg>+998 50 006-88-81</a>
+    <a class="phone" href="tel:+998500068881" aria-label="Позвонить +998 50 006-88-81">
+      <svg class="icon" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c.5 8.5 8.5 16.5 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2-2-5Z"/></svg>
+      <span>+998 50 006-88-81</span>
+    </a>
+    <a class="pill telegram" href="https://t.me/potokspace" target="_blank" rel="noopener">
+      <svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Telegram
+    </a>
   </header>
 
-  <main class="wrap">
-    <section class="intro" aria-labelledby="title">
-      <div>
-        <p class="eyebrow">Коворкинг в Ташкенте</p>
-        <h1 id="title">Войти в <em>поток</em><svg class="sun" aria-hidden="true"><use href="#sun"/></svg></h1>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <h1 id="title">Коворкинг<br>в Ташкенте</h1>
+        <div class="actions">
+          <a class="pill primary" href="#visit">Узнать о местах
+            <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a class="rating" href="https://yandex.ru/maps/org/potok/64798718918/" target="_blank" rel="noopener" aria-label="5,0 из 5, 86 оценок на Яндекс Картах">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 3.2 7 7.8.9-5.8 5.4 1.6 7.7-6.8-4-6.8 4 1.6-7.7L1 8.9 8.8 8Z"/></svg>
+            <strong>5,0</strong><span>86 оценок</span>
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+        </div>
+        <div class="local" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path id="hour" d="M12 12V7"/><path id="minute" d="M12 12V4"/>
+          </svg>
+          Ташкент <time id="clock"></time>
+        </div>
       </div>
-      <div class="intro-side">
-        <p>Рабочие места, переговорные и тихие зоны для вас и вашей команды.</p>
-        <a class="action" href="#request">Подобрать место <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
+      <svg class="flow" viewBox="0 0 800 480" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">
+        <g>
+          <path d="M36,504 C91,209 493,352 555,145 616,-59 186,88 278,273 349,416 642,400 840,137"/>
+          <path d="M52.25,504 C102.25,225.25 499.25,359.5 561.25,152.5 622.25,-51.5 197.25,80.5 289.25,266.75 360.25,409.75 645.75,388.75 840,125.75"/>
+          <path d="M68.5,504 C113.5,241.5 505.5,367 567.5,160 628.5,-44 208.5,73 300.5,260.5 371.5,403.5 649.5,377.5 840,114.5"/>
+          <path d="M84.75,504 C124.75,257.75 511.75,374.5 573.75,167.5 634.75,-36.5 219.75,65.5 311.75,254.25 382.75,397.25 653.25,366.25 840,103.25"/>
+          <path d="M101,504 C136,274 518,382 580,175 641,-29 231,58 323,248 394,391 657,355 840,92"/>
+          <path d="M117.25,504 C147.25,290.25 524.25,389.5 586.25,182.5 647.25,-21.5 242.25,50.5 334.25,241.75 405.25,384.75 660.75,343.75 840,80.75"/>
+          <path d="M133.5,504 C158.5,306.5 530.5,397 592.5,190 653.5,-14 253.5,43 345.5,235.5 416.5,378.5 664.5,332.5 840,69.5"/>
+          <path d="M149.75,504 C169.75,322.75 536.75,404.5 598.75,197.5 659.75,-6.5 264.75,35.5 356.75,229.25 427.75,372.25 668.25,321.25 840,58.25"/>
+          <path d="M166,504 C181,339 543,412 605,205 666,1 276,28 368,223 439,366 672,310 840,47"/>
+        </g>
+      </svg>
     </section>
 
-    <div id="space">
-      <section class="gallery" aria-label="Пространство коворкинга" aria-roledescription="Галерея" tabindex="0">
-        <div class="stage">
-          <div class="scene">
-            <img src="assets/coworking-hall.webp" width="1344" height="756" alt="Общий зал с дубовыми столами, деревьями и окнами в потолке" fetchpriority="high" draggable="false">
-            <button class="spot" type="button" style="--x:43%;--y:67%" aria-label="Общий стол" aria-expanded="false" aria-controls="note" data-note="За длинным дубовым столом можно работать одному или сесть рядом с командой."></button>
-            <button class="spot" type="button" style="--x:64%;--y:45%" aria-label="Дневной свет" aria-expanded="false" aria-controls="note" data-note="Свет падает с двух сторон — из высоких окон и через проёмы в потолке."></button>
-          </div>
-          <div class="scene" inert>
-            <img src="assets/coworking-lounge.webp" width="1344" height="756" alt="Лаунж с терракотовым диваном и переговорная за рифлёным стеклом" draggable="false">
-            <button class="spot" type="button" style="--x:34%;--y:59%" aria-label="Тихий лаунж" aria-expanded="false" aria-controls="note" data-note="На диване у окна можно почитать, собраться с мыслями или сделать паузу между встречами."></button>
-            <button class="spot" type="button" style="--x:68%;--y:49%" aria-label="Переговорная" aria-expanded="false" aria-controls="note" data-note="Отдельная комната за стеклянной перегородкой для встреч и обсуждения проектов."></button>
-          </div>
-        </div>
-        <a class="rating" href="https://yandex.ru/maps/org/potok/64798718918/" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1L15.2 8L23 9L17.3 14.4L19 22L12 18.3L5 22L6.7 14.4L1 9L8.8 8Z"/></svg>
-          <b>5,0</b><span>86 оценок на Яндекс Картах</span><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-        <button class="round expand" type="button" aria-label="Открыть на весь экран" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
-        <div class="controls">
-          <div class="zones" role="group" aria-label="Выбор зоны">
-            <button type="button" aria-pressed="true">Общий зал</button>
-            <button type="button" aria-pressed="false">Переговорная и лаунж</button>
-          </div>
-          <div class="arrows">
-            <span class="counter" aria-live="polite" aria-atomic="true"><b>01</b> / 02</span>
-            <button class="round" type="button" aria-label="Предыдущая зона"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <button class="round" type="button" aria-label="Следующая зона"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          </div>
-        </div>
-        <div id="note" role="status" hidden>
-          <strong></strong><p></p>
-          <button type="button" aria-label="Закрыть описание"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
-        </div>
-      </section>
-    </div>
-    <dialog aria-label="Полноэкранный просмотр пространства"></dialog>
+    <figure class="photo hall" id="space">
+      <img src="assets/coworking-hall.webp" width="1344" height="756" alt="Общий зал с длинными рабочими столами, деревьями и светом из окон в потолке" fetchpriority="high">
+      <button class="round enlarge" type="button" aria-label="Развернуть фото зала" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+      </button>
+    </figure>
 
-    <section id="request" aria-labelledby="request-title">
-      <p class="eyebrow">Заявка</p>
-      <h2 id="request-title">Подобрать <em>место</em></h2>
-      <div class="builder">
-        <form id="choices">
-          <fieldset>
-            <legend>Что вам нужно?</legend>
-            <div class="formats">
-              <label><input type="radio" name="format" value="Рабочее место на день" checked><svg class="icon" aria-hidden="true"><use href="#desk"/></svg>Рабочее место на день</label>
-              <label><input type="radio" name="format" value="Постоянный резидент"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Постоянный резидент</label>
-              <label><input type="radio" name="format" value="Переговорная для встречи"><svg class="icon" aria-hidden="true"><use href="#room"/></svg>Переговорная для встречи</label>
-              <label><input type="radio" name="format" value="Места для команды"><svg class="icon" aria-hidden="true"><use href="#team"/></svg>Места для команды</label>
+    <section id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-grid">
+        <div class="planner">
+          <h2 id="visit-title">Когда придёте?</h2>
+          <p class="intro">Выберите день и уточните в Telegram, есть ли свободные места и сколько стоит визит.</p>
+          <div id="options" hidden>
+            <div class="week">
+              <h3 id="month" aria-live="polite"></h3>
+              <button class="round" id="previous" type="button" aria-label="Предыдущая неделя" disabled>
+                <svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>
+              </button>
+              <button class="round" id="next" type="button" aria-label="Следующая неделя">
+                <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </button>
             </div>
-          </fieldset>
-          <fieldset>
-            <legend>Сколько человек?</legend>
-            <div class="chips">
-              <label><input type="radio" name="people" value="1" checked>1</label>
-              <label><input type="radio" name="people" value="2–4">2–4</label>
-              <label><input type="radio" name="people" value="5+">5+</label>
+            <div id="days" role="group" aria-label="День визита"></div>
+            <div class="guests">
+              <span id="people-label">Сколько человек?</span>
+              <button class="round" id="less" type="button" aria-label="На одного меньше" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+              </button>
+              <output id="people" aria-labelledby="people-label">1</output>
+              <button class="round" id="more" type="button" aria-label="На одного больше">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+              </button>
             </div>
-          </fieldset>
-          <fieldset>
-            <legend>Когда удобно?</legend>
-            <div class="chips">
-              <label><input type="radio" name="when" value="Сегодня" checked>Сегодня</label>
-              <label><input type="radio" name="when" value="Завтра">Завтра</label>
-              <label><input type="radio" name="when" value="На этой неделе">На этой неделе</label>
-              <label><input type="radio" name="when" value="Уточнить даты">Уточнить даты</label>
+            <label class="meeting"><input id="room" type="checkbox">Спросить о переговорной</label>
+            <div class="draft">
+              <p id="message" aria-live="polite"></p>
+              <button id="copy" type="button" aria-label="Скопировать сообщение" title="Скопировать сообщение">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5c0-1.1-.9-2-2-2H5a2 2 0 0 0-2 2v9c0 1.1.9 2 2 2"/></svg>
+              </button>
+              <span id="feedback" role="status"></span>
             </div>
-          </fieldset>
-          <label class="comment" for="comment">Комментарий <small>Необязательно</small></label>
-          <textarea id="comment" name="comment" maxlength="450" rows="3" placeholder="Например, хотелось бы сидеть у окна"></textarea>
-        </form>
-        <aside class="preview" aria-labelledby="preview-title">
-          <div class="preview-top">
-            <h3 id="preview-title">Ваш запрос</h3>
-            <svg aria-hidden="true"><use href="#wave"/></svg>
           </div>
-          <p id="message" aria-live="polite" aria-atomic="true"></p>
-          <button type="button" id="copy-button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Скопировать текст</button>
-          <p id="copy-state" role="status"></p>
-          <a class="action" id="send" href="https://t.me/potokspace" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Открыть в Telegram <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <p class="hint">Отправьте сообщение в чате, чтобы уточнить стоимость и наличие мест.</p>
-          <a class="phone" href="tel:+998500068881"><svg class="icon" aria-hidden="true"><use href="#call"/></svg>+998 50 006-88-81</a>
-        </aside>
+          <a class="pill send" id="send" href="https://t.me/potokspace" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Написать в Telegram
+          </a>
+          <p class="note">Сообщение вы отправите сами в чате.</p>
+        </div>
+        <figure class="photo lounge">
+          <img src="assets/coworking-lounge.webp" width="1344" height="756" alt="Терракотовый диван у окна и комната со столом за стеклянной перегородкой" loading="lazy">
+          <button class="round enlarge" type="button" aria-label="Развернуть фото зоны встреч" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+          </button>
+        </figure>
       </div>
     </section>
   </main>
 
-  <footer id="contacts">
-    <div class="wrap">
-      <div class="links">
-        <a class="brand" href="#top"><svg aria-hidden="true"><use href="#wave"/></svg>Поток</a>
-        <a href="https://yandex.ru/maps/org/potok/64798718918/" target="_blank" rel="noopener noreferrer">Ташкент, Яндекс Карты <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="https://t.me/potokspace" target="_blank" rel="noopener noreferrer">@potokspace <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="tel:+998500068881">+998 50 006-88-81</a>
-      </div>
-      <div class="credits">
-        <p>Демо-концепт сайта для коворкинга «Поток» (Ташкент)</p>
-        <a href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
+  <footer class="wrap" id="contacts">
+    <div class="contact-row">
+      <h2>На связи</h2>
+      <a href="tel:+998500068881">+998 50 006-88-81</a>
+    </div>
+    <div class="contact-row">
+      <a href="https://yandex.ru/maps/org/potok/64798718918/" target="_blank" rel="noopener">
+        Поток на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <a href="https://t.me/potokspace" target="_blank" rel="noopener">
+        @potokspace <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+      </a>
+    </div>
+    <div class="signoff">
+      <small>Демо-концепт сайта для Поток</small>
+      <a href="#top" aria-label="В начало страницы">Наверх <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
+
+  <dialog id="viewer" aria-label="Просмотр фотографии">
+    <form method="dialog">
+      <button class="round" aria-label="Закрыть фотографию" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </form>
+  </dialog>
 </body>
 </html>
