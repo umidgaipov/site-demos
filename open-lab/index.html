@@ -4,177 +4,174 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Open Lab, медицинская лаборатория в Ташкенте. Уточните анализы по направлению врача, состав комплексного профиля и подготовку к визиту.">
-  <title>Open Lab — лабораторные анализы в Ташкенте</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Onest:wght@400;500;600;700&amp;display=swap">
+  <meta name="theme-color" content="#f5f5ff">
+  <title>Open Lab — медицинская лаборатория в Ташкенте</title>
+  <meta name="description" content="Составьте список анализов и уточните у Open Lab в Ташкенте их доступность, стоимость и правила подготовки.">
+  <link rel="canonical" href="https://umidgaipov.github.io/site-demos/open-lab/">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
-<body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <g id="petal"><ellipse cx="24" cy="24" rx="9.2" ry="22" stroke-width="2.6"/></g>
-      <symbol id="mark" viewBox="0 0 48 48">
-        <use href="#petal"/><use href="#petal" transform="rotate(45 24 24)"/>
-        <use href="#petal" transform="rotate(90 24 24)"/><use href="#petal" transform="rotate(135 24 24)"/>
+      <g id="petal"><rect x="17" y="0" width="6" height="14" rx="3" fill="currentColor"/></g>
+      <symbol id="mark" viewBox="0 0 40 40">
+        <g id="quarter">
+          <use href="#petal"/><use href="#petal" transform="rotate(30 20 20)"/>
+          <use href="#petal" transform="rotate(60 20 20)"/>
+        </g>
+        <use href="#quarter" transform="rotate(90 20 20)"/>
+        <use href="#quarter" transform="rotate(180 20 20)"/>
+        <use href="#quarter" transform="rotate(270 20 20)"/>
       </symbol>
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-      <symbol id="call" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2C3 14 10 21 19 22a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2Z"/></symbol>
-      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
-      <symbol id="ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6.2" r=".6"/></symbol>
-      <symbol id="tg" viewBox="0 0 24 24"><path d="m2 10 20-8-4 20-8-6-3 3v-6Zm5 3L17 7l-7 9"/></symbol>
-      <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 15.4 8l7.6 1.1-5.5 5.4 1.3 7.5-6.8-3.6L5.2 22l1.3-7.5L1 9.1 8.6 8Z"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><path d="M7.8 3H5a2 2 0 0 0-2 2.3A18.3 18.3 0 0 0 18.7 21a2 2 0 0 0 2.3-2v-2.8a1.5 1.5 0 0 0-1.3-1.5l-3.5-.8a1.6 1.6 0 0 0-1.5.4L13 16a15.3 15.3 0 0 1-5-5l1.7-1.7a1.6 1.6 0 0 0 .4-1.5l-.8-3.5A1.5 1.5 0 0 0 7.8 3Z"/></symbol>
+      <symbol id="chat" viewBox="0 0 24 24"><path d="M21.5 11.5a9.4 9.4 0 0 1-13.6 8.4l-5.4 1.6L4 16.3a9.5 9.5 0 1 1 17.5-4.8Z"/><path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></symbol>
+      <symbol id="telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.6 4.6 18.8 19c-.3 1.5-1.1 1.8-2.3 1l-6.6-4.9c-.8-.5-.5-1.2.1-1.8l7.6-7c.3-.3 0-.5-.4-.2L7.5 12.3c-.8.5-1.4.6-2.2.3L2 11.5c-1.5-.5-1.4-1.2.2-1.9L19.8 3c1.3-.5 2.1.1 1.8 1.6Z"/></symbol>
+      <symbol id="instagram" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.5" r=".6"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M4 15V5a2 2 0 0 1 2-2h9"/></symbol>
+      <symbol id="star" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M9.1 1.6q.9-1.8 1.8 0l2.2 4.5 5 .7q2 .4.5 1.8l-3.5 3.5.8 5q.3 1.9-1.4 1L10 15.8l-4.5 2.3q-1.7.9-1.4-1l.8-5-3.5-3.5Q0 7.1 2 6.8l4.9-.7Z"/></symbol>
     </defs>
   </svg>
 
-  <header class="wrap" id="top">
-    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Open Lab</a>
-    <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
-    <nav id="nav" aria-label="Навигация">
-      <a href="#analyses">Анализы</a>
-      <a href="#guide">Подготовка</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <a class="phone" href="tel:+998900237997" aria-label="Позвонить +998 90 023-79-97">
-      <svg aria-hidden="true"><use href="#call"/></svg><span>+998 90 023-79-97</span>
-    </a>
+  <a class="skip" href="#main">К содержанию</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Open Lab, начало страницы"><svg aria-hidden="true"><use href="#mark"/></svg>Open Lab</a>
+      <nav aria-label="Разделы">
+        <a href="#tests">Выбор анализов</a>
+        <a href="#visit">Перед визитом</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="direct">
+        <a class="number" href="tel:+998900237997" aria-label="Позвонить +998 90 023-79-97"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 90 023-79-97</span></a>
+        <details class="channels">
+          <summary><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Написать</summary>
+          <div class="menu">
+            <a href="https://t.me/openlab_uz" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
+            <a href="https://www.instagram.com/openlab.uz/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Instagram</a>
+          </div>
+        </details>
+      </div>
+    </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero" aria-labelledby="title">
-      <div class="intro">
-        <p class="eyebrow"><span class="target"></span>Медицинская лаборатория</p>
-        <h1 id="title">Анализы<br><em>в Ташкенте</em></h1>
-        <p class="lead">Уточните стоимость анализов, состав комплексного профиля и&nbsp;как подготовиться к&nbsp;визиту.</p>
-        <a class="btn primary" href="#analyses">Написать в лабораторию <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="scene" aria-hidden="true">
+        <img src="assets/lab-vials.webp" alt="" width="1344" height="756" fetchpriority="high">
+        <div class="lens"><i></i></div>
+      </div>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="wrap intro">
+        <div class="eyebrow">Медицинская лаборатория</div>
+        <h1 id="headline">Сдать анализы<br><span>в Ташкенте</span></h1>
+        <p>Уточните в Open Lab, можно ли сдать нужные анализы, сколько это стоит и как подготовиться.</p>
+        <div class="actions">
+          <a class="button primary" href="#tests">Выбрать анализы<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button light" href="tel:+998900237997"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить</a>
+        </div>
         <a class="rating" href="https://yandex.ru/maps/org/open_lab/174728825964/" target="_blank" rel="noopener noreferrer">
           <strong>5,0</strong>
-          <svg class="stars" viewBox="0 0 100 20" aria-hidden="true">
-            <use href="#star" width="20"/><use href="#star" width="20" x="20"/><use href="#star" width="20" x="40"/>
-            <use href="#star" width="20" x="60"/><use href="#star" width="20" x="80"/>
-          </svg>
-          <span>107 оценок на Яндекс Картах</span>
-          <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+          <span class="stars" aria-hidden="true">
+            <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+          </span>
+          <span>107 оценок на Яндекс Картах</span><svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </div>
-
-      <div class="gallery" role="region" aria-label="Фотогалерея лаборатории" tabindex="0">
-        <img class="shot" src="assets/lab-hero.webp" width="1344" height="756" fetchpriority="high" alt="Светлая лаборатория со стеклянными перегородками">
-        <img class="shot" src="assets/lab-vials.webp" width="1344" height="756" alt="Стеклянные пробирки и пипетки крупным планом" aria-hidden="true">
-        <div class="lens" aria-hidden="true"><div></div><i></i></div>
-        <span class="cross tl" aria-hidden="true"></span><span class="cross tr" aria-hidden="true"></span>
-        <div class="controls">
-          <p aria-live="polite" aria-atomic="true"><span id="count">01</span> / 02 <span id="caption">Лаборатория</span></p>
-          <button type="button" class="previous" aria-label="Предыдущее фото"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button type="button" class="next" aria-label="Следующее фото"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
-      </div>
     </section>
 
-    <section id="analyses" class="section">
-      <form id="request" autocomplete="off">
+    <section class="wrap builder section" id="tests" aria-labelledby="choose-title">
+      <div class="choices">
+        <div class="eyebrow">Запрос в Open Lab</div>
+        <h2 id="choose-title">Какие анализы нужны?</h2>
+        <p>Выберите названия из направления или добавьте свои. Лаборатория подтвердит, какие анализы можно сдать.</p>
+        <noscript>Чтобы собрать сообщение, включите JavaScript. Или позвоните по номеру <a href="tel:+998900237997">+998 90 023-79-97</a>.</noscript>
+        <div class="chips" id="options" role="group" aria-label="Примеры анализов для запроса">
+          <button type="button" aria-pressed="false">Общий анализ крови</button>
+          <button type="button" aria-pressed="false">Ферритин</button>
+          <button type="button" aria-pressed="false">Глюкоза</button>
+          <button type="button" aria-pressed="false">ТТГ</button>
+          <button type="button" aria-pressed="false">Витамин D</button>
+          <button type="button" aria-pressed="false">Общий анализ мочи</button>
+        </div>
+        <form id="custom">
+          <div class="field">
+            <input id="name" aria-label="Название другого анализа" placeholder="Другой анализ" maxlength="90" autocomplete="off" required aria-describedby="hint">
+            <button type="submit">Добавить<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <small id="hint" role="status">Укажите только название, без личных данных.</small>
+        </form>
         <fieldset>
-          <legend class="heading">Выберите направление</legend>
-          <div class="directions">
-            <label>
-              <input type="radio" name="direction" value="basic" checked>
-              <svg class="art" id="drop" viewBox="0 0 100 100" aria-hidden="true"></svg>
-              <span>Базовые<br>анализы</span>
-            </label>
-            <label>
-              <input type="radio" name="direction" value="hormones">
-              <svg class="art" id="helix" viewBox="0 0 100 100" aria-hidden="true"></svg>
-              <span>Гормоны<br>и биохимия</span>
-            </label>
-            <label>
-              <input type="radio" name="direction" value="profile">
-              <svg class="art" id="profile" viewBox="0 0 100 100" aria-hidden="true"></svg>
-              <span>Комплексный<br>профиль</span>
-            </label>
-            <label>
-              <input type="radio" name="direction" value="doctor">
-              <svg class="art" id="medical" viewBox="0 0 100 100" aria-hidden="true"></svg>
-              <span>По направлению<br>врача</span>
-            </label>
-          </div>
+          <legend>Что ещё уточнить?</legend>
+          <label><input type="checkbox" value="стоимость" checked>Стоимость</label>
+          <label><input type="checkbox" value="правила подготовки" checked>Подготовку</label>
+          <label><input type="checkbox" value="сроки готовности">Сроки готовности</label>
+          <label><input type="checkbox" value="время приёма">Время приёма</label>
         </fieldset>
-
-        <div class="composer">
-          <div class="fields">
-            <fieldset>
-              <legend>Для кого</legend>
-              <div class="options">
-                <label><input type="radio" name="patient" value="для взрослого" checked>Для взрослого</label>
-                <label><input type="radio" name="patient" value="для ребёнка">Для ребёнка</label>
-                <label><input type="radio" name="patient" value="на всю семью">На всю семью</label>
-              </div>
-            </fieldset>
-            <label for="time">Удобное время визита</label>
-            <input id="time" type="text" placeholder="Например, в пятницу утром" maxlength="80">
-            <label for="comment">Комментарий <small>по желанию</small></label>
-            <textarea id="comment" rows="3" maxlength="400" placeholder="Что ещё вы хотели бы уточнить?"></textarea>
-            <p class="hint">Не указывайте личные данные и результаты анализов.</p>
-          </div>
-
-          <div class="paper">
-            <div class="paper-top">
-              <h2>Ваше сообщение</h2>
-              <button id="copy-btn" type="button"><svg aria-hidden="true"><use href="#copy"/></svg>Копировать</button>
-            </div>
-            <p id="preview" tabindex="0" aria-live="polite" aria-atomic="true"></p>
-            <div class="send">
-              <a class="btn primary" id="telegram" href="https://t.me/openlab_uz" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tg"/></svg>Telegram</a>
-              <a class="btn outline" id="instagram" href="https://www.instagram.com/openlab.uz/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ig"/></svg>Instagram</a>
-            </div>
-            <p id="status" class="hint" role="status">В Telegram откроется черновик. Для Instagram скопируем текст, чтобы вы вставили его в директ.</p>
-            <a class="direct" href="tel:+998900237997"><svg aria-hidden="true"><use href="#call"/></svg>Позвонить +998 90 023-79-97</a>
-          </div>
+      </div>
+      <aside class="draft" aria-labelledby="draft-title">
+        <div class="draft-head">
+          <h3 id="draft-title">Ваше сообщение</h3>
+          <button id="clear" type="button">Сбросить</button>
         </div>
-      </form>
+        <div class="message" id="message" aria-live="polite" tabindex="0"></div>
+        <button class="copy" id="copy-text" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Скопировать текст</button>
+        <div class="tear" aria-hidden="true"></div>
+        <p id="feedback" role="status">Выберите, куда написать. Текст скопируется, и вы сможете вставить его в чат перед отправкой.</p>
+        <div class="send">
+          <a class="button primary" href="https://t.me/openlab_uz" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
+          <a class="button light" href="https://www.instagram.com/openlab.uz/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Instagram</a>
+        </div>
+      </aside>
     </section>
 
-    <section class="section guide" id="guide" aria-labelledby="guide-title">
-      <div class="detail">
-        <img src="assets/lab-vials.webp" width="1344" height="756" loading="lazy" alt="Лабораторное стекло в дневном свете">
-        <div class="ruler" aria-hidden="true"></div>
-      </div>
-      <div>
-        <h2 class="heading" id="guide-title">Перед визитом</h2>
-        <p>Уточните подготовку именно к вашим анализам. Выберите вопрос, чтобы добавить его в сообщение.</p>
-        <details open>
-          <summary>Нужно ли приходить натощак?</summary>
-          <p>Нужно ли сдавать мои анализы натощак и когда можно поесть в последний раз перед визитом?</p>
-          <button type="button">Добавить вопрос</button>
-        </details>
-        <details>
-          <summary>Можно ли пить воду?</summary>
-          <p>Можно ли пить обычную воду до сдачи анализов? Есть ли ограничения по количеству?</p>
-          <button type="button">Добавить вопрос</button>
-        </details>
-        <details>
-          <summary>Как спланировать день?</summary>
-          <p>В какое время лучше прийти на мои анализы и нужно ли ограничить физическую нагрузку накануне?</p>
-          <button type="button">Добавить вопрос</button>
-        </details>
-        <a class="back" href="#preview">Перейти к сообщению <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <section class="visit section" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit-grid">
+        <img src="assets/lab-hero.webp" alt="Светлое помещение с лабораторным оборудованием" width="1344" height="756" loading="lazy">
+        <div>
+          <div class="eyebrow">Вопросы лаборатории</div>
+          <h2 id="visit-title">Перед визитом</h2>
+          <details open>
+            <summary>Можно ли сдать всё за один визит?</summary>
+            <p>Перечислите анализы из направления в одном сообщении. Спросите, можно ли сдать их вместе и нужна ли запись.</p>
+            <a href="#tests" data-question="visit">Добавить вопрос <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </details>
+          <details>
+            <summary>Как подготовиться к анализам?</summary>
+            <p>Уточните правила для каждого анализа. Спросите, нужно ли приходить натощак и в какое время лучше приехать.</p>
+            <a href="#tests" data-question="prep">Добавить вопрос <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </details>
+          <details>
+            <summary>Когда и как получить результаты?</summary>
+            <p>Уточните сроки по каждому анализу и спросите, каким способом можно получить результаты.</p>
+            <a href="#tests" data-question="results">Добавить вопрос <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
   <footer id="contacts">
     <div class="wrap">
-      <div class="contacts">
-        <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Open Lab</a>
-        <a href="tel:+998900237997">+998 90 023-79-97</a>
-        <a href="https://yandex.ru/maps/org/open_lab/174728825964/" target="_blank" rel="noopener noreferrer">Ташкент · Яндекс Карты <svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="contact-grid">
+        <div>
+          <h2>Связаться с Open Lab</h2>
+          <a class="big-phone" href="tel:+998900237997">+998 90 023-79-97</a>
+        </div>
+        <div class="contact-links">
+          <a href="https://t.me/openlab_uz" target="_blank" rel="noopener noreferrer">Telegram<svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.instagram.com/openlab.uz/" target="_blank" rel="noopener noreferrer">Instagram<svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="place">
+          <span>Ташкент</span>
+          <a href="https://yandex.ru/maps/org/open_lab/174728825964/" target="_blank" rel="noopener noreferrer">Открыть Яндекс Карты<svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
-      <div class="socials">
-        <a href="https://t.me/openlab_uz" target="_blank" rel="noopener noreferrer">Telegram @openlab_uz</a>
-        <a href="https://www.instagram.com/openlab.uz/" target="_blank" rel="noopener noreferrer">Instagram @openlab.uz</a>
+      <div class="end">
+        <small>Демо-концепт сайта для Open Lab</small>
+        <a href="#top" aria-label="Наверх"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <p>Демо-концепт сайта для Open Lab (Ташкент)</p>
     </div>
   </footer>
 </body>
