@@ -1,284 +1,168 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f4">
   <meta name="robots" content="noindex,nofollow">
-  <title>Dental Clinic — стоматологическая клиника в Ташкенте</title>
-  <meta name="description" content="Стоматологическая клиника Dental Clinic в Ташкенте, ул. Мукими, 162. Направления лечения, первый приём и запись по телефону или в Telegram.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <meta name="theme-color" content="#ffffff">
+  <title>Dental Clinic (Мукими) — стоматология в Ташкенте</title>
+  <meta name="description" content="Стоматологическая клиника Dental Clinic в Ташкенте на улице Мукими. Свяжитесь с клиникой по телефону или в Telegram. Маршрут на Яндекс Картах.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">Перейти к содержанию</a>
-  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="mark" viewBox="0 0 48 48">
-      <path d="M23 6C12-1 2 6 4 17c1 6 5 9 6 16 1 6 4 11 7 11 5 0 1-17 7-17s2 17 7 17c3 0 6-5 7-11 1-7 5-10 6-16C46 6 36-1 23 6Z"></path>
-      <path d="M15 4c9 0 9 13 19 12C31 7 19 6 12 14c-6 7 7 15 5 30m14 0c-3-9 8-17 5-23-2 4-6 4-12 2-5-2-8-5-9-9"></path>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 48 48">
+      <path fill="currentColor" d="M23.7 6C18.5 5.6 15.3 1 8 5 1 8.8 1.6 18.1 5.9 26.4 9.4 33.1 9.3 45 15.4 45c6 0 3.5-14 8.6-14s2.5 14 8.6 14c5.6 0 6.4-11.9 9.4-18.6 5.2-11.5 3-23-7-23-4.9 0-7.4 2.6-11.3 2.6Z"/>
+      <path d="M13 16q6 9 18 4" fill="none" stroke="white" stroke-width="3.1" stroke-linecap="round"/>
+      <path fill="currentColor" stroke="white" stroke-width="4" paint-order="stroke" d="M36 0c1.4 5.9 2.6 7.1 8.5 8.5C38.6 10 37.4 11.1 36 17c-1.5-5.9-2.7-7-8.5-8.5C33.3 7.1 34.5 5.9 36 0Z"/>
     </symbol>
-    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"></path></symbol>
-    <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"></path></symbol>
-    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"></path></symbol>
-    <symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h3l2.6 5-2.1 2.2a16 16 0 0 0 6.3 6.3l2.2-2.1 5 2.6v3c0 1.1-1 2-2.2 1.9C10 21 3 14 2.1 5.2 2 4 2.9 3 4 3Z"></path></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle></symbol>
-    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11 2a1.1 1.1 0 0 1 2 0l2.8 5.9 6.4.9q1.7.3.5 1.6L18 15l1.1 6.3q.2 1.6-1.4.9L12 19l-5.7 3.2q-1.6.7-1.4-.9L6 15l-4.7-4.6Q.1 9.1 1.8 8.8l6.4-.9Z"></path></symbol>
-    <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.8 4.6c-.2 2.3-2.4 13-2.8 14.5-.3 1.3-1.1 1.7-2.3 1-1.7-1.1-3.6-2.4-5.4-3.7-1.6-1.1-.6-1.8.2-2.6l5.7-5.5c.4-.5.1-.7-.5-.4l-8.2 5.5c-.9.6-1.6.7-2.7.4l-4-1.3c-1.2-.4-1-1.1.4-1.7L20 3.5c1.2-.4 1.9-.2 1.8 1.1Z"></path></symbol>
-    <symbol id="tooth" viewBox="0 0 48 48"><path d="M24 8C12 2 5 10 9 20c4 9 2 14 7 21 5 6 3-15 8-15s3 21 8 15c5-7 3-12 7-21C43 10 36 2 24 8Zm0 0 5 2"></path></symbol>
-    <symbol id="therapy" viewBox="0 0 48 48"><use href="#tooth"></use><path d="M14 17q-1-5 4-6m4 7h7m-3.5-3.5v7"></path></symbol>
-    <symbol id="implant" viewBox="0 0 48 48"><path d="M12 21Q1 0 24 7q23-7 12 14Zm5 1 4 19h6l4-19M16 28l16-3m-15 8 14-3m-13 8 12-3"></path></symbol>
-    <symbol id="crown" viewBox="0 0 48 48"><path d="M10 28C7 23 3 9 14 8q4-1 10 2 6-3 10-2c11 1 7 15 4 20q-1 3-6 1-8-3-16 0-5 2-6-1Zm3-10q0-5 5-5M9 37q15-6 30 0M9 41q15-6 30 0"></path></symbol>
-    <symbol id="braces" viewBox="0 0 48 48"><rect x="15" y="10" width="18" height="28" rx="6"></rect><path d="M5 13q7-3 10 5v13q-3 7-10 4m38-22q-7-3-10 5v13q3 7 10 4M3 22l17 2m8 0 17-2"></path><rect x="20" y="20" width="8" height="8" rx="1.5"></rect></symbol>
-    <symbol id="clean" viewBox="0 0 48 48"><path d="M27 9c-9-4-23-4-18 11 4 9 2 14 7 21 5 6 3-15 8-15s3 21 8 15c5-7 3-12 7-21M35 2q1 9 9 9-8 1-9 9-1-8-9-9 8 0 9-9Zm-18 9q-4 1-4 6"></path></symbol>
-    <symbol id="child" viewBox="0 0 48 48"><use href="#tooth"></use><path d="M17 15v2m14-2v2m-11 3q4 5 8 0"></path></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+    </symbol>
+    <symbol id="phone" viewBox="0 0 24 24">
+      <path d="M3 4c.6-1 4-2 5-1l2 5c.3 1-2 2-2 3 0 1.5 3.5 5 5 5 1 0 2-2.3 3-2l5 2c1 1 0 4.4-1 5C13 24 0 11 3 4Z"/>
+    </symbol>
+    <symbol id="telegram" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M2.2 10.6 20.6 3c1.5-.6 2.1.2 1.8 1.9l-3 14.7c-.2 1.1-1 1.4-2 .8L11 15.7c-1.3-.9-.4-1.6.4-2.3l6.2-5.9c.5-.5.1-.7-.4-.4l-9.1 6c-.7.4-1.4.5-2.5.2l-3.4-1.1c-1.1-.4-1.1-1.1 0-1.6Z"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M9 1.8q1-2 2 0l2.1 4.5 5 .7q2.2.3.6 1.9l-3.6 3.5.9 5q.3 2.3-1.6 1.2L10 16.2l-4.4 2.4q-1.9 1-1.6-1.2l.9-5L1.3 9Q-.3 7.3 2 7l5-.7Z"/>
+    </symbol>
+    <symbol id="molar" viewBox="0 0 40 40">
+      <path d="M17 9c-3-1-5-3-9-1-4 2-4 8-1 13 2 4 2 13 6 13 3 0 2-10 6-10s3 10 6 10c4 0 4-9 6-13 3-6 2-12-2-13-4-2-8 1-12 1Zm0 0 4 2"/>
+    </symbol>
   </svg>
-
-  <header>
-    <div class="wrap head">
-      <a class="brand" href="#top" aria-label="Dental Clinic, на главную"><svg aria-hidden="true"><use href="#mark"></use></svg><span>Dental Clinic</span></a>
-      <nav aria-label="Разделы сайта">
-        <a href="#services">Услуги</a>
-        <a href="#visit">Первый приём</a>
-        <a href="#clinic">О клинике</a>
-        <a href="#faq">Вопросы</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-      <a class="phone" href="tel:+998712730533"><svg aria-hidden="true"><use href="#phone"></use></svg>+998&nbsp;71&nbsp;273&#8209;05&#8209;33</a>
-      <button class="btn small" type="button" data-book aria-haspopup="dialog">Записаться<svg aria-hidden="true"><use href="#up"></use></svg></button>
-      <button class="circle menu" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Открыть меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></button>
-    </div>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="shell masthead">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Dental Clinic</a>
+    <a class="header-call" href="tel:+998712730533" aria-label="Позвонить в Dental Clinic +998 71 273-05-33">
+      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>
+      <span>+998 71 273-05-33</span>
+    </a>
+    <button class="menu" type="button" hidden aria-controls="navigation" aria-expanded="false" aria-label="Меню"><span></span></button>
+    <nav class="navigation" id="navigation" aria-label="Навигация">
+      <a href="#topics">С чем обратиться</a>
+      <a href="#visit">Первый приём</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="title">
-      <div class="wrap">
-        <div class="intro">
-          <a class="rating" href="https://yandex.ru/maps/org/dental_clinis/114674294280/" target="_blank" rel="noopener noreferrer">
-            <strong>4,9</strong><span class="stars" aria-hidden="true"><svg aria-hidden="true"><use href="#star"></use></svg><svg aria-hidden="true"><use href="#star"></use></svg><svg aria-hidden="true"><use href="#star"></use></svg><svg aria-hidden="true"><use href="#star"></use></svg><svg aria-hidden="true"><use href="#star"></use></svg></span><span>128 оценок на Яндекс Картах</span><svg aria-hidden="true"><use href="#up"></use></svg>
+    <section class="shell hero" aria-labelledby="title">
+      <img class="room" src="assets/treatment-room.webp" width="1344" height="756" fetchpriority="high" alt="Стоматологическое кресло и микроскоп в светлом кабинете">
+      <div class="intro">
+        <a class="rating" href="https://yandex.ru/maps/org/dental_clinis/114674294280/" target="_blank" rel="noopener noreferrer">
+          <strong>4,9</strong>
+          <svg viewBox="0 0 108 20" aria-hidden="true">
+            <use href="#star" width="20"/><use href="#star" width="20" x="22"/><use href="#star" width="20" x="44"/><use href="#star" width="20" x="66"/><use href="#star" width="20" x="88"/>
+          </svg>
+          <span>128 оценок на Яндекс Картах</span>
+        </a>
+        <h1 id="title">Стоматология<br><span>в Ташкенте<svg class="smile" viewBox="0 0 300 44" aria-hidden="true">
+          <path d="M2 13C66 38 203 39 274 6 218 49 75 49 2 13Z"/>
+          <path d="M282 0c1.8 10 4.2 12.5 14 14-9.8 1.8-12.2 4-14 14-1.8-10-4-12.2-14-14 10-1.5 12.2-4 14-14Z"/>
+        </svg></span></h1>
+        <p>Не знаете, к какому врачу записаться? Просто расскажите, что вас беспокоит.</p>
+        <div class="actions">
+          <a class="button" href="#contacts" data-book>Записаться на приём <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="circle telegram" href="https://t.me/+998983073537" aria-label="Написать в Telegram" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg></a>
+        </div>
+      </div>
+      <a class="location" href="https://yandex.ru/maps/org/dental_clinis/114674294280/" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>ул. Мукими<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </section>
+
+    <section id="topics" class="inner split topics" aria-labelledby="topics-title">
+      <div>
+        <h2 id="topics-title">С чем обратиться</h2>
+        <p class="lead">Выберите тему, чтобы открыть пример сообщения для клиники.</p>
+        <div class="choices">
+          <a href="#contacts" data-book="Здравствуйте! Меня беспокоит зуб. Подскажите, когда можно попасть на приём?">
+            <svg class="drawing" aria-hidden="true" viewBox="0 0 40 40"><use href="#molar"/><path d="m21 12-5 6h6l-4 5M34 6l3-3m-2 8 4-1M29 4l1-3"/></svg>
+            Беспокоит зуб
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
-          <h1 id="title">Стоматология<br><em>для всей семьи</em></h1>
-          <p>От первого детского приёма до восстановления улыбки. Обсудим ваши пожелания и&nbsp;составим понятный план лечения.</p>
-          <div class="actions">
-            <button class="btn" type="button" data-book aria-haspopup="dialog">Записаться на приём<svg aria-hidden="true"><use href="#up"></use></svg></button>
-            <a class="circle" href="https://t.me/+998983073537" aria-label="Написать в Telegram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tg"></use></svg></a>
-          </div>
-          <a class="location" href="#contacts"><svg aria-hidden="true"><use href="#pin"></use></svg>Ташкент, ул. Мукими, 162</a>
+          <a href="#contacts" data-book="Здравствуйте! Хочу записаться на профилактический осмотр. Какое время свободно?">
+            <svg class="drawing" aria-hidden="true" viewBox="0 0 40 40"><circle cx="25" cy="14" r="10"/><path d="M20 14a5 5 0 0 1 5-5m-7 12-3 3m-2-2 4 4L7 36l-4-4Z"/></svg>
+            Хочу на осмотр
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a href="#contacts" data-book="Здравствуйте! Подскажите, можно ли у вас пройти профессиональную чистку зубов и сколько она стоит?">
+            <svg class="drawing" aria-hidden="true" viewBox="0 0 40 40"><use href="#molar"/><path class="glint" d="M30 2q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z"/><path d="M10 15q0-3 3-3"/></svg>
+            Интересует чистка зубов
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a href="#contacts" data-book="Здравствуйте! Хочу обсудить форму и оттенок зубов. Подскажите, к какому врачу можно записаться?">
+            <svg class="drawing" aria-hidden="true" viewBox="0 0 40 40"><path d="M3 13q17 7 34 0c-4 23-30 23-34 0Zm1 4q16 11 32 0M20 17v5m-8-6 1 5m15-5-1 5"/></svg>
+            Хочу изменить улыбку
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
         </div>
       </div>
-      <div class="gallery" role="group" aria-label="Иллюстрации направлений лечения" aria-roledescription="Карусель">
-        <div class="slide porcelain active" role="img" aria-label="Фарфоровая модель зуба на светлом камне"></div>
-        <div class="slide glass" role="img" aria-label="Прозрачная капа для выравнивания зубов" aria-hidden="true"></div>
-        <div class="slide titanium" role="img" aria-label="Модель имплантата с коронкой" aria-hidden="true"></div>
-        <div class="gallery-controls">
-          <span role="status" class="sr"></span>
-          <button type="button" class="circle prev" aria-label="Предыдущая иллюстрация"><svg aria-hidden="true"><use href="#right"></use></svg></button>
-          <span class="counter" aria-hidden="true">01 <span></span> 03</span>
-          <button type="button" class="circle next" aria-label="Следующая иллюстрация"><svg aria-hidden="true"><use href="#right"></use></svg></button>
-        </div>
+      <img class="scene" src="assets/veneers-macro.webp" alt="Керамические виниры и стоматологические инструменты" width="1152" height="864" loading="lazy">
+    </section>
+
+    <section id="visit" class="shell visit" aria-labelledby="visit-title">
+      <img class="portrait" src="assets/doctor-consult.webp" alt="Врач показывает пациенту модель зубов на планшете" width="864" height="1152" loading="lazy">
+      <div class="guide">
+        <p class="eyebrow">Памятка пациенту</p>
+        <h2 id="visit-title">Первый приём</h2>
+        <details open>
+          <summary>С чего начать разговор с врачом?</summary>
+          <p>Расскажите своими словами, что вас беспокоит и когда вы это заметили. Если пришли на осмотр, скажите, на что хотите обратить особое внимание.</p>
+        </details>
+        <details>
+          <summary>Что взять с собой?</summary>
+          <p>При записи уточните, какие документы понадобятся. Если у вас уже есть снимки или план лечения, спросите, в каком виде их принести.</p>
+        </details>
+        <details>
+          <summary>Как быть, если я волнуюсь?</summary>
+          <p>Скажите об этом в начале встречи. Можно попросить врача объяснять каждый шаг и заранее договориться о знаке, когда вам нужна пауза.</p>
+        </details>
+        <details>
+          <summary>Как обсудить стоимость?</summary>
+          <p>До начала лечения попросите врача рассказать о возможных вариантах, объяснить разницу и назвать стоимость каждого этапа.</p>
+        </details>
+        <a class="button" href="#contacts" data-book="Здравствуйте! Хочу записаться на первый приём. Подскажите, когда можно прийти и что взять с собой?">Записаться на приём <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
 
-    <section class="wrap section services" id="services" aria-labelledby="services-heading" data-reveal>
-      <h2 id="services-heading">Направления лечения</h2>
-      <div class="tabs" role="tablist" aria-labelledby="services-heading">
-        <button type="button" id="tab-therapy" role="tab" aria-controls="panel-therapy" aria-selected="true"><svg aria-hidden="true"><use href="#therapy"></use></svg><span>Терапия</span></button>
-        <button type="button" id="tab-implant" role="tab" aria-controls="panel-implant" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#implant"></use></svg><span>Имплантация</span></button>
-        <button type="button" id="tab-crown" role="tab" aria-controls="panel-crown" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#crown"></use></svg><span>Ортопедия</span></button>
-        <button type="button" id="tab-braces" role="tab" aria-controls="panel-braces" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#braces"></use></svg><span>Ортодонтия</span></button>
-        <button type="button" id="tab-clean" role="tab" aria-controls="panel-clean" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#clean"></use></svg><span>Профессиональная гигиена</span></button>
-        <button type="button" id="tab-child" role="tab" aria-controls="panel-child" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#child"></use></svg><span>Детский приём</span></button>
-      </div>
-      <div id="panel-therapy" role="tabpanel" aria-labelledby="tab-therapy" tabindex="0">
-        <div>
-          <h3>Лечение зубов</h3>
-          <p>Беспокоит зуб, появилась чувствительность или откололась пломба? На консультации можно выяснить причину и обсудить, как восстановить зуб.</p>
-        </div>
-        <div>
-          <p>Точный план и стоимость — после осмотра и снимка</p>
-          <button type="button" class="text-link" data-book="therapy" aria-haspopup="dialog">Записаться на приём<svg aria-hidden="true"><use href="#up"></use></svg></button>
-        </div>
-      </div>
-      <div id="panel-implant" role="tabpanel" aria-labelledby="tab-implant" tabindex="0" hidden>
-        <div>
-          <h3>Восполнение утраченного зуба</h3>
-          <p>Если вы потеряли зуб, обсудите с врачом, подходит ли вам имплантация, какое обследование понадобится и из каких этапов состоит лечение.</p>
-        </div>
-        <div>
-          <p>Точный план и стоимость — после осмотра и снимка</p>
-          <button type="button" class="text-link" data-book="implant" aria-haspopup="dialog">Записаться на приём<svg aria-hidden="true"><use href="#up"></use></svg></button>
-        </div>
-      </div>
-      <div id="panel-crown" role="tabpanel" aria-labelledby="tab-crown" tabindex="0" hidden>
-        <div>
-          <h3>Восстановление улыбки</h3>
-          <p>Если зуб сильно повреждён или не хватает нескольких зубов, врач поможет сравнить варианты протезирования и выбрать подходящий.</p>
-        </div>
-        <div>
-          <p>Точный план и стоимость — после осмотра и снимка</p>
-          <button type="button" class="text-link" data-book="crown" aria-haspopup="dialog">Записаться на приём<svg aria-hidden="true"><use href="#up"></use></svg></button>
-        </div>
-      </div>
-      <div id="panel-braces" role="tabpanel" aria-labelledby="tab-braces" tabindex="0" hidden>
-        <div>
-          <h3>Исправление прикуса</h3>
-          <p>Хотите выровнять зубы или проверить прикус ребёнка? На первом приёме можно обсудить цели коррекции и задать вопросы о сроках.</p>
-        </div>
-        <div>
-          <p>Точный план и стоимость — после осмотра и снимка</p>
-          <button type="button" class="text-link" data-book="braces" aria-haspopup="dialog">Записаться на приём<svg aria-hidden="true"><use href="#up"></use></svg></button>
-        </div>
-      </div>
-      <div id="panel-clean" role="tabpanel" aria-labelledby="tab-clean" tabindex="0" hidden>
-        <div>
-          <h3>Профессиональная гигиена</h3>
-          <p>Обсудите с врачом удаление налёта и зубного камня, расскажите о чувствительности зубов и подберите средства для домашнего ухода.</p>
-        </div>
-        <div>
-          <p>Точный план и стоимость — после осмотра и снимка</p>
-          <button type="button" class="text-link" data-book="clean" aria-haspopup="dialog">Записаться на приём<svg aria-hidden="true"><use href="#up"></use></svg></button>
-        </div>
-      </div>
-      <div id="panel-child" role="tabpanel" aria-labelledby="tab-child" tabindex="0" hidden>
-        <div>
-          <h3>Знакомство со стоматологом</h3>
-          <p>Расскажите, приходилось ли ребёнку лечить зубы и что его тревожит. С врачом можно обсудить, как подготовиться к осмотру и с чего лучше начать.</p>
-        </div>
-        <div>
-          <p>Точный план и стоимость — после осмотра и снимка</p>
-          <button type="button" class="text-link" data-book="child" aria-haspopup="dialog">Записаться на приём<svg aria-hidden="true"><use href="#up"></use></svg></button>
-        </div>
-      </div>
-    </section>
-
-    <section id="visit" class="visit section" aria-labelledby="visit-heading">
-      <div class="wrap" data-reveal>
-        <h2 id="visit-heading">Как проходит <em>первый приём</em></h2>
-        <ol>
-          <li><span aria-hidden="true">01</span><h3>Знакомство</h3><p>Расскажите, что вас беспокоит. Если волнуетесь, скажите об этом и договоритесь с врачом о сигнале для паузы.</p></li>
-          <li><span aria-hidden="true">02</span><h3>Осмотр</h3><p>Врач осмотрит зубы и дёсны, объяснит, что заметил, и расскажет, нужен ли снимок.</p></li>
-          <li><span aria-hidden="true">03</span><h3>План лечения</h3><p>Обсудите с врачом варианты, стоимость и очерёдность процедур. Уточните, что можно отложить.</p></li>
-          <li><span aria-hidden="true">04</span><h3>Ваше решение</h3><p>Задайте оставшиеся вопросы. Вы сами решаете, когда начать лечение и какой вариант выбрать.</p></li>
-        </ol>
-        <button class="btn light" type="button" data-book aria-haspopup="dialog">Выбрать направление<svg aria-hidden="true"><use href="#up"></use></svg></button>
-      </div>
-    </section>
-
-    <section id="clinic" class="wrap section split" aria-labelledby="clinic-heading" data-reveal>
+    <section id="contacts" class="inner split contacts" aria-labelledby="contacts-title">
       <div>
-        <h2 id="clinic-heading">Клиника Dental Clinic</h2>
-        <p>Стоматология в Ташкенте на ул. Мукими, 162. Узнайте, что говорят пациенты о&nbsp;своём визите.</p>
-        <div class="score"><strong>4,9</strong><div><span class="stars" aria-hidden="true"><svg aria-hidden="true"><use href="#star"></use></svg><svg aria-hidden="true"><use href="#star"></use></svg><svg aria-hidden="true"><use href="#star"></use></svg><svg aria-hidden="true"><use href="#star"></use></svg><svg aria-hidden="true"><use href="#star"></use></svg></span><p>128 оценок на Яндекс Картах</p></div></div>
-        <a class="text-link" href="https://yandex.ru/maps/org/dental_clinis/114674294280/" target="_blank" rel="noopener noreferrer">Читать отзывы на Яндекс Картах<svg aria-hidden="true"><use href="#up"></use></svg></a>
-      </div>
-      <figure>
-        <svg viewBox="0 0 420 172" aria-hidden="true">
-          <path d="M0 171h420M143 171V70a67 67 0 0 1 134 0v101M151 171V70a59 59 0 0 1 118 0v101M159 171V70a51 51 0 0 1 102 0v101M167 171V70a43 43 0 0 1 86 0v101M175 171V70a35 35 0 0 1 70 0v101M183 171V70a27 27 0 0 1 54 0v101M57 171V89a43 43 0 0 1 86 0M277 89a43 43 0 0 1 86 0v82M65 171V89a35 35 0 0 1 70 0v82M285 171V89a35 35 0 0 1 70 0v82M73 171V89a27 27 0 0 1 54 0v82M293 171V89a27 27 0 0 1 54 0v82"></path>
-          <use href="#mark" x="193" y="77" width="34" height="34"></use>
-        </svg>
-        <figcaption>Место для реальных фото клиники и&nbsp;команды врачей при запуске</figcaption>
-      </figure>
-    </section>
-
-    <section id="faq" class="wrap section" aria-labelledby="faq-heading" data-reveal>
-      <h2 id="faq-heading">Частые <em>вопросы</em></h2>
-      <div>
-        <details name="questions">
-          <summary>Как выбрать направление, если я не знаю, к кому идти?</summary>
-          <p>При записи выберите «Пока не знаю» и расскажите в сообщении, что вас беспокоит. В клинике подскажут, к кому записаться.</p>
-        </details>
-        <details name="questions">
-          <summary>Можно ли заранее узнать стоимость лечения?</summary>
-          <p>Уточните стоимость консультации при записи. Точный план и стоимость лечения врач сможет назвать после осмотра и снимка.</p>
-        </details>
-        <details name="questions">
-          <summary>Что взять с собой на первый приём?</summary>
-          <p>Если у вас сохранились снимки или заключения после предыдущего лечения, возьмите их с собой. При записи уточните, какие документы понадобятся.</p>
-        </details>
-        <details name="questions">
-          <summary>Что делать, если я боюсь лечения?</summary>
-          <p>Скажите об этом при записи. Можно начать с разговора, попросить врача заранее объяснять каждый шаг и договориться о перерывах.</p>
-        </details>
-        <details name="questions">
-          <summary>Как записать ребёнка?</summary>
-          <p>Выберите «Детский приём» и укажите в сообщении возраст ребёнка. Расскажите, будет ли это его первое знакомство со стоматологом.</p>
-        </details>
-        <details name="questions">
-          <summary>Как перенести запись?</summary>
-          <p>Позвоните в клинику или напишите в мессенджер. Укажите дату и время визита и предложите удобный день для переноса.</p>
-        </details>
-      </div>
-    </section>
-
-    <section id="contacts" class="section" aria-labelledby="contacts-heading">
-      <div class="wrap split" data-reveal>
-        <div>
-          <h2 id="contacts-heading">Контакты</h2>
-          <address>
-            <a href="https://yandex.ru/maps/org/dental_clinis/114674294280/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#pin"></use></svg>Ташкент, ул. Мукими, 162</a>
-            <a class="phone" href="tel:+998712730533"><svg aria-hidden="true"><use href="#phone"></use></svg>+998&nbsp;71&nbsp;273&#8209;05&#8209;33</a>
-          </address>
-          <div class="actions">
-            <a href="https://t.me/+998983073537" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tg"></use></svg>Telegram (+998&nbsp;98&nbsp;307&#8209;35&#8209;37)</a>
+        <h2 id="contacts-title">Контакты</h2>
+        <address>
+          <a class="number" href="tel:+998712730533">+998 71 273-05-33</a>
+          <div class="chats">
+            <a href="https://t.me/+998983073537" target="_blank" rel="noopener noreferrer"><svg class="icon telegram" aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
           </div>
-          <a class="btn" href="https://yandex.ru/maps/?rtext=~%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB.%20%D0%9C%D1%83%D0%BA%D0%B8%D0%BC%D0%B8%2C%20162&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Построить маршрут в Яндекс Картах<svg aria-hidden="true"><use href="#up"></use></svg></a>
-        </div>
-        <iframe title="Dental Clinic на Яндекс Картах, Ташкент, ул. Мукими, 162" src="https://yandex.ru/map-widget/v1/?mode=search&amp;oid=114674294280&amp;ol=biz&amp;z=16" loading="lazy" allowfullscreen></iframe>
+          <p>Ташкент, ул. Мукими</p>
+          <a class="map" href="https://yandex.ru/maps/org/dental_clinis/114674294280/" target="_blank" rel="noopener noreferrer">Открыть на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </address>
       </div>
+      <img class="scene" src="assets/waiting-lounge.webp" alt="Светлая зона ожидания со стойкой регистрации" width="1248" height="832" loading="lazy">
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <div class="foot">
-        <a class="brand" href="#top" aria-label="Dental Clinic, на главную"><svg aria-hidden="true"><use href="#mark"></use></svg><span>Dental Clinic</span></a>
-        <a class="phone" href="tel:+998712730533"><svg aria-hidden="true"><use href="#phone"></use></svg>+998&nbsp;71&nbsp;273&#8209;05&#8209;33</a>
-        <a href="#top" class="circle" aria-label="Наверх"><svg aria-hidden="true"><use href="#right"></use></svg></a>
-      </div>
-      <p>Демо-концепт сайта для клиники Dental Clinic · все фото, врачи и прайс подключаются при запуске</p>
-    </div>
+  <footer class="inner">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Dental Clinic</a>
+    <div>Демо-концепт сайта для Dental Clinic (Мукими)<br>Фотографии приведены для иллюстрации.</div>
+    <a class="circle up" href="#top" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 
-  <dialog id="drawer" aria-label="Меню">
-    <div class="drawer-body">
-      <button type="button" class="circle close" aria-label="Закрыть меню" autofocus><svg aria-hidden="true"><use href="#x"></use></svg></button>
-      <nav aria-label="Меню на мобильном устройстве">
-        <a href="#services">Услуги</a>
-        <a href="#visit">Первый приём</a>
-        <a href="#clinic">О клинике</a>
-        <a href="#faq">Вопросы</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-      <a class="phone" href="tel:+998712730533"><svg aria-hidden="true"><use href="#phone"></use></svg>+998&nbsp;71&nbsp;273&#8209;05&#8209;33</a>
-      <button class="btn" type="button" data-book aria-haspopup="dialog">Записаться на приём<svg aria-hidden="true"><use href="#up"></use></svg></button>
+  <dialog id="booking" aria-labelledby="booking-title">
+    <button class="close" type="button" aria-label="Закрыть" autofocus></button>
+    <h2 id="booking-title">Связаться<br>с клиникой</h2>
+    <p class="lead">Скопируйте текст и вставьте его в чат или позвоните в Dental Clinic.</p>
+    <div class="draft">
+      <p id="message">Здравствуйте! Хочу записаться на приём в Dental Clinic. Подскажите, какое время свободно?</p>
+      <button class="copy" type="button" aria-live="polite">Скопировать текст</button>
     </div>
-  </dialog>
-
-  <dialog id="booking" aria-labelledby="booking-heading" aria-describedby="notice">
-    <div class="booking-body">
-      <button type="button" class="circle close" aria-label="Закрыть окно записи"><svg aria-hidden="true"><use href="#x"></use></svg></button>
-      <p class="overline">Dental Clinic · Ташкент</p>
-      <h2 id="booking-heading">Запись на приём</h2>
-      <label for="direction">1. Выберите направление</label>
-      <select id="direction" autofocus>
-        <option value="">Пока не знаю</option>
-        <option value="therapy">Терапия</option>
-        <option value="implant">Имплантация</option>
-        <option value="crown">Ортопедия</option>
-        <option value="braces">Ортодонтия</option>
-        <option value="clean">Профессиональная гигиена</option>
-        <option value="child">Детский приём</option>
-      </select>
-      <fieldset>
-        <legend>2. Как вам удобнее связаться?</legend>
-        <label><input type="radio" name="channel" value="tg" checked><span><svg aria-hidden="true"><use href="#tg"></use></svg>Telegram</span></label>
-        <label><input type="radio" name="channel" value="phone"><span><svg aria-hidden="true"><use href="#phone"></use></svg>Звонок</span></label>
-      </fieldset>
-      <p id="preview" aria-live="polite"></p>
-      <a id="continue" class="btn" href="https://t.me/+998983073537" target="_blank" rel="noopener noreferrer"><span>Открыть Telegram</span><svg aria-hidden="true"><use href="#up"></use></svg></a>
-      <p id="notice">Демо-концепт. Контакты реальные. Сайт ничего не отправляет. Время приёма нужно согласовать с клиникой.</p>
+    <div class="channels">
+      <a href="https://t.me/+998983073537" target="_blank" rel="noopener noreferrer"><svg class="icon telegram" aria-hidden="true"><use href="#telegram"/></svg>Telegram<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="tel:+998712730533"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 71 273-05-33<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </dialog>
 </body>

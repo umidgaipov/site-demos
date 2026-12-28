@@ -1,133 +1,72 @@
 'use strict';
 
 const menu = document.querySelector('.menu');
-const drawer = document.querySelector('#drawer');
+const header = document.querySelector('.masthead');
+const navigation = document.querySelector('#navigation');
+
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+}
+
+menu.hidden = false;
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+navigation.addEventListener('click', () => setMenu(false));
+document.addEventListener('click', event => {
+  if (!header.contains(event.target) || event.target.closest('.brand, .header-call')) setMenu(false);
+});
+header.addEventListener('focusout', event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
 const booking = document.querySelector('#booking');
-const direction = document.querySelector('#direction');
-const preview = document.querySelector('#preview');
-const action = document.querySelector('#continue');
-const phone = document.querySelector('header .phone');
-const channels = {
-  tg: document.querySelector('.intro [href^="https://t.me/"]'),
-};
+const message = booking.querySelector('#message');
+const copy = booking.querySelector('.copy');
+const defaultText = message.textContent;
+const copyLabel = copy.textContent;
 
-menu.addEventListener('click', () => {
-  drawer.showModal();
-  menu.setAttribute('aria-expanded', 'true');
-});
-drawer.addEventListener('close', () => menu.setAttribute('aria-expanded', 'false'));
-drawer.querySelector('nav').addEventListener('click', event => {
-  if (event.target.closest('a')) drawer.close();
-});
-
-// Native modal dialogs handle Escape and return focus to the opener.
-for (const dialog of [drawer, booking]) {
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
+if (typeof booking.showModal === 'function') {
+  document.querySelectorAll('[data-book]').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      message.textContent = link.dataset.book || defaultText;
+      copy.textContent = copyLabel;
+      booking.showModal();
+    });
   });
-}
 
-function updateBooking() {
-  const channel = booking.querySelector('input:checked').value;
-  const label = action.querySelector('span');
-  if (channel === 'phone') {
-    preview.textContent = 'Обсудите удобное время приёма по телефону ' + phone.textContent + '.';
-    action.href = phone.href;
-    action.removeAttribute('target');
-    label.textContent = 'Позвонить в клинику';
-    return;
+  booking.querySelector('.close').addEventListener('click', () => booking.close());
+  booking.addEventListener('click', event => {
+    if (event.target !== booking) return;
+    const box = booking.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) booking.close();
+  });
+
+  function selectMessage() {
+    const range = document.createRange();
+    range.selectNodeContents(message);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copy.textContent = 'Текст выделен. Скопируйте его вручную';
   }
 
-  const subject = direction.value
-    ? 'Меня интересует направление «' + direction.selectedOptions[0].textContent + '».'
-    : 'Помогите, пожалуйста, выбрать специалиста.';
-  const message = 'Здравствуйте! Хочу записаться на приём в Dental Clinic. ' + subject + ' Когда можно прийти?';
-  preview.textContent = message;
-  action.href = channels.tg.href + '?text=' + encodeURIComponent(message);
-  action.target = '_blank';
-  label.textContent = 'Открыть Telegram';
-}
-
-booking.addEventListener('change', updateBooking);
-for (const button of document.querySelectorAll('[data-book]')) {
-  button.addEventListener('click', () => {
-    if (drawer.open) drawer.close();
-    direction.value = button.dataset.book;
-    updateBooking();
-    booking.showModal();
-  });
-}
-
-const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-function selectTab(current) {
-  for (const tab of tabs) {
-    const selected = tab === current;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
-  }
-}
-
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => {
-    selectTab(tab);
-    const panel = document.getElementById(tab.getAttribute('aria-controls'));
-    if (panel.getBoundingClientRect().bottom > window.innerHeight) {
-      panel.scrollIntoView({ block: 'nearest' });
+  copy.addEventListener('click', () => {
+    if (!navigator.clipboard) {
+      selectMessage();
+      return;
     }
+    navigator.clipboard.writeText(message.textContent).then(() => {
+      copy.textContent = 'Текст скопирован';
+    }, selectMessage);
   });
-  tab.addEventListener('keydown', event => {
-    const keys = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 };
-    if (!Object.prototype.hasOwnProperty.call(keys, event.key)) return;
-    event.preventDefault();
-    const next = tabs[(keys[event.key] + tabs.length) % tabs.length];
-    selectTab(next);
-    next.focus();
-  });
-});
-
-const gallery = document.querySelector('.gallery');
-const slides = Array.from(gallery.querySelectorAll('.slide'));
-const counter = gallery.querySelector('.counter');
-const description = gallery.querySelector('[role="status"]');
-let slideIndex = 0;
-
-function moveSlide(step) {
-  slideIndex = (slideIndex + step + slides.length) % slides.length;
-  slides.forEach((slide, index) => {
-    slide.classList.toggle('active', index === slideIndex);
-    slide.setAttribute('aria-hidden', String(index !== slideIndex));
-  });
-  const number = slideIndex + 1;
-  counter.firstChild.nodeValue = String(number).padStart(2, '0') + ' ';
-  counter.style.setProperty('--progress', (number * 100 / slides.length) + '%');
-  description.textContent = number + ' из ' + slides.length + '. ' + slides[slideIndex].getAttribute('aria-label');
-}
-
-gallery.querySelector('.prev').addEventListener('click', () => moveSlide(-1));
-gallery.querySelector('.next').addEventListener('click', () => moveSlide(1));
-let touchStart = null;
-gallery.addEventListener('touchstart', event => {
-  touchStart = event.touches.length === 1 ? event.touches[0] : null;
-}, { passive: true });
-gallery.addEventListener('touchend', event => {
-  if (!touchStart) return;
-  const end = event.changedTouches[0];
-  const dx = end.clientX - touchStart.clientX;
-  const dy = end.clientY - touchStart.clientY;
-  touchStart = null;
-  if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) moveSlide(dx < 0 ? 1 : -1);
-});
-
-// Content stays visible even if the observer never fires.
-if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('revealed');
-      observer.unobserve(entry.target);
-    }
-  });
-  document.querySelectorAll('[data-reveal]').forEach(section => observer.observe(section));
 }
