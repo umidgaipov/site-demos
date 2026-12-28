@@ -1,106 +1,80 @@
-'use strict';
+﻿(() => {
+  'use strict';
 
-const menu = document.querySelector('.menu');
-const nav = document.querySelector('#nav');
+  const byId = id => document.getElementById(id);
+  const dialog = byId('message');
+  if (typeof dialog.showModal !== 'function') return;
 
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-}
+  const topic = byId('topic');
+  const preferences = byId('preferences');
+  const draft = byId('draft');
+  const status = byId('status');
+  const manual = byId('manual');
+  const instagram = byId('send-ig');
+  const questions = {
+    doctor: 'Не знаю, к какому врачу записаться. Поможете выбрать специалиста?',
+    prepare: 'Подскажите, пожалуйста, как подготовиться к приёму и что взять с собой?',
+    price: 'Подскажите, пожалуйста, сколько стоит приём и что входит в стоимость?'
+  };
+  manual.href = byId('instagram').href;
 
-menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false);
-    menu.focus();
+  function visitRequest() {
+    const time = preferences.querySelector('input:checked').value;
+    const wish = time ? ` Мне удобно ${time}.` : '';
+    const prep = byId('prep').checked ? ' Нужно ли подготовиться к приёму?' : '';
+    return `Хочу записаться на приём.${wish} Подскажите, пожалуйста, какие даты и время свободны?${prep}`;
   }
-});
-document.addEventListener('focusin', event => {
-  if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
-});
 
-const photos = document.querySelectorAll('.photos img');
-const counter = document.querySelector('.counter');
-const number = document.querySelector('#number');
-const photoTitle = document.querySelector('#photo-title');
-let current = 0;
-
-function changePhoto(step) {
-  current = (current + step + photos.length) % photos.length;
-  photos.forEach((photo, index) => photo.setAttribute('aria-hidden', String(index !== current)));
-  number.textContent = String(current + 1).padStart(2, '0');
-  counter.classList.toggle('second', current === 1);
-  photoTitle.textContent = photos[current].alt;
-}
-
-document.querySelectorAll('[data-shift]').forEach(button => {
-  button.addEventListener('click', () => changePhoto(Number(button.dataset.shift)));
-});
-
-const requests = {
-  consult: 'Хочу записаться на консультацию врача.',
-  scan: 'Хочу записаться на УЗИ.',
-  mammo: 'Хочу записаться к маммологу.',
-  exam: 'Хочу записаться на профилактический осмотр.',
-  general: 'Хочу записаться на приём.'
-};
-const times = {
-  any: 'Подскажите, пожалуйста, ближайшее свободное время.',
-  am: 'Есть ли свободное время утром?',
-  day: 'Есть ли свободное время днём?',
-  pm: 'Есть ли свободное время вечером?'
-};
-
-function composeMessage(reason, time) {
-  const preparation = reason === 'scan' ? ' Как подготовиться к исследованию?' : '';
-  return `Здравствуйте! ${requests[reason]} ${times[time]}${preparation}`;
-}
-
-const booking = document.querySelector('#booking');
-const preview = document.querySelector('#message');
-const statusLine = document.querySelector('#status');
-const messengers = Array.from(booking.querySelectorAll('a[data-messenger]'), link => ({
-  link,
-  base: link.getAttribute('href')
-}));
-
-function refreshMessage() {
-  const reason = booking.querySelector('input[name="reason"]:checked').value;
-  const time = booking.querySelector('input[name="time"]:checked').value;
-  const message = composeMessage(reason, time);
-  preview.textContent = message;
-  statusLine.textContent = '';
-  messengers.forEach(({ link, base }) => {
-    link.href = `${base}?text=${encodeURIComponent(message)}`;
-  });
-}
-
-document.querySelectorAll('a[data-reason]').forEach(link => {
-  link.addEventListener('click', () => {
-    booking.querySelector(`input[value="${link.dataset.reason}"]`).checked = true;
-    refreshMessage();
-  });
-});
-
-booking.addEventListener('change', refreshMessage);
-window.addEventListener('pageshow', refreshMessage);
-refreshMessage();
-
-document.querySelector('#copy-message').addEventListener('click', async () => {
-  const message = preview.textContent;
-  try {
-    await navigator.clipboard.writeText(message);
-    if (preview.textContent === message) statusLine.textContent = 'Сообщение скопировано';
-  } catch {
-    if (preview.textContent !== message) return;
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(preview);
-    selection.removeAllRanges();
-    selection.addRange(range);
-    statusLine.textContent = 'Текст выделен. Выберите «Копировать» в меню устройства.';
+  function updateDraft() {
+    const visit = topic.value === 'visit';
+    preferences.hidden = !visit;
+    draft.value = 'Здравствуйте! ' + (visit ? visitRequest() : questions[topic.value]);
+    const encoded = encodeURIComponent(draft.value);
+    byId('send-tg').href = byId('telegram').href + '?text=' + encoded;
+    byId('send-wa').href = byId('whatsapp').href + '?text=' + encoded;
+    manual.hidden = true;
+    status.textContent = '';
   }
-});
+
+  for (const link of document.querySelectorAll('[data-intent]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      topic.value = link.dataset.intent;
+      updateDraft();
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+  }
+
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  topic.addEventListener('change', updateDraft);
+  preferences.addEventListener('change', updateDraft);
+
+  async function copyDraft(openProfile) {
+    const text = draft.value;
+    manual.hidden = true;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      if (!dialog.open || draft.value !== text) return;
+      draft.focus();
+      draft.select();
+      status.textContent = 'Не удалось скопировать автоматически. Скопируйте выделенный текст вручную.';
+      manual.hidden = !openProfile;
+      status.scrollIntoView({ block: 'nearest' });
+      if (openProfile) manual.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    if (!dialog.open || draft.value !== text) return;
+    status.textContent = openProfile ? 'Текст скопирован. Вставьте его в сообщение в Instagram.' : 'Сообщение скопировано.';
+    if (openProfile) window.location.assign(manual.href);
+    else status.scrollIntoView({ block: 'nearest' });
+  }
+
+  byId('copy').addEventListener('click', () => copyDraft(false));
+  instagram.addEventListener('click', () => copyDraft(true));
+})();
