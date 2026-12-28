@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#1d428a">
+  <meta name="description" content="Immunolab-Immunitet, медицинская лаборатория в Ташкенте. Уточните анализы, комплексные профили и подготовку к визиту.">
+  <title>Immunolab-Immunitet — медицинская лаборатория в Ташкенте</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="star-90" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="90%" stop-color="currentColor"/>
+        <stop offset="90%" stop-color="#d4d2cc"/>
+      </linearGradient>
+      <symbol id="mark" viewBox="0 0 48 48">
+        <path d="M24 4 40 10v13c0 10.5-6.8 18.2-16 21-9.2-2.8-16-10.5-16-21V10Z" stroke-width="3"/>
+        <circle cx="24" cy="23" r="8.5" stroke-width="2.2"/>
+        <circle class="mark-dot" cx="24" cy="23" r="3.4" stroke="none"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="call" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2C3 14 10 21 19 22a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2Z"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+      <symbol id="ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6.2" r=".6"/></symbol>
+      <symbol id="tg" viewBox="0 0 24 24"><path d="m2 10 20-8-4 20-8-6-3 3v-6Zm5 3L17 7l-7 9"/></symbol>
+      <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 15.4 8l7.6 1.1-5.5 5.4 1.3 7.5-6.8-3.6L5.2 22l1.3-7.5L1 9.1 8.6 8Z"/></symbol>
+      <symbol id="star-last" viewBox="0 0 24 24"><path fill="url(#star-90)" stroke="none" d="M12 1 15.4 8l7.6 1.1-5.5 5.4 1.3 7.5-6.8-3.6L5.2 22l1.3-7.5L1 9.1 8.6 8Z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="wrap" id="top">
+    <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>Immunolab<small>Immunitet</small></span></a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
+    <nav id="nav" aria-label="Навигация">
+      <a href="#analyses">Анализы</a>
+      <a href="#guide">Подготовка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+998999889900" aria-label="Позвонить +998 99 988-99-00">
+      <svg aria-hidden="true"><use href="#call"/></svg><span>+998 99 988-99-00</span>
+    </a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Лабораторная диагностика</p>
+        <h1 id="title">Анализы<br><em>и иммунитет</em></h1>
+        <p class="lead">Выберите нужные исследования, чтобы быстро уточнить состав профиля и&nbsp;подготовку к&nbsp;визиту в&nbsp;Ташкенте.</p>
+        <a class="btn primary" href="#analyses">Уточнить анализы <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="rating" href="https://yandex.ru/maps/org/immunolab/128598658588/" target="_blank" rel="noopener noreferrer">
+          <strong>4,9</strong>
+          <svg class="stars" viewBox="0 0 100 20" aria-hidden="true">
+            <use href="#star" width="20"/><use href="#star" width="20" x="20"/><use href="#star" width="20" x="40"/>
+            <use href="#star" width="20" x="60"/><use href="#star-last" width="20" x="80"/>
+          </svg>
+          <span>80 оценок на Яндекс Картах</span>
+          <svg class="out" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+
+      <div class="gallery" role="region" aria-label="Фотогалерея лаборатории" tabindex="0">
+        <img class="shot" src="assets/lab-hero.webp" width="1344" height="756" fetchpriority="high" alt="Светлая лаборатория со стеклянными перегородками">
+        <img class="shot" src="assets/lab-vials.webp" width="1344" height="756" alt="Стеклянные пробирки и пипетки крупным планом" aria-hidden="true">
+        <div class="lens" aria-hidden="true"><div></div><i></i></div>
+        <span class="cross tl" aria-hidden="true"></span><span class="cross tr" aria-hidden="true"></span>
+        <div class="controls">
+          <p aria-live="polite" aria-atomic="true"><span id="count">01</span> / 02 <span id="caption">Лаборатория</span></p>
+          <button type="button" class="previous" aria-label="Предыдущее фото"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" class="next" aria-label="Следующее фото"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="analyses" class="section">
+      <form id="request" autocomplete="off">
+        <fieldset>
+          <legend class="heading">Выберите направление</legend>
+          <div class="directions">
+            <label>
+              <input type="radio" name="direction" value="basic" checked>
+              <svg class="art" id="drop" viewBox="0 0 100 100" aria-hidden="true"></svg>
+              <span>Базовые<br>анализы</span>
+            </label>
+            <label>
+              <input type="radio" name="direction" value="hormones">
+              <svg class="art" id="helix" viewBox="0 0 100 100" aria-hidden="true"></svg>
+              <span>Иммунитет<br>и гормоны</span>
+            </label>
+            <label>
+              <input type="radio" name="direction" value="profile">
+              <svg class="art" id="profile" viewBox="0 0 100 100" aria-hidden="true"></svg>
+              <span>Комплексный<br>профиль</span>
+            </label>
+            <label>
+              <input type="radio" name="direction" value="doctor">
+              <svg class="art" id="medical" viewBox="0 0 100 100" aria-hidden="true"></svg>
+              <span>По направлению<br>врача</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="composer">
+          <div class="fields">
+            <fieldset>
+              <legend>Для кого</legend>
+              <div class="options">
+                <label><input type="radio" name="patient" value="для взрослого" checked>Для взрослого</label>
+                <label><input type="radio" name="patient" value="для ребёнка">Для ребёнка</label>
+                <label><input type="radio" name="patient" value="на всю семью">На всю семью</label>
+              </div>
+            </fieldset>
+            <label for="time">Удобное время визита</label>
+            <input id="time" type="text" placeholder="Например, в субботу утром" maxlength="80">
+            <label for="comment">Комментарий <small>по желанию</small></label>
+            <textarea id="comment" rows="3" maxlength="400" placeholder="Какие анализы вы хотели бы уточнить?"></textarea>
+            <p class="hint">Не указывайте личные данные и результаты анализов.</p>
+          </div>
+
+          <div class="paper">
+            <div class="paper-top">
+              <h2>Ваше сообщение</h2>
+              <button id="copy-btn" type="button"><svg aria-hidden="true"><use href="#copy"/></svg>Копировать</button>
+            </div>
+            <p id="preview" tabindex="0" aria-live="polite" aria-atomic="true"></p>
+            <div class="send">
+              <a class="btn primary" id="telegram" data-messenger="telegram" href="https://t.me/immunolabuzbekistan" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#tg"/></svg>Telegram</a>
+              <a class="btn outline" id="instagram" data-messenger="instagram" href="https://www.instagram.com/immunolab.uz/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ig"/></svg>Instagram</a>
+            </div>
+            <p id="status" class="hint" role="status">В Telegram откроется черновик. Для Instagram скопируем текст, чтобы вы вставили его в директ.</p>
+            <a class="direct" href="tel:+998999889900"><svg aria-hidden="true"><use href="#call"/></svg>Позвонить +998 99 988-99-00</a>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="section guide" id="guide" aria-labelledby="guide-title">
+      <div class="detail">
+        <img src="assets/lab-vials.webp" width="1344" height="756" loading="lazy" alt="Лабораторное стекло в дневном свете">
+        <div class="ruler" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h2 class="heading" id="guide-title">Перед визитом</h2>
+        <p>Уточните подготовку именно к вашим анализам. Выберите вопрос, чтобы добавить его в сообщение.</p>
+        <details open>
+          <summary>Нужно ли приходить натощак?</summary>
+          <p>Нужно ли сдавать мои анализы натощак и когда можно поесть в последний раз перед визитом?</p>
+          <button type="button">Добавить вопрос</button>
+        </details>
+        <details>
+          <summary>Можно ли пить воду?</summary>
+          <p>Можно ли пить обычную воду до сдачи анализов? Есть ли ограничения по количеству?</p>
+          <button type="button">Добавить вопрос</button>
+        </details>
+        <details>
+          <summary>Как спланировать день?</summary>
+          <p>В какое время лучше прийти на мои анализы и нужно ли ограничить физическую нагрузку накануне?</p>
+          <button type="button">Добавить вопрос</button>
+        </details>
+        <a class="back" href="#preview">Перейти к сообщению <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="contacts">
+        <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>Immunolab<small>Immunitet</small></span></a>
+        <a href="tel:+998999889900">+998 99 988-99-00</a>
+        <a href="https://yandex.ru/maps/org/immunolab/128598658588/" target="_blank" rel="noopener noreferrer">Ташкент · Яндекс Карты <svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="socials">
+        <a data-messenger="telegram" href="https://t.me/immunolabuzbekistan" target="_blank" rel="noopener noreferrer">Telegram @immunolabuzbekistan</a>
+        <a data-messenger="instagram" href="https://www.instagram.com/immunolab.uz/" target="_blank" rel="noopener noreferrer">Instagram @immunolab.uz</a>
+      </div>
+      <p>Демо-концепт сайта для Immunolab-Immunitet (Ташкент)</p>
+    </div>
+  </footer>
+</body>
+</html>
