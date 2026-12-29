@@ -43,11 +43,26 @@ img { display: block; width: 100%; height: auto; }
 .bar, .brand, nav, .phone, .action, .channels, .credits { display: flex; align-items: center; }
 .bar { min-height: var(--bar); justify-content: space-between; gap: 20px; }
 .brand { font-size: clamp(23px, 1.8vw, 34px); letter-spacing: -.055em; font-weight: 600; gap: .47em; }
-.cube {
+.lightline {
+  position: relative;
+  flex: none;
   width: 1.22em;
-  height: 1.36em;
-  background: currentColor;
-  clip-path: polygon(50% 0, 97% 23%, 50% 46%, 3% 23%, 50% 0, 50% 53%, 54% 53%, 100% 30%, 100% 77%, 54% 100%, 54% 53%, 46% 53%, 46% 100%, 0 77%, 0 30%, 46% 53%, 50% 53%);
+  height: 1.1em;
+  border-top: .16em solid currentColor;
+}
+.lightline::before {
+  content: "";
+  position: absolute;
+  inset: .14em .1em auto;
+  height: .12em;
+  background: var(--glow);
+}
+.lightline::after {
+  content: "";
+  position: absolute;
+  inset: .26em 0 0;
+  background: linear-gradient(#ffac688c, transparent);
+  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
 }
 nav { gap: clamp(22px, 3.2vw, 68px); font-size: clamp(14px, 1.04vw, 19px); color: #dadada; }
 nav a, .phone, .credits a { padding-block: 14px; }
