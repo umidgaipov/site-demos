@@ -1,0 +1,354 @@
+:root {
+  --ink: #32241f;
+  --milk: #fffaf1;
+  --apricot: #ffc59a;
+  --clay: #9d422b;
+  --display: "Century Gothic", Verdana, sans-serif;
+  --gutter: clamp(22px, 5.55vw, 100px);
+  --space: clamp(74px, 9vw, 156px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #faf8f4;
+  font: 17px/1.5 "Trebuchet MS", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3, dt, address { font: 400 1em/1.06 var(--display); letter-spacing: -.057em; }
+h2 { font-size: clamp(36px, 4.7vw, 80px); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, input:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+a, .sample, .icon { transition: color .22s, background-color .22s, transform .32s; }
+img { display: block; width: 100%; height: auto; }
+svg { display: block; flex-shrink: 0; }
+.symbols { position: absolute; width: 0; height: 0; }
+.icon {
+  width: 1.22em;
+  height: 1.22em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wrap { width: min(100% - 2 * var(--gutter), 1500px); margin-inline: auto; }
+
+/* The photo, type and fabric sample share one continuous surface. */
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(680px, 95vh, 68vw);
+  min-height: clamp(680px, 95svh, min(68vw, 1120px));
+  background: var(--ink);
+  color: var(--milk);
+}
+.room, .cover::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 44% 57%;
+}
+.cover::before {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #1c100bcc 0%, #22150b42 19%, transparent 38%, transparent 49%, #1f110d63 69%, #23140edd 100%),
+    linear-gradient(45deg, #160b07ab, transparent 58%);
+}
+.mast, .brand, nav, .quick, .phone, .location, .sample-caption, .label, footer, footer a, .map small {
+  display: flex;
+  align-items: center;
+}
+.mast {
+  justify-content: space-between;
+  padding-block: 26px;
+  border-bottom: 1px solid #fffaf14d;
+}
+.brand { gap: 10px; font: bold clamp(24px, 2vw, 36px)/1 var(--display); letter-spacing: -.065em; white-space: nowrap; }
+.brand svg { width: 1.7em; height: 1.06em; }
+nav { gap: clamp(22px, 3vw, 58px); font-size: 16px; }
+.quick { gap: 14px; }
+.phone { font-size: 18px; font-variant-numeric: tabular-nums; margin-right: 6px; white-space: nowrap; }
+.phone .icon { display: none; }
+.social, .button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100px;
+  color: var(--ink);
+}
+.social { width: 44px; height: 44px; background: var(--milk); }
+.social svg { width: 22px; height: 22px; }
+.social-tg svg { margin-right: 2px; }
+.intro {
+  position: relative;
+  margin-block: 160px clamp(54px, 5.4vw, 98px);
+  font-size: clamp(62px, 7.3vw, 124px);
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.headline, h1 { display: inline; }
+h1 { line-height: 1; }
+.location { gap: 8px; font-size: 18px; margin-bottom: 24px; letter-spacing: 0; }
+.button {
+  min-height: 60px;
+  padding: 16px 25px 16px 29px;
+  gap: 28px;
+  background: var(--apricot);
+  font: 600 16px/1.25 "Trebuchet MS", sans-serif;
+  letter-spacing: -.015em;
+}
+.intro .button { margin-left: 1.35vw; vertical-align: .092em; }
+.button .icon { width: 22px; height: 22px; }
+.sample-link {
+  position: absolute;
+  bottom: .08em;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.thread {
+  width: clamp(215px, 20vw, 350px);
+  position: absolute;
+  left: 47%;
+  bottom: 12%;
+  fill: none;
+  stroke: var(--milk);
+  stroke-width: 1.25;
+  pointer-events: none;
+}
+.sample {
+  display: block;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px #ffffff59;
+}
+.cord { background-image: url("assets/modular-sofa.webp"); background-size: 1560%; background-position: 36.7% 80%; }
+.chenille { background-image: url("assets/armchair-stitch.webp"); background-size: 430%; background-position: 28% 48%; }
+.boucle { background-image: url("assets/upholstery-swatches.webp"); background-size: 540%; background-position: 26% 30%; }
+.sample-link .sample {
+  --diameter: clamp(108px, 9.5vw, 165px);
+  position: relative;
+  border: 2px solid var(--milk);
+  transform: rotate(13deg);
+  box-shadow: 0 6px 18px #150a0647;
+}
+.sample-link .sample::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed #fff7eac2;
+  border-radius: 50%;
+}
+.sample-caption { gap: 8px; font-size: 16px; letter-spacing: 0; line-height: 1.25; }
+.sample-caption .icon { transform: rotate(90deg); }
+
+/* Seat profile */
+.seat, .fabric-layout, .visit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: min(7.5vw, 130px);
+  align-items: center;
+  padding-block: var(--space);
+}
+.label {
+  gap: 14px;
+  margin-bottom: 25px;
+  color: var(--clay);
+  font: bold 13px/1.3 "Trebuchet MS", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.label::before {
+  content: "";
+  width: 44px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 12px);
+}
+.lead { margin-top: 26px; max-width: 48ch; font-size: clamp(17px, 1.34vw, 21px); }
+.seat-copy { grid-column: 2; grid-row: 1; }
+.chair { grid-column: 1; grid-row: 1; }
+.chair img { border-radius: 48% 48% 24px 24px / 36% 36% 24px 24px; }
+figcaption { font-size: 16px; color: #64574f; max-width: 48ch; margin-top: 20px; }
+.tryout { margin-top: 24px; max-width: 505px; }
+.profile { width: 100%; color: var(--clay); }
+#depth {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  cursor: ew-resize;
+  color: var(--clay);
+  background: linear-gradient(to right, currentColor var(--position, 50%), #d9cdc4 0) center / 100% 3px no-repeat;
+}
+#depth::-webkit-slider-thumb {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border: 6px solid var(--clay);
+  border-radius: 50%;
+  background: #ffdebe;
+  box-shadow: 0 0 0 4px #faf8f4;
+}
+#depth::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 6px solid var(--clay);
+  border-radius: 50%;
+  background: #ffdebe;
+  box-shadow: 0 0 0 4px #faf8f4;
+}
+.ends { display: flex; justify-content: space-between; font-size: 15px; color: #715548; }
+.advice { margin-top: 24px; min-height: 8em; }
+h3, dt { font-size: clamp(25px, 2.18vw, 38px); letter-spacing: -.045em; }
+.advice p { margin-top: 12px; max-width: 47ch; }
+
+/* Fabric close-ups */
+.fabric { background: var(--ink); color: var(--milk); }
+.fabric .label { color: var(--apricot); }
+.fabric-layout { grid-template-columns: 1fr 1.1fr; gap: min(6vw, 100px); }
+.fabric-layout img { border-radius: 32px; }
+.materials { --diameter: clamp(60px, 5.4vw, 88px); margin-top: 42px; }
+.materials > div {
+  position: relative;
+  padding: 23px 0 23px calc(var(--diameter) + 24px);
+  border-top: 1px dashed #fffaf154;
+}
+.materials > div:last-child { padding-bottom: 0; }
+.materials .sample { position: absolute; top: 24px; left: 0; }
+dd { color: #e5d9ce; font-size: 16px; margin-top: 8px; }
+
+/* Contact details */
+.visit { grid-template-columns: 1.15fr 1fr; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.visit .button { color: var(--milk); background: var(--clay); }
+.visit .button-secondary {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+address { font-size: min(2.9vw, 46px); }
+.number { display: inline-block; margin-bottom: 28px; }
+.map {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 24px 8px;
+  padding-top: 28px;
+  border-top: 1px solid #cdbfb3;
+}
+.map .icon { width: 1em; height: 1em; }
+.map small { grid-column: 1 / -1; font: 16px/1.4 "Trebuchet MS", sans-serif; letter-spacing: 0; gap: 8px; }
+.map small svg { width: 20px; height: 20px; color: var(--clay); }
+footer { justify-content: space-between; padding-block: 26px; border-top: 1px solid #cdbfb3; font-size: 15px; gap: 20px; }
+footer a { gap: 10px; }
+footer .icon { transform: rotate(-45deg); }
+
+@media (hover: hover) {
+  nav a:hover, .phone:hover { color: var(--apricot); }
+  .social:hover, .button:hover { background: #ffaf7a; }
+  .visit .button:hover { background: var(--ink); }
+  .visit .button-secondary:hover { background: var(--ink); color: var(--milk); }
+  .button:hover .icon, .map:hover .icon { transform: translate(2px, -2px); }
+  .sample-link:hover .sample { transform: rotate(0) scale(1.05); }
+  address a:hover, footer a:hover { color: var(--clay); }
+}
+@media (max-width: 1050px) {
+  .mast { padding-block: 21px; }
+  .quick { gap: 10px; }
+  .phone { font-size: 16px; margin-right: 4px; }
+  .intro .button { min-height: 51px; padding: 13px 21px; gap: 14px; vertical-align: 0; }
+  .seat, .fabric-layout, .visit { column-gap: 5vw; }
+  .seat { align-items: start; }
+  .chair { align-self: center; }
+  .materials > div { padding-left: calc(var(--diameter) + 15px); }
+}
+@media (max-width: 900px) {
+  nav { display: none; }
+  .cover { min-height: 730px; min-height: clamp(680px, 87svh, 880px); }
+  .intro { font-size: 7.8vw; }
+  .intro .button { display: flex; margin: 30px 0 0; width: fit-content; }
+  .sample-link { gap: 12px; }
+  .sample-caption { font-size: 14px; }
+  .sample-link .sample { --diameter: 94px; }
+  .fabric-layout { grid-template-columns: 1fr 1fr; row-gap: 0; }
+  .fabric-copy { display: contents; }
+  .fabric-copy .label, .fabric-copy h2, .fabric-copy .lead { grid-column: 1; }
+  .fabric-layout img { grid-area: 1 / 2 / 4 / 3; }
+  .materials { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .materials > div { padding: 22px 0 0; }
+  .materials .sample { position: static; margin-bottom: 18px; }
+  .map small { font-size: 14px; }
+  .visit { grid-template-columns: 1fr 1fr; }
+  .seat-copy .lead, .advice p, figcaption { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  .cover { min-height: 650px; min-height: clamp(640px, 95svh, 840px); }
+  .room { object-position: 24% center; }
+  .cover::before {
+    background: linear-gradient(180deg, #180c06cc, #2b190e8f 25%, #3219030a 50%, transparent 62%, #28150bbf 100%);
+  }
+  .mast { padding-block: 17px; }
+  .brand { gap: 7px; font-size: clamp(18px, 5.1vw, 24px); }
+  .social, .phone { width: 40px; height: 40px; }
+  .social svg { width: 20px; height: 20px; }
+  .phone { margin-right: 0; border: 1px solid #fffaf187; justify-content: center; border-radius: 50%; }
+  .phone span { display: none; }
+  .phone .icon { display: block; }
+  .quick { gap: 8px; }
+  .intro {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-block: clamp(36px, 6svh, 65px) 32px;
+    font-size: 10.4vw;
+  }
+  .location { font-size: 15px; gap: 5px; margin-bottom: 15px; }
+  .intro .button { min-height: 56px; padding-inline: 22px; gap: 16px; font-size: 15px; }
+  .sample-link { bottom: 0; }
+  .sample-link .sample { --diameter: 62px; }
+  .sample-caption { display: none; }
+  .thread { width: 152px; bottom: -8%; }
+  .seat, .fabric-layout, .visit { grid-template-columns: 1fr; row-gap: 38px; }
+  .seat-copy, .chair, .fabric-copy, .fabric-layout img, .materials { grid-area: auto; }
+  .fabric-copy { display: block; }
+  h2 { font-size: clamp(34px, 9.8vw, 54px); }
+  .label { margin-bottom: 18px; font-size: 12px; }
+  .lead { margin-top: 20px; }
+  .tryout { margin-top: 16px; }
+  .advice { min-height: 8.8em; margin-top: 20px; }
+  .chair img { aspect-ratio: 1 / 1.08; object-fit: cover; border-radius: 46% 46% 20px 20px / 42% 42% 20px 20px; }
+  figcaption { margin-top: 15px; }
+  .materials { display: block; margin-top: 30px; }
+  .materials > div { padding: 20px 0 20px 76px; }
+  .materials .sample { position: absolute; top: 20px; }
+  .fabric-layout img { border-radius: 20px; }
+  address { font-size: clamp(24px, 6.4vw, 36px); }
+  .number { margin-bottom: 21px; }
+  .map { padding-top: 21px; }
+  footer { font-size: 13px; }
+  footer span { max-width: 19ch; }
+}
+@media (max-width: 355px) {
+  .sample-link { display: none; }
+  .brand { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  a, .sample, .icon { transition: none; }
+}
