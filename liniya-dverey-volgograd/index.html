@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Линия Дверей — двери и перегородки в Волгограде</title>
+  <meta name="description" content="Двери, стеновые панели и системы перегородок. Составьте запрос на замер или загляните в салон Линия Дверей в Волгограде на ул. 25 лет Октября, 1с10/4.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;family=Unbounded:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast wrap">
+    <a class="brand" href="#showroom" aria-label="Линия Дверей — к выбору дверей и перегородок">
+      <svg class="brand-mark" width="28" height="32" viewBox="0 0 28 32" aria-hidden="true">
+        <path d="M1 28h26M5 28V4h10v24M11.5 14v4M19.5 9v19M24 14v14"/>
+      </svg>Линия Дверей
+    </a>
+    <a class="location" href="https://yandex.ru/maps/org/liniya_dverey/199830301993/" target="_blank" rel="noopener">
+      <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+        <path d="M16 8c0 5-7 11-7 11S2 13 2 8a7 7 0 1 1 14 0Z"/><circle cx="9" cy="8" r="2.4"/>
+      </svg>
+      Волгоград, ул. 25 лет Октября, 1с10/4
+    </a>
+    <a class="phone" href="tel:+79270654096">+7 (927) 065-40-96</a>
+    <a class="jump" href="#salon">Контакты <span class="arrow down" aria-hidden="true"></span></a>
+  </header>
+
+  <main>
+    <section class="showroom" id="showroom" aria-labelledby="title">
+      <div class="intro wrap">
+        <h1 id="title">Двери и <span>перегородки</span></h1>
+        <div class="selector-head" hidden>
+          <p>Кнопками «+» и «−» на фото укажите число проёмов.</p>
+          <a class="action" href="#request">К заявке на замер <span class="arrow down" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="panels">
+        <article class="panel interior" data-name="Межкомнатные двери">
+          <div class="photo">
+            <img src="assets/hero-doors.webp" width="1344" height="756" fetchpriority="high" alt="Две межкомнатные двери с отделкой под тёмное дерево в светлом коридоре">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h7V3h23v29h16M8 32h23M8 3l14 5v27L8 32M17 21h3"/>
+              </svg>
+              <h2>Межкомнатные</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+        <article class="panel entrance" data-name="Входные двери">
+          <div class="photo">
+            <img src="assets/entrance-door.webp" width="1344" height="756" alt="Входная дверь с вертикальными деревянными рейками и тёмной рамой">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h46M10 32V2h24v30M13 32V5h18v27M25 5v27m3-16v7"/>
+              </svg>
+              <h2>Входные</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+        <article class="panel divider" data-name="Системы перегородок">
+          <div class="photo">
+            <img src="assets/partition-fluted.webp" width="1344" height="756" alt="Раздвижная перегородка из рифлёного стекла в чёрном профиле">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h46M4 32V3h40v29M17 3v29M31 3v29M4 12h40m-24 9h8m-3-3 3 3-3 3"/>
+              </svg>
+              <h2>Перегородки</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="request" class="request wrap" aria-labelledby="request-title">
+      <div>
+        <p class="kicker" id="total" role="status">Общий запрос</p>
+        <h2 id="request-title">Заявка на замер</h2>
+        <p class="lead">Откройте чат и отправьте сообщение. Для Telegram-бота текст скопируется автоматически, а в чате можно добавить фото и уточнить детали.</p>
+        <div class="messengers">
+          <a class="action" data-channel="bot" href="https://t.me/liniadvereibot" target="_blank" rel="noopener">Telegram <span class="arrow" aria-hidden="true"></span></a>
+          <a class="action" data-prefill="text" href="https://wa.me/79375398138" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="message">
+        <div class="draft-head">
+          <label for="draft">Ваше сообщение</label>
+          <button id="copy" type="button" hidden>Скопировать</button>
+        </div>
+        <textarea id="draft" rows="5" readonly>Здравствуйте! Подскажите, пожалуйста, как договориться о замере?</textarea>
+        <p class="notice" role="status"></p>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="guide-layout wrap">
+        <div class="tips">
+          <p class="kicker">До замера</p>
+          <h2 id="guide-title">Что прислать <br>в салон?</h2>
+          <p class="lead">Для первого разговора хватит фотографии. Если под рукой есть размеры или план квартиры, приложите их к сообщению.</p>
+          <details open>
+            <summary>Как сфотографировать проём</summary>
+            <p>Отойдите на пару шагов, чтобы в кадр попали пол, верх проёма и стены по бокам. Для перегородки покажите ещё и потолок вдоль будущей линии стекла.</p>
+          </details>
+          <details>
+            <summary>Какие размеры указать</summary>
+            <p>Запишите ширину и высоту каждого проёма в сантиметрах. Если пол ещё без чистового покрытия, упомяните это в сообщении.</p>
+          </details>
+          <details>
+            <summary>Куда будет открываться дверь</summary>
+            <p>Отметьте на плане, в какую сторону хочется открывать дверь. Для раздвижной перегородки покажите, где останется место для сдвинутых створок.</p>
+          </details>
+        </div>
+        <figure>
+          <img src="assets/glass-partition.webp" width="1344" height="756" loading="lazy" alt="Стеклянная перегородка отделяет рабочий стол от дивана в гостиной">
+          <figcaption>Рабочее место за стеклом <span>Зонирование гостиной</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer id="salon" class="wrap">
+    <div class="contacts">
+      <div>
+        <h2>Салон в Волгограде</h2>
+        <address>Волгоград, улица 25 лет Октября, 1с10/4</address>
+        <a class="map" href="https://yandex.ru/maps/org/liniya_dverey/199830301993/" target="_blank" rel="noopener">
+          <span class="star" aria-hidden="true">★</span> 4,7 · 163 оценки на Яндекс Картах <span class="arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="direct">
+        <a class="number" href="tel:+79270654096">+7 (927) 065-40-96</a>
+        <div class="social">
+          <a href="https://t.me/liniadvereibot" target="_blank" rel="noopener">Telegram <span class="arrow" aria-hidden="true"></span></a>
+          <a href="https://wa.me/79375398138" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Демо-концепт сайта для Линия Дверей</span>
+      <a href="#showroom" aria-label="Наверх">Наверх <span class="arrow up" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+
+</body>
+</html>
