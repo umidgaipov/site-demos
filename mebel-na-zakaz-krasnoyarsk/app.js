@@ -36,7 +36,7 @@
     if (!status) return;
     if (copied) {
       status.dataset.copied = 'true';
-      status.textContent = 'Текст скопирован. Вставьте его в Telegram-канале.';
+      status.textContent = 'Текст скопирован. Вставьте его в Telegram-группе.';
     } else {
       delete status.dataset.copied;
       status.textContent = 'Не удалось скопировать автоматически. Откройте «Текст сообщения» и скопируйте вручную.';

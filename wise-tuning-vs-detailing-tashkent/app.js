@@ -136,6 +136,6 @@
   }
 
   find('#copy-text').addEventListener('click', copyMessage);
-  telegram.addEventListener('click', copyMessage);
+  all('a[href*="t.me/"]').forEach(link => link.addEventListener('click', copyMessage));
   render();
 })();

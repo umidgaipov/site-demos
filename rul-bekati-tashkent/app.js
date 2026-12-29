@@ -135,6 +135,6 @@
   }
 
   find('#copy-text').addEventListener('click', copyMessage);
-  find('#instagram').addEventListener('click', copyMessage);
+  all('a[href*="instagram.com"]').forEach(link => link.addEventListener('click', copyMessage));
   render();
 })();

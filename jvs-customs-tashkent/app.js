@@ -83,6 +83,14 @@ details.addEventListener("submit", event => {
 });
 message.addEventListener("input", updateValidity);
 
+// Profile links outside the dialog cannot carry text either, so copy it on click.
+for (const link of document.querySelectorAll('a[href*="instagram.com"]:not(#instagram)')) {
+  link.addEventListener("click", () => {
+    const text = message.value.trim() || "Здравствуйте! " + topics.visit[0];
+    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  });
+}
+
 function copyManually() {
   message.focus();
   message.select();

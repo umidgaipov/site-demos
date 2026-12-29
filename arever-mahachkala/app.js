@@ -91,7 +91,7 @@ async function copyMessage() {
 }
 
 document.querySelector('#copy').addEventListener('click', copyMessage);
-// Ссылки на канал открываются как обычно, текст параллельно уходит в буфер.
+// Ссылки на группу открываются как обычно, текст параллельно уходит в буфер.
 document.querySelector('#channel').addEventListener('click', copyMessage);
 document.querySelector('#club').addEventListener('click', async () => {
   try {

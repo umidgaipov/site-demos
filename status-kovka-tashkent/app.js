@@ -397,6 +397,12 @@ function setupMeasure() {
 }
 
 setupMeasure();
+// Instagram links outside the calculator have no prefill, so the request goes to the clipboard.
+document.querySelectorAll('a[href*="instagram.com"]:not(.send)').forEach(link => link.addEventListener('click', () => {
+  const draft = document.getElementById('draft');
+  const text = (draft && draft.value) || 'Здравствуйте! Нужен забор в Ташкенте. Какие варианты подойдут и сколько это будет стоить?';
+  if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+}));
 const scene = document.getElementById('land');
 let repaint;
 let lastSize;

@@ -76,11 +76,10 @@ function updateLinks() {
   });
 }
 
-chats.forEach(chat => {
-  if (!chat.hasAttribute("data-copy-only")) return;
+document.querySelectorAll("a[data-copy-only]").forEach(chat => {
   chat.addEventListener("click", () => {
-    const text = message.value.trim();
-    if (!text) return;
+    const text = message.value.trim() ||
+      "Здравствуйте! Хочу рассчитать стоимость натяжного потолка и договориться о замере.";
     copyText(text);
     if (copyStatus) {
       copyStatus.textContent = "Текст заявки скопирован. Вставьте его в Telegram-канале.";

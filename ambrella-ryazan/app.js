@@ -56,7 +56,7 @@ function changeRoom(target) {
   updateDraft();
 }
 
-// Telegram-канал не принимает текст в ссылке: копируем черновик, ссылка открывается сама.
+// Telegram-группа не принимает текст в ссылке: копируем черновик, ссылка открывается сама.
 document.querySelectorAll('[data-channel]').forEach(link => {
   link.addEventListener('click', event => {
     updateDraft();
