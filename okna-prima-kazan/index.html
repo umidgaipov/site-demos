@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Окна Прима — окна, ремонт окон и комплектующие в Казани</title>
+  <meta name="description" content="Окна, ремонт окон и комплектующие для окон в Казани. Выберите задачу и напишите в «Окна Прима» в WhatsApp или позвоните.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 48 44">
+      <rect x="3.2" y="3.2" width="41.6" height="37.6" rx="5" fill="none" stroke="currentColor" stroke-width="3.2"/>
+      <path d="M15 12.5h18v19M15 12.5v19" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square"/>
+      <rect x="29.5" y="27.5" width="8" height="8" fill="#ffda42"/>
+    </symbol>
+    <symbol id="whatsapp" viewBox="0 0 24 24">
+      <path d="M6.7 20.3 2 21.7l1.3-4.9a10 10 0 1 1 3.4 3.5Z" stroke-linejoin="round"/>
+      <path fill="currentColor" stroke="none" d="M8.1 6.5c.5-.3 1.1-.2 1.3.3l1 2.4c.2.5-.3.9-1 1.7a8 8 0 0 0 3.9 3.6l1.1-1.3c.2-.3.5-.3.8-.2l2.4 1.2c.4.3.1 1.5-.4 2.1-.8 1-2.3 1.3-4.1.6-2.8-1-5.4-3.4-6.4-6.1-.7-1.7-.2-3.4 1.4-4.3Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 80 80">
+      <g fill="none" stroke="currentColor" stroke-width="5">
+        <circle cx="40" cy="40" r="18"/>
+        <path id="rays" d="M40 0v14m0 52v14M0 40h14m52 0h14"/>
+        <use href="#rays" transform="rotate(30 40 40)"/>
+        <use href="#rays" transform="rotate(60 40 40)"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="wrap masthead">
+    <a class="brand" href="#top">
+      <svg aria-hidden="true"><use href="#mark"/></svg>Окна Прима
+    </a>
+    <nav aria-label="Разделы сайта">
+      <a href="#selection" data-pick="room">Окна</a>
+      <a href="#selection" data-pick="repair">Ремонт окон</a>
+      <a href="#selection" data-pick="parts">Комплектующие</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+78432595018">+7 (843) 259-50-18</a>
+    <a class="chat" href="https://wa.me/79625595018" aria-label="Написать в WhatsApp">
+      <svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg><span>WhatsApp</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <img class="vista" src="assets/windows-panoramic.webp" alt="Панорамные окна с тёмными рамами во всю стену гостиной" width="1344" height="756" fetchpriority="high">
+      <div class="wrap intro">
+        <p class="location">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+          </svg>
+          Казань
+        </p>
+        <h1 id="headline">Окна и<svg class="sun" aria-hidden="true"><use href="#sun"/></svg><br>ремонт</h1>
+        <p class="lede">Окна, ремонт окон.<br>Комплектующие для окон.</p>
+        <a class="action" href="#selection">Оставить заявку
+          <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+      <button class="zoom" type="button" aria-label="Увеличить фото панорамных окон" aria-haspopup="dialog" hidden>
+        <span>Панорамные окна</span>
+        <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+      </button>
+    </section>
+
+    <div id="selection"></div>
+    <section class="wrap selection" aria-label="Подбор окон, ремонта и комплектующих" hidden>
+      <fieldset class="topics">
+        <legend class="sr-only">Что вас интересует?</legend>
+        <label>
+          <input class="sr-only" type="radio" name="topic" value="room" checked>
+          <svg viewBox="0 0 60 44" aria-hidden="true">
+            <path d="M8 4h44v34H8zM4 41h52M11 7h16v28H11zM30 7h19v28H30zM24 19v4"/>
+            <path class="guide" d="m11 7 16 14-16 14"/>
+          </svg>
+          <span>Окна</span>
+        </label>
+        <label>
+          <input class="sr-only" type="radio" name="topic" value="repair">
+          <svg viewBox="0 0 60 44" aria-hidden="true">
+            <path d="M6 4h36v34H6zM2 41h44M9 7h14v28H9zM26 7h13v28H26zM20 19v4"/>
+            <path class="guide" d="m9 7 14 14-14 14"/>
+            <path fill="var(--surface)" stroke-linejoin="round" d="M50 11a8 8 0 0 0-7.6 10.5L32.5 31.4a3 3 0 0 0 4.2 4.2l9.9-9.9A8 8 0 0 0 57.4 16l-4.6 4.6-3.6-.8-.8-3.6 4.6-4.6a8 8 0 0 0-3-.6z"/>
+          </svg>
+          <span>Ремонт окон</span>
+        </label>
+        <label>
+          <input class="sr-only" type="radio" name="topic" value="parts">
+          <svg viewBox="0 0 60 44" aria-hidden="true">
+            <path d="M15 11 33 3l13 5v25l-18 8-13-5zM15 11l13 5 18-8M28 16v25m-4-21v6l-6-2v-6zM11 32l10-5 14 5 14-6v6l-14 6-14-5-10 5z" fill="var(--surface)"/>
+            <path d="M11 32v6m24-6v6"/>
+          </svg>
+          <span>Комплектующие</span>
+        </label>
+      </fieldset>
+
+      <div class="workbench">
+        <div class="example">
+          <img id="interior" src="assets/windows-room.webp" width="1344" height="756" loading="lazy" alt="Белое трёхстворчатое окно в комнате">
+          <button class="zoom" type="button" aria-label="Увеличить пример интерьера" aria-haspopup="dialog" hidden>
+            <span>Пример интерьера</span>
+            <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
+          </button>
+        </div>
+        <div class="options">
+          <h2 id="subject" aria-live="polite">Окна в комнату</h2>
+          <fieldset id="room-options">
+            <legend>Какие окна рассматриваете?</legend>
+            <label><input type="radio" name="window" value="обычные окна">Обычные</label>
+            <label><input type="radio" name="window" value="панорамные окна">Панорамные</label>
+            <label><input type="radio" name="window" value="" checked>Нужен совет</label>
+          </fieldset>
+          <fieldset id="repair-options" hidden>
+            <legend>Что нужно по ремонту?</legend>
+            <label><input type="radio" name="repair" value="Нужен ремонт окна.">Нужен ремонт</label>
+            <label><input type="radio" name="repair" value="" checked>Нужен совет</label>
+          </fieldset>
+          <fieldset id="parts-options" hidden>
+            <legend>Что уточнить по комплектующим?</legend>
+            <label><input type="radio" name="part" value="Хочу подобрать комплектующие для окна.">Подобрать</label>
+            <label><input type="radio" name="part" value="" checked>Нужен совет</label>
+          </fieldset>
+          <details>
+            <summary>Текст сообщения</summary>
+            <p id="draft"></p>
+            <button id="copy" type="button" aria-live="polite" hidden>Скопировать</button>
+          </details>
+          <a class="action" id="request" href="https://wa.me/79625595018">
+            <svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg>
+            <span>Написать в WhatsApp</span>
+          </a>
+          <p class="note">Отправьте сообщение в WhatsApp. Если чат открылся пустым, скопируйте текст выше.</p>
+        </div>
+      </div>
+    </section>
+    <p id="fallback" class="wrap">По окнам, ремонту и комплектующим <a href="https://wa.me/79625595018">напишите в WhatsApp</a> или позвоните по телефону ниже.</p>
+  </main>
+
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <h2>Связаться с нами</h2>
+          <a class="number" href="tel:+78432595018">+7 (843) 259-50-18</a>
+          <a class="text-link" href="https://wa.me/79625595018">
+            <svg class="icon" aria-hidden="true"><use href="#whatsapp"/></svg>Написать в WhatsApp
+          </a>
+        </div>
+        <div>
+          <h2>Окна Прима в Казани</h2>
+          <address>Архангельская ул., 14, корп. 1</address>
+          <a class="text-link" href="https://yandex.ru/maps/org/okna_prima/1345856353/">
+            <span class="rating"><span aria-hidden="true">★</span> 4,7</span>
+            20 оценок на Яндекс Картах
+            <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="base">
+        <span>Демо-концепт сайта для Окна Прима</span>
+        <a href="#top">Наверх <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog aria-label="Пример окон">
+    <form method="dialog">
+      <button type="submit" aria-label="Закрыть фото" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </form>
+    <img src="assets/windows-room.webp" alt="" loading="lazy">
+  </dialog>
+</body>
+</html>
