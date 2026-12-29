@@ -105,3 +105,12 @@ telegram.addEventListener("click", event => {
     else copyManually();
   }
 });
+
+// Канал не принимает готовый текст по ссылке, поэтому кладём его в буфер.
+document.querySelector("#channel").addEventListener("click", () => {
+  const status = document.querySelector("#channel-status");
+  const text = "Здравствуйте! Хочу записаться на осмотр. Подскажите адрес и когда можно подъехать?";
+  const failed = () => { status.textContent = "Не удалось скопировать. Напишите или позвоните сами."; };
+  if (!navigator.clipboard || !navigator.clipboard.writeText) return failed();
+  navigator.clipboard.writeText(text).then(() => { status.textContent = "Текст записи скопирован."; }, failed);
+});

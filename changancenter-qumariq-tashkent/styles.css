@@ -296,6 +296,7 @@ textarea { resize: vertical; }
 dialog .primary { min-height: 52px; margin-top: 18px; width: 100%; gap: 12px; font-size: 16px; padding-inline: 17px; }
 dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
 .hint { color: #515761; font-size: 14px; margin-top: 12px; }
+.contact-info .hint { color: inherit; }
 .back { text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; font-size: 14px; }
 
 @media (hover: hover) {
