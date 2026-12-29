@@ -81,6 +81,16 @@ inquiry.addEventListener('close', () => { revision++; });
 inquiry.addEventListener('input', updateDraft);
 vehicle.addEventListener('change', updateDraft);
 
+document.querySelectorAll('a[data-instagram]').forEach(link => {
+  if (link === instagram) return;
+  link.addEventListener('click', () => {
+    const draft = message();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(draft).catch(() => {});
+    }
+  });
+});
+
 instagram.addEventListener('click', async event => {
   if (followLink) {
     followLink = false;

@@ -68,17 +68,17 @@ function fallbackCopy(text) {
 function copyChannelDraft() {
   if (navigator.clipboard && window.isSecureContext) {
     navigator.clipboard.writeText(CHANNEL_DRAFT).then(
-      () => showToast("Текст скопирован — открываем Telegram-канал"),
+      () => showToast("Текст скопирован — открываем Telegram-группу"),
       () => {
         if (fallbackCopy(CHANNEL_DRAFT)) {
-          showToast("Текст скопирован — открываем Telegram-канал");
+          showToast("Текст скопирован — открываем Telegram-группу");
         }
       }
     );
     return;
   }
   if (fallbackCopy(CHANNEL_DRAFT)) {
-    showToast("Текст скопирован — открываем Telegram-канал");
+    showToast("Текст скопирован — открываем Telegram-группу");
   }
 }
 

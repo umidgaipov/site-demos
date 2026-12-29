@@ -128,17 +128,25 @@ form.addEventListener("submit", event => {
   window.location.assign(destination.href);
 });
 
-openTg.addEventListener("click", event => {
+function copyChannelClick(event) {
   refresh();
-  if (!form.reportValidity()) {
+  const fromForm = event.currentTarget === openTg;
+  if (fromForm && !form.reportValidity()) {
     event.preventDefault();
     return;
   }
-  copyText(preview.textContent).then(ok => {
-    confirmNote.textContent = ok
-      ? "Текст скопирован — вставьте его после перехода в Telegram-канал."
-      : "Скопируйте текст заявки вручную перед переходом в Telegram-канал.";
+  const text = preview.textContent || "Здравствуйте! Хочу узнать стоимость строительства дома.";
+  copyText(text).then(ok => {
+    if (fromForm) {
+      confirmNote.textContent = ok
+        ? "Текст скопирован — вставьте его после перехода в Telegram-канал."
+        : "Скопируйте текст заявки вручную перед переходом в Telegram-канал.";
+    }
   });
+}
+
+document.querySelectorAll("[data-copy-channel]").forEach(link => {
+  link.addEventListener("click", copyChannelClick);
 });
 
 window.addEventListener("pageshow", refresh);

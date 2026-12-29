@@ -89,6 +89,19 @@ function copyManually() {
   statusLine.textContent = "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в Telegram-канал.";
 }
 
+document.querySelectorAll("[data-copy-contact]").forEach(link => {
+  link.addEventListener("click", () => {
+    const text = (message.value || "").trim() || "Здравствуйте! Хочу записаться в Avto Tabib Markaz.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    } else if (document.execCommand) {
+      message.value = text;
+      message.select();
+      document.execCommand("copy");
+    }
+  });
+});
+
 telegram.addEventListener("click", event => {
   if (!message.reportValidity()) {
     event.preventDefault();
