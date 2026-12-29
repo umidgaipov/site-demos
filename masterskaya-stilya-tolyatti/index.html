@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#fffbe5">
+  <title>Шторы и карнизы в Тольятти · Мастерская стиля</title>
+  <meta name="description" content="Как подобрать шторы и карниз по фото окна. Мастерская стиля в Тольятти, ул. Дзержинского, 16А.">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="mark" viewBox="0 0 52 44">
+        <path fill="currentColor" d="M1 42 6 2h6l-1 40zm13 0 1-40h5l6 22 6-22h5l1 40h-7l1-23-6 23-6-23 1 23zm27 0L40 2h6l5 40z"/>
+      </symbol>
+      <symbol id="phone" viewBox="0 0 24 24">
+        <path d="M5 3h3l2 5-2.3 2.2a15 15 0 0 0 6.1 6.1L16 14l5 2v3c0 1.2-1 2.2-2.2 2C10 20.1 3.9 14 3 5.2 2.8 4 3.8 3 5 3Z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13"/>
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="mast">
+    <a class="brand" href="#window">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span>Мастерская стиля</span>
+    </a>
+    <a class="address" href="https://yandex.ru/maps/org/style_workshop/143161873016/">
+      <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Тольятти, ул. Дзержинского, 16А
+    </a>
+    <a class="call" href="tel:+79608505557" aria-label="Позвонить +7 960 850-55-57">
+      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>
+      <span>+7 960 850-55-57</span>
+    </a>
+    <a class="button write" href="#contacts" data-chat>Написать<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+  <main>
+    <section class="scene" id="window" aria-labelledby="title">
+      <div class="sun" aria-hidden="true"></div>
+      <svg class="river" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="water" x2="0" y2="1">
+            <stop stop-color="#c2b5e7"/><stop offset=".36" stop-color="#928fdb"/><stop offset="1" stop-color="#4756ad"/>
+          </linearGradient>
+        </defs>
+        <path fill="#e8a6a0" d="M0 32q190 47 340 50t240 53q53 7 136 24l83 4q56-27 118-36l141-42 142-25 240-45v193H0Z"/>
+        <path fill="#bd8fb6" d="M0 0c250 34 317 84 397 98s119 25 180 54l129 25h134l128-33q170-13 227-71l245-55v174H0Z"/>
+        <path fill="#9185c6" d="M0 60q165-2 264 22t159 52q74 6 115 30l160 24 164-2q103-22 153-40t144-39l86-40 195-5v133H0Z"/>
+        <path fill="#6665b1" d="M0 118q118-45 285 0l79 31 100 9 64 25 91 11h189l160-19 163-38 309-21v88H0Z"/>
+        <path fill="url(#water)" d="M0 192h1440v148H0z"/>
+        <path fill="#ffe2a5" d="m820 193 237 1-106 4 40 1-72 3-70-3 65-3zm42 14 120-2-40 4zm52 6 97-2-61 4zm-48 9 82-4-2 4zm75 8 80-2-77 5zm-65 9 56-2-44 5zm38 12 100 1-81 3zm-50 23 61-4-23 5z"/>
+        <path fill="#e2cef3" d="m300 201 301 3-235 2zm199 13 249-3-111 5zm-56 9 146 5-117-1zm245 8 108 2-161 1zm342-21 206 2-191 2zm-58 35 196-4-113 7zm-620 7 220-2-129 5zm447 27 96 2-112 3zm128 13 145-6-93 8zm-587 3 247 2-88 3z"/>
+        <path fill="#3d479d" d="M0 187q164-42 320-5l136 15-92 5 188 7H0zm1440-34-177 15-143 20-86 10 198 2-92 5 300-2z"/>
+        <path fill="#303980" d="M0 186q247 16 317 32l-31 4 115 10-63 3 163 8-241 5 114 10-374 27zm1440-5-231 29-102 18 36 2-127 9 175-1-102 10 351 20z"/>
+      </svg>
+      <div class="title-block">
+        <p class="city">Тольятти</p>
+        <h1 id="title"><span>Шторы</span> и карнизы</h1>
+        <a class="button select" href="#photo">Подобрать по фото
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19M4 13l8 8 8-8"/></svg>
+        </a>
+      </div>
+      <canvas id="drapes" aria-hidden="true"></canvas>
+      <button class="draw" type="button" hidden>
+        <svg viewBox="0 0 36 20" aria-hidden="true">
+          <path d="M1 10h12M8 5l5 5-5 5"/><path d="M35 10H23m5-5-5 5 5 5"/>
+        </svg>
+        <span>Задвинуть шторы</span>
+      </button>
+    </section>
+
+    <section id="photo" class="guide" aria-labelledby="guide-heading">
+      <div class="intro">
+        <h2 id="guide-heading">Окно в кадре</h2>
+        <p>Встаньте напротив окна и снимите всю стену от потолка до пола. Вот что важно оставить в кадре.</p>
+      </div>
+      <figure class="sketch">
+        <svg viewBox="0 0 560 446" role="img" aria-label="Схема окна со свободным местом сверху, по бокам и выступающим подоконником">
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M18 49V18h31m462 0h31v31m0 348v31h-31m-462 0H18v-31" stroke-width="4"/>
+            <path d="M58 55h444M58 389h444M58 399h444M95 55v334m370 0V55M95 389l-17 10m387-10 17 10" opacity=".45"/>
+            <g class="zone top">
+              <path d="M126 63h308v35H126Z"/>
+              <path d="M137 84h286m-270-6v12m254-12v12" stroke-width="4"/>
+              <circle cx="136" cy="84" r="4"/><circle cx="424" cy="84" r="4"/>
+            </g>
+            <g class="zone sides">
+              <path d="M103 107h52v273h-52zm302 0h52v273h-52z"/>
+              <path d="M112 223h33m-25-7-8 7 8 7m17-14 8 7-8 7m278-7h33m-25-7-8 7 8 7m17-14 8 7-8 7"/>
+            </g>
+            <path d="M168 107h224v175H168zM176 115h208v159H176z"/>
+            <path fill="#d8e1ff" d="M183 122h128v145H183zm142 0h52v145h-52z"/>
+            <circle cx="272" cy="168" r="24" fill="#fff49e" stroke="none"/>
+            <path d="m183 231 44-21 50 14 34-16m14-6 21-9 31 7m-194 42h128m14 0h52m-144 9h37m-12 6h22m61-5h12"/>
+            <path d="M184 267h127m-129-3 46-46m-37 46 19-19" opacity=".25"/>
+            <path d="M318 188v14m-3-14h6" stroke-width="3"/>
+            <g class="zone front">
+              <path d="M155 282h250v10H155zM189 306h182v58H189z"/>
+              <path d="M202 314v42m13 0v-42m13 0v42m13 0v-42m13 0v42m13 0v-42m13 0v42m13 0v-42m13 0v42m13 0v-42m13 0v42m13 0v-42m13 0v42M189 320h-12v69m194-39h12v39"/>
+            </g>
+          </g>
+        </svg>
+      </figure>
+      <div class="notes">
+        <details name="frame" data-area="top" open>
+          <summary>Над окном</summary>
+          <p>Покажите расстояние от рамы до потолка. Если карниз уже есть, захватите и его крепления.</p>
+        </details>
+        <details name="frame" data-area="sides">
+          <summary>По бокам</summary>
+          <p>Оставьте в кадре края стены, шкаф или балконную дверь. Так видно, куда можно сдвинуть шторы.</p>
+        </details>
+        <details name="frame" data-area="front">
+          <summary>Перед окном</summary>
+          <p>Если подоконник или батарея выступают вперёд, сделайте ещё один снимок сбоку. Это поможет выбрать вынос карниза.</p>
+        </details>
+        <a href="#contacts" class="button send" data-chat>Отправить фото<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="footer-main">
+      <div class="brand">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <span>Мастерская стиля</span>
+      </div>
+      <a class="map" href="https://yandex.ru/maps/org/style_workshop/143161873016/">
+        Тольятти, ул. Дзержинского, 16А
+        <span><b>★</b> 5,0 · 45 оценок на Яндекс Картах ↗</span>
+      </a>
+      <div class="channels">
+        <a href="tel:+79608505557">+7 960 850-55-57</a>
+        <a href="https://t.me/shtory_modnye63">Telegram ↗</a>
+        <a href="https://wa.me/79608505557">WhatsApp ↗</a>
+      </div>
+    </div>
+    <small>Демо-концепт сайта для Мастерская стиля</small>
+  </footer>
+
+  <dialog aria-labelledby="chat-title" aria-describedby="chat-info">
+    <form method="dialog"><button aria-label="Закрыть" class="close">×</button></form>
+    <h2 id="chat-title">Куда написать?</h2>
+    <p id="chat-info">Прикрепите фото окна в чате и расскажите, чего хочется больше — мягкого света днём или темноты для сна.</p>
+    <a href="https://t.me/shtory_modnye63">Telegram<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="https://wa.me/79608505557">WhatsApp<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </dialog>
+</body>
+</html>
