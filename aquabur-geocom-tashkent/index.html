@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#c4bcff">
+  <title>Бурение скважин в Ташкенте · Aquabur Geocom</title>
+  <meta name="description" content="Буровые работы и скважины в Ташкенте. Посмотрите условный разрез скважины и задайте вопрос по своему участку в Aquabur Geocom.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="drop" viewBox="0 0 40 44">
+      <path fill="currentColor" d="M20 0Q9 12 5 19C16 23 23 14 33 17Q28 9 20 0ZM3 22Q2 25 2 28C15 34 24 19 38 26Q38 23 35 20C23 16 16 28 3 22ZM2.5 31Q4 36 7 38C20 40 26 29 37 33L38 29C25 23 16 37 2.5 31ZM11 41C20 46 31 42 35 36C26 34 20 42 11 41Z"/>
+    </symbol>
+    <symbol id="phone" viewBox="0 0 24 24">
+      <path d="M6 3H4a2 2 0 0 0-2 2.3A19 19 0 0 0 18.7 22 2 2 0 0 0 21 20v-3a2 2 0 0 0-1.5-2l-3.4-.8-2.2 2.1a15 15 0 0 1-6.2-6.2L9.8 8 9 4.5A2 2 0 0 0 7 3Z"/>
+    </symbol>
+    <symbol id="chat" viewBox="0 0 24 24">
+      <path d="M3.5 17a10 10 0 1 1 4 3.9L2 22.3Z"/>
+      <path fill="currentColor" stroke="none" d="M8.5 6.6q.6-.2.9.6l1 2.3c.3.8-.6 1.2-1 1.9.7 1.4 1.8 2.4 3.4 3.1l1.2-1.4q.3-.3.8-.1l2.5 1.2q.5.2.3 1c-.4 1.9-2.3 2.5-4 2-3.8-1.1-7.1-4.5-7.3-7.5-.1-1.5.9-3 2.2-3.1Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  </svg>
+  <main>
+    <div class="surface">
+      <header class="wrap">
+        <div class="brand"><svg aria-hidden="true"><use href="#drop"/></svg>Aquabur Geocom</div>
+        <a class="phone" href="tel:+998330308888"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 33 030 88 88</a>
+        <a class="quick" href="https://wa.me/998330308888" aria-label="Написать в WhatsApp">
+          <svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span>WhatsApp</span>
+        </a>
+      </header>
+      <div class="wrap intro">
+        <div class="location">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+          Ташкент
+        </div>
+        <h1><span>Бурение</span> <span>скважин</span></h1>
+        <p>Вода для дома, полива или стройки</p>
+        <div class="actions">
+          <a class="button" href="#question">Обсудить участок <svg class="icon southeast" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="explore" href="#section"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>К разрезу</a>
+        </div>
+      </div>
+      <div class="sun" aria-hidden="true"></div>
+      <canvas id="hills" aria-hidden="true"></canvas>
+      <svg class="rig" viewBox="0 0 550 600" aria-hidden="true">
+        <defs>
+          <linearGradient id="shaft">
+            <stop stop-color="#17152b"/><stop offset=".2" stop-color="#8386a0"/><stop offset=".35" stop-color="#fff0cf"/>
+            <stop offset=".55" stop-color="#aba4bd"/><stop offset=".8" stop-color="#4d4767"/><stop offset="1" stop-color="#252139"/>
+          </linearGradient>
+          <linearGradient id="paint" x2="0" y2="1">
+            <stop stop-color="#ffdc77"/><stop offset=".08" stop-color="#ffbd37"/><stop offset="1" stop-color="#ef651b"/>
+          </linearGradient>
+          <linearGradient id="glass" x2=".7" y2="1">
+            <stop stop-color="#837ba1"/><stop offset=".5" stop-color="#373751"/><stop offset="1" stop-color="#1e1c34"/>
+          </linearGradient>
+          <pattern id="vent" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="4" height="7" fill="#232035"/></pattern>
+          <pattern id="tread" width="14" height="12" patternUnits="userSpaceOnUse"><path d="M1 0h10v12H1Z" fill="#524664"/></pattern>
+          <pattern id="rail" width="30" height="40" patternUnits="userSpaceOnUse">
+            <path d="M0 0h30L0 40" stroke="#cc5520" stroke-width="6" fill="none"/>
+            <path d="M0 0h30L0 40" stroke="#ffb344" stroke-width="3" fill="none"/>
+          </pattern>
+          <g id="wheel">
+            <circle r="19" fill="#39334b" stroke="#0f1022" stroke-width="4"/>
+            <circle r="14" fill="none" stroke="#6b5972" stroke-width="2"/>
+            <circle r="7" fill="#19172a" stroke="#998097"/>
+            <path d="M-12-10h4m15 0h4M-2 13h4" stroke="#a18c99" stroke-width="3"/>
+          </g>
+        </defs>
+        <ellipse cx="307" cy="597" rx="239" ry="3" fill="#100e23"/>
+        <g stroke="#211b32" stroke-linejoin="round">
+          <!-- Cable loop and derrick -->
+          <g fill="none">
+            <path d="M108 37 62 294Q40 469 109 492M132 18l124 385M175 63l118 354" stroke-width="2"/>
+            <path d="M135 126C107-17 62 27 62 113s13 179 62 237M155 80c49 99 9 285 114 360" stroke-width="7"/>
+            <path d="M131 126C104-10 67 27 67 110s16 173 53 221" stroke="#827489" stroke-width="2"/>
+            <path d="M145 88c57 111 39 286 138 362" stroke-width="4"/>
+          </g>
+          <path d="M140 24h40v481h-40Z" fill="#382e45" stroke-width="5"/>
+          <path d="M145 42h31v440h-31Z" fill="url(#rail)" stroke="none"/>
+          <path d="M141 42v444m37-444v444" stroke="#ffb52d" stroke-width="6"/>
+          <path d="M141 40v445" stroke="#ffe08a" stroke-width="2"/>
+          <path d="M134 29h7v448h-7Z" fill="url(#shaft)"/>
+          <path d="M102 17h77l10 24h-86Z" fill="url(#paint)" stroke-width="4"/>
+          <path d="M100 15v-5h75v7m-63 23v17h18V40" fill="#29233a" stroke-width="3"/>
+          <circle cx="116" cy="30" r="10" fill="#7e7086" stroke-width="4"/>
+          <path d="M112 134h16v467h-16Z" fill="url(#shaft)" stroke-width="3"/>
+          <path d="M109 200h22v14h-22zm0 165h22v14h-22zm0 179h22v14h-22Z" fill="#544f60" stroke-width="3"/>
+          <path d="M94 109h49v69H98l-7-12Z" fill="url(#paint)" stroke-width="4"/>
+          <path d="M103 109V75h27v34m-22 69v14h23v-14" fill="url(#shaft)" stroke-width="4"/>
+          <path d="M85 119h58v10H85Zm0 36h57v9H85Z" fill="#353044" stroke-width="3"/>
+          <path d="m93 132 23 0v20H93Z" fill="url(#vent)"/>
+          <path d="M155 407h30l6 58h-36Z" fill="#151328"/>
+          <!-- Lift cylinders and service hoses -->
+          <path d="m181 220 123 244" stroke-width="17"/>
+          <path d="m181 220 123 244" stroke="#ddd2c9" stroke-width="8"/>
+          <path d="m227 309 78 151" stroke-width="25"/>
+          <path d="m227 309 78 151" stroke="#ec7e27" stroke-width="17"/>
+          <path d="m222 311 78 151" stroke="#ffca4c" stroke-width="4"/>
+          <circle cx="180" cy="219" r="12" fill="#fb9527" stroke-width="4"/>
+          <circle cx="180" cy="219" r="5"/>
+          <path d="M184 277c0 110 20 111 32 175m-25-145c0 107 50 109 51 165M106 164C2 304 41 481 179 486" fill="none" stroke-width="5"/>
+          <!-- Track frame -->
+          <path d="M193 510h265q23 0 34 26l4 20q1 36-40 39H201q-30-1-41-24l-4-25q2-33 37-36Z" fill="url(#tread)" stroke-width="6"/>
+          <rect x="166" y="522" width="319" height="60" rx="30" fill="#181629" stroke-width="5"/>
+          <g transform="translate(198 552) scale(1.4)"><use href="#wheel"/></g>
+          <use href="#wheel" x="246" y="563"/><use href="#wheel" x="288" y="563"/><use href="#wheel" x="330" y="563"/>
+          <use href="#wheel" x="372" y="563"/><use href="#wheel" x="414" y="563"/>
+          <g transform="translate(455 552) scale(1.4)"><use href="#wheel"/></g>
+          <path d="M107 468h409v36H159l-21-18h-31Z" fill="#393447" stroke-width="7"/>
+          <path d="M163 497h349v13H163Z" fill="#111126"/>
+          <!-- Power unit, exhaust, cab and access -->
+          <path d="M315 407v-68l-13-11 7-8 19 14v73" fill="url(#shaft)" stroke-width="3"/>
+          <path d="M294 386h107v93H276v-63Z" fill="url(#paint)" stroke-width="5"/>
+          <path d="M298 400h48v58h-48Z" fill="url(#vent)" stroke-width="3"/>
+          <path d="M354 397h34v66h-34Z" fill="#ec8324"/>
+          <path d="M360 406h12m-12 5h12m-12 5h12" stroke-width="3"/>
+          <path d="M391 477V350h81l30 76v51Z" fill="url(#paint)" stroke-width="5"/>
+          <path d="M401 361h40v61h-40Zm48 0h18l23 61h-41Z" fill="url(#glass)" stroke-width="4"/>
+          <path d="m403 395 30-32m-30 44 34-34m18 19 14-15" stroke="#aaa5cb" stroke-width="3" opacity=".55"/>
+          <path d="M384 351v-8h96v8Zm59 79v43m-15-35h10m58-15h13v-42h-11" fill="none" stroke-width="4"/>
+          <path d="M496 374h10v19h-10Z" fill="#211e35"/>
+          <path d="M406 342v-10q6-11 12 0v10Z" fill="#ff631a" stroke-width="3"/>
+          <path d="M491 436h12v10h-12Z" fill="#ffe9a2"/>
+          <path d="M159 470h362v11H159Z" fill="#f9b33c" stroke-width="3"/>
+          <path d="M193 466v-50h67v50m-68-27h68m-35-23v50" fill="none" stroke-width="4"/>
+          <path d="M109 450h77v23H92v-12Zm-17 44h64v15H92Z" fill="url(#paint)" stroke-width="4"/>
+          <path d="M146 480h15v107h-15Zm359 1h14v105h-14Z" fill="url(#shaft)" stroke-width="3"/>
+          <path d="M143 480h21v71h-21Zm358 0h22v71h-22Z" fill="#fb9a25" stroke-width="4"/>
+          <path d="M137 590h33m324 0h37" stroke-width="11"/>
+          <path d="M94 588h46v11H94Z" fill="#e28334" stroke-width="4"/>
+        </g>
+      </svg>
+    </div>
+
+    <section class="cut" id="section" aria-labelledby="section-heading">
+      <div class="strata">
+        <canvas id="rock" aria-hidden="true"></canvas>
+        <div class="water" aria-hidden="true">
+          <svg viewBox="0 0 600 100" preserveAspectRatio="none">
+            <defs>
+              <pattern id="ripples" width="150" height="32" patternUnits="userSpaceOnUse">
+                <g fill="none" stroke="currentColor" stroke-linecap="round">
+                  <path d="M0 10q37-8 75 0t75 0M4 15q18-5 36-4m63 11q16 3 35 0"/>
+                  <path d="M35 26q10-3 23 0t27 3" stroke-width="1.6"/>
+                </g>
+              </pattern>
+            </defs>
+            <rect width="600" height="100" fill="url(#ripples)"/>
+          </svg>
+        </div>
+        <div class="bore" aria-hidden="true">
+          <div class="pipe"></div>
+          <svg class="bit" viewBox="0 0 60 73">
+            <path d="M12 4H48V13L56 21V46L42 61H18L4 46V21L12 13Z" fill="url(#shaft)" stroke="#221b33" stroke-width="3"/>
+            <path d="M6 22H54M6 28H54" stroke="#282338" stroke-width="4"/>
+            <path d="M14 12H46" stroke="#ffb43c" stroke-width="7"/>
+            <g fill="#f7a236" stroke="#241d35" stroke-width="3">
+              <path d="M3 42 17 34 36 60 21 70 17 63 10 65 10 58 4 57 7 50Z"/>
+              <path d="M57 42 43 34 24 60 39 70 43 63 50 65 50 58 56 57 53 50Z"/>
+            </g>
+            <path d="M10 42 24 58M50 42 36 58" stroke="#ffe9a6" stroke-width="4" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+        <input class="depth" type="range" aria-label="Положение бура на условном разрезе" aria-valuetext="Водоносный горизонт" min="0" max="3" step="1" value="3">
+        <div class="scale" aria-hidden="true"><span>Глубина →</span></div>
+        <div class="layers" role="group" aria-label="Переместить бур к слою">
+          <button type="button" aria-pressed="false">Песок</button>
+          <button type="button" aria-pressed="false">Глина</button>
+          <button type="button" aria-pressed="false">Известняк</button>
+          <button type="button" aria-pressed="true">Водоносный горизонт</button>
+        </div>
+      </div>
+      <div class="wrap geology">
+        <h2 id="section-heading">Разрез скважины</h2>
+        <p class="hint">Потяните бур или выберите слой</p>
+        <div class="reading">
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="material">Водоносный горизонт</h3>
+            <p id="description">Вода заполняет поры или трещины в породе. Заранее назвать глубину этого слоя по одному адресу нельзя.</p>
+          </div>
+          <div class="steps">
+            <button type="button" id="up" aria-label="Поднять бур"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" id="down" aria-label="Опустить бур" disabled><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+        <p class="note">Схема условная. Слои и их глубина на вашем участке могут отличаться.</p>
+      </div>
+    </section>
+    <section class="inquiry" id="question" aria-labelledby="ask-heading">
+      <div class="wrap compose">
+        <div class="choices">
+          <h2 id="ask-heading">Ваш участок</h2>
+          <fieldset>
+            <legend>Для чего нужна вода?</legend>
+            <div class="options">
+              <label><input type="radio" name="use" value="для дома"><span>Для дома</span></label>
+              <label><input type="radio" name="use" value="для полива"><span>Для полива</span></label>
+              <label><input type="radio" name="use" value="для стройки"><span>Для стройки</span></label>
+              <label><input type="radio" name="use" value="" checked><span>Другое</span></label>
+            </div>
+          </fieldset>
+          <label class="place" for="district">Где находится участок?</label>
+          <input id="district" type="text" maxlength="80" placeholder="Район или махалля" autocomplete="off">
+          <label class="access"><input type="checkbox" id="tight">К участку узкий подъезд</label>
+        </div>
+        <div class="draft">
+          <h3>Вопрос в WhatsApp</h3>
+          <p id="message" aria-live="polite">Здравствуйте! Хочу обсудить бурение скважины на воду в Ташкенте. Какие данные об участке нужны для оценки работ?</p>
+          <a class="button" id="send" href="https://wa.me/998330308888" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Открыть WhatsApp<svg class="icon northeast" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="small">Отправку вы подтвердите в чате.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="contacts">
+        <div class="brand"><svg aria-hidden="true"><use href="#drop"/></svg>Aquabur Geocom</div>
+        <a href="https://yandex.ru/maps/org/aquabur_geocom/155310429521/" class="rating" target="_blank" rel="noopener"><span aria-hidden="true">★</span> 4,3 · 12 оценок на Яндекс Картах <svg class="icon northeast" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="phone" href="tel:+998330308888"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 33 030 88 88</a>
+      </div>
+      <p>Демо-концепт сайта для Aquabur Geocom</p>
+    </div>
+  </footer>
+</body>
+</html>
