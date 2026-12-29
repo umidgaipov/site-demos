@@ -426,7 +426,12 @@ textarea { resize: vertical; line-height: 1.4; background: var(--sand); border-c
 }
 @media (max-width: 390px) {
   .masthead .button .icon, .rating .icon { display: none; }
-  .brand { font-size: 17px; }
+  .masthead { gap: 6px; }
+  .actions { gap: 4px; }
+  .brand { font-size: 16px; gap: 5px; }
+  .brand svg { width: 32px; flex: none; }
+  .call { width: 34px; }
+  .masthead .button { padding-inline: 11px; }
   .rating { gap: 4px; font-size: 12px; flex-wrap: wrap; }
   .channels a { padding-inline: 14px; }
   .detail a { padding: 5px; }
