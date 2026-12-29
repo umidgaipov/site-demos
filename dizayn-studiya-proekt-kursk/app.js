@@ -84,6 +84,30 @@ letter.addEventListener('click', event => {
 });
 personal.addEventListener('input', resetStatus);
 
+function copyFooterText() {
+  const text = message();
+  const fallback = () => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    area.remove();
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+document.querySelectorAll('[data-copy-channel]').forEach(link => {
+  link.addEventListener('click', copyFooterText);
+});
+
 send.addEventListener('click', () => {
   copyText('Текст скопирован. Вставьте его в Telegram-канале.');
 });

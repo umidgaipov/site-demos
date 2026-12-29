@@ -100,10 +100,12 @@ function showRequest(event) {
   request.showModal();
 }
 
-chats.forEach(chat => {
-  if (!chat.hasAttribute("data-copy-only")) return;
+document.querySelectorAll("[data-copy-only]").forEach(chat => {
   chat.addEventListener("click", () => {
-    copyMessage(message.value.trim());
+    const text = message.value.trim() ||
+      "Здравствуйте! Хочу рассчитать стоимость натяжного потолка и договориться о замере. " +
+      "Мне понравился вариант «" + (lighting[room.dataset.scene] || lighting.all) + "».";
+    copyMessage(text);
   });
 });
 
