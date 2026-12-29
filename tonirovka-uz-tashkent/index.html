@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0c1018">
+  <title>Tonirovka. uz | Ташкент</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top" data-shade="medium">
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 64 44">
+      <path fill="#576689" d="M0 40 11 10Q13 4 21 4h21L30 40Z"/>
+      <path fill="#97aef3" d="M11 40 22 10Q24 4 32 4h21L41 40Z"/>
+      <path fill="#d8e3ff" d="M22 40 33 10Q35 4 43 4h21L53 34Q51 40 44 40Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 12h16m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="phone" viewBox="0 0 24 24">
+      <path d="M7 3H4a1.5 1.5 0 0 0-1.5 1.6C3 13 11 21 19.4 21.5A1.5 1.5 0 0 0 21 20v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2Z"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="m12 1 3.2 7 7.8.9-5.7 5.4 1.5 7.7-6.8-3.9L5.2 22l1.5-7.7L1 8.9 8.8 8Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M21.8 3.4c.7-.3 1.4.2 1.2 1.4L19.6 21q-.3 1.3-1.7.5l-7-5.3 7.8-8q.6-.8-.4-.3l-10 6.7-6.6-2.2q-1.7-.6.2-1.4Z"/>
+    </symbol>
+  </svg>
+  <header class="bar wrap">
+    <a class="brand" href="#top" aria-label="Tonirovka. uz, в начало">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      Tonirovka.<br>uz
+    </a>
+    <nav id="nav" aria-label="Разделы">
+      <a href="#tint">Тонировка</a>
+      <a href="#glass">Автостёкла</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="call" href="tel:+998935209798" aria-label="Позвонить +998 93 520-97-98">
+      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>
+      <span>+998 93 520-97-98</span>
+    </a>
+    <button class="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="studio">
+        <img src="assets/tint-studio.webp" width="1344" height="756" fetchpriority="high" alt="Белый седан с тонированными стёклами в светлом боксе">
+        <svg class="glass-mask" viewBox="0 0 1344 756" aria-hidden="true">
+          <path d="M777 365Q790 341 809 319Q845 270 887 270L905 270 921 355 872 358Q895 323 837 325Q808 326 811 362Z"/>
+          <path d="M915 270Q963 271 1003 289L1020 345 940 354Z M1007 291Q1051 310 1054 335L1024 344Z"/>
+        </svg>
+        <div class="refraction" aria-hidden="true"></div>
+      </div>
+      <div class="wrap hero-layout">
+        <div class="intro">
+          <a class="eyebrow place" href="https://yandex.ru/maps/org/tonirovka_uz/135318790677/" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент
+          </a>
+          <h1 id="headline">Тонировка<br><span>автостёкол</span></h1>
+          <p>Примерьте тонировку на фото или подберите стекло для своей машины.</p>
+          <a class="action" href="#contacts" data-request="tint">Узнать стоимость <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <a class="rating" href="https://yandex.ru/maps/org/tonirovka_uz/135318790677/" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#star"/></svg><strong>5,0</strong>
+          <span>126 оценок на Яндекс Картах</span>
+          <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <div class="samples">
+          <div>Затемнение <span data-shade-label>Умеренное</span></div>
+          <div class="swatches" role="group" aria-label="Примерить затемнение боковых стёкол">
+            <button type="button" data-tone="light" aria-label="Лёгкое" aria-pressed="false"></button>
+            <button type="button" data-tone="medium" aria-label="Умеренное" aria-pressed="true"></button>
+            <button type="button" data-tone="deep" aria-label="Глубокое" aria-pressed="false"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="optics" id="tint" aria-labelledby="optics-title">
+      <div class="wrap spread">
+        <figure class="cabin">
+          <img src="assets/tint-view.webp" width="864" height="1152" alt="Солнечная улица через боковое стекло из салона автомобиля">
+          <figcaption aria-live="polite">Умеренное затемнение</figcaption>
+        </figure>
+        <div class="detail">
+          <div class="eyebrow">Тонировка</div>
+          <h2 id="optics-title">Вид из салона</h2>
+          <p>Как будет выглядеть улица в солнечный день? Смените затемнение и сравните тени под деревьями и свет на дороге.</p>
+          <div class="tones" role="group" aria-label="Затемнение из салона">
+            <button type="button" data-tone="light" aria-pressed="false">Лёгкое</button>
+            <button type="button" data-tone="medium" aria-pressed="true">Умеренное</button>
+            <button type="button" data-tone="deep" aria-pressed="false">Глубокое</button>
+          </div>
+          <button type="button" class="compare" aria-pressed="false">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+            <span>Сравнить с исходным фото</span>
+          </button>
+          <p class="note">Эффект на фото условный. Реальный оттенок зависит от плёнки, стекла и освещения.</p>
+          <a class="action" href="#contacts" data-request="tint">Обсудить тонировку <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="glazing wrap spread" id="glass" aria-labelledby="glass-title">
+      <div class="detail">
+        <div class="eyebrow">Автостёкла</div>
+        <h2 id="glass-title">Какое стекло<br>тонируем?</h2>
+        <p>Выберите стекло и укажите модель машины. Вопрос о стоимости будет уже готов в чате.</p>
+        <div class="panes">
+          <a href="#contacts" data-request="glass" data-pane="front">
+            <svg viewBox="0 0 50 32" aria-hidden="true"><path d="M3 25 9 7Q25 1 41 7L47 25Q25 21 3 25Z"/><path d="m16 11-4 7m10-8-3 5"/></svg>
+            Лобовое<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a href="#contacts" data-request="glass" data-pane="side">
+            <svg viewBox="0 0 50 32" aria-hidden="true"><path d="M4 25 6 19 20 7Q22 5 28 5H44L46 25Z"/><path d="m26 11-4 7m10-8-3 5"/></svg>
+            Боковое<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a href="#contacts" data-request="glass" data-pane="back">
+            <svg viewBox="0 0 50 32" aria-hidden="true"><path d="M4 25 10 6Q25 4 40 6L46 25Q25 28 4 25Z"/><path d="M14 12h22m-24 5h26m-28 5h30"/></svg>
+            Заднее<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <figure class="craft">
+        <img loading="lazy" src="assets/tint-squeegee.webp" width="1152" height="864" alt="Мастер разглаживает плёнку ракелем на боковом стекле">
+      </figure>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="reach">
+        <div>
+          <h2 class="eyebrow">Связаться с Tonirovka. uz</h2>
+          <a href="tel:+998935209798" class="number">+998 93 520-97-98</a>
+        </div>
+        <div class="channels">
+          <a href="https://t.me/998935209798" target="_blank" rel="noopener">Telegram <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://wa.me/998935209798" target="_blank" rel="noopener">WhatsApp <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://www.instagram.com/tonirovka.uz" target="_blank" rel="noopener">Instagram <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="base">
+        <a href="https://yandex.ru/maps/org/tonirovka_uz/135318790677/" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент · Яндекс Карты
+        </a>
+        <small>Демо-концепт сайта для Tonirovka. uz</small>
+        <a href="#top" aria-label="В начало страницы"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="request-title">
+    <form method="dialog">
+      <button class="close" aria-label="Закрыть">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+      <h2 id="request-title">Узнать стоимость</h2>
+      <label class="field">Марка, модель и год <span>по желанию</span>
+        <input type="text" name="car" maxlength="80" autocomplete="off" placeholder="Ваш автомобиль">
+      </label>
+      <label class="field">Затемнение
+        <select name="shade">
+          <option value="light">Лёгкое</option>
+          <option value="medium" selected>Умеренное</option>
+          <option value="deep">Глубокое</option>
+          <option value="help">Нужен совет</option>
+        </select>
+      </label>
+      <label class="field">Какое стекло
+        <select name="pane">
+          <option value="front">Лобовое</option>
+          <option value="side">Боковое</option>
+          <option value="back">Заднее</option>
+          <option value="help" selected>Нужен совет</option>
+        </select>
+      </label>
+      <output aria-live="polite"></output>
+      <p class="note">Выберите чат. В Instagram текст копируется в буфер, вставьте его в сообщение.</p>
+      <div class="channels">
+        <a id="telegram" href="https://t.me/998935209798" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Telegram</a>
+        <a id="whatsapp" href="https://wa.me/998935209798" target="_blank" rel="noopener">WhatsApp <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a id="instagram" href="https://www.instagram.com/tonirovka.uz" target="_blank" rel="noopener">Instagram <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

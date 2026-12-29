@@ -67,10 +67,10 @@ img { display: block; width: 100%; height: auto; }
   gap: 10px;
 }
 .logo span {
-  width: 1.28em;
+  width: 1.04em;
   height: 1.08em;
   background: var(--signal);
-  clip-path: polygon(0 0, 35% 0, 35% 36%, 65% 36%, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 64%, 35% 64%, 35% 100%, 0 100%);
+  clip-path: polygon(0 0, 43% 0, 43% 68%, 100% 68%, 100% 100%, 0 100%);
 }
 nav { gap: clamp(22px, 3vw, 56px); font-size: 15px; font-weight: 600; color: #d1d3d7; }
 .phone { gap: 10px; font-weight: 700; letter-spacing: -.025em; font-size: 19px; white-space: nowrap; }
