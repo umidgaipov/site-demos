@@ -76,15 +76,29 @@ choices.forEach(button => {
 
 [kind, size, note].forEach(field => field.addEventListener('input', updateMessage));
 
-sendTg.addEventListener('click', async () => {
-  updateMessage();
-  try {
-    await navigator.clipboard.writeText(message.textContent);
-    footHint.textContent = 'Текст скопирован. Вставьте его в Telegram и отправьте.';
-  } catch {
-    footHint.textContent = 'Не удалось скопировать. Выделите текст в блоке «Текст сообщения» и скопируйте вручную.';
-    project.querySelector('details').open = true;
-  }
+document.querySelectorAll('[data-telegram-channel]').forEach(link => {
+  link.addEventListener('click', async () => {
+    updateMessage();
+    try {
+      await navigator.clipboard.writeText(message.textContent);
+      if (project.open) {
+        footHint.textContent = 'Текст скопирован. Вставьте его в Telegram и отправьте.';
+      } else {
+        notice.textContent = 'Текст скопирован · открываем Telegram-канал';
+        clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => { notice.textContent = ''; }, 2800);
+      }
+    } catch {
+      if (project.open) {
+        footHint.textContent = 'Не удалось скопировать. Выделите текст в блоке «Текст сообщения» и скопируйте вручную.';
+        project.querySelector('details').open = true;
+      } else {
+        notice.textContent = 'Не удалось скопировать. Откройте «Мой проект» и скопируйте текст вручную.';
+        clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => { notice.textContent = ''; }, 4000);
+      }
+    }
+  });
 });
 
 document.querySelectorAll('[data-project]').forEach(button => {

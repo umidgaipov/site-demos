@@ -8,7 +8,7 @@
   const body = sheet.querySelector('.sheet-body');
   const preview = sheet.querySelector('#message');
   const statusNote = sheet.querySelector('#brief-status');
-  const tgChannel = sheet.querySelector('[data-copy-channel]');
+  const tgChannels = document.querySelectorAll('[data-copy-channel]');
   const defaultStatus = statusNote ? statusNote.textContent : '';
 
   function updateMessage() {
@@ -79,7 +79,7 @@
     window.open(form.action + '?text=' + encodeURIComponent(preview.textContent), '_blank', 'noopener');
   });
 
-  if (tgChannel) {
+  tgChannels.forEach(tgChannel => {
     tgChannel.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -93,7 +93,7 @@
       });
       window.open(tgChannel.href, '_blank', 'noopener');
     });
-  }
+  });
 
   sheet.querySelector('.close').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', event => {

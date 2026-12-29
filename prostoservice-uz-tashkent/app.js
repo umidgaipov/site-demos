@@ -111,5 +111,14 @@ function attachCopyHandler(link, destination) {
   });
 }
 
-attachCopyHandler(telegram, "Telegram-канал");
+attachCopyHandler(telegram, "Telegram-группу");
 attachCopyHandler(instagram, "сообщение в Instagram");
+
+document.querySelectorAll("[data-copy-contact]").forEach(link => {
+  link.addEventListener("click", () => {
+    const text = (message.value || "").trim() || "Здравствуйте! Хочу записаться в автотехцентр.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  });
+});

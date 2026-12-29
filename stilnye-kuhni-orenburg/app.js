@@ -63,6 +63,15 @@
     copyText(preview.textContent);
     window.open(form.action, '_blank', 'noopener');
   });
+  document.querySelectorAll('[data-copy-channel]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      updateMessage();
+      copyText(preview.textContent);
+      window.open(link.href, '_blank', 'noopener');
+    });
+  });
   sheet.querySelector('.close').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', event => {
     if (event.target === sheet && event.clientX < sheet.getBoundingClientRect().left) sheet.close();

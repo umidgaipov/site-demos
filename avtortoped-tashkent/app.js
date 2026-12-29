@@ -111,3 +111,12 @@ function attachCopyHandler(link, destination) {
 
 attachCopyHandler(instagram, "сообщение в Instagram");
 attachCopyHandler(telegram, "сообщение сервису в Telegram");
+
+document.querySelectorAll("[data-copy-contact]").forEach(link => {
+  link.addEventListener("click", () => {
+    const text = (message.value || "").trim() || "Здравствуйте! Хочу записаться в сервис.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  });
+});
