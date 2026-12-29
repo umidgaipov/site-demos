@@ -111,3 +111,12 @@ telegram.addEventListener('click', async event => {
     followLink = true;
   }
 });
+
+document.querySelectorAll('[data-copy-contact]').forEach(link => {
+  link.addEventListener('click', () => {
+    const text = message();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  });
+});

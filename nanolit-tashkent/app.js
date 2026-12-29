@@ -107,3 +107,12 @@ request.addEventListener("click", event => {
     request.close();
   }
 });
+
+document.querySelectorAll("[data-copy-contact]").forEach(link => {
+  link.addEventListener("click", () => {
+    const text = (message.value || "").trim() || "Здравствуйте! Хочу подобрать потолок.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  });
+});

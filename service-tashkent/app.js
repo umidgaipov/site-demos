@@ -87,7 +87,7 @@ message.addEventListener("input", validateMessage);
 function copyManually() {
   message.focus();
   message.select();
-  statusLine.textContent = "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в Telegram-канал.";
+  statusLine.textContent = "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в Telegram-группу.";
 }
 
 telegram.addEventListener("click", event => {
@@ -98,7 +98,7 @@ telegram.addEventListener("click", event => {
   }
   // Start copying during the click. The unmodified channel link opens in its own tab.
   const copied = () => {
-    statusLine.textContent = "Текст скопирован. Вставьте его в сообщение в Telegram-канале.";
+    statusLine.textContent = "Текст скопирован. Вставьте его в сообщение в Telegram-группе.";
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(message.value.trim()).then(copied, copyManually);
@@ -107,4 +107,14 @@ telegram.addEventListener("click", event => {
     if (document.execCommand && document.execCommand("copy")) copied();
     else copyManually();
   }
+});
+
+document.querySelectorAll("[data-copy-contact]").forEach(link => {
+  link.addEventListener("click", () => {
+    const box = document.querySelector("#message");
+    const text = ((box && box.value) || "").trim() || "Здравствуйте! Хочу записаться в сервис.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  });
 });

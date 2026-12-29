@@ -36,7 +36,7 @@ features.forEach(feature => {
 const request = document.querySelector("dialog");
 const message = request.querySelector("textarea");
 const copyStatus = request.querySelector(".copy-status");
-const copyLinks = Array.from(request.querySelectorAll("[data-copy-channel]"));
+const copyLinks = Array.from(document.querySelectorAll("[data-copy-channel]"));
 const drafts = new Map();
 let currentChoice;
 
@@ -64,8 +64,7 @@ function fallbackCopy(text) {
 }
 
 function copyRequestText() {
-  const text = message.value.trim();
-  if (!text) return;
+  const text = message.value.trim() || "Здравствуйте! Хочу рассчитать стоимость натяжного потолка и договориться о замере.";
   if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
     navigator.clipboard.writeText(text).then(
       () => showCopyStatus("Текст заявки скопирован — вставьте его в Telegram-канале."),

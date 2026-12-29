@@ -135,3 +135,13 @@
   find('#instagram').addEventListener('click', copyMessage);
   render();
 })();
+
+document.querySelectorAll("[data-copy-contact]").forEach(link => {
+  link.addEventListener("click", () => {
+    const box = document.querySelector("#message");
+    const text = ((box && box.value) || "").trim() || "Здравствуйте! Хочу обсудить проект.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  });
+});

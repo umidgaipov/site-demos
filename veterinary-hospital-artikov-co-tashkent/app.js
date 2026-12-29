@@ -155,3 +155,12 @@
   document.querySelectorAll('.fields').forEach(fields => { fields.hidden = false; });
   meter.hidden = false;
 })();
+
+document.querySelectorAll("[data-copy-contact]").forEach(link => {
+  link.addEventListener("click", () => {
+    const text = "Здравствуйте! Хочу записаться в клинику.";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  });
+});

@@ -173,7 +173,7 @@ async function copyDraft(event) {
   }
 }
 document.querySelector('#copy-text').addEventListener('click', copyDraft);
-document.querySelectorAll('.send a').forEach(link => link.addEventListener('click', copyDraft));
+document.querySelectorAll('a[href*="t.me/"], a[href*="instagram.com"]').forEach(link => link.addEventListener('click', copyDraft));
 
 // Draw once per size, with tighter rows towards the crest of the wave.
 const wave = document.querySelector('#wave');

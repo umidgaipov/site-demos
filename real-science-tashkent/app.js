@@ -187,6 +187,17 @@ instagram.addEventListener('click', event => {
   event.preventDefault();
   copyDraft(true);
 });
+manual.addEventListener('click', event => {
+  event.preventDefault();
+  copyDraft(true);
+});
 buildDraft();
 preferences.hidden = false;
 find('.note').hidden = false;
+
+document.querySelectorAll('[data-copy-contact]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    copyDraft(true);
+  });
+});
