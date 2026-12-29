@@ -127,19 +127,18 @@ header {
   white-space: nowrap;
 }
 .mark {
+  display: grid;
+  place-items: center;
   width: 1.04em;
   height: 1.04em;
   background: var(--accent);
-  clip-path: polygon(0 100%, 0 0, 100% 0, 100% 74%, 74% 74%, 74% 26%, 26% 26%, 26% 100%);
+  color: #161a18;
+  font-size: .78em;
+  line-height: 1;
+  border-radius: 3px;
 }
-.brand::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: .39em;
-  background: var(--accent);
-  width: .27em;
-  height: .63em;
+.mark::before {
+  content: "А";
 }
 nav { gap: clamp(24px, 3vw, 56px); font-size: 16px; }
 .quick { gap: 22px; }

@@ -345,8 +345,8 @@ dialog li span { color: #137268; font-size: .72em; letter-spacing: -.035em; }
 @media (max-width: 720px) {
   :root { --edge: 5vw; }
   .header { padding-block: 18px; gap: 8px; }
-  .brand { font-size: clamp(23px, 5.8vw, 32px); }
-  .city { font-size: 13px; gap: .2em; }
+  .brand { font-size: clamp(15px, 4.2vw, 24px); margin-right: auto; }
+  .city { display: none; }
   .social, .number { min-height: 42px; width: 42px; padding: 0; }
   .number span { display: none; }
   .number .icon { width: 1.35em; }

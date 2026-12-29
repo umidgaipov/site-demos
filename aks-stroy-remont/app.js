@@ -70,16 +70,11 @@ dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 
-// Telegram у Акс-строй это канал: подставить текст в чат нельзя, поэтому заявку копируем.
-form.addEventListener('submit', async event => {
+form.addEventListener('submit', event => {
   event.preventDefault();
   updateDraft();
   if (!form.reportValidity()) return;
-  try {
-    await navigator.clipboard.writeText(preview.textContent);
-  } catch {
-    hint.textContent = 'Не удалось скопировать. Выделите текст заявки выше и скопируйте вручную.';
-    return;
-  }
-  window.location.assign(telegram);
+  const target = new URL(telegram);
+  target.searchParams.set('text', preview.textContent);
+  window.location.assign(target.href);
 });
