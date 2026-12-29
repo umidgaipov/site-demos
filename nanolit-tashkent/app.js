@@ -42,6 +42,7 @@ const drafts = new Map();
 let currentChoice;
 
 function showCopied(copied) {
+  if (copied) chat.focus({ preventScroll: true });
   hint.textContent = copied
     ? "Текст скопирован. Вставьте его в сообщение в Instagram."
     : "Скопируйте выделенный текст вручную и вставьте его в сообщение в Instagram.";
@@ -62,7 +63,6 @@ chat.addEventListener("click", () => {
   const text = message.value.trim();
   if (!text) return;
   if (copySelected()) {
-    chat.focus({ preventScroll: true });
     showCopied(true);
     return;
   }
