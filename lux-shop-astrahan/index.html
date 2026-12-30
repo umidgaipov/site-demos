@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#190f1d">
+  <meta name="description" content="Люкс в Астрахани. Светильники и светодиодные системы освещения на ул. Свердлова, 113. Попробуйте разные оттенки света и обсудите выбор с магазином.">
+  <title>Люкс — светильники и светодиодное освещение в Астрахани</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=PT+Mono&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo" viewBox="0 0 151 36">
+      <path d="M2 34 17 3h3l15 31M43 2v32M43 18h10M85 18a16 16 0 1 1-32 0 16 16 0 1 1 32 0ZM94 2v32M117 2 95 19M101 15l17 19M148 7a16 16 0 1 0 0 22" fill="none" stroke="currentColor" stroke-width="4.1"/>
+      <circle cx="69" cy="18" r="5" fill="var(--accent)"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>
+    </symbol>
+    <symbol id="call" viewBox="0 0 24 24">
+      <path d="M8 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-4l-5-2-2 2a17 17 0 0 1-6-6l2-2Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M5 5h14v14"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4"/>
+    </symbol>
+  </svg>
+  <main>
+    <section class="showroom" aria-labelledby="title">
+      <div class="wrap">
+        <header>
+          <a class="brand" href="#top" aria-label="Люкс"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+          <a class="city" href="#shop"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Астрахань</a>
+          <a class="phone" href="tel:+79272819151" aria-label="Позвонить в Люкс +7 927 281 91 51">
+            <svg class="icon" aria-hidden="true"><use href="#call"/></svg><span>+7 927 281-91-51</span>
+          </a>
+          <a class="contacts" href="#shop">Контакты <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </header>
+        <div class="stage">
+          <div class="installation">
+            <canvas width="820" height="700" role="img" aria-label="Три подвесных светильника из рифлёного стекла с регулируемым свечением"></canvas>
+            <button type="button" class="power" aria-label="Свет" aria-pressed="true" title="Погасить свет">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v10M7 5.5a9 9 0 1 0 10 0"/></svg>
+            </button>
+          </div>
+          <div class="headline">
+            <p class="tag">Светильники и LED-системы</p>
+            <h1 id="title">Свет под<br>настроение<span>.</span></h1>
+            <p class="intro">Меняйте оттенок и яркость. Найдите свой свет и отправьте нам настройки для подбора.</p>
+          </div>
+          <a class="action next" href="#choice">Подобрать свет <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <div class="console" id="controls" role="group" aria-label="Управление светом">
+            <div class="modes" role="group" aria-label="Готовые режимы">
+              <button type="button" data-k="3000" data-level="75" aria-pressed="true">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Вечер
+              </button>
+              <button type="button" data-k="4200" data-level="100" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#sun"/></svg>День
+              </button>
+              <button type="button" data-k="5500" data-level="90" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h9M7.5 20 4 10l9-6 2 2m-4 5 8 5a5 5 0 1 0-8-5Zm2 3-1 2m4 0-1 2"/></svg>Работа
+              </button>
+            </div>
+            <div class="adjust">
+              <label for="kelvin">Температура</label>
+              <output for="kelvin" id="temperature">3000 К</output>
+              <input type="range" min="2700" max="6500" step="100" value="3000" id="kelvin">
+            </div>
+            <div class="adjust">
+              <label for="dimmer">Яркость</label>
+              <output for="dimmer" id="brightness">75 %</output>
+              <input type="range" min="5" max="100" step="1" value="75" id="dimmer">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="selection" id="choice" aria-labelledby="purpose">
+      <div class="wrap columns">
+        <div>
+          <p class="tag">Подбор освещения</p>
+          <h2 id="purpose">Куда нужен свет?</h2>
+          <div class="tasks" role="group" aria-label="Задача освещения">
+            <button type="button" aria-pressed="true" data-need="светильник для общего освещения комнаты">
+              <svg viewBox="0 0 76 56" aria-hidden="true">
+                <path class="beam" d="M30 14 4 49h68L46 14Z"/>
+                <path d="M38 1v8m-8 6a8 6 0 0 1 16 0Zm-20 34h56"/>
+              </svg>
+              <span><strong>Во всю комнату</strong>Ровный свет для повседневных дел</span>
+            </button>
+            <button type="button" aria-pressed="false" data-need="светильник над столом">
+              <svg viewBox="0 0 76 56" aria-hidden="true">
+                <path class="beam" d="m32 17-14 21h40L44 17Z"/>
+                <path d="M38 1v7m-6 9h12l-3-9h-6Zm-17 21h46m-40 0v14m34-14v14"/>
+              </svg>
+              <span><strong>Над столом</strong>Направленный свет для работы или ужина</span>
+            </button>
+            <button type="button" aria-pressed="false" data-need="светодиодную подсветку для полки или ниши">
+              <svg viewBox="0 0 76 56" aria-hidden="true">
+                <path class="beam" d="M14 12h48v34H14Z"/>
+                <path d="M14 46V10h48v36Zm6-32h36M25 46V32h6v14m2-15 5 14m7-6h10a5 6 0 0 1-10 0Z"/>
+              </svg>
+              <span><strong>На полку или в нишу</strong>Мягкая подсветка для акцентов</span>
+            </button>
+          </div>
+        </div>
+        <div class="message">
+          <div class="settings">
+            <a href="#controls" aria-label="Изменить настройки света"><i></i><span id="summary">3000 К · 75 %</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 18h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg>
+            </a>
+          </div>
+          <h3>Ваше сообщение</h3>
+          <p id="draft" aria-live="polite"></p>
+          <a class="action" id="wa" href="https://wa.me/79272819151" target="_blank" rel="noopener">Спросить в WhatsApp <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="channel" href="https://t.me/lux_shop30" target="_blank" rel="noopener" aria-describedby="feedback">Канал в Telegram <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p id="feedback" role="status">При переходе в канал текст скопируется.</p>
+        </div>
+        <p class="note">Свет на экране условный. Оттенок и яркость служат ориентиром для подбора.</p>
+      </div>
+    </section>
+  </main>
+  <footer id="shop">
+    <div class="wrap">
+      <div class="store">
+        <div>
+          <p class="tag">Магазин «Люкс»</p>
+          <h2>Астрахань, <br>ул. Свердлова, 113</h2>
+        </div>
+        <div class="reach">
+          <a href="tel:+79272819151">+7 927 281-91-51</a>
+          <a href="https://yandex.ru/maps/org/lux/207986880258/" target="_blank" rel="noopener">
+            <span>★ 4,7</span> · 13 оценок на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="base">
+        <svg class="brand" aria-label="Люкс" role="img"><use href="#logo"/></svg>
+        <small>Демо-концепт сайта для Люкс</small>
+        <a href="#top" aria-label="Наверх"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
