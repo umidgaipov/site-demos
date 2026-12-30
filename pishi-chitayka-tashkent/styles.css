@@ -26,8 +26,33 @@ header, .intro { background: var(--wash); }
   display: flex;
   align-items: center;
 }
-.bar { justify-content: space-between; padding-block: 26px; }
-.logo { font-size: 30px; line-height: 1; font-weight: 740; letter-spacing: -.055em; gap: 8px; }
+.bar { justify-content: space-between; padding-block: 26px; gap: 14px; }
+.header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: white;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+.lang-btn {
+  background: transparent;
+  color: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1;
+  padding: 7px 10px;
+  min-height: 30px;
+  border-radius: 100px;
+  white-space: nowrap;
+  transition: color .18s, background-color .18s;
+}
+.lang-btn[aria-pressed="true"] { background: var(--violet); color: white; }
+.lang-btn:not([aria-pressed="true"]):hover { color: var(--violet); background: var(--wash); }
+.logo { font-size: 30px; line-height: 1; font-weight: 740; letter-spacing: -.055em; gap: 8px; min-width: 0; }
 .logo svg { width: 50px; height: 47px; }
 nav { font-size: 16px; font-weight: 500; gap: clamp(24px, 3.2vw, 52px); }
 nav a, .jump, .more, .number, .map-row a { transition: color .2s; }
@@ -36,7 +61,7 @@ nav a, .jump, .more, .number, .map-row a { transition: color .2s; }
   border-radius: 100px;
   transition: color .2s, background-color .2s, transform .2s;
 }
-.call { background: white; min-height: 50px; gap: 10px; padding-inline: 21px; font-weight: 570; }
+.call { background: white; min-height: 50px; gap: 10px; padding-inline: 21px; font-weight: 570; white-space: nowrap; flex-shrink: 0; }
 .call svg { color: var(--violet); }
 .opening {
   display: grid;
@@ -175,6 +200,11 @@ footer svg { transform: rotate(180deg); }
 
 @media (max-width: 1080px) {
   :root { --edge: 4.5vw; }
+  .bar { gap: 10px; }
+  nav { gap: 20px; font-size: 15px; }
+  nav a { white-space: nowrap; }
+  .call { min-height: 44px; padding-inline: 16px; font-size: 14px; }
+  .lang-btn { padding: 6px 8px; font-size: 11px; min-height: 28px; }
   .logo { font-size: 26px; }
   .logo svg { width: 43px; height: 41px; }
   .opening { grid-template-columns: 49% 49%; }
@@ -247,7 +277,14 @@ footer svg { transform: rotate(180deg); }
   small { font-size: 13px; }
 }
 @media (max-width: 480px) {
-  .call { width: 44px; padding: 0; }
+  :root { --edge: 16px; }
+  .bar { gap: 8px; }
+  .logo { font-size: 17px; gap: 5px; }
+  .logo svg { width: 32px; height: 30px; }
+  .header-actions { gap: 6px; }
+  .lang-switch { padding: 2px; gap: 1px; }
+  .lang-btn { font-size: 11px; padding: 6px 7px; min-height: 26px; }
+  .call { width: 42px; min-height: 42px; padding: 0; }
   .call svg { width: 21px; height: 21px; }
   .call span { display: none; }
   .actions { gap: 0; justify-content: space-between; }

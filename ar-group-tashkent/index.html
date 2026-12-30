@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#ffffff">
-  <title>Ar Group — дизайн, архитектура и строительство в Ташкенте</title>
-  <meta name="description" content="Ar Group в Ташкенте. Дизайн интерьера, архитектура и строительство. Подберите палитру и соберите свой запрос.">
+  <title>Ar Group — Toshkentda dizayn, arxitektura va qurilish</title>
+  <meta name="description" content="Toshkentdagi Ar Group. Interyer dizayni, arxitektura va qurilish. Palitrani tanlang va o'z so'rovingizni yig'ing.">
   <link rel="canonical" href="https://umidgaipov.github.io/site-demos/ar-group-tashkent/">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -27,15 +27,19 @@
   <header class="frame mast" id="top">
     <div class="identity">
       <svg aria-hidden="true"><use href="#mark"/></svg>
-      <span>Архитектура<br>и строительство</span>
+      <span data-ru-html="Архитектура&lt;br&gt;и строительство">Arxitektura<br>va qurilish</span>
     </div>
-    <span class="city">Ташкент</span>
-    <nav aria-label="Разделы страницы">
-      <a href="#project">Направления</a>
-      <a href="#contacts">Контакты</a>
+    <span class="city" data-ru="Ташкент">Toshkent</span>
+    <nav aria-label="Sahifa bo'limlari" data-ru-aria="Разделы страницы">
+      <a href="#project" data-ru="Направления">Yo'nalishlar</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
     <a class="phone" href="tel:+998330111110">+998 33 011-11-10</a>
-    <a class="primary" href="#project">Обсудить проект <svg aria-hidden="true"><use href="#out"/></svg></a>
+    <a class="primary" href="#project"><span data-ru="Обсудить проект">Loyihani muhokama qilish</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
   </header>
 
   <main>
@@ -43,40 +47,40 @@
       <h1 id="title">Ar Group</h1>
       <div class="index">
         <div class="disciplines">
-          <a href="#interior">Дизайн интерьера</a>
-          <a href="#architecture">Архитектура</a>
-          <a href="#construction">Строительство</a>
+          <a href="#interior" data-ru="Дизайн интерьера">Interyer dizayni</a>
+          <a href="#architecture" data-ru="Архитектура">Arxitektura</a>
+          <a href="#construction" data-ru="Строительство">Qurilish</a>
         </div>
         <a class="maps" href="https://yandex.ru/maps/org/ar_design_group/175746953630/" target="_blank" rel="noopener noreferrer">
-          <b aria-hidden="true">★</b> 4,8 · 26 оценок <span>на Яндекс Картах</span>
+          <b aria-hidden="true">★</b> 4,8 · <span data-ru="26 оценок">26 ta baho</span> <span data-ru="на Яндекс Картах">Yandex Xaritalarda</span>
           <svg aria-hidden="true"><use href="#out"/></svg>
         </a>
       </div>
 
       <div class="montage" data-tone="original">
         <div class="room">
-          <img src="assets/design-atelier.webp" alt="Гостиная с высоким камином и скульптурным белым креслом" width="1344" height="756" fetchpriority="high">
+          <img src="assets/design-atelier.webp" alt="Baland kamin va haykaltarosh oq kreslo bilan mehmonxona" data-ru-alt="Гостиная с высоким камином и скульптурным белым креслом" width="1344" height="756" fetchpriority="high">
         </div>
         <div class="yard">
-          <img src="assets/design-landscape.webp" alt="Современный дом с панорамным остеклением и террасой" width="1344" height="756">
+          <img src="assets/design-landscape.webp" alt="Panoramali oynalar va terrasa bilan zamonaviy uy" data-ru-alt="Современный дом с панорамным остеклением и террасой" width="1344" height="756">
         </div>
         <div class="kitchen">
-          <img src="assets/design-kitchen.webp" alt="Кухня с тёмным каменным островом и обеденным столом у окна" width="1344" height="756">
+          <img src="assets/design-kitchen.webp" alt="To'q tosh orol va deraza oldidagi ovqatlanish stoli bilan oshxona" data-ru-alt="Кухня с тёмным каменным островом и обеденным столом у окна" width="1344" height="756">
         </div>
-        <div class="palette" role="group" aria-label="Примерить палитру ко всем трём фотографиям">
+        <div class="palette" role="group" aria-label="Palitrani uchala fotosuratga qo'llash" data-ru-aria="Примерить палитру ко всем трём фотографиям">
           <svg class="fan" viewBox="0 0 160 88" aria-hidden="true">
             <path d="m4 56 72 28 80-28-72-28z"/>
             <path d="m4 44 72 28 80-28-72-28z"/>
             <path d="m4 32 72 28 80-28L84 4z"/>
             <path d="m24 25 72 28m-52-35 72 28M64 11l72 28"/>
           </svg>
-          <div class="palette-title">Палитра</div>
-          <output id="chosen" aria-live="polite">Оригинал</output>
+          <div class="palette-title" data-ru="Палитра">Palitra</div>
+          <output id="chosen" aria-live="polite">Asl</output>
           <div class="samples">
-            <button type="button" data-key="original" aria-pressed="true" aria-label="Оригинал" title="Оригинал"><svg aria-hidden="true"><use href="#tick"/></svg></button>
-            <button type="button" data-key="ice" aria-pressed="false" aria-label="Ледник" title="Ледник"><svg aria-hidden="true"><use href="#tick"/></svg></button>
-            <button type="button" data-key="leaf" aria-pressed="false" aria-label="Эвкалипт" title="Эвкалипт"><svg aria-hidden="true"><use href="#tick"/></svg></button>
-            <button type="button" data-key="ink" aria-pressed="false" aria-label="Тушь" title="Тушь"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="original" aria-pressed="true" aria-label="Asl" title="Asl" data-ru-aria="Оригинал" data-ru-title="Оригинал"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="ice" aria-pressed="false" aria-label="Muzlik" title="Muzlik" data-ru-aria="Ледник" data-ru-title="Ледник"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="leaf" aria-pressed="false" aria-label="Evkalipt" title="Evkalipt" data-ru-aria="Эвкалипт" data-ru-title="Эвкалипт"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="ink" aria-pressed="false" aria-label="Siyoh" title="Siyoh" data-ru-aria="Тушь" data-ru-title="Тушь"><svg aria-hidden="true"><use href="#tick"/></svg></button>
           </div>
         </div>
       </div>
@@ -84,8 +88,8 @@
 
     <section class="planner frame" id="project" aria-labelledby="tasks">
       <div class="lead">
-        <h2 id="tasks">Что хочется изменить?</h2>
-        <p>Отметьте нужные задачи. Можно объединить дизайн, архитектуру и строительство в одном сообщении.</p>
+        <h2 id="tasks" data-ru="Что хочется изменить?">Nimani o'zgartirmoqchisiz?</h2>
+        <p data-ru="Отметьте нужные задачи. Можно объединить дизайн, архитектуру и строительство в одном сообщении.">Kerakli vazifalarni belgilang. Dizayn, arxitektura va qurilishni bitta xabarda birlashtirish mumkin.</p>
       </div>
 
       <div class="blueprints">
@@ -99,10 +103,10 @@
             <path class="plane" d="m128 99 34-17 34 17-34 17z"/>
             <path d="M128 99v11l34 17 34-17V99m-34 17v11M162 21v33m-13 6 13-6 13 6-13 6z"/>
           </svg>
-          <h3 id="interior-title">Дизайн интерьера</h3>
-          <label><input type="checkbox" value="разработать концепцию интерьера">Разработать концепцию интерьера</label>
-          <label><input type="checkbox" value="продумать планировку">Продумать планировку</label>
-          <label><input type="checkbox" value="сделать 3D-визуализацию">Сделать 3D-визуализацию</label>
+          <h3 id="interior-title" data-ru="Дизайн интерьера">Interyer dizayni</h3>
+          <label><input type="checkbox" value="interyer konsepsiyasini ishlab chiqish" data-ru-value="разработать концепцию интерьера"><span data-ru="Разработать концепцию интерьера">Interyer konsepsiyasini ishlab chiqish</span></label>
+          <label><input type="checkbox" value="rejalashtirishni o'ylab chiqish" data-ru-value="продумать планировку"><span data-ru="Продумать планировку">Rejalashtirishni o'ylab chiqish</span></label>
+          <label><input type="checkbox" value="3D-vizualizatsiya qilish" data-ru-value="сделать 3D-визуализацию"><span data-ru="Сделать 3D-визуализацию">3D-vizualizatsiya qilish</span></label>
         </section>
 
         <section class="drawing" id="architecture" aria-labelledby="architecture-title">
@@ -116,10 +120,10 @@
             <path d="m100 42 78 39 64-32m-64 32v26m-64-58v26m32-10v26m55-21v26m24-38v26"/>
             <path class="plane" d="m89 42 75-37 89 44-75 37z"/>
           </svg>
-          <h3 id="architecture-title">Архитектура</h3>
-          <label><input type="checkbox" value="разработать концепцию здания">Разработать концепцию здания</label>
-          <label><input type="checkbox" value="подготовить проектную документацию">Подготовить проектную документацию</label>
-          <label><input type="checkbox" value="получить предпроектную консультацию">Получить предпроектную консультацию</label>
+          <h3 id="architecture-title" data-ru="Архитектура">Arxitektura</h3>
+          <label><input type="checkbox" value="bino konsepsiyasini ishlab chiqish" data-ru-value="разработать концепцию здания"><span data-ru="Разработать концепцию здания">Bino konsepsiyasini ishlab chiqish</span></label>
+          <label><input type="checkbox" value="loyiha hujjatlarini tayyorlash" data-ru-value="подготовить проектную документацию"><span data-ru="Подготовить проектную документацию">Loyiha hujjatlarini tayyorlash</span></label>
+          <label><input type="checkbox" value="loyiha oldidan maslahat olish" data-ru-value="получить предпроектную консультацию"><span data-ru="Получить предпроектную консультацию">Loyiha oldidan maslahat olish</span></label>
         </section>
 
         <section class="drawing" id="construction" aria-labelledby="construction-title">
@@ -168,16 +172,16 @@
             <path class="solid" d="M171.3 139.4L179.1 143.4L179.1 138.2L171.3 134.3zM179.1 143.4L185.6 140.1L185.6 134.9L179.1 138.2z"/>
             <path class="plane" d="M177.8 131.1L185.6 134.9L179.1 138.2L171.3 134.3z"/>
           </svg>
-          <h3 id="construction-title">Строительство</h3>
-          <label><input type="checkbox" value="заложить фундамент">Заложить фундамент</label>
-          <label><input type="checkbox" value="возвести коробку здания">Возвести коробку здания</label>
-          <label><input type="checkbox" value="построить объект под ключ">Построить объект под ключ</label>
+          <h3 id="construction-title" data-ru="Строительство">Qurilish</h3>
+          <label><input type="checkbox" value="poydevor qo'yish" data-ru-value="заложить фундамент"><span data-ru="Заложить фундамент">Poydevor qo'yish</span></label>
+          <label><input type="checkbox" value="bino qutisini ko'tarish" data-ru-value="возвести коробку здания"><span data-ru="Возвести коробку здания">Bino qutisini ko'tarish</span></label>
+          <label><input type="checkbox" value="obyektni kalit topshirish asosida qurish" data-ru-value="построить объект под ключ"><span data-ru="Построить объект под ключ">Obyektni kalit topshirish asosida qurish</span></label>
         </section>
       </div>
 
       <div class="review">
-        <p id="summary" aria-live="polite">Можно начать со своего вопроса.</p>
-        <button class="primary" id="open" type="button" aria-haspopup="dialog">Собрать сообщение <svg aria-hidden="true"><use href="#out"/></svg></button>
+        <p id="summary" aria-live="polite">O'z savolingizdan boshlashingiz mumkin.</p>
+        <button class="primary" id="open" type="button" aria-haspopup="dialog"><span data-ru="Собрать сообщение">Xabar yig'ish</span> <svg aria-hidden="true"><use href="#out"/></svg></button>
       </div>
     </section>
   </main>
@@ -185,36 +189,36 @@
   <footer id="contacts">
     <div class="frame">
       <div class="reach">
-        <h2>Связаться с нами</h2>
+        <h2 data-ru="Связаться с нами">Biz bilan bog'laning</h2>
         <div>
           <a href="tel:+998330111110">+998 33 011-11-10</a>
-          <a class="external" data-instagram href="https://www.instagram.com/argroupuz/" target="_blank" rel="noopener noreferrer">Написать в Instagram <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="external" data-instagram href="https://www.instagram.com/argroupuz/" target="_blank" rel="noopener noreferrer"><span data-ru="Написать в Instagram">Instagramda yozish</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
         <div>
-          <address>Ташкент,<br>улица Адхама Рахмата, 15/1</address>
-          <a class="external" href="https://yandex.ru/maps/org/ar_design_group/175746953630/" target="_blank" rel="noopener noreferrer">4,8 · 26 оценок на Яндекс Картах <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <address data-ru-html="Ташкент,&lt;br&gt;улица Адхама Рахмата, 15/1">Toshkent,<br>Adham Rahmat ko'chasi, 15/1</address>
+          <a class="external" href="https://yandex.ru/maps/org/ar_design_group/175746953630/" target="_blank" rel="noopener noreferrer"><span data-ru="4,8 · 26 оценок на Яндекс Картах">4,8 · 26 ta baho Yandex Xaritalarda</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
       <div class="foot">
         <svg aria-hidden="true"><use href="#mark"/></svg>
-        <span>Демо-концепт сайта для Ar Group</span>
-        <a href="#top">Наверх ↑</a>
+        <span data-ru="Демо-концепт сайта для Ar Group">Ar Group uchun sayt demo-konsepti</span>
+        <a href="#top" data-ru="Наверх ↑">Yuqoriga ↑</a>
       </div>
     </div>
   </footer>
 
   <dialog id="letter" aria-labelledby="letter-title">
     <div class="sheet">
-      <button type="button" id="close" aria-label="Закрыть сообщение">×</button>
-      <h2 id="letter-title">Ваше сообщение</h2>
+      <button type="button" id="close" aria-label="Xabarni yopish" data-ru-aria="Закрыть сообщение">×</button>
+      <h2 id="letter-title" data-ru="Ваше сообщение">Sizning xabaringiz</h2>
       <p id="body"></p>
-      <label for="personal">Добавьте пару слов от себя</label>
-      <textarea id="personal" maxlength="500" rows="4" placeholder="Например, есть участок и нужна концепция дома…"></textarea>
-      <a class="primary" id="send" data-instagram href="https://www.instagram.com/argroupuz/" target="_blank" rel="noopener noreferrer">Перейти в Instagram <svg aria-hidden="true"><use href="#out"/></svg></a>
-      <p class="info">Текст скопируется, и откроется профиль в Instagram. Вставьте сообщение в переписку.</p>
-      <button type="button" id="copy">Скопировать текст</button>
+      <label for="personal" data-ru="Добавьте пару слов от себя">O'zingizdan bir-ikki so'z qo'shing</label>
+      <textarea id="personal" maxlength="500" rows="4" placeholder="Masalan, yer uchastkasi bor va uy konsepsiyasi kerak…" data-ru-placeholder="Например, есть участок и нужна концепция дома…"></textarea>
+      <a class="primary" id="send" data-instagram href="https://www.instagram.com/argroupuz/" target="_blank" rel="noopener noreferrer"><span data-ru="Перейти в Instagram">Instagramga o'tish</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <p class="info" data-ru="Текст скопируется, и откроется профиль в Instagram. Вставьте сообщение в переписку.">Matn nusxalanadi va Instagram profili ochiladi. Xabarni yozishmaga joylashtiring.</p>
+      <button type="button" id="copy" data-ru="Скопировать текст">Matnni nusxalash</button>
       <span id="status" role="status"></span>
-      <textarea id="manual" hidden readonly aria-label="Текст для ручного копирования"></textarea>
+      <textarea id="manual" hidden readonly aria-label="Qo'lda nusxalash uchun matn" data-ru-aria="Текст для ручного копирования"></textarea>
     </div>
   </dialog>
 </body>

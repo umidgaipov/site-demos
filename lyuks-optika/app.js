@@ -5,6 +5,86 @@ const spots = showcase.querySelectorAll('.spot');
 const detail = showcase.querySelector('.detail');
 const inquiry = detail.querySelector('a');
 const exitZoom = detail.querySelector('button');
+const metaDesc = document.querySelector('meta[name="description"]');
+const langButtons = [...document.querySelectorAll('[data-set-lang]')];
+
+const i18n = {
+  uz: {
+    title: document.title,
+    desc: metaDesc ? metaDesc.content : '',
+    zoomAmber: "Naqshli ramka haqida so'rash",
+    zoomMetal: "Metall ramka haqida so'rash",
+    frames: {
+      round: 'dumaloq ramkalar',
+      square: "to'rtburchak ramkalar",
+      cat: "«mushuk ko'zi» shaklidagi ramkalar",
+      aviator: '«aviator» shaklidagi ramkalar',
+      amber: 'saytdagi rasmdagidek qahrabo naqshli ramkalar',
+      metal: 'saytdagi rasmdagidek yupqa metall ramkalar'
+    },
+    msg: {
+      hi: 'Assalomu alaykum!',
+      wantGlasses: "Ko'zoynak tanlamoqchiman.",
+      hasFrame: (f) => `Sizda ${f} bormi?`,
+      rxYes: 'Menda retsept bor.',
+      rxNo: "Retseptim yo'q. Ko'rish qobiliyatini sizlarda tekshirtirish mumkinmi?",
+      bring: "Tanlash uchun o'zim bilan nima olib kelishim kerak?",
+      lensNamed: (n) => `«${n}» kontakt linzalari sotuvda bormi?`,
+      lensAny: "Kontakt linza tanlamoqchiman. Tanlash uchun nima kerak bo'ladi?",
+      when: (t) => `Menga ${t} kelish qulay. Shu vaqt to'g'ri keladimi?`
+    },
+    statusDefault: 'Messenjerni tanlashda matn nusxalanadi. Uni salon bilan chatga joylashtirib yuboring.',
+    statusManual: "Matn belgilandi. Uni qo'lda nusxalang, so'ng profilni ochib xabarni chatga joylashtiring.",
+    statusCopied: 'Matn nusxalandi. Uni salon bilan yozishmaga joylashtiring.',
+    openLabel: (name) => `${name}ni ochish ↗`
+  },
+  ru: {
+    title: 'Люкс — подбор очков и контактные линзы в Ташкенте',
+    desc: 'Салон оптики Люкс в Ташкенте. Выберите форму оправы, спросите о контактных линзах или согласуйте визит в салон.',
+    zoomAmber: 'Спросить об узорчатой оправе',
+    zoomMetal: 'Спросить о металлической оправе',
+    frames: {
+      round: 'круглые оправы',
+      square: 'прямоугольные оправы',
+      cat: 'оправы формы «кошачий глаз»',
+      aviator: 'оправы формы «авиатор»',
+      amber: 'оправы с янтарным узором, как на фото на сайте',
+      metal: 'тонкие металлические оправы, как на фото на сайте'
+    },
+    msg: {
+      hi: 'Здравствуйте!',
+      wantGlasses: 'Хочу подобрать очки.',
+      hasFrame: (f) => 'Есть ли у вас ' + f + '?',
+      rxYes: 'У меня есть рецепт.',
+      rxNo: 'Рецепта нет. Можно ли проверить зрение у вас?',
+      bring: 'Что взять с собой на подбор?',
+      lensNamed: (n) => 'Подскажите, есть ли в наличии контактные линзы «' + n + '»?',
+      lensAny: 'Хочу подобрать контактные линзы. Что нужно для подбора?',
+      when: (t) => 'Мне удобно прийти ' + t + '. Подойдёт ли это время?'
+    },
+    statusDefault: 'При выборе мессенджера текст скопируется. Вставьте его в чат с салоном и отправьте.',
+    statusManual: 'Текст выделен. Скопируйте его вручную, затем откройте профиль и вставьте сообщение в чат.',
+    statusCopied: 'Текст скопирован. Вставьте его в переписку с салоном.',
+    openLabel: (name) => 'Открыть ' + name + ' ↗'
+  }
+};
+
+document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+document.querySelectorAll('[data-ru-html]').forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+document.querySelectorAll('[data-ru-placeholder]').forEach(el => { el.dataset.uzPlaceholder = el.placeholder; });
+document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+document.querySelectorAll('[data-ru-alt]').forEach(el => { el.dataset.uzAlt = el.getAttribute('alt') || ''; });
+
+let currentLang = 'uz';
+let activeChannelName = 'Instagram';
+
+function syncZoomText() {
+  const zoom = showcase.dataset.zoom;
+  if (!zoom) return;
+  inquiry.querySelector('span').textContent = zoom === 'amber'
+    ? i18n[currentLang].zoomAmber
+    : i18n[currentLang].zoomMetal;
+}
 
 function showBoth() {
   const previous = showcase.dataset.zoom;
@@ -19,12 +99,10 @@ function showBoth() {
 spots.forEach(spot => {
   spot.hidden = false;
   spot.addEventListener('click', () => {
-    const frame = spot.dataset.focus;
-    showcase.dataset.zoom = frame;
-    inquiry.dataset.frame = frame;
-    inquiry.querySelector('span').textContent = frame === 'amber'
-      ? 'Спросить об узорчатой оправе'
-      : 'Спросить о металлической оправе';
+    const frameKey = spot.dataset.focus;
+    showcase.dataset.zoom = frameKey;
+    inquiry.dataset.frame = frameKey;
+    syncZoomText();
     spots.forEach(point => { point.hidden = true; });
     detail.hidden = false;
     inquiry.focus({ preventScroll: true });
@@ -49,30 +127,21 @@ const instagram = sheet.querySelector('#ig');
 const statusLine = sheet.querySelector('[role="status"]');
 let copying = false;
 
-const frames = {
-  round: 'круглые оправы',
-  square: 'прямоугольные оправы',
-  cat: 'оправы формы «кошачий глаз»',
-  aviator: 'оправы формы «авиатор»',
-  amber: 'оправы с янтарным узором, как на фото на сайте',
-  metal: 'тонкие металлические оправы, как на фото на сайте'
-};
-
 function compose(isGlasses) {
-  const parts = ['Здравствуйте!'];
+  const dict = i18n[currentLang];
+  const m = dict.msg;
+  const parts = [m.hi];
   if (isGlasses) {
-    parts.push('Хочу подобрать очки.');
-    if (frame.value) parts.push('Есть ли у вас ' + frames[frame.value] + '?');
-    if (prescription.value === 'yes') parts.push('У меня есть рецепт.');
-    if (prescription.value === 'no') parts.push('Рецепта нет. Можно ли проверить зрение у вас?');
-    if (!frame.value && !prescription.value) parts.push('Что взять с собой на подбор?');
+    parts.push(m.wantGlasses);
+    if (frame.value) parts.push(m.hasFrame(dict.frames[frame.value]));
+    if (prescription.value === 'yes') parts.push(m.rxYes);
+    if (prescription.value === 'no') parts.push(m.rxNo);
+    if (!frame.value && !prescription.value) parts.push(m.bring);
   } else {
     const name = product.value.trim();
-    parts.push(name
-      ? 'Подскажите, есть ли в наличии контактные линзы «' + name + '»?'
-      : 'Хочу подобрать контактные линзы. Что нужно для подбора?');
+    parts.push(name ? m.lensNamed(name) : m.lensAny);
   }
-  if (time.value.trim()) parts.push('Мне удобно прийти ' + time.value.trim() + '. Подойдёт ли это время?');
+  if (time.value.trim()) parts.push(m.when(time.value.trim()));
   return parts.join(' ');
 }
 
@@ -82,7 +151,42 @@ function refresh() {
   lensChoice.hidden = isGlasses;
   message.value = compose(isGlasses);
   profile.hidden = true;
-  statusLine.textContent = 'При выборе мессенджера текст скопируется. Вставьте его в чат с салоном и отправьте.';
+  statusLine.textContent = i18n[currentLang].statusDefault;
+}
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  const isRu = currentLang === 'ru';
+  document.documentElement.lang = currentLang;
+  document.title = i18n[currentLang].title;
+  if (metaDesc) metaDesc.setAttribute('content', i18n[currentLang].desc);
+  for (const btn of langButtons) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  }
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = isRu ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = isRu ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    el.placeholder = isRu ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', isRu ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', isRu ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+  syncZoomText();
+  refresh();
+  if (!profile.hidden) {
+    profile.textContent = i18n[currentLang].openLabel(activeChannelName);
+  }
+}
+
+for (const btn of langButtons) {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
 }
 
 if (typeof sheet.showModal === 'function') {
@@ -131,16 +235,19 @@ async function openChannel(event) {
   const copied = await copyMessage(text);
   copying = false;
   if (!sheet.open || message.value !== text) return;
+  activeChannelName = channel.textContent.trim();
   profile.href = channel.href;
-  profile.textContent = 'Открыть ' + channel.textContent.trim() + ' ↗';
+  profile.textContent = i18n[currentLang].openLabel(activeChannelName);
   profile.hidden = false;
   if (!copied) {
-    statusLine.textContent = 'Текст выделен. Скопируйте его вручную, затем откройте профиль и вставьте сообщение в чат.';
+    statusLine.textContent = i18n[currentLang].statusManual;
     return;
   }
-  statusLine.textContent = 'Текст скопирован. Вставьте его в переписку с салоном.';
+  statusLine.textContent = i18n[currentLang].statusCopied;
   window.location.assign(channel.href);
 }
 
 telegram.addEventListener('click', openChannel);
 instagram.addEventListener('click', openChannel);
+
+setLang('uz');

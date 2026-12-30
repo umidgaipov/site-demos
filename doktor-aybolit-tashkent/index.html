@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#391632">
-  <title>Доктор Айболит — ветеринарная клиника и лаборатория в Ташкенте</title>
-  <meta name="description" content="Свяжитесь с клиникой «Доктор Айболит» в Ташкенте, чтобы записать питомца на приём или уточнить сдачу анализов. Телефон, Telegram, WhatsApp и Яндекс Карты.">
+  <title>Doktor Aybolit — Toshkentda veterinariya klinikasi va laboratoriya</title>
+  <meta name="description" content="Uy hayvoningizni qabulga yozish yoki tahlil topshirishni aniqlash uchun Toshkentdagi Doktor Aybolit klinikasi bilan bog'laning. Telefon, Telegram, WhatsApp va Yandex Xaritalar.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Literata:wght@500;600&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -47,45 +47,51 @@
   </svg>
 
   <header class="masthead wrap">
-    <a class="brand" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg>Доктор Айболит</a>
-    <nav aria-label="Разделы">
-      <a href="#visit">Приём</a>
-      <a href="#lab">Анализы</a>
-      <a href="#contacts">Как добраться</a>
+    <a class="brand" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg><span data-ru="Доктор Айболит">Doktor Aybolit</span></a>
+    <nav aria-label="Bo'limlar" data-ru-aria="Разделы">
+      <a href="#visit" data-ru="Приём">Qabul</a>
+      <a href="#lab" data-ru="Анализы">Tahlillar</a>
+      <a href="#contacts" data-ru="Как добраться">Manzil</a>
     </nav>
-    <a class="phone" href="tel:+998712774333" aria-label="Позвонить +998 71 277-43-33">
-      <svg aria-hidden="true"><use href="#phone"/></svg>+998 71 277-43-33
-    </a>
+    <div class="masthead-right">
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="phone" href="tel:+998712774333" aria-label="Qo'ng'iroq qilish +998 71 277-43-33" data-ru-aria="Позвонить +998 71 277-43-33">
+        <svg aria-hidden="true"><use href="#phone"/></svg><span class="phone-text">+998 71 277-43-33</span>
+      </a>
+    </div>
   </header>
 
   <main>
     <section class="cover" aria-labelledby="title">
       <a class="city" href="https://yandex.ru/maps/org/doctor_aibolit/75651469393/">
-        <svg aria-hidden="true"><use href="#pin"/></svg>Ташкент
+        <svg aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span>
       </a>
-      <h1 id="title">Ветеринарная клиника <span>и лаборатория</span></h1>
+      <h1 id="title" data-ru-html="Ветеринарная клиника &lt;span&gt;и лаборатория&lt;/span&gt;">Veterinariya klinikasi <span>va laboratoriya</span></h1>
       <div class="actions">
-        <a class="button" href="#visit">Записаться на приём <span aria-hidden="true">↓</span></a>
-        <a class="button outline" href="#lab">Спросить об анализах <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#visit"><span data-ru="Записаться на приём">Qabulga yozilish</span> <span aria-hidden="true">↓</span></a>
+        <a class="button outline" href="#lab"><span data-ru="Спросить об анализах">Tahlillar haqida so'rash</span> <span aria-hidden="true">↓</span></a>
       </div>
-      <img class="panorama" src="assets/cat-care.webp" width="1344" height="756" fetchpriority="high" alt="Серый кот лежит на смотровом столе у окна">
+      <img class="panorama" src="assets/cat-care.webp" width="1344" height="756" fetchpriority="high" alt="Kulrang mushuk deraza yonidagi ko'rik stolida yotibdi" data-ru-alt="Серый кот лежит на смотровом столе у окна">
     </section>
 
     <section id="visit" class="section" aria-labelledby="visit-title">
-      <h2 id="visit-title">Собираемся на приём</h2>
+      <h2 id="visit-title" data-ru="Собираемся на приём">Qabulga tayyorlanamiz</h2>
       <div class="columns">
         <div class="appointment">
-          <noscript>Напишите в Telegram или WhatsApp, кто ваш питомец и что вас беспокоит. Согласуйте время визита до поездки.</noscript>
+          <noscript>Uy hayvoningiz haqida va sizni nima bezovta qilayotganini Telegram yoki WhatsApp'ga yozing. Safardan oldin tashrif vaqtini kelishib oling.</noscript>
           <div class="fields" hidden>
-            <p>Выберите повод для визита. Подготовим текст для клиники и&nbsp;список дел перед поездкой.</p>
-            <label>Повод для визита
+            <p data-ru="Выберите повод для визита. Подготовим текст для клиники и список дел перед поездкой.">Tashrif sababini tanlang. Klinika uchun tayyor xabar matni va safar oldidan qilinadigan ishlar ro'yxatini tuzib beramiz.</p>
+            <label><span data-ru="Повод для визита">Tashrif sababi</span>
               <select id="reason">
-                <option value="concern">Питомца что-то беспокоит</option>
-                <option value="checkup">Плановый осмотр</option>
-                <option value="followup">Повторный приём</option>
+                <option value="concern" data-ru="Питомца что-то беспокоит">Uy hayvonimda o'zgarishlar bor</option>
+                <option value="checkup" data-ru="Плановый осмотр">Rejali ko'rik</option>
+                <option value="followup" data-ru="Повторный приём">Takroriy qabul</option>
               </select>
             </label>
-            <label>Вид питомца, кличка и возраст <small>по желанию</small>
+            <label><span data-ru="Вид питомца, кличка и возраст">Hayvon turi, laqabi va yoshi</span> <small data-ru="по желанию">ixtiyoriy</small>
               <input id="pet" type="text" maxlength="90" autocomplete="off">
             </label>
           </div>
@@ -93,10 +99,10 @@
             <p class="preview" hidden></p>
             <div class="channels">
               <a class="button" href="https://t.me/D_Aybolit" data-channel="Telegram">
-                <svg aria-hidden="true"><use href="#telegram"/></svg><span>Написать в Telegram</span>
+                <svg aria-hidden="true"><use href="#telegram"/></svg><span data-ru="Написать в Telegram">Telegram'da yozish</span>
               </a>
               <a class="button ghost" href="https://wa.me/998909874333" data-channel="WhatsApp">
-                <svg aria-hidden="true"><use href="#whatsapp"/></svg><span>Написать в WhatsApp</span>
+                <svg aria-hidden="true"><use href="#whatsapp"/></svg><span data-ru="Написать в WhatsApp">WhatsApp'da yozish</span>
               </a>
             </div>
             <p class="notice" role="status"></p>
@@ -104,18 +110,18 @@
         </div>
 
         <aside class="checklist" aria-labelledby="list-title">
-          <h3 id="list-title">Перед поездкой</h3>
+          <h3 id="list-title" data-ru="Перед поездкой">Safar oldidan</h3>
           <div class="meter" hidden>
-            <progress max="4" value="0" aria-label="Подготовка к приёму"></progress>
+            <progress max="4" value="0" aria-label="Qabulga tayyorgarlik" data-ru-aria="Подготовка к приёму"></progress>
             <span role="status"></span>
           </div>
           <ul id="tasks">
-            <li><label><input type="checkbox">Согласовать время визита с клиникой</label></li>
-            <li><label><input type="checkbox">Записать вопросы для врача</label></li>
-            <li><label><input type="checkbox">Собрать документы питомца, если они есть</label></li>
-            <li><label><input type="checkbox">Продумать, как удобно довезти питомца</label></li>
+            <li><label><input type="checkbox"><span data-ru="Согласовать время визита с клиникой">Klinika bilan tashrif vaqtini kelishib olish</span></label></li>
+            <li><label><input type="checkbox"><span data-ru="Записать вопросы для врача">Shifokor uchun savollarni yozib olish</span></label></li>
+            <li><label><input type="checkbox"><span data-ru="Собрать документы питомца, если они есть">Uy hayvoni hujjatlari bo'lsa, yig'ib olish</span></label></li>
+            <li><label><input type="checkbox"><span data-ru="Продумать, как удобно довезти питомца">Uy hayvonini qulay olib borishni rejalashtirish</span></label></li>
           </ul>
-          <a class="text-link" href="#contacts">Посмотреть контакты и карту <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#contacts"><span data-ru="Посмотреть контакты и карту">Aloqa va xaritani ko'rish</span> <span aria-hidden="true">↓</span></a>
         </aside>
       </div>
     </section>
@@ -123,28 +129,28 @@
     <section id="lab" class="section" aria-labelledby="lab-title">
       <div class="wrap columns">
         <div>
-          <p class="eyebrow"><svg aria-hidden="true"><use href="#flask"/></svg>Лаборатория</p>
-          <h2 id="lab-title">Нужно сдать анализы?</h2>
-          <p>Перепишите название анализа из назначения. Если удобнее, приложите фото назначения прямо в&nbsp;чате. Подготовку и время визита уточните до поездки.</p>
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#flask"/></svg><span data-ru="Лаборатория">Laboratoriya</span></p>
+          <h2 id="lab-title" data-ru="Нужно сдать анализы?">Tahlil topshirish kerakmi?</h2>
+          <p data-ru="Перепишите название анализа из назначения. Если удобнее, приложите фото назначения прямо в чате. Подготовку и время визита уточните до поездки.">Yo'llanmadagi tahlil nomini ko'chirib yozing. Qulayroq bo'lsa, yo'llanma rasmini to'g'ridan-to'g'ri chatga yuboring. Tayyorgarlik va tashrif vaqtini safardan oldin aniqlashtiring.</p>
         </div>
         <div>
           <div class="fields" hidden>
-            <label>Какой анализ нужен
+            <label><span data-ru="Какой анализ нужен">Qaysi tahlil kerak</span>
               <input type="text" id="test" maxlength="100" autocomplete="off">
             </label>
-            <label>Вид питомца и возраст <small>по желанию</small>
+            <label><span data-ru="Вид питомца и возраст">Hayvon turi va yoshi</span> <small data-ru="по желанию">ixtiyoriy</small>
               <input type="text" id="patient" maxlength="90" autocomplete="off">
             </label>
-            <label class="photo-choice"><input type="checkbox" id="photo">Пришлю фото назначения</label>
+            <label class="photo-choice"><input type="checkbox" id="photo"><span data-ru="Пришлю фото назначения">Yo'llanma rasmini yuboraman</span></label>
           </div>
           <div class="send" id="lab-chat">
             <p class="preview" hidden></p>
             <div class="channels">
               <a class="button" href="https://t.me/D_Aybolit" data-channel="Telegram">
-                <svg aria-hidden="true"><use href="#telegram"/></svg><span>Спросить в Telegram</span>
+                <svg aria-hidden="true"><use href="#telegram"/></svg><span data-ru="Спросить в Telegram">Telegram'da so'rash</span>
               </a>
               <a class="button ghost" href="https://wa.me/998909874333" data-channel="WhatsApp">
-                <svg aria-hidden="true"><use href="#whatsapp"/></svg><span>Спросить в WhatsApp</span>
+                <svg aria-hidden="true"><use href="#whatsapp"/></svg><span data-ru="Спросить в WhatsApp">WhatsApp'da so'rash</span>
               </a>
             </div>
             <p class="notice" role="status"></p>
@@ -154,31 +160,31 @@
     </section>
 
     <section id="contacts" aria-labelledby="contacts-title">
-      <img src="assets/clinic-hero.webp" width="1344" height="756" loading="lazy" alt="Собака сидит у стойки в светлом холле">
+      <img src="assets/clinic-hero.webp" width="1344" height="756" loading="lazy" alt="It yorug' foyedagi qabul peshtaxtasi yonida o'tiribdi" data-ru-alt="Собака сидит у стойки в светлом холле">
       <div class="details">
-        <h2 id="contacts-title">Доктор Айболит</h2>
-        <p>Ветклиника и лаборатория в Ташкенте</p>
+        <h2 id="contacts-title" data-ru="Доктор Айболит">Doktor Aybolit</h2>
+        <p data-ru="Ветклиника и лаборатория в Ташкенте">Toshkentdagi vetklinika va laboratoriya</p>
         <a class="contact" href="tel:+998712774333">
           <svg aria-hidden="true"><use href="#phone"/></svg>+998 71 277-43-33
         </a>
         <a class="contact" href="https://t.me/D_Aybolit">
-          <svg aria-hidden="true"><use href="#telegram"/></svg>Написать в Telegram
+          <svg aria-hidden="true"><use href="#telegram"/></svg><span data-ru="Написать в Telegram">Telegram'da yozish</span>
         </a>
         <a class="contact" href="https://wa.me/998909874333">
-          <svg aria-hidden="true"><use href="#whatsapp"/></svg>Написать в WhatsApp
+          <svg aria-hidden="true"><use href="#whatsapp"/></svg><span data-ru="Написать в WhatsApp">WhatsApp'da yozish</span>
         </a>
         <a class="contact" href="https://yandex.ru/maps/org/doctor_aibolit/75651469393/">
-          <svg aria-hidden="true"><use href="#pin"/></svg>Яндекс Карты
+          <svg aria-hidden="true"><use href="#pin"/></svg><span data-ru="Яндекс Карты">Yandex Xaritalar</span>
           <svg aria-hidden="true"><use href="#out"/></svg>
         </a>
-        <p class="rating"><span aria-hidden="true">★</span> 5,0 · 336 оценок</p>
+        <p class="rating"><span aria-hidden="true">★</span> <span data-ru="5,0 · 336 оценок">5,0 · 336 baho</span></p>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <p>Демо-концепт сайта для Доктор Айболит</p>
-    <a href="#home" aria-label="В начало страницы">↑</a>
+    <p data-ru="Демо-концепт сайта для Доктор Айболит">Doktor Aybolit uchun sayt demo-konsepti</p>
+    <a href="#home" aria-label="Sahifa boshiga" data-ru-aria="В начало страницы">↑</a>
   </footer>
 </body>
 </html>

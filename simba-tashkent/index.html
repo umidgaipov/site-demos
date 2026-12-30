@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#dce2ff">
-  <title>Simba — ортопедическая обувь для детей и взрослых в Ташкенте</title>
-  <meta name="description" content="Ортопедический салон Simba в Ташкенте. Как измерить стопу и уточнить наличие детской или взрослой обуви перед визитом.">
+  <title>Simba — Toshkentda bolalar va kattalar uchun ortopedik poyabzal</title>
+  <meta name="description" content="Toshkentdagi Simba ortopedik saloni. Tashrifdan oldin oyoq kaftini o'lchash va bolalar yoki kattalar poyabzali borligini aniqlash.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -30,23 +30,35 @@
         <a class="logo" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>Simba</a>
         <span class="city">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
-          Ташкент
+          <span data-ru="Ташкент">Toshkent</span>
         </span>
-        <nav aria-label="Разделы">
-          <a href="#measure">Как измерить стопу</a>
-          <a href="#contacts">Контакты</a>
+        <nav aria-label="Bo'limlar" data-ru-aria="Разделы">
+          <a href="#measure" data-ru="Как измерить стопу">Oyoq o'lchash</a>
+          <a href="#contacts" data-ru="Контакты">Aloqa</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Til / Язык">
+          <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+        </div>
         <a class="call" href="tel:+998999964448"><svg class="icon" aria-hidden="true"><use href="#handset"/></svg><span>+998 99 996 44 48</span></a>
       </header>
       <div class="wrap hero">
         <div class="intro">
           <a class="rating" href="https://yandex.ru/maps/org/simba/182178857341/" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" d="m12 2 3.1 6.4 7 1-5 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-5 7-1Z"/></svg>
-            <strong>4,4</strong> <span>30 оценок на Яндекс Картах</span>
+            <strong>4,4</strong> <span data-ru="30 оценок на Яндекс Картах">30 baho · Yandex Xaritalar</span>
             <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
           </a>
           <h1>
-            <span class="sr">Ортопедическая обувь </span>
+            <span class="sr" data-ru="Ортопедическая обувь ">Ortopedik poyabzal </span>
+            <span class="title-uz" aria-hidden="true">
+              <span class="title-uz-line">Ortopedik</span>
+              <span class="title-uz-line title-uz-accent">poyabzal
+                <svg class="title-rays" viewBox="735 90 155 180" fill="var(--orange)" aria-hidden="true">
+                  <path d="M751 191Q739 190 740 178L753 112Q759 93 781 103Q791 109 785 124L762 184Q759 192 751 191M781 210Q773 201 782 192L844 145C867 130 886 165 862 175L795 212Q786 216 781 210M787 242Q787 231 799 230L866 231C891 233 885 269 860 263L795 253Q786 251 787 242"/>
+                </svg>
+              </span>
+            </span>
             <!-- Две строки леттеринга с общей геометрией овалов. -->
             <svg class="title-art" aria-hidden="true" viewBox="0 0 957 340" fill="currentColor" fill-rule="evenodd">
               <defs>
@@ -72,11 +84,11 @@
               </g>
               <path fill="var(--orange)" d="M751 191Q739 190 740 178L753 112Q759 93 781 103Q791 109 785 124L762 184Q759 192 751 191M781 210Q773 201 782 192L844 145C867 130 886 165 862 175L795 212Q786 216 781 210M787 242Q787 231 799 230L866 231C891 233 885 269 860 263L795 253Q786 251 787 242"/>
             </svg>
-            <span class="audience">для детей и взрослых</span>
+            <span class="audience" data-ru="для детей и взрослых">bolalar va kattalar uchun</span>
           </h1>
         </div>
         <div class="studio">
-          <svg class="trainer" viewBox="0 0 1000 780" role="img" aria-label="Иллюстрация кроссовка с фигурной подошвой и контрастными шнурками">
+          <svg class="trainer" viewBox="0 0 1000 780" role="img" aria-label="Shaklli taglik va ajralib turuvchi bog'ichli krossovka tasviri" data-ru-aria="Иллюстрация кроссовка с фигурной подошвой и контрастными шнурками">
             <defs>
               <linearGradient id="leather" x2=".25" y2="1">
                 <stop stop-color="#fff"/><stop offset=".46" stop-color="#faf8ee"/><stop offset=".8" stop-color="#e7e5dc"/><stop offset="1" stop-color="#bbbcc8"/>
@@ -201,34 +213,34 @@
               <use href="#tie" transform="translate(537 222) rotate(-9)"/>
             </g>
           </svg>
-          <div class="swatches" role="group" aria-label="Цвет шнурков на рисунке">
-            Цвет шнурков
-            <button type="button" data-color="orange" aria-label="Оранжевый" aria-pressed="true"></button>
-            <button type="button" data-color="blue" aria-label="Синий" aria-pressed="false"></button>
-            <button type="button" data-color="mint" aria-label="Мятный" aria-pressed="false"></button>
+          <div class="swatches" role="group" aria-label="Rasmdagi bog'ichlar rangi" data-ru-aria="Цвет шнурков на рисунке">
+            <span data-ru="Цвет шнурков">Bog'ichlar rangi</span>
+            <button type="button" data-color="orange" aria-label="To'q sariq" data-ru-aria="Оранжевый" aria-pressed="true"></button>
+            <button type="button" data-color="blue" aria-label="Ko'k" data-ru-aria="Синий" aria-pressed="false"></button>
+            <button type="button" data-color="mint" aria-label="Yalpiz rang" data-ru-aria="Мятный" aria-pressed="false"></button>
           </div>
         </div>
         <div class="actions">
-          <a href="#contacts" class="primary">Уточнить наличие <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="#contacts" class="primary"><span data-ru="Уточнить наличие">Mavjudligini aniqlash</span> <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           <a class="how" href="#measure">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 16 16 2l6 6L8 22ZM6 12l3 3m0-6 2 2m1-5 3 3"/></svg>
-            Измерить стопу
+            <span data-ru="Измерить стопу">Oyoqni o'lchash</span>
           </a>
         </div>
       </div>
     </div>
     <section class="guide wrap" id="measure" aria-labelledby="measure-title">
       <div class="steps">
-        <h2 id="measure-title">Как измерить стопу</h2>
+        <h2 id="measure-title" data-ru="Как измерить стопу">Oyoq kaftini qanday o'lchash kerak</h2>
         <ol>
-          <li>Положите лист бумаги на пол вплотную к стене. Встаньте на лист, слегка касаясь стены пяткой.</li>
-          <li>Поставьте отметку у кончика самого длинного пальца. Держите карандаш вертикально.</li>
-          <li>Измерьте расстояние от края листа у стены до отметки. Повторите для второй ноги.</li>
+          <li data-ru="Положите лист бумаги на пол вплотную к стене. Встаньте на лист, слегка касаясь стены пяткой.">Qog'oz varag'ini polga, devorga taqab qo'ying. Tovoningizni devorga yengil tekkizib, varaq ustida turing.</li>
+          <li data-ru="Поставьте отметку у кончика самого длинного пальца. Держите карандаш вертикально.">Eng uzun barmoq uchiga belgi qo'ying. Qalamni tik holatda ushlang.</li>
+          <li data-ru="Измерьте расстояние от края листа у стены до отметки. Повторите для второй ноги.">Varaqning devor tomonidagi chetidan belgigacha bo'lgan masofani o'lchang. Ikkinchi oyoq uchun ham takrorlang.</li>
         </ol>
-        <a class="jump" href="#contacts">Вписать замеры в вопрос <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="jump" href="#contacts"><span data-ru="Вписать замеры в вопрос">O'lchamlarni savolga kiritish</span> <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
       <figure>
-        <svg viewBox="0 0 520 365" aria-label="Длина стопы от пятки до кончика самого длинного пальца" role="img">
+        <svg viewBox="0 0 520 365" aria-label="Tovondan eng uzun barmoq uchigacha bo'lgan oyoq kafti uzunligi" data-ru-aria="Длина стопы от пятки до кончика самого длинного пальца" role="img">
           <defs>
             <pattern id="divisions" width="36" height="32" patternUnits="userSpaceOnUse">
               <path d="M1 0V21M10 0V10M19 0V15M28 0V10" stroke="#fafaff" stroke-width="2"/>
@@ -255,23 +267,23 @@
             <path d="M4 -30V-84" stroke="#bf391e" stroke-width="4"/>
           </g>
         </svg>
-        <figcaption>Длина стопы в сантиметрах</figcaption>
+        <figcaption data-ru="Длина стопы в сантиметрах">Oyoq kafti uzunligi santimetrda</figcaption>
       </figure>
     </section>
     <section class="contact" id="contacts" aria-labelledby="question-title">
       <div class="wrap contact-grid">
         <div>
-          <h2 id="question-title">Вопрос в салон</h2>
+          <h2 id="question-title" data-ru="Вопрос в салон">Salonga savol</h2>
           <fieldset class="for-whom">
-            <legend>Кому нужна обувь?</legend>
-            <label><input type="radio" name="who" value="для ребёнка" checked><span>Ребёнку</span></label>
-            <label><input type="radio" name="who" value="для взрослого"><span>Взрослому</span></label>
+            <legend data-ru="Кому нужна обувь?">Poyabzal kim uchun kerak?</legend>
+            <label><input type="radio" name="who" value="child" data-person="child" checked><span data-ru="Ребёнку">Bola uchun</span></label>
+            <label><input type="radio" name="who" value="adult" data-person="adult"><span data-ru="Взрослому">Katta uchun</span></label>
           </fieldset>
           <fieldset>
-            <legend>Длина стопы <small>Можно пропустить</small></legend>
+            <legend><span data-ru="Длина стопы">Oyoq kafti uzunligi</span> <small data-ru="Можно пропустить">O'tkazib yuborish mumkin</small></legend>
             <div class="feet">
-              <label>Левая <span><input id="left" type="text" inputmode="decimal" maxlength="6" aria-label="Левая стопа в сантиметрах" aria-describedby="error" placeholder="—">см</span></label>
-              <label>Правая <span><input id="right" type="text" inputmode="decimal" maxlength="6" aria-label="Правая стопа в сантиметрах" aria-describedby="error" placeholder="—">см</span></label>
+              <label><b class="foot-side" data-ru="Левая">Chap</b> <span><input id="left" type="text" inputmode="decimal" maxlength="6" aria-label="Chap oyoq kafti santimetrda" data-ru-aria="Левая стопа в сантиметрах" aria-describedby="error" placeholder="—"><b class="unit" data-ru="см">sm</b></span></label>
+              <label><b class="foot-side" data-ru="Правая">O'ng</b> <span><input id="right" type="text" inputmode="decimal" maxlength="6" aria-label="O'ng oyoq kafti santimetrda" data-ru-aria="Правая стопа в сантиметрах" aria-describedby="error" placeholder="—"><b class="unit" data-ru="см">sm</b></span></label>
             </div>
             <p id="error" role="alert"></p>
           </fieldset>
@@ -279,12 +291,12 @@
         </div>
         <div class="message">
           <div class="note">
-            <button type="button" class="copy" aria-label="Скопировать вопрос" title="Скопировать вопрос">
+            <button type="button" class="copy" aria-label="Savoldan nusxa olish" data-ru-aria="Скопировать вопрос" title="Savoldan nusxa olish" data-ru-title="Скопировать вопрос">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5Q15 3 12 3H6Q3 3 3 6V12Q3 15 5 15"/></svg>
             </button>
-            <p id="question" aria-live="polite">Здравствуйте! Ищу ортопедическую обувь для ребёнка. Какие пары есть в наличии и где их можно примерить в Ташкенте?</p>
+            <p id="question" aria-live="polite">Assalomu alaykum! Bola uchun ortopedik poyabzal qidiryapman. Qaysi modellar mavjud va Toshkentda ularni qayerda kiyib ko'rish mumkin?</p>
           </div>
-          <p class="hint">В WhatsApp вопрос подставится в чат автоматически. В Instagram текст скопируется при переходе — вставьте его в личное сообщение.</p>
+          <p class="hint" data-ru="В WhatsApp вопрос подставится в чат автоматически. В Instagram текст скопируется при переходе — вставьте его в личное сообщение.">WhatsApp'da savol chatga avtomatik qo'yiladi. Instagram'da matn o'tishda nusxalanadi — uni shaxsiy xabarga joylang.</p>
           <div class="socials">
             <a id="whatsapp" href="https://wa.me/998999964448" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
             <a href="https://www.instagram.com/normal_ortopedic_production" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
@@ -297,8 +309,8 @@
   <footer>
     <div class="wrap">
       <a class="logo" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>Simba</a>
-      <span>Ортопедический салон · Ташкент</span>
-      <span>Демо-концепт сайта для Simba</span>
+      <span data-ru="Ортопедический салон · Ташкент">Ortopedik salon · Toshkent</span>
+      <span data-ru="Демо-концепт сайта для Simba">Simba uchun sayt demo-konsepti</span>
     </div>
   </footer>
 </body>

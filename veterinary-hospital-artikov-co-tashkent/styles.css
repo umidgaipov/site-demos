@@ -16,7 +16,7 @@ body {
   font: 400 18px/1.55 "Golos Text", Arial, sans-serif;
 }
 a { text-decoration: none; color: inherit; }
-a:focus-visible, input:focus-visible, select:focus-visible {
+a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }
@@ -33,12 +33,38 @@ svg {
 .symbols { position: absolute; width: 0; height: 0; }
 .wrap { width: min(89%, 1280px); margin-inline: auto; }
 .masthead, nav, .phone, .brand, .city, .actions, .button, .eyebrow,
-.text-link, .meter, .contact, footer {
+.text-link, .meter, .contact, footer, .header-actions {
   display: flex;
   align-items: center;
 }
 .masthead, footer { justify-content: space-between; }
 .masthead { padding-block: 22px; gap: 18px; border-bottom: 1px solid #ffffff38; }
+.header-actions { gap: 14px; flex-shrink: 0; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #ffabc166;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #ffdae2;
+  font: 700 11px/1 "Golos Text", Arial, sans-serif;
+  letter-spacing: .04em;
+  padding: 5px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-width: 30px;
+}
+.lang-btn[aria-pressed="true"] { background: var(--peony); color: var(--plum); }
+.lang-btn:hover:not([aria-pressed="true"]) { color: white; }
+.lang-btn:focus-visible { outline: 2px solid var(--peony); outline-offset: 2px; }
 .brand {
   gap: 11px;
   min-width: 0;
@@ -302,4 +328,12 @@ footer a { font-size: 28px; width: 44px; text-align: center; }
   .details { padding: 44px 5%; }
   #contacts h2 { font-size: clamp(28px, 8vw, 38px); }
   footer { font-size: 12px; }
+}
+@media (max-width: 480px) {
+  .masthead { flex-wrap: wrap; row-gap: 10px; column-gap: 10px; }
+  .header-actions { display: contents; }
+  .lang-switch { order: 2; }
+  .phone { order: 3; width: 100%; justify-content: flex-start; font-size: 14px; gap: 7px; }
+  .phone svg { display: block; width: 16px; height: 16px; }
+  .lang-btn { font-size: 11px; padding: 4px 7px; min-width: 28px; }
 }

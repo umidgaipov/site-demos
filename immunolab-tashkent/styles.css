@@ -45,7 +45,16 @@ header { position: relative; z-index: 2; border-bottom: 1px solid #ececf7 }
 .brand small { font-size: .52em; letter-spacing: .01em; color: var(--accent) }
 nav { gap: clamp(24px, 2.7vw, 44px); font-size: 15px; font-weight: 500 }
 nav a, .number { padding-block: 12px; white-space: nowrap }
-.direct { gap: clamp(18px, 2vw, 34px) }
+.direct { gap: clamp(12px, 1.5vw, 24px); flex-shrink: 0 }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  background: var(--tint); border: 1px solid #dcd8f8; border-radius: 99px; flex-shrink: 0;
+}
+.lang-btn {
+  padding: 5px 9px; font-size: 12px; font-weight: 700; line-height: 1;
+  border-radius: 99px; color: var(--muted); white-space: nowrap;
+}
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: white }
 .number { font-weight: 600; font-size: 16px; gap: 9px; letter-spacing: -.02em }
 .number .icon { display: none }
 .channels { position: relative }
@@ -195,6 +204,7 @@ footer h2 { font-family: inherit; font-size: 18px; letter-spacing: -.02em; margi
 
 @media (hover: hover) {
   nav a:hover, .number:hover, .rating:hover, #clear:hover, .visit summary:hover { color: var(--accent) }
+  .lang-btn:not([aria-pressed="true"]):hover { color: var(--accent) }
   .channels summary:hover, .menu a:hover { background: #e5e2ff }
   .primary:hover { background: var(--deep); transform: translateY(-2px) }
   .light:hover, .chips button:hover { border-color: var(--accent); color: var(--accent) }
@@ -230,16 +240,18 @@ footer h2 { font-family: inherit; font-size: 18px; letter-spacing: -.02em; margi
   .contact-grid > div:first-child { grid-column: 1/-1 }
 }
 @media (max-width: 700px) {
-  :root { --gutter: clamp(18px, 5.55vw, 32px) }
-  .bar { height: 68px; gap: 10px }
-  .brand { font-size: 23px; gap: 7px }
+  :root { --gutter: clamp(14px, 5vw, 32px) }
+  .bar { height: 68px; gap: 8px }
+  .brand { font-size: 20px; gap: 6px }
   .channels summary { white-space: nowrap }
-  .brand svg { width: 33px; height: 33px }
-  .direct { gap: 8px }
-  .number { padding: 10px }
+  .brand svg { width: 30px; height: 30px }
+  .direct { gap: 6px }
+  .lang-switch { padding: 2px }
+  .lang-btn { padding: 4px 7px; font-size: 11px }
+  .number { padding: 8px }
   .number .icon { display: block }
   .number span { display: none }
-  .channels summary { padding: 12px 16px; font-size: 14px; gap: 7px }
+  .channels summary { padding: 10px 13px; font-size: 13px; gap: 6px }
   .channels .icon { width: 17px; height: 17px }
   .hero { --photo: clamp(230px, 65vw, 320px) }
   .intro { padding: 42px 0 var(--photo) }
@@ -287,14 +299,18 @@ footer h2 { font-family: inherit; font-size: 18px; letter-spacing: -.02em; margi
   .end { min-height: 78px; font-size: 14px }
 }
 @media (max-width: 420px) {
-  .brand { font-size: 21px; gap: 6px }
-  .brand svg { width: 30px; height: 30px }
+  .brand { font-size: 17px; gap: 5px }
+  .brand svg { width: 26px; height: 26px }
+  .lang-btn { padding: 4px 6px; font-size: 11px }
+  .number { padding: 7px }
+  .channels summary { padding: 9px 10px; font-size: 12px }
+  .channels summary .icon { display: none }
   .actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px }
   .actions .button { padding-inline: 4px; gap: 6px }
 }
 @media (max-width: 359px) {
-  .channels summary { padding-inline: 10px }
-  .channels summary .icon, .rating .icon, .actions .light .icon { display: none }
+  .channels summary { padding-inline: 8px }
+  .rating .icon, .actions .light .icon { display: none }
   .rating { font-size: 11px; gap: 4px }
   .stars svg { width: 12px; height: 12px }
   .send, fieldset { grid-template-columns: 1fr }

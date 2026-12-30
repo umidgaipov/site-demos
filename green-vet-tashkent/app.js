@@ -9,44 +9,141 @@
   const analysis = byId('analysis');
   const labPet = byId('lab-pet');
   const photo = byId('photo');
+  const metaDesc = document.querySelector('meta[name="description"]');
 
-  const visits = {
-    concern: {
-      request: 'Хочу показать питомца врачу. Меня беспокоят изменения в его самочувствии.',
-      tasks: [
-        'Записать, что изменилось и когда вы впервые это заметили',
-        'Найти фото или видео изменений, если они есть'
-      ]
+  const uzTitle = document.title;
+  const ruTitle = 'Green Vet — ветеринарная клиника и лаборатория в Ташкенте';
+  const uzDesc = metaDesc ? metaDesc.content : '';
+  const ruDesc = 'Свяжитесь с Green Vet в Ташкенте, чтобы записать питомца на приём или уточнить, как сдать анализ. Телефон, Telegram, Instagram и Яндекс Карты.';
+
+  const i18nText = [...document.querySelectorAll('[data-ru]')];
+  const i18nHtml = [...document.querySelectorAll('[data-ru-html]')];
+  const i18nAria = [...document.querySelectorAll('[data-ru-aria]')];
+  const i18nAlt = [...document.querySelectorAll('[data-ru-alt]')];
+  const langBtns = [...document.querySelectorAll('[data-set-lang]')];
+
+  i18nText.forEach(el => { el.dataset.uz = el.textContent; });
+  i18nHtml.forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+  i18nAria.forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label'); });
+  i18nAlt.forEach(el => { el.dataset.uzAlt = el.getAttribute('alt'); });
+
+  let currentLang = 'uz';
+
+  const copy = {
+    uz: {
+      allDone: 'Hammasi tayyor',
+      progress: (c, m) => `${c} / ${m}`,
+      commonTasks: [{ id: 'agree', text: 'Klinika bilan tashrif vaqtini kelishib olish' }],
+      endTasks: [{ id: 'carry', text: 'Olib borish uchun tashish qutisi yoki tasmachani tayyorlash' }],
+      visits: {
+        concern: {
+          request: 'Uy hayvonimni shifokorga ko\'rsatmoqchiman. Ahvolidagi o\'zgarishlar meni xavotirga solyapti.',
+          tasks: [
+            { id: 'c1', text: 'Nima o\'zgarganini va buni qachon sezganingizni yozib olish' },
+            { id: 'c2', text: 'Agar bo\'lsa, o\'zgarishlar surat yoki videosini tayyorlash' }
+          ]
+        },
+        checkup: {
+          request: 'Uy hayvonimni rejali ko\'rikka yozdirmoqchiman.',
+          tasks: [
+            { id: 'k1', text: 'Agar bo\'lsa, veterinariya pasportini olish' },
+            { id: 'k2', text: 'Ovqatlanish, odatlar va parvarish bo\'yicha savollarni yozib olish' }
+          ]
+        },
+        followup: {
+          request: 'Uy hayvonimni qayta qabulga yozdirmoqchiman.',
+          tasks: [
+            { id: 'f1', text: 'Oldingi tashrif sanasi va shifokor tavsiyalarini topish' },
+            { id: 'f2', text: 'Oldingi qabuldan beri ahvolida nima o\'zgarganini qayd etish' }
+          ]
+        }
+      },
+      openCh: ch => 'Ochish: ' + ch,
+      copyOpenCh: ch => 'Nusxalab, ochish: ' + ch,
+      askCh: ch => ch + ' orqali so\'rash',
+      manualHint: 'Belgilangan matnni qo\'lda nusxalang, so\'ng chatni ochib joylang.',
+      copiedHint: 'Matn nusxalandi. Uni chatga joylab, yuboring.',
+      visitMsg: (req, details) => 'Assalomu alaykum! ' + req +
+        (details ? '\nUy hayvonim: ' + details + '.' : '') +
+        '\nQabulga qachon kelishimiz mumkin?',
+      visitHint: 'Matnni chatga joylang. Yuborishdan oldin qo\'shimcha ma\'lumot kiritishingiz mumkin.',
+      labPhotoMsg: details => 'Assalomu alaykum! Suratdagi yo\'llanma bo\'yicha sizda tahlil topshirsa bo\'ladimi?' +
+        (details ? '\nUy hayvonim: ' + details + '.' : '') +
+        '\nUy hayvonini qanday tayyorlash kerak?',
+      labPhotoHint: 'Matnni chatga joylang va yo\'llanma suratini biriktiring.',
+      labMsg: (name, details) => 'Assalomu alaykum! Sizda ushbu tahlilni topshirsa bo\'ladimi: ' + name + '?' +
+        (details ? '\nUy hayvonim: ' + details + '.' : '') +
+        '\nUy hayvonini qanday tayyorlash kerak?',
+      labHint: 'Matnni chatga joylab, klinikaga yuboring.',
+      labEmptyHint: 'Tayyor xabar uchun tahlil nomini yozing yoki surat yuborish variantini tanlang.'
     },
-    checkup: {
-      request: 'Хочу записать питомца на плановый осмотр.',
-      tasks: [
-        'Найти ветеринарный паспорт, если он есть',
-        'Записать вопросы о питании, привычках и уходе'
-      ]
-    },
-    followup: {
-      request: 'Хочу записать питомца на повторный приём.',
-      tasks: [
-        'Найти дату прошлого визита и назначения врача',
-        'Отметить, что изменилось в самочувствии с прошлого приёма'
-      ]
+    ru: {
+      allDone: 'Всё готово',
+      progress: (c, m) => c + ' из ' + m,
+      commonTasks: [{ id: 'agree', text: 'Согласовать время визита с клиникой' }],
+      endTasks: [{ id: 'carry', text: 'Подготовить переноску или поводок для поездки' }],
+      visits: {
+        concern: {
+          request: 'Хочу показать питомца врачу. Меня беспокоят изменения в его самочувствии.',
+          tasks: [
+            { id: 'c1', text: 'Записать, что изменилось и когда вы впервые это заметили' },
+            { id: 'c2', text: 'Найти фото или видео изменений, если они есть' }
+          ]
+        },
+        checkup: {
+          request: 'Хочу записать питомца на плановый осмотр.',
+          tasks: [
+            { id: 'k1', text: 'Найти ветеринарный паспорт, если он есть' },
+            { id: 'k2', text: 'Записать вопросы о питании, привычках и уходе' }
+          ]
+        },
+        followup: {
+          request: 'Хочу записать питомца на повторный приём.',
+          tasks: [
+            { id: 'f1', text: 'Найти дату прошлого визита и назначения врача' },
+            { id: 'f2', text: 'Отметить, что изменилось в самочувствии с прошлого приёма' }
+          ]
+        }
+      },
+      openCh: ch => 'Открыть ' + ch,
+      copyOpenCh: ch => 'Скопировать и открыть ' + ch,
+      askCh: ch => 'Спросить в ' + ch,
+      manualHint: 'Скопируйте выделенный текст вручную, затем откройте чат и вставьте его.',
+      copiedHint: 'Текст скопирован. Вставьте его в чат и отправьте.',
+      visitMsg: (req, details) => 'Здравствуйте! ' + req +
+        (details ? '\nМой питомец — ' + details + '.' : '') +
+        '\nКогда можно прийти на приём?',
+      visitHint: 'Вставьте текст в чат. Перед отправкой можно добавить подробности.',
+      labPhotoMsg: details => 'Здравствуйте! Подскажите, пожалуйста, можно ли сдать у вас анализ из назначения на фото?' +
+        (details ? '\nМой питомец — ' + details + '.' : '') +
+        '\nКак подготовить питомца?',
+      labPhotoHint: 'Вставьте текст в чат и прикрепите фотографию назначения.',
+      labMsg: (name, details) => 'Здравствуйте! Подскажите, пожалуйста, можно ли сдать у вас анализ: ' + name + '?' +
+        (details ? '\nМой питомец — ' + details + '.' : '') +
+        '\nКак подготовить питомца?',
+      labHint: 'Вставьте текст в чат и отправьте его в клинику.',
+      labEmptyHint: 'Для готового сообщения напишите название или выберите вариант с фото.'
     }
   };
+
+  function t() {
+    return copy[currentLang];
+  }
 
   function updateProgress() {
     const count = list.querySelectorAll('input:checked').length;
     progress.max = list.children.length;
     progress.value = count;
     meter.querySelector('span').textContent = count === progress.max
-      ? 'Всё готово' : count + ' из ' + progress.max;
+      ? t().allDone : t().progress(count, progress.max);
   }
 
   function showTasks() {
+    const dict = t();
     const tasks = [
-      'Согласовать время визита с клиникой',
-      ...visits[reason.value].tasks,
-      'Подготовить переноску или поводок для поездки'
+      ...dict.commonTasks,
+      ...dict.visits[reason.value].tasks,
+      ...dict.endTasks
     ];
     list.textContent = '';
     tasks.forEach(task => {
@@ -54,12 +151,12 @@
       const label = document.createElement('label');
       const box = document.createElement('input');
       const text = document.createElement('span');
-      text.textContent = task;
+      text.textContent = task.text;
       box.type = 'checkbox';
-      box.checked = done.has(task);
+      box.checked = done.has(task.id);
       box.addEventListener('change', () => {
-        if (box.checked) done.add(task);
-        else done.delete(task);
+        if (box.checked) done.add(task.id);
+        else done.delete(task.id);
         updateProgress();
       });
       label.append(box, text);
@@ -83,8 +180,8 @@
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      chats.forEach(chat => { chat.querySelector('span').textContent = 'Открыть ' + chat.dataset.channel; });
-      notice.textContent = 'Скопируйте выделенный текст вручную, затем откройте чат и вставьте его.';
+      chats.forEach(chat => { chat.querySelector('span').textContent = t().openCh(chat.dataset.channel); });
+      notice.textContent = t().manualHint;
       preview.scrollIntoView({ block: 'center' });
     }
 
@@ -96,7 +193,7 @@
         return;
       }
       navigator.clipboard.writeText(preview.textContent).then(() => {
-        notice.textContent = 'Текст скопирован. Вставьте его в чат и отправьте.';
+        notice.textContent = t().copiedHint;
         window.location.assign(chat.href);
       }, selectText);
     }));
@@ -107,7 +204,7 @@
       preview.hidden = !message;
       chats.forEach(chat => {
         chat.querySelector('span').textContent =
-          (message ? 'Скопировать и открыть ' : 'Спросить в ') + chat.dataset.channel;
+          message ? t().copyOpenCh(chat.dataset.channel) : t().askCh(chat.dataset.channel);
       });
       notice.textContent = hint;
     };
@@ -117,26 +214,56 @@
   const labChat = prepareChat('lab-chat');
 
   function updateVisit() {
-    const details = pet.value.trim();
-    const summary = details ? '\nМой питомец — ' + details + '.' : '';
-    visitChat('Здравствуйте! ' + visits[reason.value].request + summary +
-      '\nКогда можно прийти на приём?', 'Вставьте текст в чат. Перед отправкой можно добавить подробности.');
+    const dict = t();
+    visitChat(
+      dict.visitMsg(dict.visits[reason.value].request, pet.value.trim()),
+      dict.visitHint
+    );
   }
 
   function updateLab() {
+    const dict = t();
     analysis.disabled = photo.checked;
     const details = labPet.value.trim();
-    const summary = details ? '\nМой питомец — ' + details + '.' : '';
     if (photo.checked) {
-      labChat('Здравствуйте! Подскажите, пожалуйста, можно ли сдать у вас анализ из назначения на фото?' +
-        summary + '\nКак подготовить питомца?', 'Вставьте текст в чат и прикрепите фотографию назначения.');
+      labChat(dict.labPhotoMsg(details), dict.labPhotoHint);
     } else if (analysis.value.trim()) {
-      labChat('Здравствуйте! Подскажите, пожалуйста, можно ли сдать у вас анализ: ' + analysis.value.trim() + '?' +
-        summary + '\nКак подготовить питомца?', 'Вставьте текст в чат и отправьте его в клинику.');
+      labChat(dict.labMsg(analysis.value.trim(), details), dict.labHint);
     } else {
-      labChat('', 'Для готового сообщения напишите название или выберите вариант с фото.');
+      labChat('', dict.labEmptyHint);
     }
   }
+
+  function setLang(lang) {
+    currentLang = lang === 'ru' ? 'ru' : 'uz';
+    document.documentElement.lang = currentLang;
+    document.title = currentLang === 'ru' ? ruTitle : uzTitle;
+    if (metaDesc) metaDesc.content = currentLang === 'ru' ? ruDesc : uzDesc;
+
+    i18nText.forEach(el => {
+      el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    });
+    i18nHtml.forEach(el => {
+      el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+    });
+    i18nAria.forEach(el => {
+      el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+    });
+    i18nAlt.forEach(el => {
+      el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+    });
+    langBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+    });
+
+    showTasks();
+    updateVisit();
+    updateLab();
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+  });
 
   reason.addEventListener('change', () => {
     showTasks();
@@ -146,9 +273,8 @@
   analysis.addEventListener('input', updateLab);
   labPet.addEventListener('input', updateLab);
   photo.addEventListener('change', updateLab);
-  showTasks();
-  updateVisit();
-  updateLab();
+
+  setLang('uz');
   document.querySelectorAll('.fields').forEach(fields => { fields.hidden = false; });
   meter.hidden = false;
 })();

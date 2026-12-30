@@ -332,6 +332,83 @@ footer .logo { color: white; font-size: 21px }
   .primary { width: 100% }
   .for-whom span { padding-inline: 1em }
 }
+
+.foot-side, .unit { font-weight: inherit }
+
+/* UZ/RU switcher & UZ display title */
+html[lang="uz"] .title-art { display: none }
+html[lang="ru"] .title-uz { display: none }
+.title-uz {
+  display: block;
+  font: 800 clamp(46px, 6.2vw, 94px)/.92 system-ui, sans-serif;
+  letter-spacing: -.055em;
+  color: var(--ink);
+}
+.title-uz-line { display: block }
+.title-uz-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: .08em;
+}
+.title-rays {
+  width: .82em;
+  height: .95em;
+  flex-shrink: 0;
+  transform: translateY(.02em);
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 99px;
+  background: #ffffffa8;
+  border: 1px solid #151d4726;
+  gap: 2px;
+}
+.lang-btn {
+  font: 700 11px/1 system-ui, sans-serif;
+  letter-spacing: .04em;
+  padding: 6px 9px;
+  border-radius: 99px;
+  color: var(--ink);
+  transition: background .18s, color .18s;
+  min-width: 30px;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.lang-btn:focus-visible { outline: 2px solid var(--iris); outline-offset: 2px }
+@media (hover:hover) {
+  .lang-btn[aria-pressed="false"]:hover { background: #ffffffe6 }
+}
+@media (max-width: 920px) {
+  .lang-switch { margin-left: auto }
+  .call { margin-left: 0 }
+}
+@media (max-width: 740px) {
+  .title-uz { font-size: clamp(42px, 13.5vw, 76px) }
+  .lang-switch { margin-left: auto }
+  .mast { gap: 10px }
+}
+@media (max-width: 530px) {
+  .city { margin-left: 0; margin-right: 0 }
+  .lang-btn { padding: 5px 7px; font-size: 11px; min-width: 28px }
+  .call { width: 40px; height: 40px; flex-shrink: 0 }
+}
+@media (max-width: 460px) {
+  .city { display: none }
+  .mast { gap: 8px }
+  .logo { font-size: 18px; min-width: 0 }
+  .logo svg { flex-shrink: 0 }
+}
+@media (max-width: 380px) {
+  .wrap { width: calc(100% - 28px) }
+  .logo { font-size: 17px }
+  .title-uz { font-size: clamp(40px, 13vw, 56px) }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
   *, *::before { transition: none !important }

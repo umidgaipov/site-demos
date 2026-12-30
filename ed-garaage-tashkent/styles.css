@@ -37,6 +37,9 @@ img { display: block; object-fit: cover; width: 100%; height: 100%; }
 .phone { font-weight: 600; white-space: nowrap; letter-spacing: -.015em; font-size: 18px; }
 .social { gap: 9px; }
 .social a, .close { justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); color: var(--blue); }
+.lang-switch { display: inline-flex; align-items: center; flex-shrink: 0; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--paper); gap: 2px; }
+.lang-btn { font-size: 12px; font-weight: 700; line-height: 1; padding: 5px 8px; border-radius: 999px; color: var(--muted); min-width: 32px; text-align: center; }
+.lang-btn[aria-pressed="true"] { background: var(--blue); color: white; }
 
 /* Общее фото и круглая лупа */
 .inspection {
@@ -176,6 +179,7 @@ input::placeholder, textarea::placeholder { color: #636e84; }
 @media (hover: hover) {
   a:hover, #edit:hover { color: #1733a0; }
   .action:hover, .social a:hover, .close:hover { background: #1533a6; color: white; }
+  .lang-btn[aria-pressed="false"]:hover { color: var(--blue); background: var(--pale); }
   [data-zone][aria-pressed="false"]:hover span { background: var(--pale); box-shadow: 0 0 0 5px #ffffff4d; }
 }
 @media (max-width: 1100px) {
@@ -208,10 +212,11 @@ input::placeholder, textarea::placeholder { color: #636e84; }
   .contact span { margin-bottom: 6px; }
 }
 @media (max-width: 640px) {
-  .mast { min-height: 70px; gap: 8px; }
+  .mast { flex-wrap: wrap; min-height: 68px; gap: 6px 10px; padding-block: 10px; }
   .logo { font-size: 22px; gap: 6px; letter-spacing: -.045em; flex-shrink: 0; }
-  .logo svg { width: 26px; height: 26px; }
+  .logo svg { width: 26px; height: 26px; flex: none; }
   .phone { font-size: 14px; flex-shrink: 0; }
+  .lang-btn { font-size: 11px; padding: 4px 7px; min-width: 28px; }
   .social { display: none; }
   .inspection { padding-block: 30px 32px; }
   .intro { display: block; }
@@ -247,6 +252,12 @@ input::placeholder, textarea::placeholder { color: #636e84; }
   .close { top: 14px; right: 14px; }
   .channels { gap: 8px; }
   .channels a { font-size: 15px; gap: 6px; }
+}
+@media (max-width: 480px) {
+  .mast { gap: 4px 10px; }
+  .logo { flex: 1 1 auto; }
+  .lang-switch { order: 2; margin-left: auto; }
+  .phone { order: 3; width: 100%; margin-left: 0; padding-block: 2px 0; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

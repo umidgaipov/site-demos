@@ -47,6 +47,26 @@ img { display: block; width: 100%; height: auto; }
 .lightline-plane { stroke: currentColor; stroke-width: 1.4; opacity: .45; }
 .lightline-beam { stroke: var(--glow); stroke-width: 2; filter: drop-shadow(0 2px 3px #ff994acc); }
 nav { gap: clamp(22px, 3.2vw, 68px); font-size: clamp(14px, 1.04vw, 19px); color: #dadada; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid #ffffff40;
+  border-radius: 100px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.lang-btn {
+  border-radius: 100px;
+  padding: 5px 8px;
+  min-height: 28px;
+  font: 600 12px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .03em;
+  color: var(--paper);
+  background: transparent;
+}
+.lang-btn[aria-pressed="true"] { background: var(--glow); color: var(--ink); }
+.lang-btn:focus-visible { outline: 2px solid #4389ff; outline-offset: 2px; }
 nav a, .phone, .credits a { padding-block: 14px; }
 .phone { gap: .65em; letter-spacing: -.02em; font-size: clamp(16px, 1.21vw, 23px); }
 .phone .icon { color: var(--glow); }
@@ -319,6 +339,7 @@ dialog .channels a { flex: 1; padding-inline: 6px; font-size: 15px; background: 
   .brand { font-size: clamp(19px, 4.9vw, 24px); gap: .38em; }
   .phone { font-size: clamp(14px, 3.8vw, 18px); gap: .42em; }
   .bar { gap: 6px; }
+  .lang-btn { padding: 4px 6px; min-height: 26px; font-size: 11px; }
   .room {
     --height: clamp(610px, 100svh - var(--bar), 112vw + 326px);
     min-height: var(--height);
@@ -348,6 +369,13 @@ dialog .channels a { flex: 1; padding-inline: 6px; font-size: 15px; background: 
   .channels a { flex: 1; padding-inline: 6px; }
   .rating { margin-top: 1em; }
   .credits, .credits small { font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+  .brand { font-size: 17px; }
+  .phone { font-size: 13px; }
+  .lang-switch { padding: 1px; }
+  .lang-btn { padding: 4px 5px; min-height: 24px; font-size: 10.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

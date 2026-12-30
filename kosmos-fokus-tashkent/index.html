@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#0c1018">
-  <title>Космос Фокус — Ташкент</title>
+  <meta name="description" content="Kosmos Fokus — Toshkentda avtooyna tonirovkasi. Qoraytirishni suratda sinab ko'ring va avtomobilingiz oynasini tanlang.">
+  <title>Kosmos Fokus — Toshkent</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -35,26 +36,30 @@
     </symbol>
   </svg>
   <header class="bar wrap">
-    <a class="brand" href="#top" aria-label="Космос Фокус, в начало">
+    <a class="brand" href="#top" aria-label="Kosmos Fokus, boshiga qaytish" data-ru-aria="Космос Фокус, в начало">
       <svg aria-hidden="true"><use href="#mark"/></svg>
-      Космос<br>Фокус
+      <span data-ru-html="Космос&lt;br&gt;Фокус">Kosmos<br>Fokus</span>
     </a>
-    <nav id="nav" aria-label="Разделы">
-      <a href="#tint">Тонировка</a>
-      <a href="#glass">Стёкла</a>
-      <a href="#contacts">Контакты</a>
+    <nav id="nav" aria-label="Bo'limlar" data-ru-aria="Разделы">
+      <a href="#tint" data-ru="Тонировка">Tonirovka</a>
+      <a href="#glass" data-ru="Стёкла">Oynalar</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
     </nav>
-    <a class="call" href="tel:+998981153444" aria-label="Позвонить +998 98 115-34-44">
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="call" href="tel:+998981153444" aria-label="Qo'ng'iroq qilish +998 98 115-34-44" data-ru-aria="Позвонить +998 98 115-34-44">
       <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>
       <span>+998 98 115-34-44</span>
     </a>
-    <button class="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <button class="menu" type="button" aria-label="Menyu" data-ru-aria="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="headline">
       <div class="studio">
-        <img src="assets/tint-studio.webp" width="1344" height="756" fetchpriority="high" alt="Белый седан с тонированными стёклами в светлом боксе">
+        <img src="assets/tint-studio.webp" width="1344" height="756" fetchpriority="high" alt="Yorug' boksda tonirovka qilingan oq sedan" data-ru-alt="Белый седан с тонированными стёклами в светлом боксе">
         <svg class="glass-mask" viewBox="0 0 1344 756" aria-hidden="true">
           <path d="M777 365Q790 341 809 319Q845 270 887 270L905 270 921 355 872 358Q895 323 837 325Q808 326 811 362Z"/>
           <path d="M915 270Q963 271 1003 289L1020 345 940 354Z M1007 291Q1051 310 1054 335L1024 344Z"/>
@@ -64,23 +69,23 @@
       <div class="wrap hero-layout">
         <div class="intro">
           <a class="eyebrow place" href="https://yandex.ru/maps/org/cosmos_focus/144450024490/" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span>
           </a>
-          <h1 id="headline">Тонировка<br><span>автостёкол</span></h1>
-          <p>Примерьте затемнение на фото и выберите стекло своей машины.</p>
-          <a class="action" href="#contacts" data-request="tint">Узнать стоимость <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <h1 id="headline" data-ru-html="Тонировка&lt;br&gt;&lt;span&gt;автостёкол&lt;/span&gt;">Tonirovka<br><span>avtooynalar</span></h1>
+          <p data-ru="Примерьте затемнение на фото и выберите стекло своей машины.">Qoraytirishni suratda sinab ko'ring va avtomobilingiz oynasini tanlang.</p>
+          <a class="action" href="#contacts" data-request="tint"><span data-ru="Узнать стоимость">Narxni bilish</span> <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <a class="rating" href="https://yandex.ru/maps/org/cosmos_focus/144450024490/" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="#star"/></svg><strong>5,0</strong>
-          <span>54 оценки на Яндекс Картах</span>
+          <span data-ru="54 оценки на Яндекс Картах">Yandex Xaritalarda 54 ta baho</span>
           <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
         <div class="samples">
-          <div>Затемнение <span data-shade-label>Умеренное</span></div>
-          <div class="swatches" role="group" aria-label="Примерить затемнение боковых стёкол">
-            <button type="button" data-tone="light" aria-label="Лёгкое" aria-pressed="false"></button>
-            <button type="button" data-tone="medium" aria-label="Умеренное" aria-pressed="true"></button>
-            <button type="button" data-tone="deep" aria-label="Глубокое" aria-pressed="false"></button>
+          <div><span data-ru="Затемнение">Qoraytirish</span> <span data-shade-label>O'rtacha</span></div>
+          <div class="swatches" role="group" aria-label="Yon oynalar qoraytirishini sinab ko'rish" data-ru-aria="Примерить затемнение боковых стёкол">
+            <button type="button" data-tone="light" aria-label="Yengil" data-ru-aria="Лёгкое" aria-pressed="false"></button>
+            <button type="button" data-tone="medium" aria-label="O'rtacha" data-ru-aria="Умеренное" aria-pressed="true"></button>
+            <button type="button" data-tone="deep" aria-label="To'q" data-ru-aria="Глубокое" aria-pressed="false"></button>
           </div>
         </div>
       </div>
@@ -89,50 +94,50 @@
     <section class="optics" id="tint" aria-labelledby="optics-title">
       <div class="wrap spread">
         <figure class="cabin">
-          <img src="assets/tint-view.webp" width="864" height="1152" alt="Солнечная улица через боковое стекло из салона автомобиля">
-          <figcaption aria-live="polite">Умеренное затемнение</figcaption>
+          <img src="assets/tint-view.webp" width="864" height="1152" alt="Avtomobil salonidan yon oyna orqali ko'ringan quyoshli ko'cha" data-ru-alt="Солнечная улица через боковое стекло из салона автомобиля">
+          <figcaption aria-live="polite">O'rtacha qoraytirish</figcaption>
         </figure>
         <div class="detail">
-          <div class="eyebrow">Тонировка</div>
-          <h2 id="optics-title">Вид из салона</h2>
-          <p>Как будет выглядеть улица в солнечный день? Смените затемнение и сравните тени под деревьями и свет на дороге.</p>
-          <div class="tones" role="group" aria-label="Затемнение из салона">
-            <button type="button" data-tone="light" aria-pressed="false">Лёгкое</button>
-            <button type="button" data-tone="medium" aria-pressed="true">Умеренное</button>
-            <button type="button" data-tone="deep" aria-pressed="false">Глубокое</button>
+          <div class="eyebrow" data-ru="Тонировка">Tonirovka</div>
+          <h2 id="optics-title" data-ru="Вид из салона">Salondan ko'rinish</h2>
+          <p data-ru="Как будет выглядеть улица в солнечный день? Смените затемнение и сравните тени под деревьями и свет на дороге.">Quyoshli kunda ko'cha qanday ko'rinadi? Qoraytirish darajasini almashtirib, daraxtlar soyasi va yo'ldagi yorug'likni solishtiring.</p>
+          <div class="tones" role="group" aria-label="Salondan qoraytirish darajasi" data-ru-aria="Затемнение из салона">
+            <button type="button" data-tone="light" aria-pressed="false" data-ru="Лёгкое">Yengil</button>
+            <button type="button" data-tone="medium" aria-pressed="true" data-ru="Умеренное">O'rtacha</button>
+            <button type="button" data-tone="deep" aria-pressed="false" data-ru="Глубокое">To'q</button>
           </div>
           <button type="button" class="compare" aria-pressed="false">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
-            <span>Сравнить с исходным фото</span>
+            <span>Asl surat bilan solishtirish</span>
           </button>
-          <p class="note">Эффект на фото условный. Реальный оттенок зависит от плёнки, стекла и освещения.</p>
-          <a class="action" href="#contacts" data-request="tint">Обсудить тонировку <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="note" data-ru="Эффект на фото условный. Реальный оттенок зависит от плёнки, стекла и освещения.">Suratdagi effekt shartli ko'rsatilgan. Haqiqiy tus plyonka, oyna va yorug'likka bog'liq.</p>
+          <a class="action" href="#contacts" data-request="tint"><span data-ru="Обсудить тонировку">Tonirovkani muhokama qilish</span> <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
 
     <section class="glazing wrap spread" id="glass" aria-labelledby="glass-title">
       <div class="detail">
-        <div class="eyebrow">Стёкла</div>
-        <h2 id="glass-title">Какое стекло<br>тонируем?</h2>
-        <p>Выберите стекло и укажите модель машины. Вопрос о стоимости будет уже готов в чате.</p>
+        <div class="eyebrow" data-ru="Стёкла">Oynalar</div>
+        <h2 id="glass-title" data-ru-html="Какое стекло&lt;br&gt;тонируем?">Qaysi oynani<br>tonirovka qilamiz?</h2>
+        <p data-ru="Выберите стекло и укажите модель машины. Вопрос о стоимости будет уже готов в чате.">Oynani tanlang va avtomobil modelini yozing. Narx haqidagi savol chatda tayyor bo'ladi.</p>
         <div class="panes">
           <a href="#contacts" data-request="glass" data-pane="front">
             <svg viewBox="0 0 50 32" aria-hidden="true"><path d="M3 25 9 7Q25 1 41 7L47 25Q25 21 3 25Z"/><path d="m16 11-4 7m10-8-3 5"/></svg>
-            Лобовое<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            <span data-ru="Лобовое">Old oyna</span><svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
           <a href="#contacts" data-request="glass" data-pane="side">
             <svg viewBox="0 0 50 32" aria-hidden="true"><path d="M4 25 6 19 20 7Q22 5 28 5H44L46 25Z"/><path d="m26 11-4 7m10-8-3 5"/></svg>
-            Боковое<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            <span data-ru="Боковое">Yon oyna</span><svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
           <a href="#contacts" data-request="glass" data-pane="back">
             <svg viewBox="0 0 50 32" aria-hidden="true"><path d="M4 25 10 6Q25 4 40 6L46 25Q25 28 4 25Z"/><path d="M14 12h22m-24 5h26m-28 5h30"/></svg>
-            Заднее<svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+            <span data-ru="Заднее">Orqa oyna</span><svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
         </div>
       </div>
       <figure class="craft">
-        <img loading="lazy" src="assets/tint-squeegee.webp" width="1152" height="864" alt="Мастер разглаживает плёнку ракелем на боковом стекле">
+        <img loading="lazy" src="assets/tint-squeegee.webp" width="1152" height="864" alt="Usta yon oynadagi plyonkani rakel bilan tekislamoqda" data-ru-alt="Мастер разглаживает плёнку ракелем на боковом стекле">
       </figure>
     </section>
   </main>
@@ -141,53 +146,53 @@
     <div class="wrap">
       <div class="reach">
         <div>
-          <h2 class="eyebrow">Связаться со студией</h2>
+          <h2 class="eyebrow" data-ru="Связаться со студией">Studiya bilan bog'lanish</h2>
           <a href="tel:+998981153444" class="number">+998 98 115-34-44</a>
         </div>
         <div class="channels">
-          <a href="https://t.me/cosmosfocus" target="_blank" rel="noopener">Telegram-канал <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://t.me/cosmosfocus" target="_blank" rel="noopener"><span data-ru="Telegram-канал">Telegram-kanal</span> <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a href="https://www.instagram.com/avto_tonirovka__/" target="_blank" rel="noopener">Instagram <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <div class="base">
         <a href="https://yandex.ru/maps/org/cosmos_focus/144450024490/" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент, Малая кольцевая дорога, 4/1
+          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент, Малая кольцевая дорога, 4/1">Toshkent, Kichik halqa yo'li, 4/1</span>
         </a>
-        <small>Демо-концепт сайта для Космос Фокус</small>
-        <a href="#top" aria-label="В начало страницы"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <small data-ru="Демо-концепт сайта для Космос Фокус">Kosmos Fokus uchun sayt demo-konsepti</small>
+        <a href="#top" aria-label="Sahifa boshiga" data-ru-aria="В начало страницы"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </footer>
 
   <dialog aria-labelledby="request-title">
     <form method="dialog">
-      <button class="close" aria-label="Закрыть">
+      <button class="close" aria-label="Yopish" data-ru-aria="Закрыть">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
       </button>
-      <h2 id="request-title">Узнать стоимость</h2>
-      <label class="field">Марка, модель и год <span>по желанию</span>
-        <input type="text" name="car" maxlength="80" autocomplete="off" placeholder="Ваш автомобиль">
+      <h2 id="request-title" data-ru="Узнать стоимость">Narxni bilish</h2>
+      <label class="field"><span class="field-label" data-ru="Марка, модель и год">Marka, model va yil</span> <span data-ru="по желанию">ixtiyoriy</span>
+        <input type="text" name="car" maxlength="80" autocomplete="off" placeholder="Avtomobilingiz" data-ru-placeholder="Ваш автомобиль">
       </label>
-      <label class="field">Затемнение
+      <label class="field"><span class="field-label" data-ru="Затемнение">Qoraytirish</span>
         <select name="shade">
-          <option value="light">Лёгкое</option>
-          <option value="medium" selected>Умеренное</option>
-          <option value="deep">Глубокое</option>
-          <option value="help">Нужен совет</option>
+          <option value="light" data-ru="Лёгкое">Yengil</option>
+          <option value="medium" selected data-ru="Умеренное">O'rtacha</option>
+          <option value="deep" data-ru="Глубокое">To'q</option>
+          <option value="help" data-ru="Нужен совет">Maslahat kerak</option>
         </select>
       </label>
-      <label class="field">Какое стекло
+      <label class="field"><span class="field-label" data-ru="Какое стекло">Qaysi oyna</span>
         <select name="pane">
-          <option value="front">Лобовое</option>
-          <option value="side">Боковое</option>
-          <option value="back">Заднее</option>
-          <option value="help" selected>Нужен совет</option>
+          <option value="front" data-ru="Лобовое">Old oyna</option>
+          <option value="side" data-ru="Боковое">Yon oyna</option>
+          <option value="back" data-ru="Заднее">Orqa oyna</option>
+          <option value="help" selected data-ru="Нужен совет">Maslahat kerak</option>
         </select>
       </label>
       <output aria-live="polite"></output>
-      <p class="note">Выберите чат. Текст копируется в буфер, вставьте его в сообщение.</p>
+      <p class="note" data-ru="Выберите чат. Текст копируется в буфер, вставьте его в сообщение.">Chatni tanlang. Matn buferga nusxalanadi, uni xabarga joylang.</p>
       <div class="channels">
-        <a id="telegram" href="https://t.me/cosmosfocus" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Telegram-канал</a>
+        <a id="telegram" href="https://t.me/cosmosfocus" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg><span data-ru="Telegram-канал">Telegram-kanal</span></a>
         <a id="instagram" href="https://www.instagram.com/avto_tonirovka__/" target="_blank" rel="noopener">Instagram <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </form>

@@ -86,6 +86,9 @@ nav a, .foot a { padding-block: 13px; }
   background: transparent;
 }
 .masthead .button svg { width: 17px; }
+.lang-switch { display: inline-flex; align-items: center; flex-shrink: 0; border: 1px solid #f4d3a380; border-radius: 4px; padding: 2px; gap: 2px; }
+.lang-btn { font-size: 12px; font-weight: 700; line-height: 1; padding: 5px 8px; border-radius: 3px; color: var(--champagne); min-width: 30px; text-align: center; }
+.lang-btn[aria-pressed="true"] { background: var(--champagne); color: var(--wine); }
 
 .hero { background: var(--wine); color: var(--ivory); }
 .intro {
@@ -348,16 +351,17 @@ textarea { resize: vertical; line-height: 1.4; background: var(--sand); border-c
   .primary:hover { background: #6f2e1b; }
   .dark:hover, .spot:hover, .close:hover, .channels a:hover { background: var(--copper); color: white; }
   .masthead .button:hover, .start:hover { background: var(--ivory); color: var(--wine); }
+  .lang-btn[aria-pressed="false"]:hover { background: #f4d3a324; color: var(--ivory); }
   .models a:hover svg { transform: translateY(-5px); color: var(--ivory); }
   .map:hover, .number:hover, .foot a:hover { text-decoration: underline; text-underline-offset: 5px; }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .wrap { width: 92%; }
   .masthead { gap: 14px; min-height: 82px; }
-  .brand { font-size: 24px; gap: 7px; }
+  .brand { font-size: 24px; gap: 7px; white-space: nowrap; }
   .brand svg { width: 42px; }
-  nav, .actions { font-size: 14px; gap: 16px; }
+  nav, .actions { font-size: 14px; gap: 12px; }
   .selection { grid-template-columns: 25% 75%; }
   .models a { font-size: 14px; }
   .rating { gap: 5px; font-size: 13px; }
@@ -423,6 +427,14 @@ textarea { resize: vertical; line-height: 1.4; background: var(--sand); border-c
   .parameters { grid-template-columns: 100%; }
   .send { gap: 8px; }
   .send .button { font-size: 14px; gap: 6px; }
+}
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 32px); }
+  .masthead .button { display: none; }
+  .brand { font-size: 18px; gap: 6px; white-space: nowrap; }
+  .brand svg { width: 30px; height: 24px; }
+  .call { width: 36px; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; min-width: 26px; }
 }
 @media (max-width: 390px) {
   .masthead .button .icon, .rating .icon { display: none; }

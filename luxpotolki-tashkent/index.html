@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#121313">
-  <title>Натяжные потолки и свет в Ташкенте — Luxpotolki</title>
-  <meta name="description" content="Сравните освещение одной гостиной, рассмотрите детали натяжного потолка и обсудите расчёт и замер с Luxpotolki в Ташкенте.">
+  <title>Toshkentda tortma shiftlar va yorug'lik — Luxpotolki</title>
+  <meta name="description" content="Bitta mehmonxonaning yoritilishini solishtiring, tortma shift tafsilotlarini ko'rib chiqing va hisob hamda o'lchovni Toshkentdagi Luxpotolki bilan muhokama qiling.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -16,11 +16,15 @@
       <a class="brand" href="#top">
         <span class="lightline" aria-hidden="true"></span>Luxpotolki
       </a>
-      <nav aria-label="По странице">
-        <a href="#light">Сценарии света</a>
-        <a href="#details">Детали потолка</a>
-        <a href="#contacts">Контакты</a>
+      <nav aria-label="Sahifa bo'ylab" data-ru-aria="По странице">
+        <a href="#light" data-ru="Сценарии света">Yorug'lik stsenariylari</a>
+        <a href="#details" data-ru="Детали потолка">Shift tafsilotlari</a>
+        <a href="#contacts" data-ru="Контакты">Aloqa</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
       <a class="phone" href="tel:+998975000333">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6.8 3H4.5A1.5 1.5 0 0 0 3 4.7C3.9 13.4 10.6 20.1 19.3 21a1.5 1.5 0 0 0 1.7-1.5v-2.4c0-.7-.4-1.2-1.1-1.4l-3.8-1.2a1.5 1.5 0 0 0-1.6.5l-1.2 1.5a15.7 15.7 0 0 1-5.8-5.8L9 9.5a1.5 1.5 0 0 0 .5-1.6L8.3 4.1C8.1 3.4 7.5 3 6.8 3Z"/>
@@ -34,20 +38,21 @@
     <section class="room" id="light" aria-labelledby="title" data-scene="all">
       <div class="exposure">
         <img src="assets/ceiling-track.webp" width="1344" height="756" fetchpriority="high"
-             alt="Матовый потолок гостиной с чёрным магнитным треком и подсветкой вдоль стены">
+             alt="Qora magnit trek va devor bo'ylab yoritish bilan mehmonxonaning mat shifti"
+             data-ru-alt="Матовый потолок гостиной с чёрным магнитным треком и подсветкой вдоль стены">
         <div class="track-shade" aria-hidden="true"></div>
         <div class="edge-shade" aria-hidden="true"></div>
       </div>
 
       <div class="wrap foreground">
         <div class="intro">
-          <p class="caption">Ташкент</p>
-          <h1 id="title">Натяжные потолки<br> и архитектурный свет</h1>
-          <a class="action" href="#contacts" data-request>Расчёт и замер <span class="arrow" aria-hidden="true"></span></a>
+          <p class="caption" data-ru="Ташкент">Toshkent</p>
+          <h1 id="title" data-ru-html="Натяжные потолки&lt;br&gt; и архитектурный свет">Tortma shiftlar<br> va me'moriy yorug'lik</h1>
+          <a class="action" href="#contacts" data-request><span data-ru="Расчёт и замер">Hisob va o'lchov</span> <span class="arrow" aria-hidden="true"></span></a>
         </div>
 
         <fieldset class="switchboard" hidden>
-          <legend>Визуализация света</legend>
+          <legend data-ru="Визуализация света">Yorug'lik vizualizatsiyasi</legend>
           <div class="switches">
             <label>
               <input type="radio" name="scene" value="all" checked>
@@ -56,7 +61,7 @@
                   <circle cx="16" cy="16" r="6"/>
                   <path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/>
                 </svg>
-                Весь свет
+                <span data-ru="Весь свет">Butun yorug'lik</span>
               </span>
             </label>
             <label>
@@ -65,7 +70,7 @@
                 <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
                   <path d="M2 6h28M9 6v4m14-4v4M6 10h6v10H6zM20 10l5 2-4 9-5-2zM9 24v3m8-3-1 3"/>
                 </svg>
-                Трек
+                <span data-ru="Трек">Trek</span>
               </span>
             </label>
             <label>
@@ -74,7 +79,7 @@
                 <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
                   <path d="M3 23V6h26v17M8 26V11h16v15"/>
                 </svg>
-                Контур
+                <span data-ru="Контур">Kontur</span>
               </span>
             </label>
           </div>
@@ -85,27 +90,30 @@
     <section class="details" id="details" aria-labelledby="details-title">
       <div class="wrap study">
         <div class="specs">
-          <h2 id="details-title">Детали потолка</h2>
+          <h2 id="details-title" data-ru="Детали потолка">Shift tafsilotlari</h2>
           <details name="feature" open>
-            <summary>Теневой профиль</summary>
-            <p>Узкий зазор между стеной и полотном образует ровную теневую линию по периметру. Потолочный плинтус здесь не нужен.</p>
-            <a href="#contacts" data-request>Обсудить профиль <span class="arrow" aria-hidden="true"></span></a>
+            <summary data-ru="Теневой профиль">Soya profili</summary>
+            <p data-ru="Узкий зазор между стеной и полотном образует ровную теневую линию по периметру. Потолочный плинтус здесь не нужен.">Devor va mato orasidagi tor tirqish perimetr bo'ylab tekis soya chizig'ini hosil qiladi. Bu yerda shift plintusi kerak emas.</p>
+            <a href="#contacts" data-request><span data-ru="Обсудить профиль">Profilni muhokama qilish</span> <span class="arrow" aria-hidden="true"></span></a>
             <img src="assets/ceiling-shadow-gap.webp" loading="lazy" width="1024" height="1024"
-                 alt="Тёмный зазор вдоль стены и встроенный трек с поворотным светильником">
+                 alt="Devor bo'ylab qorong'i tirqish va buriladigan chiroqli o'rnatilgan trek"
+                 data-ru-alt="Тёмный зазор вдоль стены и встроенный трек с поворотным светильником">
           </details>
           <details name="feature">
-            <summary>Световые линии</summary>
-            <p>В треке можно направить отдельные светильники на стол или стену. У световой линии светится вся полоса, а её изгибы задают рисунок на потолке.</p>
-            <a href="#contacts" data-request>Обсудить линии <span class="arrow" aria-hidden="true"></span></a>
+            <summary data-ru="Световые линии">Yorug'lik chiziqlari</summary>
+            <p data-ru="В треке можно направить отдельные светильники на стол или стену. У световой линии светится вся полоса, а её изгибы задают рисунок на потолке.">Trekda alohida chiroqlarni stol yoki devorga yo'naltirish mumkin. Yorug'lik chizig'ida butun tasma yonadi, uning egilishlari esa shiftdagi naqshni belgilaydi.</p>
+            <a href="#contacts" data-request><span data-ru="Обсудить линии">Chiziqlarni muhokama qilish</span> <span class="arrow" aria-hidden="true"></span></a>
             <img src="assets/ceiling-light-lines.webp" loading="lazy" width="1152" height="864"
-                 alt="Две ломаные световые линии проходят по потолку коридора">
+                 alt="Yo'lak shifti bo'ylab o'tgan ikkita siniq yorug'lik chizig'i"
+                 data-ru-alt="Две ломаные световые линии проходят по потолку коридора">
           </details>
           <details name="feature">
-            <summary>Ниша для штор</summary>
-            <p>Карниз скрыт за краем полотна. Шторы начинаются у самого потолка, а тёплая подсветка в нише подчёркивает складки ткани.</p>
-            <a href="#contacts" data-request>Обсудить нишу <span class="arrow" aria-hidden="true"></span></a>
+            <summary data-ru="Ниша для штор">Parda uyasi</summary>
+            <p data-ru="Карниз скрыт за краем полотна. Шторы начинаются у самого потолка, а тёплая подсветка в нише подчёркивает складки ткани.">Karniz mato cheti ortida yashirin. Pardalar shiftning o'zidan boshlanadi, uyadagi iliq yoritish esa mato burmalarini ta'kidlaydi.</p>
+            <a href="#contacts" data-request><span data-ru="Обсудить нишу">Uyani muhokama qilish</span> <span class="arrow" aria-hidden="true"></span></a>
             <img src="assets/ceiling-curtain-niche.webp" loading="lazy" width="864" height="1152"
-                 alt="Тёплый свет из потолочной ниши падает на полупрозрачные шторы">
+                 alt="Shift uyasidagi iliq yorug'lik yarim shaffof pardalarga tushadi"
+                 data-ru-alt="Тёплый свет из потолочной ниши падает на полупрозрачные шторы">
           </details>
         </div>
       </div>
@@ -116,38 +124,38 @@
     <div class="wrap">
       <div class="contact-grid">
         <div>
-          <h2 class="caption">Контакты</h2>
+          <h2 class="caption" data-ru="Контакты">Aloqa</h2>
           <a class="number" href="tel:+998975000333">+998 97 500 03 33</a>
           <div class="channels">
-            <a href="https://t.me/luxpotolkiuz" target="_blank" rel="noopener noreferrer">Telegram-канал <span class="arrow" aria-hidden="true"></span></a>
+            <a href="https://t.me/luxpotolkiuz" target="_blank" rel="noopener noreferrer"><span data-ru="Telegram-канал">Telegram-kanal</span> <span class="arrow" aria-hidden="true"></span></a>
           </div>
         </div>
         <address>
           <a href="https://yandex.ru/maps/org/201312064732/" target="_blank" rel="noopener noreferrer">
-            Ташкент <span class="arrow" aria-hidden="true"></span>
-            <span class="rating"><span aria-hidden="true">★</span> 4,4 · 7 оценок на Яндекс Картах</span>
+            <span data-ru="Ташкент">Toshkent</span> <span class="arrow" aria-hidden="true"></span>
+            <span class="rating"><span aria-hidden="true">★</span> <span data-ru="4,4 · 7 оценок на Яндекс Картах">4,4 · 7 ta baho Yandex Xaritalarda</span></span>
           </a>
         </address>
       </div>
       <div class="credits">
-        <small>Демо-концепт сайта для Luxpotolki</small>
-        <a href="#top">Наверх <span class="arrow" aria-hidden="true"></span></a>
+        <small data-ru="Демо-концепт сайта для Luxpotolki">Luxpotolki uchun sayt demo-konsepti</small>
+        <a href="#top"><span data-ru="Наверх">Yuqoriga</span> <span class="arrow" aria-hidden="true"></span></a>
       </div>
     </div>
   </footer>
 
   <dialog aria-labelledby="request-title">
     <form method="dialog">
-      <button type="submit" aria-label="Закрыть"></button>
-      <h2 id="request-title">Расчёт и замер</h2>
-      <label for="message">Сообщение для Luxpotolki</label>
+      <button type="submit" aria-label="Yopish" data-ru-aria="Закрыть"></button>
+      <h2 id="request-title" data-ru="Расчёт и замер">Hisob va o'lchov</h2>
+      <label for="message" data-ru="Сообщение для Luxpotolki">Luxpotolki uchun xabar</label>
       <textarea id="message" rows="5"></textarea>
-      <p>Добавьте площадь, если знаете её. При переходе текст скопируется в буфер обмена, а затем откроется Telegram-канал.</p>
+      <p data-ru="Добавьте площадь, если знаете её. При переходе текст скопируется в буфер обмена, а затем откроется Telegram-канал.">Maydonni bilsangiz, qo'shing. O'tishda matn buferga nusxalanadi, so'ng Telegram-kanal ochiladi.</p>
       <p class="copy-status" role="status" aria-live="polite" hidden></p>
       <div class="channels">
-        <a href="https://t.me/luxpotolkiuz" target="_blank" rel="noopener noreferrer" data-copy-open>Telegram-канал <span class="arrow" aria-hidden="true"></span></a>
+        <a href="https://t.me/luxpotolkiuz" target="_blank" rel="noopener noreferrer" data-copy-open><span data-ru="Telegram-канал">Telegram-kanal</span> <span class="arrow" aria-hidden="true"></span></a>
       </div>
-      <a class="call" href="tel:+998975000333">Позвонить +998 97 500 03 33</a>
+      <a class="call" href="tel:+998975000333"><span data-ru="Позвонить +998 97 500 03 33">Qo'ng'iroq qilish +998 97 500 03 33</span></a>
     </form>
   </dialog>
 </body>

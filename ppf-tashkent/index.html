@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#faf8f1">
-  <title>Ppf — оклейка машин и автосервис в Ташкенте</title>
-  <meta name="description" content="Отметьте на фото, какие зоны автомобиля нужно защитить плёнкой, и обсудите стоимость и удобное время с Ppf в Ташкенте.">
+  <title>Ppf — Toshkentda avtomobillarga plyonka tortish va avtoservis</title>
+  <meta name="description" content="Rasmda avtomobilning qaysi hududlarini plyonka bilan himoya qilish kerakligini belgilang va Toshkentdagi Ppf bilan narx hamda qulay vaqtni kelishing.">
   <link rel="canonical" href="https://umidgaipov.github.io/site-demos/ppf-tashkent/">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -26,11 +26,15 @@
   </svg>
   <header class="shell mast">
     <a href="#zones" class="logo" aria-label="Ppf"><svg aria-hidden="true"><use href="#shield"/></svg>Ppf</a>
-    <nav aria-label="Навигация">
-      <a href="#zones">Выбрать зоны</a>
-      <a href="#contacts">Контакты</a>
+    <nav aria-label="Navigatsiya" data-ru-aria="Навигация">
+      <a href="#zones" data-ru="Выбрать зоны">Hudud tanlash</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
     </nav>
     <a class="phone" href="tel:+998916352249">+998 91 635-22-49</a>
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
     <div class="social">
       <a href="https://t.me/+998916352249" target="_blank" rel="noopener noreferrer" aria-label="Telegram Ppf"><svg aria-hidden="true"><use href="#plane"/></svg></a>
     </div>
@@ -41,30 +45,30 @@
       <div class="intro">
         <a class="rating" href="https://yandex.ru/maps/org/ppf/89336966968/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z"/></svg>
-          <b>4,8</b><span>103 оценки на Яндекс Картах</span>
+          <b>4,8</b><span data-ru="103 оценки на Яндекс Картах">Yandex Xaritalarda 103 baho</span>
           <svg aria-hidden="true"><use href="#external"/></svg>
         </a>
-        <h1 id="title">Оклейка<br>в Ташкенте</h1>
-        <p id="instruction">Какие зоны хотите защитить плёнкой? Отметьте на фото одну или несколько.</p>
+        <h1 id="title" data-ru-html="Оклейка&lt;br&gt;в Ташкенте">Toshkentda<br>plyonka tortish</h1>
+        <p id="instruction" data-ru="Какие зоны хотите защитить плёнкой? Отметьте на фото одну или несколько.">Qaysi hududlarni plyonka bilan himoya qilmoqchisiz? Rasmda bir yoki bir nechta hududni belgilang.</p>
       </div>
 
-      <div class="car" role="group" aria-label="Выбор зон автомобиля" aria-describedby="instruction">
-        <img class="overview" src="assets/detailing-hero.webp" alt="Чёрный внедорожник под световыми сотами" width="1344" height="756" fetchpriority="high">
-        <button class="spot bodywork" type="button" data-zone="body" aria-pressed="false"><span>Кузов</span></button>
-        <button class="spot roof" type="button" data-zone="roof" aria-pressed="false"><span>Крыша</span></button>
-        <button class="spot sills" type="button" data-zone="sills" aria-pressed="false"><span>Пороги</span></button>
+      <div class="car" role="group" aria-label="Avtomobil hududlarini tanlash" data-ru-aria="Выбор зон автомобиля" aria-describedby="instruction">
+        <img class="overview" src="assets/detailing-hero.webp" alt="Yorug'lik uyalari ostidagi qora yo'ltanlamas" data-ru-alt="Чёрный внедорожник под световыми сотами" width="1344" height="756" fetchpriority="high">
+        <button class="spot bodywork" type="button" data-zone="body" aria-pressed="false"><span data-ru="Кузов">Kuzov</span></button>
+        <button class="spot roof" type="button" data-zone="roof" aria-pressed="false"><span data-ru="Крыша">Tom</span></button>
+        <button class="spot sills" type="button" data-zone="sills" aria-pressed="false"><span data-ru="Пороги">Ostonalar</span></button>
         <button class="lens" type="button" data-zone="film" aria-pressed="false">
           <img src="assets/detailing-polish.webp" alt="" width="1344" height="756">
-          <span>Плёнка</span>
+          <span data-ru="Плёнка">Plyonka</span>
         </button>
       </div>
 
       <div class="invitation">
         <button class="action" id="discuss" type="button" aria-haspopup="dialog">
-          Обсудить оклейку
+          <span data-ru="Обсудить оклейку">Plyonka bo'yicha yozish</span>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 11c0 4.6-3.8 8-8.5 8-1.1 0-2.1-.2-3-.5L3 21l1.4-5.2A7.5 7.5 0 0 1 3.5 11a8.5 8.5 0 0 1 17 0Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>
         </button>
-        <p id="selection" role="status">Можно попросить совет по выбору зон</p>
+        <p id="selection" role="status">Hududlarni tanlash bo'yicha maslahat so'rashingiz mumkin</p>
       </div>
     </section>
 
@@ -74,49 +78,49 @@
         <path d="M30 15q1 16 16 17-15 1-16 17-1-16-16-17 15-1 16-17Z" fill="currentColor" stroke="none"/>
         <path d="M45 13v10m-5-5h10"/>
       </svg>
-      <h2 id="note-title">Как снять деталь</h2>
-      <p id="tip" aria-live="polite">Сделайте общий кадр, затем подойдите ближе. Прикрепите оба снимка в чате, чтобы показать состояние лака и края деталей.</p>
+      <h2 id="note-title" data-ru="Как снять деталь">Qanday suratga olish kerak</h2>
+      <p id="tip" aria-live="polite" data-ru="Сделайте общий кадр, затем подойдите ближе. Прикрепите оба снимка в чате, чтобы показать состояние лака и края деталей.">Avval umumiy kadr oling, so'ng yaqinroqdan suratga oling. Lak holati va detallar chetlarini ko'rsatish uchun chatda ikkala rasmni ham biriktiring.</p>
     </aside>
   </main>
 
   <footer class="shell" id="contacts">
     <div class="directory">
       <div>
-        <h2>Оклейка машин и автосервис Ppf</h2>
+        <h2 data-ru="Оклейка машин и автосервис Ppf">Avtomobillarga plyonka tortish va avtoservis Ppf</h2>
         <a class="map" href="https://yandex.ru/maps/org/ppf/89336966968/" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#location"/></svg>Ташкент · Яндекс Карты<svg aria-hidden="true"><use href="#external"/></svg>
+          <svg aria-hidden="true"><use href="#location"/></svg><span data-ru="Ташкент · Яндекс Карты">Toshkent · Yandex Xaritalar</span><svg aria-hidden="true"><use href="#external"/></svg>
         </a>
       </div>
-      <a class="contact" href="tel:+998916352249"><span>Телефон</span>+998 91 635-22-49</a>
-      <a class="contact" href="https://t.me/+998916352249" target="_blank" rel="noopener noreferrer"><span>Telegram</span>Написать в чат</a>
+      <a class="contact" href="tel:+998916352249"><span data-ru="Телефон">Telefon</span>+998 91 635-22-49</a>
+      <a class="contact" href="https://t.me/+998916352249" target="_blank" rel="noopener noreferrer"><span>Telegram</span><em class="plain" data-ru="Написать в чат">Chatga yozish</em></a>
     </div>
-    <p class="signature">Демо-концепт сайта для Ppf</p>
+    <p class="signature" data-ru="Демо-концепт сайта для Ppf">Ppf uchun sayt demo-konsepti</p>
   </footer>
 
   <dialog id="inquiry" aria-labelledby="inquiry-title">
-    <button class="close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
-    <h2 id="inquiry-title">Обсудить оклейку</h2>
+    <button class="close" type="button" aria-label="Yopish" data-ru-aria="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <h2 id="inquiry-title" data-ru="Обсудить оклейку">Plyonka tortishni muhokama qilish</h2>
     <div class="chosen">
       <p id="subject"></p>
-      <button id="edit" type="button">Изменить</button>
+      <button id="edit" type="button" data-ru="Изменить">O'zgartirish</button>
     </div>
-    <label for="vehicle">Класс автомобиля</label>
+    <label for="vehicle" data-ru="Класс автомобиля">Avtomobil turi</label>
     <select id="vehicle">
-      <option value="">Не указывать</option>
-      <option>Седан</option><option>Кроссовер</option><option>Внедорожник</option>
-      <option>Хэтчбек</option><option>Минивэн</option><option>Другой</option>
+      <option value="" data-ru="Не указывать">Ko'rsatilmasin</option>
+      <option data-ru="Седан">Sedan</option><option data-ru="Кроссовер">Krossover</option><option data-ru="Внедорожник">Yo'ltanlamas</option>
+      <option data-ru="Хэтчбек">Xetchbek</option><option data-ru="Минивэн">Miniven</option><option data-ru="Другой">Boshqa</option>
     </select>
-    <label for="question">Что хотите оклеить или уточнить?</label>
-    <textarea id="question" rows="2" maxlength="320" placeholder="Например, переднюю часть кузова или скол на капоте"></textarea>
-    <label for="visit">Когда удобно приехать?</label>
-    <input id="visit" type="text" maxlength="90" placeholder="Укажите день или время по желанию">
-    <p class="guide">В Telegram откроется черновик. Текст также можно скопировать, чтобы вставить вручную. Фото можно добавить перед отправкой.</p>
+    <label for="question" data-ru="Что хотите оклеить или уточнить?">Nimalarga plyonka tortmoqchisiz yoki aniqlashtirmoqchisiz?</label>
+    <textarea id="question" rows="2" maxlength="320" placeholder="Masalan, kuzovning old qismi yoki kapotdagi tosh izi" data-ru-placeholder="Например, переднюю часть кузова или скол на капоте"></textarea>
+    <label for="visit" data-ru="Когда удобно приехать?">Qachon kelish qulay?</label>
+    <input id="visit" type="text" maxlength="90" placeholder="Istasangiz, kun yoki vaqtni yozing" data-ru-placeholder="Укажите день или время по желанию">
+    <p class="guide" data-ru="В Telegram откроется черновик. Текст также можно скопировать, чтобы вставить вручную. Фото можно добавить перед отправкой.">Telegramda xabar qoralamasi ochiladi. Matnni qo'lda joylashtirish uchun nusxalab olish ham mumkin. Yuborishdan oldin rasmlarni qo'shishingiz mumkin.</p>
     <div class="channels">
       <a class="action" id="telegram" href="https://t.me/+998916352249" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#plane"/></svg>Telegram</a>
-      <button class="action" id="copy" type="button">Скопировать</button>
+      <button class="action" id="copy" type="button" data-ru="Скопировать">Nusxalash</button>
     </div>
     <p id="feedback" role="status"></p>
-    <textarea id="manual" aria-label="Сообщение для копирования" rows="4" readonly hidden></textarea>
+    <textarea id="manual" aria-label="Nusxalash uchun xabar" data-ru-aria="Сообщение для копирования" rows="4" readonly hidden></textarea>
   </dialog>
 </body>
 </html>

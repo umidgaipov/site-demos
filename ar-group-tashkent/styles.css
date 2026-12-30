@@ -60,6 +60,23 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 .identity svg { width: 52px; height: 48px; color: var(--blue); }
 .city { color: var(--gray); }
 nav { margin-left: auto; gap: clamp(20px, 2.3vw, 48px); }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  flex-shrink: 0;
+  gap: 2px;
+}
+.lang-btn {
+  padding: 5px 8px;
+  min-height: 28px;
+  font: 600 12px/1 Arial, "Helvetica Neue", sans-serif;
+  letter-spacing: .03em;
+  color: var(--black);
+}
+.lang-btn[aria-pressed="true"] { background: var(--blue); color: white; }
+.lang-btn:focus-visible { outline: 2px solid #5475ff; outline-offset: 2px; }
 nav a, .phone { padding-block: 12px; }
 .phone { font-weight: 600; white-space: nowrap; }
 .mast .primary { font-size: inherit; min-height: 48px; gap: 20px; padding-inline: 18px; }
@@ -310,6 +327,7 @@ textarea {
   .mast { min-height: 74px; justify-content: space-between; gap: 8px; }
   .identity { gap: 8px; font-size: 12px; }
   .identity svg { width: 37px; height: 35px; }
+  .lang-btn { padding: 4px 6px; min-height: 26px; font-size: 11px; }
   .mast .primary { padding-inline: 12px; gap: 9px; min-height: 43px; font-size: 13px; }
   .mast .primary svg { width: 15px; }
   .phone, .maps { display: none; }
@@ -369,7 +387,9 @@ textarea {
 }
 @media (max-width: 380px) {
   .identity { font-size: 11px; }
-  .mast .primary { font-size: 12px; }
+  .lang-switch { padding: 1px; }
+  .lang-btn { padding: 4px 5px; min-height: 24px; font-size: 10.5px; }
+  .mast .primary { font-size: 12px; padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

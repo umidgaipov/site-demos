@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#411720">
-  <title>Optica Kamila — подбор очков и контактные линзы в Ташкенте</title>
-  <meta name="description" content="Салон оптики Optica Kamila в Ташкенте. Выберите форму оправы, спросите о контактных линзах или согласуйте визит в салон.">
+  <title data-ru="Optica Kamila — подбор очков и контактные линзы в Ташкенте">Optica Kamila — Toshkentda ko'zoynak va kontakt linzalar tanlash</title>
+  <meta name="description" content="Toshkentdagi Optica Kamila optika saloni. Ramka shaklini tanlang, kontakt linzalar haqida so'rang yoki salonga tashrif vaqtini kelishing." data-ru="Салон оптики Optica Kamila в Ташкенте. Выберите форму оправы, спросите о контактных линзах или согласуйте визит в салон.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -29,42 +29,46 @@
   </svg>
 
   <header class="wrap masthead">
-    <a class="brand" href="#top" aria-label="Optica Kamila, в начало"><svg aria-hidden="true"><use href="#mark"/></svg>Optica Kamila</a>
-    <nav aria-label="Разделы">
-      <a href="#frames">Оправы</a>
-      <a href="#lenses">Контактные линзы</a>
-      <a href="#salon">Салон</a>
+    <a class="brand" href="#top" aria-label="Optica Kamila, bosh sahifaga" data-ru-aria="Optica Kamila, в начало"><svg aria-hidden="true"><use href="#mark"/></svg>Optica Kamila</a>
+    <nav aria-label="Bo'limlar" data-ru-aria="Разделы">
+      <a href="#frames" data-ru="Оправы">Ramkalar</a>
+      <a href="#lenses" data-ru="Контактные линзы">Kontakt linzalar</a>
+      <a href="#salon" data-ru="Салон">Salon</a>
     </nav>
     <div class="actions">
-      <a class="call" href="tel:+998998468448" aria-label="Позвонить +998 99 846-84-48"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 99 846-84-48</span></a>
-      <a class="button dark" href="#salon" data-request="glasses">Написать<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="call" href="tel:+998998468448" aria-label="Qo'ng'iroq qilish +998 99 846-84-48" data-ru-aria="Позвонить +998 99 846-84-48"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 99 846-84-48</span></a>
+      <a class="button dark" href="#salon" data-request="glasses"><span data-ru="Написать">Yozish</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="headline">
       <div class="intro wrap">
-        <a class="location" href="#salon">Салон оптики · Ташкент</a>
-        <h1 id="headline">Подбор очков <span>и линз</span></h1>
-        <a href="#salon" class="button start" data-request="glasses">Начать подбор<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="location" href="#salon" data-ru="Салон оптики · Ташкент">Optika saloni · Toshkent</a>
+        <h1 id="headline" data-ru-html="Подбор очков &lt;span&gt;и линз&lt;/span&gt;">Ko'zoynak <span>va linzalar</span></h1>
+        <a href="#salon" class="button start" data-request="glasses"><span data-ru="Начать подбор">Tanlashni boshlash</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <div class="showcase" aria-label="Оправы крупным планом" role="group">
+      <div class="showcase" aria-label="Ramkalar yaqin planda" data-ru-aria="Оправы крупным планом" role="group">
         <div class="photo">
-          <img src="assets/optics-frames.webp" width="1344" height="756" alt="Янтарная оправа с пятнистым узором и тонкая металлическая оправа на рифлёном стекле" fetchpriority="high">
-          <button class="spot amber" type="button" data-focus="amber" aria-label="Рассмотреть узорчатую оправу" hidden></button>
-          <button class="spot metal" type="button" data-focus="metal" aria-label="Рассмотреть металлическую оправу" hidden></button>
+          <img src="assets/optics-frames.webp" width="1344" height="756" alt="Dog'li naqshli qahrabo ramka va qirrali shisha ustidagi ingichka metall ramka" data-ru-alt="Янтарная оправа с пятнистым узором и тонкая металлическая оправа на рифлёном стекле" fetchpriority="high">
+          <button class="spot amber" type="button" data-focus="amber" aria-label="Naqshli ramkani ko'rish" data-ru-aria="Рассмотреть узорчатую оправу" hidden></button>
+          <button class="spot metal" type="button" data-focus="metal" aria-label="Metall ramkani ko'rish" data-ru-aria="Рассмотреть металлическую оправу" hidden></button>
         </div>
         <div class="detail" hidden>
           <a data-request="glasses" href="#salon"><span></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-          <button type="button" class="close" aria-label="Показать обе оправы"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+          <button type="button" class="close" aria-label="Ikkala ramkani ko'rsatish" data-ru-aria="Показать обе оправы"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
         </div>
       </div>
       <div class="caption wrap">
-        <p>Выберите форму оправы или уточните наличие <a href="#lenses">контактных линз</a>.</p>
+        <p data-ru-html="Выберите форму оправы или уточните наличие &lt;a href=&quot;#lenses&quot;&gt;контактных линз&lt;/a&gt;.">Ramka shaklini tanlang yoki <a href="#lenses">kontakt linzalar</a> mavjudligini aniqlang.</p>
         <a class="rating" href="https://yandex.ru/maps/org/optica_kamila/203818976516/" target="_blank" rel="noopener noreferrer">
           <strong>5,0</strong>
           <span class="stars" aria-hidden="true"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
-          <span>119 оценок на Яндекс Картах</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+          <span data-ru="119 оценок на Яндекс Картах">Yandex Xaritalarda 119 ta baho</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg>
         </a>
       </div>
     </section>
@@ -72,8 +76,8 @@
     <section class="shapes" id="frames" aria-labelledby="frame-title">
       <div class="wrap selection">
         <div>
-          <h2 id="frame-title">Форма оправы</h2>
-          <p>Какая вам ближе?</p>
+          <h2 id="frame-title" data-ru="Форма оправы">Ramka shakli</h2>
+          <p data-ru="Какая вам ближе?">Qaysi biri sizga ko'proq yoqadi?</p>
         </div>
         <div class="models">
           <a href="#salon" data-request="glasses" data-frame="round">
@@ -81,26 +85,26 @@
               <circle cx="48" cy="40" r="32"/><circle cx="132" cy="40" r="32"/>
               <path d="M79 33q11-10 22 0M17 32H9v-5h10m144 5h8v-5h-10"/>
             </svg>
-            Круглая
+            <span data-ru="Круглая">Dumaloq</span>
           </a>
           <a href="#salon" data-request="glasses" data-frame="square">
             <svg viewBox="0 0 180 78" aria-hidden="true">
               <path stroke-width="5" d="M8 19q31-6 64-1 8 1 7 12l-3 21q-1 10-11 11-20 3-40 0-9-2-11-12l-3-21-3-2Zm164 0q-31-6-64-1-8 1-7 12l3 21q1 10 11 11 20 3 40 0 9-2 11-12l3-21 3-2ZM78 26q12-5 24 0"/>
             </svg>
-            Прямоугольная
+            <span data-ru="Прямоугольная">To'rtburchak</span>
           </a>
           <a href="#salon" data-request="glasses" data-frame="cat">
             <svg viewBox="0 0 180 78" aria-hidden="true">
               <path stroke-width="4.5" d="M6 12q34-4 65 11 14 6 6 24-7 18-29 18Q20 65 13 34L6 20Zm168 0q-34-4-65 11-14 6-6 24 7 18 29 18 28 0 35-31l7-14ZM79 32q11-8 22 0"/>
               <path fill="currentColor" d="M7 12q31-4 62 10-34-10-47 0-7 6-6 18ZM173 12q-31-4-62 10 34-10 47 0 7 6 6 18Z"/>
             </svg>
-            Кошачий глаз
+            <span data-ru="Кошачий глаз">Mushuk ko'zi</span>
           </a>
           <a href="#salon" data-request="glasses" data-frame="aviator">
             <svg viewBox="0 0 180 78" aria-hidden="true">
               <path d="M80 30Q77 13 47 13q-26 0-31 19-10 35 17 37 19 2 39-18 10-9 8-21Zm20 0q3-17 33-17 26 0 31 19 10 35-17 37-19 2-39-18-10-9-8-21ZM51 13h78M80 30q10-9 20 0M18 27h-8v-4h10m142 4h8v-4h-10"/>
             </svg>
-            Авиатор
+            <span data-ru="Авиатор">Aviator</span>
           </a>
         </div>
       </div>
@@ -109,9 +113,9 @@
     <section class="wrap lenses" id="lenses" aria-labelledby="lens-title">
       <div class="lens-art" aria-hidden="true"><div></div></div>
       <div class="lens-copy">
-        <h2 id="lens-title">Контактные линзы</h2>
-        <p>Ищете такие же, как у вас сейчас? Укажите название линз или приложите фото упаковки в&nbsp;переписке с&nbsp;салоном.</p>
-        <a class="button primary" href="#salon" data-request="lenses">Уточнить наличие<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h2 id="lens-title" data-ru="Контактные линзы">Kontakt linzalar</h2>
+        <p data-ru-html="Ищете такие же, как у вас сейчас? Укажите название линз или приложите фото упаковки в&amp;nbsp;переписке с&amp;nbsp;салоном.">Hozirgi linzalaringiz bilan bir xilini izlayapsizmi? Yozishmada linza nomini yozing yoki qadoq rasmini yuboring.</p>
+        <a class="button primary" href="#salon" data-request="lenses"><span data-ru="Уточнить наличие">Mavjudligini so\'rash</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
 
@@ -119,59 +123,59 @@
       <div class="wrap visit">
         <div class="address">
           <h2 id="salon-title">Optica Kamila</h2>
-          <a class="map" href="https://yandex.ru/maps/org/optica_kamila/203818976516/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент · Показать на карте<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="map" href="https://yandex.ru/maps/org/optica_kamila/203818976516/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент · Показать на карте">Toshkent · Xaritada ko'rsatish</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           <a class="number" href="tel:+998998468448">+998 99 846-84-48</a>
           <div class="channels">
             <a href="https://t.me/Optika_kamila" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
             <a href="https://www.instagram.com/kamila_optika" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Instagram</a>
           </div>
         </div>
-        <img src="assets/optics-boutique.webp" alt="Светлый интерьер с витринами для очков" width="1344" height="756" loading="lazy">
+        <img src="assets/optics-boutique.webp" alt="Ko'zoynak vitrinalari bo'lgan yorug' interyer" data-ru-alt="Светлый интерьер с витринами для очков" width="1344" height="756" loading="lazy">
       </div>
     </section>
   </main>
   <footer>
-    <div class="wrap foot"><span>Демо-концепт сайта для Optica Kamila</span><a href="#top">Наверх<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="wrap foot"><span data-ru="Демо-концепт сайта для Optica Kamila">Optica Kamila uchun sayt demo-konsepti</span><a href="#top"><span data-ru="Наверх">Yuqoriga</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
   </footer>
 
   <dialog aria-labelledby="request-title">
     <div class="sheet">
       <div class="heading">
-        <h2 id="request-title">Написать в салон</h2>
-        <button class="close" type="button" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+        <h2 id="request-title" data-ru="Написать в салон">Salonga yozish</h2>
+        <button class="close" type="button" aria-label="Yopish" data-ru-aria="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
       </div>
       <fieldset>
-        <legend>Что вас интересует?</legend>
-        <label><input type="radio" name="topic" value="glasses" checked><span>Очки</span></label>
-        <label><input type="radio" name="topic" value="lenses"><span>Контактные линзы</span></label>
+        <legend data-ru="Что вас интересует?">Nima qiziqtiryapti?</legend>
+        <label><input type="radio" name="topic" value="glasses" checked><span><span data-ru="Очки">Ko\'zoynak</span></span></label>
+        <label><input type="radio" name="topic" value="lenses"><span data-ru="Контактные линзы">Kontakt linzalar</span></label>
       </fieldset>
       <div class="parameters" id="glasses">
-        <label>Оправа
+        <label><span data-ru="Оправа">Ramka</span>
           <select id="frame">
-            <option value="">Пока выбираю</option>
-            <option value="round">Круглая</option>
-            <option value="square">Прямоугольная</option>
-            <option value="cat">Кошачий глаз</option>
-            <option value="aviator">Авиатор</option>
-            <option value="amber">Узорчатая</option>
-            <option value="metal">Металлическая</option>
+            <option value="" data-ru="Пока выбираю">Hali tanlayapman</option>
+            <option value="round" data-ru="Круглая">Dumaloq</option>
+            <option value="square" data-ru="Прямоугольная">To'rtburchak</option>
+            <option value="cat" data-ru="Кошачий глаз">Mushuk ko'zi</option>
+            <option value="aviator" data-ru="Авиатор">Aviator</option>
+            <option value="amber" data-ru="Узорчатая">Naqshli</option>
+            <option value="metal" data-ru="Металлическая">Metall</option>
           </select>
         </label>
-        <label>Рецепт
+        <label><span data-ru="Рецепт">Retsept</span>
           <select id="prescription">
-            <option value="">Не указывать</option>
-            <option value="yes">Есть рецепт</option>
-            <option value="no">Нет рецепта</option>
+            <option value="" data-ru="Не указывать">Ko'rsatilmasin</option>
+            <option value="yes" data-ru="Есть рецепт">Retsept bor</option>
+            <option value="no" data-ru="Нет рецепта">Retsept yo'q</option>
           </select>
         </label>
       </div>
-      <label id="lenses-choice" hidden>Какие линзы ищете?
-        <input id="product" maxlength="100" placeholder="Название с упаковки, если помните">
+      <label id="lenses-choice" hidden><span data-ru="Какие линзы ищете?">Qaysi linzalarni qidiryapsiz?</span>
+        <input id="product" maxlength="100" placeholder="Esingizda bo\'lsa, qadoqdagi nomi" data-ru-placeholder="Название с упаковки, если помните">
       </label>
-      <label>Когда удобно прийти? <small>По желанию</small>
-        <input id="visit-time" maxlength="80" placeholder="Например, в субботу после обеда">
+      <label><span data-ru="Когда удобно прийти?">Qachon kelish qulay?</span> <small data-ru="По желанию">Ixtiyoriy</small>
+        <input id="visit-time" maxlength="80" placeholder="Masalan, shanba kuni tushdan keyin" data-ru-placeholder="Например, в субботу после обеда">
       </label>
-      <label>Ваше сообщение
+      <label><span data-ru="Ваше сообщение">Xabaringiz</span>
         <textarea id="message" rows="4" readonly></textarea>
       </label>
       <div class="send">
@@ -179,7 +183,7 @@
         <a id="ig" href="https://www.instagram.com/kamila_optika" class="button dark"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Instagram</a>
       </div>
       <p role="status"></p>
-      <a class="manual" href="https://www.instagram.com/kamila_optika" target="_blank" rel="noopener noreferrer" hidden>Открыть профиль Instagram ↗</a>
+      <a class="manual" data-ru="Открыть профиль Instagram ↗" href="https://www.instagram.com/kamila_optika" target="_blank" rel="noopener noreferrer" hidden>Instagram profilini ochish ↗</a>
     </div>
   </dialog>
 </body>

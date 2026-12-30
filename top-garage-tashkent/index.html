@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Top Garage — студия тюнинга автомобилей в Ташкенте</title>
-  <meta name="description" content="Отметьте на фото, что хотите изменить в автомобиле, и обсудите свой проект с Top Garage в Ташкенте.">
+  <title>Top Garage — Toshkentdagi avtomobil tyuning studiyasi</title>
+  <meta name="description" content="Suratda avtomobilingizda nimani o'zgartirmoqchi ekaningizni belgilang va loyihangizni Toshkentdagi Top Garage bilan muhokama qiling.">
   <link rel="canonical" href="https://umidgaipov.github.io/site-demos/top-garage-tashkent/">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
@@ -39,25 +39,29 @@
         <div class="identity">
           <a href="#top" aria-label="Top Garage"><svg class="logo"><use href="#monogram"/></svg></a>
           <a class="location" href="https://yandex.ru/maps/org/top_garage/200862516198/" target="_blank" rel="noopener">
-            <svg class="icon"><use href="#pin"/></svg>Ташкент
+            <svg class="icon"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span>
           </a>
         </div>
-        <nav aria-label="Навигация">
-          <a href="#details">В деталях</a>
-          <button type="button" data-open>Обсудить проект</button>
-          <a href="#contacts">Контакты</a>
+        <nav aria-label="Navigatsiya" data-ru-aria="Навигация">
+          <a href="#details" data-ru="В деталях">Batafsil</a>
+          <button type="button" data-open data-ru="Обсудить проект">Loyihani muhokama qilish</button>
+          <a href="#contacts" data-ru="Контакты">Aloqa</a>
         </nav>
         <div class="direct">
-          <a class="call" href="tel:+998944228090" aria-label="Позвонить +998 94 422-80-90">
+          <div class="lang-switch" role="group" aria-label="Til / Язык">
+            <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+            <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+          </div>
+          <a class="call" href="tel:+998944228090" aria-label="Qo'ng'iroq qilish +998 94 422-80-90" data-ru-aria="Позвонить +998 94 422-80-90">
             <svg class="icon"><use href="#phone"/></svg><span>+998 94 422-80-90</span>
           </a>
           <a href="https://instagram.com/topgarage_uz" aria-label="Instagram" target="_blank" rel="noopener"><svg class="icon"><use href="#ig"/></svg></a>
         </div>
       </header>
 
-      <p class="kicker discipline">Студия тюнинга автомобилей</p>
+      <p class="kicker discipline" data-ru="Студия тюнинга автомобилей">Avtomobil tyuning studiyasi</p>
       <div class="scene">
-        <img class="garage" src="assets/tuning-garage.webp" width="1344" height="756" fetchpriority="high" alt="Серебристое купе с бронзовыми дисками в студии">
+        <img class="garage" src="assets/tuning-garage.webp" width="1344" height="756" fetchpriority="high" alt="Studiyadagi bronza diskli kumushrang kupe" data-ru-alt="Серебристое купе с бронзовыми дисками в студии">
         <h1 id="title">
           <span class="sr">Top Garage</span>
           <svg viewBox="0 0 348 148" aria-hidden="true">
@@ -79,61 +83,61 @@
           </svg>
         </h1>
         <div class="roof" aria-hidden="true"></div>
-        <div class="hotspots" role="group" aria-label="Выберите доработки на фото">
+        <div class="hotspots" role="group" aria-label="Suratda o'zgartirmoqchi bo'lgan qismlarni tanlang" data-ru-aria="Выберите доработки на фото">
           <svg class="guides" viewBox="0 0 1000 562.5" aria-hidden="true">
             <g data-guide="body"><path d="M155 262H257L303 296"/><circle cx="303" cy="296" r="3"/></g>
             <g data-guide="equipment"><path d="M155 400H265L322 350"/><circle cx="322" cy="350" r="3"/></g>
             <g data-guide="cabin"><path d="M845 262H750L685 244"/><circle cx="685" cy="244" r="3"/></g>
             <g data-guide="exhaust"><path d="M862 417H844L810 400"/><circle cx="810" cy="400" r="3"/></g>
           </svg>
-          <button type="button" data-part="body" aria-pressed="false">Внешний вид</button>
-          <button type="button" data-part="equipment" aria-pressed="false">Оснащение</button>
-          <button type="button" data-part="cabin" aria-pressed="false">Салон</button>
-          <button type="button" data-part="exhaust" aria-pressed="false">Выхлоп</button>
+          <button type="button" data-part="body" aria-pressed="false" data-ru="Внешний вид">Tashqi ko'rinish</button>
+          <button type="button" data-part="equipment" aria-pressed="false" data-ru="Оснащение">Jihozlanish</button>
+          <button type="button" data-part="cabin" aria-pressed="false" data-ru="Салон">Salon</button>
+          <button type="button" data-part="exhaust" aria-pressed="false" data-ru="Выхлоп">Egzoz</button>
         </div>
       </div>
 
       <div class="console wrap">
         <div class="hint">
           <svg class="icon"><use href="#target"/></svg>
-          <p aria-live="polite" id="selection">Выберите детали на фото</p>
+          <p aria-live="polite" id="selection" data-ru="Выберите детали на фото">Suratdagi qismlarni tanlang</p>
         </div>
-        <button type="button" class="action" data-open>Собрать заявку <svg class="icon"><use href="#arrow"/></svg></button>
+        <button type="button" class="action" data-open><span data-ru="Собрать заявку">So'rov tuzish</span> <svg class="icon"><use href="#arrow"/></svg></button>
         <a class="rating" href="https://yandex.ru/maps/org/top_garage/200862516198/" target="_blank" rel="noopener">
-          <b>★ <span>5,0</span></b><span>107 оценок <span>на Яндекс Картах</span></span><svg class="icon"><use href="#arrow"/></svg>
+          <b>★ <span>5,0</span></b><span data-ru-html="107 оценок &lt;span&gt;на Яндекс Картах&lt;/span&gt;">107 ta baho <span>Yandex Xaritalarda</span></span><svg class="icon"><use href="#arrow"/></svg>
         </a>
       </div>
     </section>
 
     <section class="details wrap" id="details" aria-labelledby="closeup">
       <div class="section-line">
-        <h2 class="kicker" id="closeup">В деталях</h2>
-        <p>Добавьте пожелания в заявку</p>
+        <h2 class="kicker" id="closeup" data-ru="В деталях">Batafsil</h2>
+        <p data-ru="Добавьте пожелания в заявку">Istaklaringizni so'rovga qo'shing</p>
       </div>
       <div class="pair">
         <article class="sound">
           <div class="photo">
-            <img src="assets/tuning-exhaust.webp" alt="Титановые насадки выхлопа и карбоновый диффузор" width="1152" height="864" loading="lazy">
-            <h3>Выхлоп</h3>
+            <img src="assets/tuning-exhaust.webp" alt="Titan egzoz uchlari va karbon diffuzor" data-ru-alt="Титановые насадки выхлопа и карбоновый диффузор" width="1152" height="864" loading="lazy">
+            <h3 data-ru="Выхлоп">Egzoz</h3>
           </div>
-          <div class="options" role="group" aria-label="Пожелания к выхлопу">
-            <button type="button" data-option="exhaust" aria-pressed="false">Более низкий тон</button>
-            <button type="button" data-option="exhaust" aria-pressed="false">Меньше гула в салоне</button>
-            <button type="button" data-option="exhaust" aria-pressed="false">Другие насадки</button>
+          <div class="options" role="group" aria-label="Egzoz tizimi bo'yicha istaklar" data-ru-aria="Пожелания к выхлопу">
+            <button type="button" data-option="exhaust" aria-pressed="false" data-ru="Более низкий тон">Pastroq, chuqur ovoz</button>
+            <button type="button" data-option="exhaust" aria-pressed="false" data-ru="Меньше гула в салоне">Salonda kamroq g'uvillash</button>
+            <button type="button" data-option="exhaust" aria-pressed="false" data-ru="Другие насадки">Boshqa uchliklar</button>
           </div>
-          <button type="button" class="text-link" data-open>Перейти к заявке <svg class="icon"><use href="#arrow"/></svg></button>
+          <button type="button" class="text-link" data-open><span data-ru="Перейти к заявке">So'rovga o'tish</span> <svg class="icon"><use href="#arrow"/></svg></button>
         </article>
         <article class="interior">
           <div class="photo">
-            <img src="assets/tuning-cabin.webp" alt="Руль с алькантарой, контрастной строчкой и карбоновыми лепестками" width="864" height="1152" loading="lazy">
-            <h3>Салон</h3>
+            <img src="assets/tuning-cabin.webp" alt="Alkantara qoplamali, kontrast chokli va karbon yaproqchali rul" data-ru-alt="Руль с алькантарой, контрастной строчкой и карбоновыми лепестками" width="864" height="1152" loading="lazy">
+            <h3 data-ru="Салон">Salon</h3>
           </div>
-          <div class="options" role="group" aria-label="Пожелания к салону">
-            <button type="button" data-option="cabin" aria-pressed="false">Перетяжка руля</button>
-            <button type="button" data-option="cabin" aria-pressed="false">Контрастная строчка</button>
-            <button type="button" data-option="cabin" aria-pressed="false">Карбоновые вставки</button>
+          <div class="options" role="group" aria-label="Salon bo'yicha istaklar" data-ru-aria="Пожелания к салону">
+            <button type="button" data-option="cabin" aria-pressed="false" data-ru="Перетяжка руля">Rulni qayta qoplash</button>
+            <button type="button" data-option="cabin" aria-pressed="false" data-ru="Контрастная строчка">Kontrast chok</button>
+            <button type="button" data-option="cabin" aria-pressed="false" data-ru="Карбоновые вставки">Karbon qo'shimchalar</button>
           </div>
-          <button type="button" class="text-link" data-open>Перейти к заявке <svg class="icon"><use href="#arrow"/></svg></button>
+          <button type="button" class="text-link" data-open><span data-ru="Перейти к заявке">So'rovga o'tish</span> <svg class="icon"><use href="#arrow"/></svg></button>
         </article>
       </div>
     </section>
@@ -141,49 +145,49 @@
 
   <footer id="contacts" class="wrap">
     <div class="section-line">
-      <h2 class="kicker">Связаться со студией</h2>
-      <a href="https://yandex.ru/maps/org/top_garage/200862516198/" target="_blank" rel="noopener">Ташкент на карте <svg class="icon"><use href="#arrow"/></svg></a>
+      <h2 class="kicker" data-ru="Связаться со студией">Studiya bilan bog'lanish</h2>
+      <a href="https://yandex.ru/maps/org/top_garage/200862516198/" target="_blank" rel="noopener"><span data-ru="Ташкент на карте">Toshkent xaritada</span> <svg class="icon"><use href="#arrow"/></svg></a>
     </div>
     <div class="contact">
       <a href="tel:+998944228090">+998 94 422-80-90</a>
-      <button type="button" class="action" data-open>Обсудить проект <svg class="icon"><use href="#arrow"/></svg></button>
+      <button type="button" class="action" data-open><span data-ru="Обсудить проект">Loyihani muhokama qilish</span> <svg class="icon"><use href="#arrow"/></svg></button>
     </div>
     <div class="networks">
       <a href="https://instagram.com/topgarage_uz" target="_blank" rel="noopener"><svg class="icon"><use href="#ig"/></svg>Instagram</a>
     </div>
     <div class="credit">
-      <a href="#top" aria-label="В начало"><svg class="logo"><use href="#monogram"/></svg></a>
-      <small>Демо-концепт сайта для Top Garage</small>
+      <a href="#top" aria-label="Boshiga qaytish" data-ru-aria="В начало"><svg class="logo"><use href="#monogram"/></svg></a>
+      <small data-ru="Демо-концепт сайта для Top Garage">Top Garage uchun sayt demo-konsepti</small>
     </div>
   </footer>
 
   <dialog id="brief" aria-labelledby="brief-title">
     <div class="sheet">
       <div class="sheet-head">
-        <h2 id="brief-title">Ваша заявка</h2>
-        <button type="button" id="close" aria-label="Закрыть">×</button>
+        <h2 id="brief-title" data-ru="Ваша заявка">Sizning so'rovingiz</h2>
+        <button type="button" id="close" aria-label="Yopish" data-ru-aria="Закрыть">×</button>
       </div>
-      <div class="choices" role="group" aria-label="Направления тюнинга">
-        <button type="button" data-part="body" aria-pressed="false">Внешний вид</button>
-        <button type="button" data-part="equipment" aria-pressed="false">Оснащение</button>
-        <button type="button" data-part="cabin" aria-pressed="false">Салон</button>
-        <button type="button" data-part="exhaust" aria-pressed="false">Выхлоп</button>
+      <div class="choices" role="group" aria-label="Tyuning yo'nalishlari" data-ru-aria="Направления тюнинга">
+        <button type="button" data-part="body" aria-pressed="false" data-ru="Внешний вид">Tashqi ko'rinish</button>
+        <button type="button" data-part="equipment" aria-pressed="false" data-ru="Оснащение">Jihozlanish</button>
+        <button type="button" data-part="cabin" aria-pressed="false" data-ru="Салон">Salon</button>
+        <button type="button" data-part="exhaust" aria-pressed="false" data-ru="Выхлоп">Egzoz</button>
       </div>
       <div id="extras" class="options"></div>
-      <label for="car">Марка и модель</label>
-      <input id="car" type="text" maxlength="80" placeholder="Можно добавить год выпуска" autocomplete="off">
-      <label for="notes">Что хочется изменить?</label>
-      <textarea id="notes" maxlength="400" rows="2" placeholder="Например, хочу более глубокий звук без гула на трассе"></textarea>
+      <label for="car" data-ru="Марка и модель">Marka va model</label>
+      <input id="car" type="text" maxlength="80" placeholder="Ishlab chiqarilgan yilini ham yozish mumkin" data-ru-placeholder="Можно добавить год выпуска" autocomplete="off">
+      <label for="notes" data-ru="Что хочется изменить?">Nimani o'zgartirmoqchisiz?</label>
+      <textarea id="notes" maxlength="400" rows="2" placeholder="Masalan, trassada g'uvillashsiz chuqurroq ovoz xohlayman" data-ru-placeholder="Например, хочу более глубокий звук без гула на трассе"></textarea>
       <div class="message-head">
-        <label for="message">Текст для студии</label>
-        <button type="button" id="copy-text"><svg class="icon"><use href="#copy"/></svg>Скопировать</button>
+        <label for="message" data-ru="Текст для студии">Studiya uchun matn</label>
+        <button type="button" id="copy-text"><svg class="icon"><use href="#copy"/></svg><span data-ru="Скопировать">Nusxalash</span></button>
       </div>
       <textarea id="message" rows="4" readonly></textarea>
       <p role="status" id="status"></p>
       <div class="send">
         <a id="instagram" href="https://instagram.com/topgarage_uz" target="_blank" rel="noopener"><svg class="icon"><use href="#ig"/></svg>Instagram</a>
       </div>
-      <p class="tip">При нажатии скопируем текст заявки и откроем Instagram — вставьте его в переписку. Отправляете вы.</p>
+      <p class="tip" data-ru="При нажатии скопируем текст заявки и откроем Instagram — вставьте его в переписку. Отправляете вы.">Bosganingizda so'rov matnini nusxalab, Instagram'ni ochamiz — uni yozishmaga joylashtiring. Xabarni o'zingiz yuborasiz.</p>
     </div>
   </dialog>
 </body>

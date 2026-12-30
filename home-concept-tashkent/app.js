@@ -1,5 +1,40 @@
 'use strict';
 
+const metaDesc = document.querySelector('meta[name="description"]');
+const pageMeta = {
+  uz: {
+    title: document.title,
+    desc: metaDesc ? metaDesc.getAttribute('content') : ''
+  },
+  ru: {
+    title: 'Home Concept — дизайн интерьеров в Ташкенте',
+    desc: 'Студия дизайна интерьеров Home Concept в Ташкенте. Планировка, отделка и палитра, мебель и свет. Подберите палитру и соберите свой запрос в студию.'
+  }
+};
+
+document.querySelectorAll('[data-ru]').forEach(el => {
+  el.dataset.uz = el.textContent;
+});
+document.querySelectorAll('[data-ru-html]').forEach(el => {
+  el.dataset.uzHtml = el.innerHTML;
+});
+document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+  el.dataset.uzPlaceholder = el.getAttribute('placeholder') || '';
+});
+document.querySelectorAll('[data-ru-aria]').forEach(el => {
+  el.dataset.uzAria = el.getAttribute('aria-label') || '';
+});
+document.querySelectorAll('[data-ru-alt]').forEach(el => {
+  el.dataset.uzAlt = el.getAttribute('alt') || '';
+});
+document.querySelectorAll('[data-ru-title]').forEach(el => {
+  el.dataset.uzTitle = el.getAttribute('title') || '';
+});
+document.querySelectorAll('[data-ru-value]').forEach(el => {
+  el.dataset.uzValue = el.getAttribute('value') || '';
+});
+
+const langButtons = document.querySelectorAll('[data-set-lang]');
 const montage = document.querySelector('.montage');
 const swatches = [...document.querySelectorAll('.samples button')];
 const chosen = document.querySelector('#chosen');
@@ -11,6 +46,7 @@ const personal = document.querySelector('#personal');
 const send = document.querySelector('#send');
 const statusText = document.querySelector('#status');
 const manual = document.querySelector('#manual');
+let currentLang = 'uz';
 
 function message() {
   return [bodyText.textContent, personal.value.trim()].filter(Boolean).join('\n\n');
@@ -34,7 +70,9 @@ async function copyMessage(successText) {
     manual.hidden = false;
     manual.focus();
     manual.select();
-    statusText.textContent = 'Скопируйте выделенное сообщение вручную.';
+    statusText.textContent = currentLang === 'ru'
+      ? 'Скопируйте выделенное сообщение вручную.'
+      : "Belgilangan xabarni qo'lda nusxalang.";
   }
 }
 
@@ -51,18 +89,66 @@ function compose() {
   }
 
   const palette = montage.dataset.tone === 'original' ? '' : chosen.textContent;
-  const lines = ['Здравствуйте! Хочу обсудить дизайн интерьера со студией «Home Concept».'];
+  const lines = [currentLang === 'ru'
+    ? 'Здравствуйте! Хочу обсудить дизайн интерьера со студией «Home Concept».'
+    : "Assalomu alaykum! «Home Concept» studiyasi bilan interyer dizaynini muhokama qilmoqchiman."];
   if (sections.length) lines.push(sections.join('\n'));
-  if (palette) lines.push('На сайте мне понравилась палитра «' + palette + '».');
-  if (!sections.length && !palette) lines.push('Подскажите, с чего лучше начать?');
+  if (palette) {
+    lines.push(currentLang === 'ru'
+      ? 'На сайте мне понравилась палитра «' + palette + '».'
+      : 'Saytda menga «' + palette + '» palitrasi yoqdi.');
+  }
+  if (!sections.length && !palette) {
+    lines.push(currentLang === 'ru' ? 'Подскажите, с чего лучше начать?' : 'Qayerdan boshlashni maslahat berasiz?');
+  }
   bodyText.textContent = lines.join('\n\n');
 
   const parts = [];
-  if (total) parts.push('Выбрано задач: ' + total);
-  if (palette) parts.push('Палитра «' + palette + '»');
-  summary.textContent = parts.join(' · ') || 'Можно начать со своего вопроса.';
+  if (total) parts.push((currentLang === 'ru' ? 'Выбрано задач: ' : 'Tanlangan vazifalar: ') + total);
+  if (palette) parts.push((currentLang === 'ru' ? 'Палитра «' : 'Palitra «') + palette + '»');
+  summary.textContent = parts.join(' · ') || (currentLang === 'ru'
+    ? 'Можно начать со своего вопроса.'
+    : "O'z savolingizdan boshlashingiz mumkin.");
   clearFeedback();
 }
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  document.title = pageMeta[currentLang].title;
+  if (metaDesc) metaDesc.setAttribute('content', pageMeta[currentLang].desc);
+  langButtons.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+  document.querySelectorAll('[data-ru-title]').forEach(el => {
+    el.setAttribute('title', currentLang === 'ru' ? el.dataset.ruTitle : el.dataset.uzTitle);
+  });
+  document.querySelectorAll('[data-ru-value]').forEach(el => {
+    el.setAttribute('value', currentLang === 'ru' ? el.dataset.ruValue : el.dataset.uzValue);
+  });
+  const pressed = swatches.find(item => item.getAttribute('aria-pressed') === 'true') || swatches[0];
+  chosen.textContent = pressed.getAttribute('aria-label');
+  compose();
+}
+
+langButtons.forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
 
 for (const swatch of swatches) {
   swatch.addEventListener('click', () => {
@@ -85,12 +171,14 @@ letter.addEventListener('click', event => {
 personal.addEventListener('input', clearFeedback);
 
 send.addEventListener('click', () => {
-  copyMessage('Текст скопирован. Вставьте его в сообщения Instagram.');
+  copyMessage(currentLang === 'ru'
+    ? 'Текст скопирован. Вставьте его в сообщения Instagram.'
+    : "Matn nusxalandi. Uni Instagram xabarlariga joylashtiring.");
 });
 
 document.querySelector('#copy').addEventListener('click', () => {
-  copyMessage('Текст скопирован.');
+  copyMessage(currentLang === 'ru' ? 'Текст скопирован.' : 'Matn nusxalandi.');
 });
 
 window.addEventListener('pageshow', compose);
-compose();
+setLang('uz');

@@ -1,25 +1,61 @@
 'use strict';
 
-const languages = document.querySelector('.languages');
-const switches = languages.querySelectorAll('button');
+const metaDesc = document.querySelector('meta[name="description"]');
+const pageMeta = {
+  uz: {
+    title: document.title,
+    desc: metaDesc ? metaDesc.getAttribute('content') : ''
+  },
+  ru: {
+    title: 'Shox Med — диагностический центр в Ташкенте',
+    desc: 'Диагностический центр Shox Med в Ташкенте. Уточните, можно ли пройти у нас нужное исследование, как к нему подготовиться и когда прийти.'
+  }
+};
+
+document.querySelectorAll('[data-ru]').forEach(el => {
+  el.dataset.uz = el.textContent;
+});
+document.querySelectorAll('[data-ru-html]').forEach(el => {
+  el.dataset.uzHtml = el.innerHTML;
+});
+document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+  el.dataset.uzPlaceholder = el.getAttribute('placeholder') || '';
+});
+document.querySelectorAll('[data-ru-aria]').forEach(el => {
+  el.dataset.uzAria = el.getAttribute('aria-label') || '';
+});
+
+const switches = document.querySelectorAll('[data-set-lang]');
 const translations = document.getElementById('translations');
 const dialog = document.querySelector('dialog');
 const statusLine = dialog.querySelector('[role="status"]');
 const template = document.getElementById('translation');
-const titles = { ru: document.title, uz: 'Shox Med — Toshkentdagi diagnostika markazi' };
-const labels = Array.from(document.querySelectorAll('[data-uz]'), element => ({
-  element, ru: element.textContent, uz: element.dataset.uz
-}));
 const phrases = [];
-let language = 'ru';
+let currentLang = 'uz';
 
-function changeLanguage(next) {
-  language = next;
-  document.documentElement.lang = next;
-  document.title = titles[next];
-  switches.forEach(button => button.setAttribute('aria-pressed', String(button.lang === next)));
-  labels.forEach(label => { label.element.textContent = label[next]; });
-  phrases.forEach(phrase => { phrase.caption.textContent = phrase[next]; });
+function setLang(next) {
+  currentLang = next === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  document.title = pageMeta[currentLang].title;
+  if (metaDesc) metaDesc.setAttribute('content', pageMeta[currentLang].desc);
+  switches.forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.setLang === currentLang));
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  phrases.forEach(phrase => {
+    phrase.caption.textContent = phrase[currentLang];
+  });
 }
 
 function selectForCopy(paragraph) {
@@ -28,9 +64,9 @@ function selectForCopy(paragraph) {
   const selection = window.getSelection();
   selection.removeAllRanges();
   selection.addRange(range);
-  statusLine.textContent = language === 'ru'
+  statusLine.textContent = currentLang === 'ru'
     ? 'Текст выделен. Скопируйте его вручную.'
-    : 'Matn belgilandi. Uni qo‘lda nusxalang.';
+    : "Matn belgilandi. Uni qo'lda nusxalang.";
 }
 
 function copyPhrase(paragraph) {
@@ -41,20 +77,20 @@ function copyPhrase(paragraph) {
   }
   navigator.clipboard.writeText(paragraph.textContent).then(() => {
     if (!paragraph.isConnected) return;
-    statusLine.textContent = language === 'ru' ? 'Фраза скопирована' : 'Ibora nusxalandi';
+    statusLine.textContent = currentLang === 'ru' ? 'Фраза скопирована' : 'Ibora nusxalandi';
   }, () => {
     if (paragraph.isConnected) selectForCopy(paragraph);
   });
 }
 
 function showPhrase(phrase) {
-  const order = language === 'ru' ? ['ru', 'uz'] : ['uz', 'ru'];
+  const order = currentLang === 'ru' ? ['ru', 'uz'] : ['uz', 'ru'];
   order.forEach(lang => {
     const panel = template.content.firstElementChild.cloneNode(true);
     const paragraph = panel.querySelector('p');
     const button = panel.querySelector('button');
     panel.lang = lang;
-    panel.querySelector('strong').textContent = lang === 'ru' ? 'Русский' : 'O‘zbekcha';
+    panel.querySelector('strong').textContent = lang === 'ru' ? 'Русский' : "O'zbekcha";
     paragraph.textContent = phrase[lang];
     button.querySelector('span').textContent = lang === 'ru' ? 'Скопировать' : 'Nusxalash';
     button.addEventListener('click', () => copyPhrase(paragraph));
@@ -71,14 +107,16 @@ dialog.addEventListener('close', () => {
 
 if (typeof dialog.showModal === 'function') {
   document.querySelectorAll('.phrase').forEach(row => {
+    const uzText = row.querySelector('p').textContent;
+    const ruText = row.dataset.ruPhrase || uzText;
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-haspopup', 'dialog');
     button.innerHTML = '<span></span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>';
     const phrase = {
       caption: button.querySelector('span'),
-      ru: row.querySelector('[lang="ru"]').textContent,
-      uz: row.querySelector('[lang="uz"]').textContent
+      uz: uzText,
+      ru: ruText
     };
     phrases.push(phrase);
     button.addEventListener('click', () => showPhrase(phrase));
@@ -88,6 +126,7 @@ if (typeof dialog.showModal === 'function') {
   document.getElementById('hint').hidden = false;
 }
 
-switches.forEach(button => button.addEventListener('click', () => changeLanguage(button.lang)));
-changeLanguage(language);
-languages.hidden = false;
+switches.forEach(button => {
+  button.addEventListener('click', () => setLang(button.dataset.setLang));
+});
+setLang('uz');

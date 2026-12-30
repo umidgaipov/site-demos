@@ -82,6 +82,31 @@ nav { gap: 2.5vw; }
 .direct a { justify-content: center; min-width: 38px; }
 .call { margin-right: 12px; font-size: 16px; letter-spacing: -.02em; white-space: nowrap; }
 .call .icon { width: 17px; }
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--rule);
+  margin-right: 10px;
+}
+.lang-btn {
+  font: 700 12px/1 var(--technical);
+  letter-spacing: .06em;
+  padding: 6px 9px;
+  min-height: 30px;
+  color: var(--muted);
+  background: transparent;
+  flex-shrink: 0;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--signal);
+  color: #101304;
+}
+.lang-btn:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
 .kicker {
   display: flex;
   align-items: center;
@@ -308,6 +333,7 @@ input, textarea {
   .action:hover .icon { transform: translate(2px, -2px); }
   .hotspots button:hover::before { transform: scale(1.12); }
   .options button:hover, .choices button:hover { border-color: var(--signal); }
+  .lang-btn[aria-pressed="false"]:hover { color: var(--ink); }
 }
 @media (max-width: 1000px) {
   nav { display: none; }
@@ -335,11 +361,15 @@ input, textarea {
 }
 @media (max-width: 700px) {
   .mast { min-height: 64px; }
-  .logo { width: 54px; }
-  .identity { gap: 14px; }
-  .location { font-size: 13px; gap: 4px; }
-  .direct { gap: 0; margin-right: -8px; }
-  .direct a { width: 40px; }
+  .mast { gap: 8px; }
+  .logo { width: 46px; }
+  .identity { gap: 8px; min-width: 0; }
+  .location { font-size: 12px; gap: 3px; white-space: nowrap; }
+  .location .icon { width: 15px; }
+  .lang-switch { margin-right: 4px; }
+  .lang-btn { font-size: 11px; padding: 4px 7px; min-height: 28px; }
+  .direct a { width: 34px; min-width: 34px; }
+  .direct { gap: 0; margin-right: -6px; }
   .call { margin: 0; }
   .call .icon { width: 19px; }
   .call span { display: none; }
@@ -390,6 +420,16 @@ input, textarea {
 @media (max-width: 370px) {
   .choices button { font-size: 12px; padding: 7px; }
   .section-line a { gap: 4px; }
+}
+@media (max-width: 420px) {
+  .logo { width: 42px; }
+  .identity { gap: 6px; }
+  .location { font-size: 11px; gap: 2px; }
+  .location .icon { width: 14px; }
+  .lang-switch { margin-right: 3px; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; min-height: 26px; }
+  .direct { gap: 0; margin-right: -4px; }
+  .direct a { width: 31px; min-width: 31px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

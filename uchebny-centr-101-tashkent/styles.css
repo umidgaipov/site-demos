@@ -49,6 +49,9 @@ nav { gap: clamp(24px, 3vw, 52px); font-size: 15px; }
 nav a, .phone, .fine a { padding-block: 10px; }
 .phone { gap: 11px; font-size: 17px; font-weight: 600; white-space: nowrap; }
 .phone .ico { color: var(--gold); width: 19px; }
+.lang-switch { display: inline-flex; align-items: center; flex-shrink: 0; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid #fff5; background: rgba(8, 29, 25, .45); }
+.lang-btn { font: 700 12px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .04em; padding: 5px 8px; border-radius: 999px; color: #f4f3eb; min-width: 30px; text-align: center; }
+.lang-btn[aria-pressed="true"] { background: var(--gold); color: var(--pine); }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--card);
@@ -163,6 +166,8 @@ textarea { display: block; resize: vertical; width: 100%; margin: 22px 0 14px; p
 }
 @media (max-width: 1120px) {
   :root { --gutter: 5vw; }
+  .masthead { min-height: 82px; gap: 14px; }
+  nav { gap: 18px; font-size: 14px; }
   .paper { padding: 19px 16px 10px; }
   .deck-actions button { font-size: 13px; gap: 6px; }
   .deck-label { font-size: 9px; }
@@ -170,12 +175,12 @@ textarea { display: block; resize: vertical; width: 100%; margin: 22px 0 14px; p
   .practice, .finder { gap: 4vw; }
   .note { padding: 24px; }
   .channels a { font-size: 14px; gap: 3px; }
-  .masthead { min-height: 82px; }
   .actions { font-size: 15px; }
 }
 @media (max-width: 960px) {
-  .masthead { gap: 20px; }
-  .phone { margin-left: auto; }
+  .masthead { gap: 12px; }
+  .lang-switch { margin-left: auto; }
+  .phone { margin-left: 0; }
   #menu { display: grid; width: 44px; height: 44px; gap: 6px; place-content: center; border: 1px solid #fff7; border-radius: 50%; }
   #menu span { width: 19px; height: 1.5px; background: white; }
   #menu[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
@@ -232,6 +237,13 @@ textarea { display: block; resize: vertical; width: 100%; margin: 22px 0 14px; p
   .note { padding: 24px; }
 }
 @media (max-width: 510px) {
+  :root { --gutter: 16px; }
+  .masthead { gap: 6px; }
+  .brand { font-size: clamp(16px, 4.4vw, 20px); gap: 6px; min-width: 0; }
+  .brand svg { flex-shrink: 0; }
+  .lang-switch { padding: 2px; gap: 1px; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; min-width: 26px; }
+  .phone, #menu { width: 38px; height: 38px; flex-shrink: 0; }
   .actions { flex-direction: column; align-items: stretch; gap: 5px; }
   .actions a { justify-content: center; }
   .rating { margin: 18px auto 0; }

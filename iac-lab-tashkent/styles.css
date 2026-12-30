@@ -38,7 +38,19 @@ header { position: relative; z-index: 2; border-bottom: 1px solid #ececf7 }
 .bar, .brand, nav, .direct, .number, .channels summary, .menu a, .button, .actions, .rating, .stars, .eyebrow, .copy, .end {
   display: flex; align-items: center;
 }
-.bar { height: 84px; justify-content: space-between; gap: 24px }
+.bar { height: 84px; justify-content: space-between; gap: 16px }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--tint); flex-shrink: 0;
+}
+.lang-btn {
+  appearance: none; border: 0; background: transparent; color: var(--muted);
+  font: 700 12px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .04em;
+  padding: 6px 9px; border-radius: 999px; cursor: pointer; min-width: 30px;
+}
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: white }
+.lang-btn:hover:not([aria-pressed="true"]) { color: var(--accent) }
+.lang-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 .brand { gap: 10px; font: bold 29px/1 Arial, sans-serif; letter-spacing: -.065em; white-space: nowrap }
 .brand svg { width: 41px; height: 41px; color: var(--accent) }
 nav { gap: clamp(24px, 2.7vw, 44px); font-size: 15px; font-weight: 500 }
@@ -229,8 +241,9 @@ footer h2 { font-family: inherit; font-size: 18px; letter-spacing: -.02em; margi
 }
 @media (max-width: 700px) {
   :root { --gutter: clamp(18px, 5.55vw, 32px) }
-  .bar { height: 68px; gap: 10px }
+  .bar { height: 68px; gap: 8px }
   .brand { font-size: 23px; gap: 7px }
+  .lang-btn { font-size: 11px; padding: 4px 7px; min-width: 28px }
   .channels summary { white-space: nowrap }
   .brand svg { width: 33px; height: 33px }
   .direct { gap: 8px }
@@ -289,6 +302,7 @@ footer h2 { font-family: inherit; font-size: 18px; letter-spacing: -.02em; margi
   .actions .button { padding-inline: 4px; gap: 6px }
 }
 @media (max-width: 359px) {
+  .lang-btn { font-size: 11px; padding: 4px 6px }
   .channels summary { padding-inline: 10px }
   .channels summary .icon, .rating .icon, .actions .light .icon { display: none }
   .rating { font-size: 11px; gap: 4px }

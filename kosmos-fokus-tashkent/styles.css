@@ -54,6 +54,29 @@ nav { gap: clamp(24px, 3vw, 56px); color: #d2d7e1; font-size: 15px; }
 nav a, .call { padding-block: 12px; }
 .call { font-size: 18px; font-weight: 600; letter-spacing: -.02em; gap: 11px; }
 .call svg, .rating svg:first-child { color: var(--iris); }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+  background: rgb(255 255 255 / 4%);
+}
+.lang-btn {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 6px;
+  color: #c7cfdd;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--iris);
+  color: #0b152a;
+}
 .menu { display: none; }
 
 /* The photo and the paths use the same uncropped 1344 × 756 plane. */
@@ -374,7 +397,9 @@ form .channels a:first-child { background: var(--ink); color: white; }
 
 @media (max-width: 739px) {
   .bar { height: 70px; }
-  .call { margin-left: auto; padding: 11px; }
+  .lang-switch { margin-left: auto; }
+  .lang-btn { font-size: 11px; padding: 5px 7px; }
+  .call { margin-left: 0; padding: 11px; }
   .call span { display: none; }
   .call .icon { width: 21px; height: 21px; }
   .menu { display: grid; place-content: center; height: 44px; width: 44px; margin-right: -8px; }

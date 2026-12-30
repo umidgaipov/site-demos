@@ -31,7 +31,7 @@ button { background: none; padding: 0; border: 0; cursor: pointer; color: inheri
   background: radial-gradient(ellipse 57% 100% at 84% 65%, #afe6df 0%, transparent 86%),
     linear-gradient(110deg, #f6fdfd, #e6f8f8 70%, #d8f4f3);
 }
-header, .logo, nav, .header-call, .languages, .place, .actions, .dialog-actions, .button, .jump,
+header, .logo, nav, .header-call, .lang-switch, .place, .actions, .dialog-actions, .button, .jump,
 .networks, .networks a, .city, .map-link, footer .wrap, .close, .dialog-head,
 .translation-head, .translation button { display: flex; align-items: center; }
 header {
@@ -45,9 +45,23 @@ header {
 .logo svg { width: 1.5em; height: 1.5em; color: var(--sea); }
 nav { margin-inline: auto; gap: 3vw; font-size: 15px; }
 nav a, .place, .jump, .networks a, .header-call { padding-block: 10px; }
-.languages { padding: 3px; border: 1px solid #0d575c40; border-radius: 100px; }
-.languages button { font: bold 13px/1 Tahoma, sans-serif; border-radius: 24px; padding: 10px 13px; }
-.languages [aria-pressed="true"] { color: white; background: var(--ink); }
+.lang-switch {
+  padding: 2px;
+  border: 1px solid #0d575c40;
+  border-radius: 100px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.lang-btn {
+  font: bold 12px/1 Tahoma, sans-serif;
+  border-radius: 24px;
+  padding: 7px 11px;
+  min-height: 28px;
+  letter-spacing: .03em;
+  color: var(--ink);
+}
+.lang-btn[aria-pressed="true"] { color: white; background: var(--ink); }
+.lang-btn:focus-visible { outline: 2px solid #fa6941; outline-offset: 2px; }
 .header-call { gap: 9px; font: bold clamp(16px, 1.25vw, 20px) var(--display); letter-spacing: -.025em; }
 .header-call svg, .place, .name, :lang(uz) .line-one { color: var(--sea); }
 .intro {
@@ -220,7 +234,7 @@ dialog .button { flex: 0 1 auto; width: fit-content; min-height: 48px; font-size
 }
 @media (max-width: 920px) {
   nav { display: none; }
-  .languages { margin-left: auto; }
+  .lang-switch { margin-left: auto; }
   .intro { min-height: 520px; }
   .actions { gap: 8px; }
   .button { font-size: 14px; padding-inline: 13px; gap: 7px; }
@@ -230,9 +244,9 @@ dialog .button { flex: 0 1 auto; width: fit-content; min-height: 48px; font-size
 @media (max-width: 740px) {
   .wrap { width: min(89%, 540px); }
   header { min-height: 72px; gap: 12px; }
-  .logo { font-size: clamp(19px, 4.8vw, 25px); gap: 6px; }
-  .languages button { padding: 10px; font-size: 12px; }
-  .header-call { padding: 0; width: 40px; height: 40px; justify-content: center; border-radius: 50%; background: white; }
+  .logo { font-size: clamp(18px, 4.8vw, 25px); gap: 6px; flex-shrink: 0; }
+  .lang-btn { padding: 6px 8px; font-size: 11px; min-height: 26px; }
+  .header-call { padding: 0; width: 38px; height: 38px; flex-shrink: 0; justify-content: center; border-radius: 50%; background: white; }
   .header-call span { display: none; }
   .opening { background: radial-gradient(ellipse 100% 46% at 55% 75%, #b0e6df, transparent), #f1fbfb; }
   .intro { flex-direction: column; padding-block: 24px 18px; gap: 0; }
@@ -262,7 +276,7 @@ dialog .button { flex: 0 1 auto; width: fit-content; min-height: 48px; font-size
   .actions .secondary .icon { display: none; }
   .actions .button { letter-spacing: -.035em; }
   .logo { letter-spacing: -.065em; }
-  .languages button { padding-inline: 8px; }
+  .lang-btn { padding: 5px 7px; font-size: 11px; }
   .dialog-head h2 { font-size: 16px; }
 }
 @media (max-width: 350px) {

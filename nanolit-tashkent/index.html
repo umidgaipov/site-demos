@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#121313">
-  <title>Потолочные системы в Ташкенте — Nanolit</title>
-  <meta name="description" content="Сравните освещение одного помещения, познакомьтесь с подвесными потолками грильято, армстронг и реечными потолками и обсудите выбор с Nanolit в Ташкенте.">
+  <title>Toshkentdagi shift tizimlari — Nanolit</title>
+  <meta name="description" content="Bitta xonaning yoritilishini solishtiring, grilyato, armstrong va reykali osma shiftlar bilan tanishing va tanlovni Toshkentdagi Nanolit bilan muhokama qiling.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -19,11 +19,15 @@
           <path class="lightline-beam" d="M5 17h30"/>
         </svg>Nanolit
       </a>
-      <nav aria-label="По странице">
-        <a href="#light">Сценарии света</a>
-        <a href="#details">Виды потолков</a>
-        <a href="#contacts">Контакты</a>
+      <nav aria-label="Sahifa bo'ylab" data-ru-aria="По странице">
+        <a href="#light" data-ru="Сценарии света">Yorug'lik stsenariylari</a>
+        <a href="#details" data-ru="Виды потолков">Shift turlari</a>
+        <a href="#contacts" data-ru="Контакты">Aloqa</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
       <a class="phone" href="tel:+998935552207">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6.8 3H4.5A1.5 1.5 0 0 0 3 4.7C3.9 13.4 10.6 20.1 19.3 21a1.5 1.5 0 0 0 1.7-1.5v-2.4c0-.7-.4-1.2-1.1-1.4l-3.8-1.2a1.5 1.5 0 0 0-1.6.5l-1.2 1.5a15.7 15.7 0 0 1-5.8-5.8L9 9.5a1.5 1.5 0 0 0 .5-1.6L8.3 4.1C8.1 3.4 7.5 3 6.8 3Z"/>
@@ -37,20 +41,21 @@
     <section class="room" id="light" aria-labelledby="title" data-scene="all">
       <div class="exposure">
         <img src="assets/ceiling-track.webp" width="1344" height="756" fetchpriority="high"
-             alt="Иллюстрация: потолок просторного помещения с направленным светом и подсветкой вдоль стены">
+             alt="Illyustratsiya: keng xona shifti, yo'naltirilgan yorug'lik va devor bo'ylab yoritish"
+             data-ru-alt="Иллюстрация: потолок просторного помещения с направленным светом и подсветкой вдоль стены">
         <div class="track-shade" aria-hidden="true"></div>
         <div class="edge-shade" aria-hidden="true"></div>
       </div>
 
       <div class="wrap foreground">
         <div class="intro">
-          <p class="caption">Ташкент</p>
-          <h1 id="title">Потолочные системы<br> для ваших объектов</h1>
-          <a class="action" href="#contacts" data-request>Подобрать потолок <span class="arrow" aria-hidden="true"></span></a>
+          <p class="caption" data-ru="Ташкент">Toshkent</p>
+          <h1 id="title" data-ru-html="Потолочные системы&lt;br&gt; для ваших объектов">Shift tizimlari<br> obyektlaringiz uchun</h1>
+          <a class="action" href="#contacts" data-request><span data-ru="Подобрать потолок">Shift tanlash</span> <span class="arrow" aria-hidden="true"></span></a>
         </div>
 
         <fieldset class="switchboard" hidden>
-          <legend>Визуализация света</legend>
+          <legend data-ru="Визуализация света">Yorug'lik vizualizatsiyasi</legend>
           <div class="switches">
             <label>
               <input type="radio" name="scene" value="all" checked>
@@ -59,7 +64,7 @@
                   <circle cx="16" cy="16" r="6"/>
                   <path d="M16 2v4m0 20v4M2 16h4m20 0h4M6 6l3 3m14 14 3 3M6 26l3-3M23 9l3-3"/>
                 </svg>
-                Весь свет
+                <span data-ru="Весь свет">Butun yorug'lik</span>
               </span>
             </label>
             <label>
@@ -68,7 +73,7 @@
                 <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
                   <path d="M2 6h28M8 6v4h16V6M10 16l-3 6m9-6v7m6-7 3 6"/>
                 </svg>
-                Основной
+                <span data-ru="Основной">Asosiy</span>
               </span>
             </label>
             <label>
@@ -77,7 +82,7 @@
                 <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
                   <path d="M3 23V6h26v17M8 26V11h16v15"/>
                 </svg>
-                Контур
+                <span data-ru="Контур">Kontur</span>
               </span>
             </label>
           </div>
@@ -88,27 +93,30 @@
     <section class="details" id="details" aria-labelledby="details-title">
       <div class="wrap study">
         <div class="specs">
-          <h2 id="details-title">Виды потолков</h2>
+          <h2 id="details-title" data-ru="Виды потолков">Shift turlari</h2>
           <details name="feature" open>
-            <summary>Грильято</summary>
-            <p>Решётчатый подвесной потолок из металлических профилей. Открытые ячейки пропускают воздух, поэтому такой потолок часто выбирают для офисов и коммерческих зданий.</p>
-            <a href="#contacts" data-request>Обсудить грильято <span class="arrow" aria-hidden="true"></span></a>
+            <summary data-ru="Грильято">Grilyato</summary>
+            <p data-ru="Решётчатый подвесной потолок из металлических профилей. Открытые ячейки пропускают воздух, поэтому такой потолок часто выбирают для офисов и коммерческих зданий.">Metall profillardan yasalgan panjarali osma shift. Ochiq kataklar havo o'tkazadi, shuning uchun bunday shift ko'pincha ofislar va tijorat binolari uchun tanlanadi.</p>
+            <a href="#contacts" data-request><span data-ru="Обсудить грильято">Grilyatoni muhokama qilish</span> <span class="arrow" aria-hidden="true"></span></a>
             <img src="assets/ceiling-shadow-gap.webp" loading="lazy" width="1024" height="1024"
-                 alt="Иллюстрация: край потолка над бетонной стеной со встроенным светом">
+                 alt="Illyustratsiya: beton devor ustidagi shift cheti va o'rnatilgan yorug'lik"
+                 data-ru-alt="Иллюстрация: край потолка над бетонной стеной со встроенным светом">
           </details>
           <details name="feature">
-            <summary>Армстронг</summary>
-            <p>Модульный подвесной потолок из плит на несущем каркасе. Его легко чистить, и он подходит для крупных объектов: офисных зданий, клиник, производственных помещений и ресторанов.</p>
-            <a href="#contacts" data-request>Обсудить армстронг <span class="arrow" aria-hidden="true"></span></a>
+            <summary data-ru="Армстронг">Armstrong</summary>
+            <p data-ru="Модульный подвесной потолок из плит на несущем каркасе. Его легко чистить, и он подходит для крупных объектов: офисных зданий, клиник, производственных помещений и ресторанов.">Tayanch karkasdagi plitalardan yasalgan modulli osma shift. Uni tozalash oson, yirik obyektlar — ofis binolari, klinikalar, ishlab chiqarish xonalari va restoranlar uchun mos.</p>
+            <a href="#contacts" data-request><span data-ru="Обсудить армстронг">Armstrongni muhokama qilish</span> <span class="arrow" aria-hidden="true"></span></a>
             <img src="assets/ceiling-light-lines.webp" loading="lazy" width="1152" height="864"
-                 alt="Иллюстрация: светлый коридор с линиями света на потолке">
+                 alt="Illyustratsiya: shiftdagi yorug'lik chiziqlari bilan yorug' yo'lak"
+                 data-ru-alt="Иллюстрация: светлый коридор с линиями света на потолке">
           </details>
           <details name="feature">
-            <summary>Реечный потолок</summary>
-            <p>Длинные рейки задают потолку ровный ритм и визуально расширяют помещение. Реечные потолки подходят для домов, ресторанов, офисов и торговых центров.</p>
-            <a href="#contacts" data-request>Обсудить реечный потолок <span class="arrow" aria-hidden="true"></span></a>
+            <summary data-ru="Реечный потолок">Reykali shift</summary>
+            <p data-ru="Длинные рейки задают потолку ровный ритм и визуально расширяют помещение. Реечные потолки подходят для домов, ресторанов, офисов и торговых центров.">Uzun reyka shiftga tekis ritm beradi va xonani vizual kengaytiradi. Reykali shiftlar uylar, restoranlar, ofislar va savdo markazlari uchun mos.</p>
+            <a href="#contacts" data-request><span data-ru="Обсудить реечный потолок">Reykali shiftni muhokama qilish</span> <span class="arrow" aria-hidden="true"></span></a>
             <img src="assets/ceiling-curtain-niche.webp" loading="lazy" width="864" height="1152"
-                 alt="Иллюстрация: тёплая подсветка у края потолка над окном">
+                 alt="Illyustratsiya: deraza ustidagi shift chetidagi iliq yoritish"
+                 data-ru-alt="Иллюстрация: тёплая подсветка у края потолка над окном">
           </details>
         </div>
       </div>
@@ -119,7 +127,7 @@
     <div class="wrap">
       <div class="contact-grid">
         <div>
-          <h2 class="caption">Контакты</h2>
+          <h2 class="caption" data-ru="Контакты">Aloqa</h2>
           <a class="number" href="tel:+998935552207">+998 93 555-22-07</a>
           <div class="channels">
             <a href="https://www.instagram.com/nanolit.uz" target="_blank" rel="noopener noreferrer" data-copy-contact>Instagram <span class="arrow" aria-hidden="true"></span></a>
@@ -127,29 +135,29 @@
         </div>
         <address>
           <a href="https://yandex.ru/maps/org/nanolituz_at_taplink/150600294198/" target="_blank" rel="noopener noreferrer">
-            Ташкент <span class="arrow" aria-hidden="true"></span>
-            <span class="rating"><span aria-hidden="true">★</span> 4,7 · 17 оценок на Яндекс Картах</span>
+            <span data-ru="Ташкент">Toshkent</span> <span class="arrow" aria-hidden="true"></span>
+            <span class="rating"><span aria-hidden="true">★</span> <span data-ru="4,7 · 17 оценок на Яндекс Картах">4,7 · 17 ta baho Yandex Xaritalarda</span></span>
           </a>
         </address>
       </div>
       <div class="credits">
-        <small>Демо-концепт сайта для Nanolit</small>
-        <a href="#top">Наверх <span class="arrow" aria-hidden="true"></span></a>
+        <small data-ru="Демо-концепт сайта для Nanolit">Nanolit uchun sayt demo-konsepti</small>
+        <a href="#top"><span data-ru="Наверх">Yuqoriga</span> <span class="arrow" aria-hidden="true"></span></a>
       </div>
     </div>
   </footer>
 
   <dialog aria-labelledby="request-title">
     <form method="dialog">
-      <button type="submit" aria-label="Закрыть"></button>
-      <h2 id="request-title">Подобрать потолок</h2>
-      <label for="message">Сообщение для Nanolit</label>
+      <button type="submit" aria-label="Yopish" data-ru-aria="Закрыть"></button>
+      <h2 id="request-title" data-ru="Подобрать потолок">Shift tanlash</h2>
+      <label for="message" data-ru="Сообщение для Nanolit">Nanolit uchun xabar</label>
       <textarea id="message" rows="5"></textarea>
-      <p id="hint" aria-live="polite">Добавьте площадь и тип помещения, если знаете их. По нажатию текст скопируется, и его останется вставить в сообщение в Instagram.</p>
+      <p id="hint" aria-live="polite" data-ru="Добавьте площадь и тип помещения, если знаете их. По нажатию текст скопируется, и его останется вставить в сообщение в Instagram.">Maydon va xona turini bilsangiz, qo'shing. Bosilganda matn nusxalanadi va uni Instagram xabariga joylashtirish qoladi.</p>
       <div class="channels">
         <a href="https://www.instagram.com/nanolit.uz" target="_blank" rel="noopener noreferrer" data-copy-contact>Instagram <span class="arrow" aria-hidden="true"></span></a>
       </div>
-      <a class="call" href="tel:+998935552207">Позвонить +998 93 555-22-07</a>
+      <a class="call" href="tel:+998935552207"><span data-ru="Позвонить +998 93 555-22-07">Qo'ng'iroq qilish +998 93 555-22-07</span></a>
     </form>
   </dialog>
 </body>

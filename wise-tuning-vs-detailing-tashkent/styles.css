@@ -392,3 +392,41 @@ input, textarea {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* UZ / RU switcher */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--rule);
+  padding: 2px;
+  gap: 2px;
+  margin-right: 6px;
+}
+.lang-btn {
+  font: 700 12px/1 var(--technical);
+  letter-spacing: .04em;
+  padding: 5px 8px;
+  min-height: 26px;
+  color: var(--muted);
+  background: transparent;
+  white-space: nowrap;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--signal);
+  color: #101304;
+}
+@media (hover: hover) {
+  .lang-btn[aria-pressed="false"]:hover { color: var(--ink); }
+}
+@media (max-width: 420px) {
+  .mast { gap: 8px; }
+  .logo { width: 44px; }
+  .identity { gap: 8px; }
+  .location { font-size: 12px; gap: 3px; }
+  .location .icon { width: 14px; }
+  .direct { gap: 2px; margin-right: -6px; }
+  .direct a { min-width: 34px; width: 34px; }
+  .lang-switch { margin-right: 2px; }
+  .lang-btn { padding: 4px 6px; font-size: 11px; min-height: 24px; }
+}

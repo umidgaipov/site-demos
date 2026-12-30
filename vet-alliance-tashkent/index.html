@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#223e32">
-  <title>Vet Alliance — ветеринарная клиника и ветаптека в Ташкенте</title>
-  <meta name="description" content="Свяжитесь с Vet Alliance в Ташкенте, чтобы записать питомца на приём или уточнить наличие препарата в ветаптеке. Телефон, Telegram, Instagram и Яндекс Карты.">
+  <title>Vet Alliance — Toshkentdagi veterinariya klinikasi va vetdorixona</title>
+  <meta name="description" content="Uy hayvoningizni qabulga yozdirish yoki vetdorixonada dori mavjudligini bilish uchun Toshkentdagi Vet Alliance bilan bog'laning. Telefon, Telegram, Instagram va Yandex Xaritalar.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Literata:wght@500;600&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -49,72 +49,78 @@
 
   <header class="masthead wrap">
     <a class="brand" href="#home"><svg aria-hidden="true"><use href="#logo"/></svg>Vet Alliance</a>
-    <nav aria-label="Разделы">
-      <a href="#visit">Приём</a>
-      <a href="#pharmacy">Ветаптека</a>
-      <a href="#contacts">Как добраться</a>
+    <nav aria-label="Bo'limlar" data-ru-aria="Разделы">
+      <a href="#visit" data-ru="Приём">Qabul</a>
+      <a href="#pharmacy" data-ru="Ветаптека">Vetdorixona</a>
+      <a href="#contacts" data-ru="Как добраться">Manzil</a>
     </nav>
-    <a class="phone" href="tel:+998880399995" aria-label="Позвонить +998 88 039-99-95">
-      <svg aria-hidden="true"><use href="#phone"/></svg>+998 88 039-99-95
-    </a>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="phone" href="tel:+998880399995" aria-label="+998 88 039-99-95 raqamiga qo'ng'iroq qilish" data-ru-aria="Позвонить +998 88 039-99-95">
+        <svg aria-hidden="true"><use href="#phone"/></svg>+998 88 039-99-95
+      </a>
+    </div>
   </header>
 
   <main>
     <section class="cover" aria-labelledby="title">
-      <a class="city" href="https://yandex.ru/maps/org/vet_alliance/94806404992/">
-        <svg aria-hidden="true"><use href="#pin"/></svg>Ташкент
+      <a class="city" href="https://yandex.ru/maps/org/vet_alliance/94806404992/" data-ru-html="&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#pin&quot;/&gt;&lt;/svg&gt;Ташкент">
+        <svg aria-hidden="true"><use href="#pin"/></svg>Toshkent
       </a>
-      <h1 id="title">Ветеринарная клиника <span>и ветаптека</span></h1>
+      <h1 id="title" data-ru-html="Ветеринарная клиника &lt;span&gt;и ветаптека&lt;/span&gt;">Veterinariya klinikasi <span>va vetdorixona</span></h1>
       <div class="actions">
-        <a class="button" href="#visit">Записаться на приём <span aria-hidden="true">↓</span></a>
-        <a class="button outline" href="#pharmacy">Уточнить наличие <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#visit" data-ru-html="Записаться на приём &lt;span aria-hidden=&quot;true&quot;&gt;↓&lt;/span&gt;">Qabulga yozilish <span aria-hidden="true">↓</span></a>
+        <a class="button outline" href="#pharmacy" data-ru-html="Уточнить наличие &lt;span aria-hidden=&quot;true&quot;&gt;↓&lt;/span&gt;">Mavjudligini bilish <span aria-hidden="true">↓</span></a>
       </div>
-      <img class="panorama" src="assets/cat-care.webp" width="1344" height="756" fetchpriority="high" alt="Серый кот лежит на смотровом столе у окна">
+      <img class="panorama" src="assets/cat-care.webp" width="1344" height="756" fetchpriority="high" alt="Kulrang mushuk deraza yonidagi ko'rik stolida yotibdi" data-ru-alt="Серый кот лежит на смотровом столе у окна">
     </section>
 
     <section id="visit" class="section" aria-labelledby="visit-title">
-      <h2 id="visit-title">Собираемся на приём</h2>
+      <h2 id="visit-title" data-ru="Собираемся на приём">Qabulga tayyorgarlik</h2>
       <div class="columns">
         <div class="appointment">
-          <noscript>Напишите в Telegram или Instagram, кто ваш питомец и что вас беспокоит. Согласуйте время визита до поездки.</noscript>
+          <noscript>Telegram yoki Instagram orqali uy hayvoningiz haqida va sizni nima bezovta qilayotganini yozing. Yo'lga chiqishdan oldin tashrif vaqtini kelishib oling.</noscript>
           <div class="fields" hidden>
-            <p>Выберите повод для визита. Подготовим текст для клиники и&nbsp;список дел перед поездкой.</p>
-            <label>Повод для визита
+            <p data-ru="Выберите повод для визита. Подготовим текст для клиники и&nbsp;список дел перед поездкой.">Tashrif sababini tanlang. Klinika uchun xabar matni va yo'lga chiqishdan oldingi eslatma tuzib beramiz.</p>
+            <label><span data-ru="Повод для визита">Tashrif sababi</span>
               <select id="reason">
-                <option value="concern">Питомца что-то беспокоит</option>
-                <option value="checkup">Плановый осмотр</option>
-                <option value="followup">Повторный приём</option>
+                <option value="concern" data-ru="Питомца что-то беспокоит">Uy hayvonini nimadir bezovta qilyapti</option>
+                <option value="checkup" data-ru="Плановый осмотр">Rejali ko'rik</option>
+                <option value="followup" data-ru="Повторный приём">Qayta qabul</option>
               </select>
             </label>
-            <label>Вид питомца, кличка и возраст <small>по желанию</small>
+            <label><span data-ru="Вид питомца, кличка и возраст">Uy hayvoni turi, laqabi va yoshi</span> <small data-ru="по желанию">ixtiyoriy</small>
               <input id="pet" type="text" maxlength="90" autocomplete="off">
             </label>
           </div>
           <div class="send" id="visit-chat">
             <p class="preview" hidden></p>
             <a class="button" href="https://t.me/VetAlliance">
-              <svg aria-hidden="true"><use href="#telegram"/></svg><span>Написать в Telegram</span>
+              <svg aria-hidden="true"><use href="#telegram"/></svg><span>Telegram orqali yozish</span>
             </a>
             <a class="instagram" href="https://instagram.com/vet.alliance_">
-              <svg aria-hidden="true"><use href="#instagram"/></svg><span>Написать в Instagram</span>
+              <svg aria-hidden="true"><use href="#instagram"/></svg><span>Instagram orqali yozish</span>
             </a>
             <p class="notice" role="status"></p>
           </div>
         </div>
 
         <aside class="checklist" aria-labelledby="list-title">
-          <h3 id="list-title">Перед поездкой</h3>
+          <h3 id="list-title" data-ru="Перед поездкой">Yo'lga chiqishdan oldin</h3>
           <div class="meter" hidden>
-            <progress max="4" value="0" aria-label="Подготовка к приёму"></progress>
+            <progress max="4" value="0" aria-label="Qabulga tayyorgarlik" data-ru-aria="Подготовка к приёму"></progress>
             <span role="status"></span>
           </div>
           <ul id="tasks">
-            <li><label><input type="checkbox">Согласовать время визита с клиникой</label></li>
-            <li><label><input type="checkbox">Записать вопросы для врача</label></li>
-            <li><label><input type="checkbox">Собрать документы питомца, если они есть</label></li>
-            <li><label><input type="checkbox">Продумать, как удобно довезти питомца</label></li>
+            <li><label><input type="checkbox"><span>Klinika bilan tashrif vaqtini kelishib olish</span></label></li>
+            <li><label><input type="checkbox"><span>Shifokor uchun savollarni yozib olish</span></label></li>
+            <li><label><input type="checkbox"><span>Uy hayvonining hujjatlarini olish (agar bo'lsa)</span></label></li>
+            <li><label><input type="checkbox"><span>Uy hayvonini qulay olib borish yo'lini o'ylash</span></label></li>
           </ul>
-          <a class="text-link" href="#contacts">Посмотреть контакты и карту <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#contacts" data-ru-html="Посмотреть контакты и карту &lt;span aria-hidden=&quot;true&quot;&gt;↓&lt;/span&gt;">Kontaktlar va xaritani ko'rish <span aria-hidden="true">↓</span></a>
         </aside>
       </div>
     </section>
@@ -122,27 +128,27 @@
     <section id="pharmacy" class="section" aria-labelledby="pharmacy-title">
       <div class="wrap columns">
         <div>
-          <p class="eyebrow"><svg aria-hidden="true"><use href="#pill"/></svg>Ветаптека</p>
-          <h2 id="pharmacy-title">Есть ли нужный препарат?</h2>
-          <p>Перепишите название и дозировку с&nbsp;упаковки или назначения. Если удобнее, приложите фото упаковки прямо в&nbsp;чате.</p>
+          <p class="eyebrow" data-ru-html="&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#pill&quot;/&gt;&lt;/svg&gt;Ветаптека"><svg aria-hidden="true"><use href="#pill"/></svg>Vetdorixona</p>
+          <h2 id="pharmacy-title" data-ru="Есть ли нужный препарат?">Kerakli dori bormi?</h2>
+          <p data-ru="Перепишите название и дозировку с&nbsp;упаковки или назначения. Если удобнее, приложите фото упаковки прямо в&nbsp;чате.">Qadoq yoki retseptdagi nomi va dozasini yozing. Qulay bo'lsa, qadoq suratini to'g'ridan-to'g'ri chatga biriktiring.</p>
         </div>
         <div>
           <div class="fields" hidden>
-            <label>Название препарата
+            <label><span data-ru="Название препарата">Dori nomi</span>
               <input type="text" id="medicine" maxlength="100" autocomplete="off">
             </label>
-            <label>Дозировка и форма выпуска <small>по желанию</small>
+            <label><span data-ru="Дозировка и форма выпуска">Dozasi va shakli</span> <small data-ru="по желанию">ixtiyoriy</small>
               <input type="text" id="strength" maxlength="90" autocomplete="off">
             </label>
-            <label class="photo-choice"><input type="checkbox" id="photo">Пришлю фото вместо названия</label>
+            <label class="photo-choice"><input type="checkbox" id="photo"><span data-ru="Пришлю фото вместо названия">Nomi o'rniga suratini yuboraman</span></label>
           </div>
           <div class="send" id="medicine-chat">
             <p class="preview" hidden></p>
             <a class="button" href="https://t.me/VetAlliance">
-              <svg aria-hidden="true"><use href="#telegram"/></svg><span>Спросить в Telegram</span>
+              <svg aria-hidden="true"><use href="#telegram"/></svg><span>Telegram orqali so'rash</span>
             </a>
             <a class="instagram" href="https://instagram.com/vet.alliance_">
-              <svg aria-hidden="true"><use href="#instagram"/></svg><span>Написать в Instagram</span>
+              <svg aria-hidden="true"><use href="#instagram"/></svg><span>Instagram orqali yozish</span>
             </a>
             <p class="notice" role="status"></p>
           </div>
@@ -151,31 +157,31 @@
     </section>
 
     <section id="contacts" aria-labelledby="contacts-title">
-      <img src="assets/clinic-hero.webp" width="1344" height="756" loading="lazy" alt="Собака сидит у стойки в светлом холле">
+      <img src="assets/clinic-hero.webp" width="1344" height="756" loading="lazy" alt="It yorug' qabulxona peshtaxtasi yonida o'tiribdi" data-ru-alt="Собака сидит у стойки в светлом холле">
       <div class="details">
         <h2 id="contacts-title">Vet Alliance</h2>
-        <p>Ветклиника и ветаптека в Ташкенте</p>
+        <p data-ru="Ветклиника и ветаптека в Ташкенте">Toshkentdagi veterinariya klinikasi va vetdorixona</p>
         <a class="contact" href="tel:+998880399995">
           <svg aria-hidden="true"><use href="#phone"/></svg>+998 88 039-99-95
         </a>
-        <a class="contact" href="https://t.me/VetAlliance">
-          <svg aria-hidden="true"><use href="#telegram"/></svg>Написать в Telegram
+        <a class="contact" href="https://t.me/VetAlliance" data-ru-html="&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#telegram&quot;/&gt;&lt;/svg&gt;Написать в Telegram">
+          <svg aria-hidden="true"><use href="#telegram"/></svg>Telegram orqali yozish
         </a>
-        <a class="contact" href="https://instagram.com/vet.alliance_">
-          <svg aria-hidden="true"><use href="#instagram"/></svg>Написать в Instagram
+        <a class="contact" href="https://instagram.com/vet.alliance_" data-ru-html="&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#instagram&quot;/&gt;&lt;/svg&gt;Написать в Instagram">
+          <svg aria-hidden="true"><use href="#instagram"/></svg>Instagram orqali yozish
         </a>
-        <a class="contact" href="https://yandex.ru/maps/org/vet_alliance/94806404992/">
-          <svg aria-hidden="true"><use href="#pin"/></svg>Яндекс Карты
+        <a class="contact" href="https://yandex.ru/maps/org/vet_alliance/94806404992/" data-ru-html="&lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#pin&quot;/&gt;&lt;/svg&gt;Яндекс Карты &lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#out&quot;/&gt;&lt;/svg&gt;">
+          <svg aria-hidden="true"><use href="#pin"/></svg>Yandex Xaritalar
           <svg aria-hidden="true"><use href="#out"/></svg>
         </a>
-        <p class="rating"><span aria-hidden="true">★</span> 5,0 · 209 оценок</p>
+        <p class="rating" data-ru-html="&lt;span aria-hidden=&quot;true&quot;&gt;★&lt;/span&gt; 5,0 · 209 оценок"><span aria-hidden="true">★</span> 5,0 · 209 ta baho</p>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <p>Демо-концепт сайта для Vet Alliance</p>
-    <a href="#home" aria-label="В начало страницы">↑</a>
+    <p data-ru="Демо-концепт сайта для Vet Alliance">Vet Alliance uchun sayt demo-konsepti</p>
+    <a href="#home" aria-label="Sahifa boshiga" data-ru-aria="В начало страницы">↑</a>
   </footer>
 </body>
 </html>

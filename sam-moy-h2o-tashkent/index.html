@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#5cebdc">
-  <title>Сам Мой H2O — автомойка в Ташкенте</title>
-  <meta name="description" content="Мойка кузова, дисков и арок, уборка салона в Ташкенте. Выберите зоны, напишите в Instagram и откройте маршрут до автомойки Сам Мой H2O в Яндекс Картах.">
+  <title>Сам Мой H2O — Toshkentdagi avtoyuvish</title>
+  <meta name="description" content="Toshkentda kuzov, disklar, arkalarni yuvish va salonni tozalash. Kerakli joylarni tanlang, Instagram orqali yozing va Сам Мой H2O avtoyuvish manziligacha yo'nalishni Yandex Xaritalarda oching.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -33,13 +33,17 @@
   <header class="wrap header">
     <a class="brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#waves"/></svg>Сам Мой H2O</a>
     <a class="city" href="https://yandex.ru/maps/org/sam_moy_h2o/41131647629/" target="_blank" rel="noopener">
-      <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент
+      <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span>
     </a>
-    <nav aria-label="По странице">
-      <a href="#wash">Что помыть</a>
-      <a href="#visit">Контакты</a>
+    <nav aria-label="Sahifa bo'ylab" data-ru-aria="По странице">
+      <a href="#wash" data-ru="Что помыть">Nimalarni yuvish</a>
+      <a href="#visit" data-ru="Контакты">Aloqa</a>
     </nav>
-    <a class="pill number" href="https://www.instagram.com/h2o_tashkent/" aria-label="Сам Мой H2O в Instagram, @h2o_tashkent" target="_blank" rel="noopener">
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="pill number" href="https://www.instagram.com/h2o_tashkent/" aria-label="Сам Мой H2O Instagram sahifasi, @h2o_tashkent" data-ru-aria="Сам Мой H2O в Instagram, @h2o_tashkent" target="_blank" rel="noopener">
       <svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span>@h2o_tashkent</span>
     </a>
   </header>
@@ -47,8 +51,16 @@
   <main>
     <section class="hero" aria-labelledby="title">
       <h1 id="title">
-        <span class="sr-only">Автомойка Сам Мой H2O в Ташкенте</span>
-        <svg class="lettering" viewBox="0 0 1220 164" aria-hidden="true">
+        <span class="sr-only" data-ru="Автомойка Сам Мой H2O в Ташкенте">Toshkentdagi Сам Мой H2O avtoyuvish shoxobchasi</span>
+        <svg class="lettering lettering-uz" viewBox="0 0 1220 164" aria-hidden="true">
+          <g transform="rotate(-14 41 82)">
+            <path d="M68 87Q13 65 23 48Q38 28 68 87ZM59 102Q1 114 3 93Q5 77 59 102ZM72 120Q43 157 35 143Q28 128 72 120Z"/>
+          </g>
+          <text x="612" y="144" text-anchor="middle" textLength="1020" lengthAdjust="spacingAndGlyphs" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="148">AVTOYUVISH</text>
+          <use href="#spark" x="1148" y="12" width="71" height="71"/>
+          <use href="#spark" x="1170" y="85" width="36" height="36"/>
+        </svg>
+        <svg class="lettering lettering-ru" viewBox="0 0 1220 164" aria-hidden="true">
           <g transform="translate(80 0)" fill-rule="evenodd">
             <path d="M0 150 49 10H99L148 150H104L97 126H50L43 150ZM59 94H88L74 47Z"/>
             <path d="M152 45H213Q252 45 252 72Q252 89 236 95Q255 99 255 120Q255 150 216 150H152ZM188 69V86H205Q215 86 215 77.5T205 69ZM188 107V126H207Q218 126 218 116.5T207 107Z"/>
@@ -68,23 +80,23 @@
         </svg>
       </h1>
       <div class="bay">
-        <img src="assets/wash-bay-foam.webp" alt="Кузов автомобиля под слоем пены в моечном боксе" width="1344" height="756" fetchpriority="high">
+        <img src="assets/wash-bay-foam.webp" alt="Yuvish boksida ko'pik ostidagi avtomobil kuzovi" data-ru-alt="Кузов автомобиля под слоем пены в моечном боксе" width="1344" height="756" fetchpriority="high">
         <svg class="tide" viewBox="0 0 1440 94" preserveAspectRatio="none" aria-hidden="true"><use href="#foam"/></svg>
         <div class="wrap bay-inner">
           <a class="rating" href="https://yandex.ru/maps/org/sam_moy_h2o/41131647629/" target="_blank" rel="noopener">
             <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 4.6 9.6L31 12l-7.6 7.4L25.3 30 16 25l-9.3 5 1.9-10.6L1 12l10.4-1.4Z"/></svg>4,8</strong>
-            <span>152 оценки</span>
-            <span>Яндекс Карты</span>
+            <span data-ru="152 оценки">152 ta baho</span>
+            <span data-ru="Яндекс Карты">Yandex Xaritalar</span>
           </a>
           <div class="actions">
             <a class="pill primary" href="https://www.instagram.com/h2o_tashkent/" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Чат в Instagram
+              <svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span data-ru="Чат в Instagram">Instagram chat</span>
             </a>
             <a class="pill route" href="https://yandex.ru/maps/org/sam_moy_h2o/41131647629/" target="_blank" rel="noopener">
-              Как доехать<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              <span data-ru="Как доехать">Qanday boriladi</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
             </a>
           </div>
-          <a class="jump" href="#wash">Кузов, салон, диски и арки
+          <a class="jump" href="#wash"><span data-ru="Кузов, салон, диски и арки">Kuzov, salon, disklar va arkalar</span>
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
           </a>
         </div>
@@ -93,53 +105,53 @@
 
     <section class="wash wrap" id="wash" aria-labelledby="wash-title">
       <div class="picker">
-        <h2 id="wash-title">Что помыть?</h2>
-        <p class="intro" id="hint">Отметьте нужные зоны и покажите экран на&nbsp;мойке. Список будет на русском и&nbsp;узбекском.</p>
+        <h2 id="wash-title" data-ru="Что помыть?">Nimalarni yuvish kerak?</h2>
+        <p class="intro" id="hint" data-ru-html="Отметьте нужные зоны и покажите экран на&nbsp;мойке. Список будет на русском и&nbsp;узбекском.">Kerakli joylarni belgilang va ekranni yuvish shoxobchasida ko'rsating. Ro'yxat o'zbek va rus tillarida bo'ladi.</p>
         <fieldset aria-describedby="hint">
-          <legend class="sr-only">Зоны мойки</legend>
+          <legend class="sr-only" data-ru="Зоны мойки">Yuvish joylari</legend>
           <label>
-            <input type="checkbox" value="Kuzov">
+            <input type="checkbox" value="Кузов" data-uz-val="Kuzov">
             <svg class="icon part" viewBox="0 0 48 48" aria-hidden="true">
               <path d="m7 22 5-11q1-2 4-2h16q3 0 4 2l5 11m-34 0h34l3 5v12h-7v-4H11v4H4V27ZM3 19l5 1m37-1-5 1M10 28l6 1m22-1-6 1"/>
             </svg>
-            <span><b>Кузов</b>Пыль на дверях, следы дождя на стёклах</span>
+            <span><b data-ru="Кузов">Kuzov</b><span data-ru="Пыль на дверях, следы дождя на стёклах">Eshiklarda chang, oynalarda yomg'ir izlari</span></span>
             <span class="toggle" aria-hidden="true"></span>
           </label>
           <label>
-            <input type="checkbox" value="Salon">
+            <input type="checkbox" value="Салон" data-uz-val="Salon">
             <svg class="icon part" viewBox="0 0 48 48" aria-hidden="true">
               <path d="M13 14 11 7q0-3 3-3h5q2 0 3 3l1 5-10 2Zm5 0 1 3m-7 3q-1-3 4-3l5-1q2 0 3 3l3 10h11a4 4 0 0 1 0 8H20q-3 0-4-3ZM20 37v6m15-6v6m-19 0h23"/>
             </svg>
-            <span><b>Салон</b>Песок на ковриках, крошки на сиденьях</span>
+            <span><b data-ru="Салон">Salon</b><span data-ru="Песок на ковриках, крошки на сиденьях">Gilamchalarda qum, o'rindiqlarda ushoqlar</span></span>
             <span class="toggle" aria-hidden="true"></span>
           </label>
           <label>
-            <input type="checkbox" value="Disklar">
+            <input type="checkbox" value="Диски" data-uz-val="Disklar">
             <svg class="icon part" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4"/>
               <path d="M24 10v10m-13 0 9 3m-4 12 6-8m10 8-6-8m11-7-9 3"/>
             </svg>
-            <span><b>Диски</b>Тёмный налёт между спицами</span>
+            <span><b data-ru="Диски">Disklar</b><span data-ru="Тёмный налёт между спицами">Disk spitsalari orasidagi qoraygan qatlam</span></span>
             <span class="toggle" aria-hidden="true"></span>
           </label>
           <label>
-            <input type="checkbox" value="G‘ildirak arkalari">
+            <input type="checkbox" value="Арки" data-uz-val="G'ildirak arkalari">
             <svg class="icon part" viewBox="0 0 48 48" aria-hidden="true">
               <path d="M3 30V14l9-6h23l10 6v16h-5a16 16 0 0 0-32 0H3Z"/>
               <circle cx="24" cy="31" r="11"/><circle cx="24" cy="31" r="5"/>
             </svg>
-            <span><b>Арки</b>Засохшая грязь над колёсами</span>
+            <span><b data-ru="Арки">G'ildirak arkalari</b><span data-ru="Засохшая грязь над колёсами">G'ildiraklar ustidagi qotgan loy</span></span>
             <span class="toggle" aria-hidden="true"></span>
           </label>
         </fieldset>
         <button class="pill show" type="button" disabled aria-haspopup="dialog">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
-          Показать на мойке <span class="count" aria-live="polite">0</span>
+          <span data-ru="Показать на мойке">Shoxobchada ko'rsatish</span> <span class="count" aria-live="polite">0</span>
         </button>
       </div>
       <div class="photos">
-        <img class="rinse" src="assets/rinse-arc.webp" width="864" height="1152" alt="Струя воды смывает пыль с капота и лобового стекла" loading="lazy">
-        <img class="wheel" src="assets/wheel-microfiber.webp" width="1024" height="1024" alt="Капли воды на спицах диска, рядом чистая микрофибра" loading="lazy">
+        <img class="rinse" src="assets/rinse-arc.webp" width="864" height="1152" alt="Suv oqimi kapot va old oynadan changni yuvib tushirmoqda" data-ru-alt="Струя воды смывает пыль с капота и лобового стекла" loading="lazy">
+        <img class="wheel" src="assets/wheel-microfiber.webp" width="1024" height="1024" alt="Disk spitsalaridagi suv tomchilari, yonida toza mikrofibra" data-ru-alt="Капли воды на спицах диска, рядом чистая микрофибра" loading="lazy">
         <svg class="shine" viewBox="0 0 104 108" aria-hidden="true">
           <use href="#spark" x="0" y="24" width="84" height="84"/>
           <use href="#spark" x="61" width="43" height="43"/>
@@ -150,12 +162,12 @@
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <svg class="tide" viewBox="0 0 1440 94" preserveAspectRatio="none" aria-hidden="true"><use href="#foam"/></svg>
       <div class="wrap">
-        <h2 id="visit-title">Можно заехать?</h2>
-        <p>Напишите в&nbsp;Instagram, чтобы уточнить очередь и&nbsp;стоимость мойки, или откройте маршрут на&nbsp;карте.</p>
+        <h2 id="visit-title" data-ru="Можно заехать?">Kelsam bo'ladimi?</h2>
+        <p data-ru-html="Напишите в&nbsp;Instagram, чтобы уточнить очередь и&nbsp;стоимость мойки, или откройте маршрут на&nbsp;карте.">Navbat va yuvish narxini aniqlashtirish uchun Instagram'ga yozing yoki xaritada yo'nalishni oching.</p>
         <a class="line" href="https://www.instagram.com/h2o_tashkent/" target="_blank" rel="noopener">@h2o_tashkent</a>
         <div class="actions">
           <a class="pill" href="https://yandex.ru/maps/org/sam_moy_h2o/41131647629/" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Открыть на карте
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Открыть на карте">Xaritada ochish</span>
           </a>
           <a class="pill outline" href="https://www.instagram.com/h2o_tashkent/" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Instagram
@@ -165,20 +177,20 @@
     </section>
   </main>
   <footer class="wrap">
-    <span>Демо-концепт сайта для Сам Мой H2O</span>
-    <a href="#top">Наверх <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    <span data-ru="Демо-концепт сайта для Сам Мой H2O">Сам Мой H2O uchun sayt demo-konsepti</span>
+    <a href="#top"><span data-ru="Наверх">Yuqoriga</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
   </footer>
 
   <dialog aria-labelledby="board-title">
     <div class="board-top">
       <svg class="icon" aria-hidden="true"><use href="#waves"/></svg>
-      <form method="dialog"><button class="pill outline" autofocus>Изменить выбор</button></form>
+      <form method="dialog"><button class="pill outline" autofocus data-ru="Изменить выбор">Tanlovni o'zgartirish</button></form>
     </div>
-    <h2 id="board-title">Мойка <span lang="uz">Avtoyuvish</span></h2>
+    <h2 id="board-title">Avtoyuvish <span></span></h2>
     <ul></ul>
     <button class="pill save" type="button">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>
-      Сохранить картинкой
+      <span data-ru="Сохранить картинкой">Rasm qilib saqlash</span>
     </button>
   </dialog>
 </body>

@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#edfafa">
-  <title>Uzoq Umr — диагностический центр в Ташкенте</title>
+  <meta name="description" content="Toshkentdagi Uzoq Umr diagnostika markazi. Sizga kerakli tekshiruv markazda o'tkaziladimi, unga qanday tayyorlanish va qachon kelish mumkinligini aniqlashtiring.">
+  <title>Uzoq Umr — Toshkentdagi diagnostika markazi</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -49,13 +50,13 @@
         <a class="logo" href="#home">
           <svg aria-hidden="true"><use href="#mark"/></svg>Uzoq Umr
         </a>
-        <nav>
-          <a href="#phrases" data-uz="Tashrifdan oldin">Перед визитом</a>
-          <a href="#contacts" data-uz="Bog‘lanish">Контакты</a>
+        <nav aria-label="Sahifa bo'ylab" data-ru-aria="По странице">
+          <a href="#phrases" data-ru="Перед визитом">Tashrifdan oldin</a>
+          <a href="#contacts" data-ru="Контакты">Bog'lanish</a>
         </nav>
-        <div class="languages" hidden>
-          <button type="button" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
-          <button type="button" lang="uz" aria-label="O‘zbekcha" aria-pressed="false">UZ</button>
+        <div class="lang-switch" role="group" aria-label="Til / Язык">
+          <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
         </div>
         <a class="header-call" href="tel:+998712537053" aria-label="+998 71 253 70 53">
           <svg class="icon" aria-hidden="true"><use href="#tel"/></svg>
@@ -67,20 +68,20 @@
         <div class="intro-copy">
           <a class="place" href="https://yandex.ru/maps/org/uzoq_umr/44526155045/" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
-            <span data-uz="Toshkent">Ташкент</span>
+            <span data-ru="Ташкент">Toshkent</span>
           </a>
-          <h1 id="title"><span data-uz="Uzoq Umr" class="line-one">Диагностический</span>
-            <span class="line-two"><span data-uz="diagnostika markazi">центр</span> <span class="name" data-uz="">Uzoq Umr</span></span>
+          <h1 id="title"><span data-ru="Диагностический" class="line-one">Uzoq Umr</span>
+            <span class="line-two"><span data-ru="центр">diagnostika markazi</span> <span class="name" data-ru="Uzoq Umr"></span></span>
           </h1>
-          <p data-uz="Sizga kerakli tekshiruv markazda o‘tkaziladimi, unga qanday tayyorlanish va qachon kelish mumkinligini bilib oling.">Уточните, можно ли пройти у нас нужное исследование, как к нему подготовиться и&nbsp;когда прийти.</p>
+          <p data-ru-html="Уточните, можно ли пройти у нас нужное исследование, как к нему подготовиться и&nbsp;когда прийти.">Sizga kerakli tekshiruv markazda o'tkaziladimi, unga qanday tayyorlanish va qachon kelish mumkinligini bilib oling.</p>
           <div class="actions">
             <a class="button primary" href="https://t.me/+998773431722" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="#plane"/></svg>
-              <span data-uz="Telegramda yozish">Написать в Telegram</span>
+              <span data-ru="Написать в Telegram">Telegramda yozish</span>
             </a>
             <a class="button secondary" href="tel:+998712537053">
               <svg class="icon" aria-hidden="true"><use href="#tel"/></svg>
-              <span data-uz="Qo‘ng‘iroq qilish">Позвонить</span>
+              <span data-ru="Позвонить">Qo'ng'iroq qilish</span>
             </a>
           </div>
         </div>
@@ -100,7 +101,7 @@
         </div>
         <a class="jump" href="#phrases">
           <svg class="icon" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
-          <span data-uz="Bemor uchun so‘zlashgich">Разговорник пациента</span>
+          <span data-ru="Разговорник пациента">Bemor uchun so'zlashgich</span>
         </a>
       </section>
     </div>
@@ -111,19 +112,16 @@
         <img class="probe" src="assets/probe-macro.webp" width="1024" height="1024" loading="lazy" alt="">
       </div>
       <div class="book">
-        <div class="eyebrow" data-uz="Ruscha va o‘zbekcha">На русском и узбекском</div>
-        <h2 id="phrase-title" data-uz="Tashrifdan oldin">Перед визитом</h2>
-        <p hidden id="hint" data-uz="Iborani tanlang. Tarjimasini telefonda ko‘rsatishingiz yoki xabar uchun nusxalashingiz mumkin.">Выберите фразу. Перевод можно показать с экрана телефона или скопировать для переписки.</p>
-        <div class="phrase">
-          <p lang="ru">У меня есть направление. Можно пройти у вас это исследование?</p>
-          <p lang="uz">Menda yo‘llanma bor. Shu tekshiruvdan sizlarda o‘tsam bo‘ladimi?</p>
+        <div class="eyebrow" data-ru="На русском и узбекском">O'zbekcha va ruscha</div>
+        <h2 id="phrase-title" data-ru="Перед визитом">Tashrifdan oldin</h2>
+        <p hidden id="hint" data-ru="Выберите фразу. Перевод можно показать с экрана телефона или скопировать для переписки.">Iborani tanlang. Tarjimasini telefonda ko'rsatishingiz yoki xabar uchun nusxalashingiz mumkin.</p>
+        <div class="phrase" data-ru-phrase="У меня есть направление. Можно пройти у вас это исследование?">
+          <p lang="uz">Menda yo'llanma bor. Shu tekshiruvdan sizlarda o'tsam bo'ladimi?</p>
         </div>
-        <div class="phrase">
-          <p lang="ru">Как подготовиться к исследованию и что взять с собой?</p>
-          <p lang="uz">Tekshiruvga qanday tayyorlanishim va o‘zim bilan nimalarni olib kelishim kerak?</p>
+        <div class="phrase" data-ru-phrase="Как подготовиться к исследованию и что взять с собой?">
+          <p lang="uz">Tekshiruvga qanday tayyorlanishim va o'zim bilan nimalarni olib kelishim kerak?</p>
         </div>
-        <div class="phrase">
-          <p lang="ru">Когда и как можно получить результаты?</p>
+        <div class="phrase" data-ru-phrase="Когда и как можно получить результаты?">
           <p lang="uz">Natijalarni qachon va qanday olishim mumkin?</p>
         </div>
       </div>
@@ -132,7 +130,7 @@
     <section class="contacts" id="contacts" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <div>
-          <h2 id="contact-title" data-uz="Markaz bilan bog‘lanish">Связаться с центром</h2>
+          <h2 id="contact-title" data-ru="Связаться с центром">Markaz bilan bog'lanish</h2>
           <a class="number" href="tel:+998712537053">+998 71 253 70 53</a>
           <div class="networks">
             <a href="https://t.me/+998773431722" target="_blank" rel="noopener">Telegram <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -140,9 +138,9 @@
           </div>
         </div>
         <a class="map" href="https://yandex.ru/maps/org/uzoq_umr/44526155045/" target="_blank" rel="noopener">
-          <span class="city"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-uz="Toshkent">Ташкент</span></span>
-          <span class="rating"><span aria-hidden="true">★</span> 4,7 <small data-uz="282 ta baho">282 оценки</small></span>
-          <span class="map-link"><span data-uz="Yandex Xaritalarda ochish">Открыть в Яндекс Картах</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <span class="city"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span></span>
+          <span class="rating"><span aria-hidden="true">★</span> 4,7 <small data-ru="282 оценки">282 ta baho</small></span>
+          <span class="map-link"><span data-ru="Открыть в Яндекс Картах">Yandex Xaritalarda ochish</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
       </div>
     </section>
@@ -150,23 +148,23 @@
   </main>
   <footer>
     <div class="wrap">
-      <span lang="ru">Демо-концепт сайта для Uzoq Umr</span>
-      <span data-uz="Suratlar namuna sifatida berilgan">Фотографии приведены для иллюстрации</span>
+      <span data-ru="Демо-концепт сайта для Uzoq Umr">Uzoq Umr uchun sayt demo-konsepti</span>
+      <span data-ru="Фотографии приведены для иллюстрации">Suratlar namuna sifatida berilgan</span>
     </div>
   </footer>
 
   <dialog aria-labelledby="dialog-title">
     <div class="dialog-head">
-      <h2 id="dialog-title" data-uz="Bemor uchun so‘zlashgich">Разговорник пациента</h2>
+      <h2 id="dialog-title" data-ru="Разговорник пациента">Bemor uchun so'zlashgich</h2>
       <form method="dialog">
-        <button class="close" autofocus><span data-uz="Yopish">Закрыть</span><svg class="icon" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+        <button class="close" autofocus><span data-ru="Закрыть">Yopish</span><svg class="icon" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
       </form>
     </div>
     <div id="translations"></div>
     <div role="status"></div>
     <a class="button primary" href="https://t.me/+998773431722" target="_blank" rel="noopener">
       <svg class="icon" aria-hidden="true"><use href="#plane"/></svg>
-      <span data-uz="Telegramda ochish">Открыть Telegram</span>
+      <span data-ru="Открыть Telegram">Telegramda ochish</span>
     </a>
   </dialog>
   <template id="translation">
