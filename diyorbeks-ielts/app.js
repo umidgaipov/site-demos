@@ -1,6 +1,84 @@
 'use strict';
 
 const find = selector => document.querySelector(selector);
+const langButtons = [...document.querySelectorAll('[data-set-lang]')];
+const metaDesc = find('meta[name="description"]');
+const titleEl = find('title');
+
+const ruTextEls = [...document.querySelectorAll('[data-ru]')];
+const ruAriaEls = [...document.querySelectorAll('[data-ru-aria]')];
+const ruAltEls = [...document.querySelectorAll('[data-ru-alt]')];
+
+ruTextEls.forEach(el => {
+  if (el === metaDesc) el.dataset.uz = el.getAttribute('content') || '';
+  else el.dataset.uz = el.textContent;
+});
+ruAriaEls.forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+ruAltEls.forEach(el => { el.dataset.uzAlt = el.getAttribute('alt') || ''; });
+
+let currentLang = 'uz';
+
+const i18n = {
+  uz: {
+    showTranslation: "Tarjimani ko'rsatish",
+    showSound: 'Transkripsiya',
+    defaultStatus: 'Instagram uchun matn nusxalab olinadi.',
+    emptyStatus: 'Xabar kiriting yoki uni qaytadan tuzing.',
+    editedStatus: "Sizning tahrirlaringiz saqlandi. Yangi javoblar uchun matnni qaytadan tuzing.",
+    copyManual: "Matn belgilandi. Uni qurilma menyusi yoki Ctrl+C orqali qo'lda nusxalang.",
+    copied: 'Matn nusxalandi. Uni maktab bilan yozishmaga joylashtiring.',
+    levels: { zero: 'noldan' },
+    times: {
+      morning: 'ertalab',
+      day: 'kunduzi',
+      evening: 'kechqurun',
+      weekend: 'dam olish kunlari'
+    },
+    goals: {
+      unsure: "Nimadan boshlagan ma'qul — umumiy ingliz tilidanmi yoki IELTSga tayyorgarlikdanmi?",
+      exam: 'Maqsad — IELTSga tayyorlanish.',
+      english: 'Maqsad — ingliz tilini kuchaytirish.',
+      language: "Ingliz tilidan tashqari yana qaysi xorijiy tillarni o'rganish mumkin?"
+    },
+    composeLines: ({ child, goalText, levelText, timeText }) => [
+      'Assalomu alaykum! ' + (child ? 'Farzandim uchun kurs izlayapman.' : "O'zim uchun kurs izlayapman."),
+      goalText,
+      levelText ? 'Daraja — ' + levelText + '.' : "Darajani qanday aniqlasa bo'ladi?",
+      timeText ? 'Qulay vaqt — ' + timeText + '.' : 'Dars jadvalini bilmoqchi edim.',
+      "Mos guruh bormi va darslar narxi qancha, aytib bera olasizmi?"
+    ].join(' ')
+  },
+  ru: {
+    showTranslation: 'Показать перевод',
+    showSound: 'Транскрипция',
+    defaultStatus: 'Для Instagram скопируем текст в буфер обмена.',
+    emptyStatus: 'Введите сообщение или соберите его заново.',
+    editedStatus: 'Ваши правки сохранены. Для новых ответов соберите текст заново.',
+    copyManual: 'Текст выделен. Скопируйте его вручную через меню устройства или Ctrl+C.',
+    copied: 'Текст скопирован. Вставьте его в переписку со школой.',
+    levels: { zero: 'с нуля' },
+    times: {
+      morning: 'по утрам',
+      day: 'днём',
+      evening: 'по вечерам',
+      weekend: 'по выходным'
+    },
+    goals: {
+      unsure: 'С чего лучше начать — с общего английского или с подготовки к IELTS?',
+      exam: 'Цель — подготовиться к IELTS.',
+      english: 'Цель — подтянуть английский.',
+      language: 'Какие иностранные языки, кроме английского, можно у вас изучать?'
+    },
+    composeLines: ({ child, goalText, levelText, timeText }) => [
+      'Здравствуйте! Ищу курс ' + (child ? 'для ребёнка.' : 'для себя.'),
+      goalText,
+      levelText ? 'Уровень — ' + levelText + '.' : 'Как определить уровень?',
+      timeText ? 'Удобно заниматься ' + timeText + '.' : 'Хотелось бы уточнить расписание.',
+      'Подскажите, есть ли подходящая группа и сколько стоят занятия?'
+    ].join(' ')
+  }
+};
+
 const menu = find('#menu');
 const nav = find('#nav');
 const mobile = matchMedia('(max-width: 960px)');
@@ -33,35 +111,36 @@ document.addEventListener('keydown', event => {
 });
 
 const words = [
-  ['Fluency', '/ˈfluːənsi/', 'Беглость речи'],
-  ['Focus', '/ˈfəʊkəs/', 'Сосредоточенность'],
-  ['Evidence', '/ˈevɪdəns/', 'Доказательство'],
-  ['Approach', '/əˈprəʊtʃ/', 'Подход'],
-  ['Insight', '/ˈɪnsaɪt/', 'Глубокое понимание'],
-  ['Progress', '/ˈprəʊɡres/', 'Прогресс']
+  ['Fluency', '/ˈfluːənsi/', 'Ravon nutq', 'Беглость речи'],
+  ['Focus', '/ˈfəʊkəs/', 'Diqqatni jamlash', 'Сосредоточенность'],
+  ['Evidence', '/ˈevɪdəns/', 'Dalil', 'Доказательство'],
+  ['Approach', '/əˈprəʊtʃ/', 'Yondashuv', 'Подход'],
+  ['Insight', '/ˈɪnsaɪt/', 'Chuqur tushuncha', 'Глубокое понимание'],
+  ['Progress', '/ˈprəʊɡres/', 'Rivojlanish', 'Прогресс']
 ];
 let current = 0;
 let translated = false;
 const entry = find('.entry');
 const flip = find('#flip');
 
-function renderWord() {
-  const [word, sound, translation] = words[current];
+function renderWord(animate = true) {
+  const [word, sound, uzTr, ruTr] = words[current];
+  const t = i18n[currentLang];
   find('#word').textContent = word;
-  find('#meaning').textContent = translated ? translation : sound;
-  find('#flip span').textContent = translated ? 'Транскрипция' : 'Показать перевод';
-  entry.classList.add('change');
+  find('#meaning').textContent = translated ? (currentLang === 'ru' ? ruTr : uzTr) : sound;
+  find('#flip span').textContent = translated ? t.showSound : t.showTranslation;
+  if (animate) entry.classList.add('change');
 }
 
 entry.addEventListener('animationend', () => entry.classList.remove('change'));
 flip.addEventListener('click', () => {
   translated = !translated;
-  renderWord();
+  renderWord(true);
 });
 find('#next').addEventListener('click', () => {
   current = (current + 1) % words.length;
   translated = false;
-  renderWord();
+  renderWord(true);
 });
 find('.deck-actions').hidden = false;
 
@@ -100,25 +179,18 @@ const instagram = find('#ig');
 const tgAddress = telegram.href;
 const waAddress = whatsapp.href;
 const igAddress = instagram.href;
-const defaultStatus = statusLine.textContent;
 let generated = '';
 
 function compose({ who, goal, level, time }) {
-  const child = who === 'child';
-  const goals = {
-    unsure: 'С чего лучше начать — с общего английского или с подготовки к IELTS?',
-    exam: 'Цель — подготовиться к IELTS.',
-    english: 'Цель — подтянуть английский.',
-    language: 'Какие иностранные языки, кроме английского, можно у вас изучать?'
-  };
-  const lines = [
-    'Здравствуйте! Ищу курс ' + (child ? 'для ребёнка.' : 'для себя.'),
-    goals[goal],
-    level ? 'Уровень — ' + level + '.' : 'Как определить уровень?',
-    time ? 'Удобно заниматься ' + time + '.' : 'Хотелось бы уточнить расписание.',
-    'Подскажите, есть ли подходящая группа и сколько стоят занятия?'
-  ];
-  return lines.join(' ');
+  const t = i18n[currentLang];
+  const levelText = level ? (t.levels[level] || level) : '';
+  const timeText = time ? (t.times[time] || time) : '';
+  return t.composeLines({
+    child: who === 'child',
+    goalText: t.goals[goal] || t.goals.unsure,
+    levelText,
+    timeText
+  });
 }
 
 function syncLinks() {
@@ -136,7 +208,7 @@ function syncLinks() {
   copy.disabled = !message;
   manual.hidden = true;
   refresh.hidden = draft.value === generated;
-  statusLine.textContent = message ? defaultStatus : 'Введите сообщение или соберите его заново.';
+  statusLine.textContent = message ? i18n[currentLang].defaultStatus : i18n[currentLang].emptyStatus;
 }
 
 function buildDraft() {
@@ -145,12 +217,51 @@ function buildDraft() {
   syncLinks();
 }
 
+function setLang(lang) {
+  const wasAuto = !generated || draft.value === generated;
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+
+  langButtons.forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+
+  ruTextEls.forEach(el => {
+    const val = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    if (el === metaDesc) el.setAttribute('content', val);
+    else el.textContent = val;
+  });
+  if (titleEl) {
+    document.title = currentLang === 'ru' ? titleEl.dataset.ru : titleEl.dataset.uz;
+  }
+  ruAriaEls.forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  ruAltEls.forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+
+  renderWord(false);
+  if (wasAuto) {
+    buildDraft();
+  } else {
+    refresh.hidden = false;
+    statusLine.textContent = i18n[currentLang].editedStatus;
+  }
+  const activeHint = document.querySelector('.points button[aria-expanded="true"]');
+  if (activeHint) activeHint.setAttribute('aria-description', activeHint.querySelector('span').innerText);
+}
+
+langButtons.forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
+
 preferences.addEventListener('change', () => {
   if (draft.value === generated) {
     buildDraft();
   } else {
     refresh.hidden = false;
-    statusLine.textContent = 'Ваши правки сохранены. Для новых ответов соберите текст заново.';
+    statusLine.textContent = i18n[currentLang].editedStatus;
   }
 });
 draft.addEventListener('input', syncLinks);
@@ -176,11 +287,11 @@ async function copyDraft(openProfile) {
     }
   }
   if (!copied) {
-    statusLine.textContent = 'Текст выделен. Скопируйте его вручную через меню устройства или Ctrl+C.';
+    statusLine.textContent = i18n[currentLang].copyManual;
     manual.hidden = !openProfile;
     return;
   }
-  statusLine.textContent = 'Текст скопирован. Вставьте его в переписку со школой.';
+  statusLine.textContent = i18n[currentLang].copied;
   if (openProfile) window.location.assign(igAddress);
 }
 
@@ -189,6 +300,7 @@ instagram.addEventListener('click', event => {
   event.preventDefault();
   copyDraft(true);
 });
-buildDraft();
+
+setLang('uz');
 preferences.hidden = false;
 find('.note').hidden = false;

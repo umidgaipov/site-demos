@@ -56,8 +56,33 @@ img { display: block; width: 100%; height: auto; }
 }
 
 .mast { border-bottom: 1px solid #ffffff24; background: #0c0d0f; }
-.mast-inner, .foot-inner, .phone, nav, .logo { display: flex; align-items: center; }
-.mast-inner { height: clamp(76px, 5.8vw, 92px); justify-content: space-between; gap: 4vw; }
+.mast-inner, .mast-actions, .foot-inner, .phone, nav, .logo { display: flex; align-items: center; }
+.mast-inner { height: clamp(76px, 5.8vw, 92px); justify-content: space-between; gap: clamp(16px, 3vw, 4vw); }
+.mast-actions { gap: clamp(10px, 2vw, 24px); flex-shrink: 0; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ffffff38;
+  border-radius: 3px;
+  background: #17191d;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.lang-btn {
+  font: 700 11px/1 var(--mono);
+  letter-spacing: .06em;
+  padding: 6px 8px;
+  border-radius: 2px;
+  color: #cfd3da;
+  min-width: 30px;
+  min-height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color .16s, color .16s;
+}
+.lang-btn[aria-pressed="true"] { background: var(--signal); color: #0a0b0c; }
 .logo {
   font: 1000 28px/1 "Arial Black", "Segoe UI", sans-serif;
   text-transform: uppercase;
@@ -297,6 +322,7 @@ dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
 
 @media (hover: hover) {
   a:hover, .part:hover .tag { color: var(--signal); }
+  .lang-btn[aria-pressed="false"]:hover { color: white; background: #ffffff1a; }
   .primary:hover { background: #ffe75c; color: var(--ink); }
   .secondary:hover { background: #31343b; color: white; }
   .part:hover .point, .issue-grid button:hover { background: var(--signal); color: var(--ink); }
@@ -325,18 +351,22 @@ dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
   .hero-inner { min-height: 395px; padding-block: 40px; }
   h1 { font-size: 8.4vw; width: 42vw; margin-block: .4em .55em; }
   .logo { font-size: 23px; }
-  .phone { font-size: 16px; }
-  nav { font-size: 14px; }
+  .phone { font-size: 15px; }
+  nav { font-size: 13px; gap: 18px; white-space: nowrap; }
+  .mast-inner { gap: 16px; }
+  .mast-actions { gap: 12px; }
   .location { font-size: 12px; }
   .hero-actions .primary { min-width: 150px; font-size: 15px; gap: 16px; }
 }
 @media (max-width: 720px) {
   :root { --gutter: 5%; }
   nav { display: none; }
-  .mast-inner { height: 63px; }
-  .phone { font-size: clamp(14px, 3.85vw, 17px); gap: 6px; }
-  .phone .icon { width: 16px; }
-  .logo { font-size: clamp(18px, 5vw, 23px); gap: 6px; }
+  .mast-inner { height: 63px; gap: 8px; }
+  .mast-actions { gap: 8px; }
+  .lang-btn { font-size: 11px; padding: 5px 6px; min-width: 26px; min-height: 24px; }
+  .phone { font-size: clamp(12.5px, 3.5vw, 17px); gap: 5px; }
+  .phone .icon { width: 15px; }
+  .logo { font-size: clamp(15px, 4.3vw, 23px); gap: 6px; }
   .assembly { position: relative; top: auto; left: -7%; width: 114%; transform: none; }
   .assembly::after { background: linear-gradient(0deg, #090a0c, transparent 36%); }
   .suspension { top: 20%; }
@@ -370,6 +400,13 @@ dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
   .sheet { padding: 24px 18px 18px; }
   dialog h2 { font-size: 27px; margin-bottom: 20px; }
   dialog .primary { font-size: 15px; padding-inline: 13px; }
+}
+@media (max-width: 480px) {
+  .mast-inner { flex-wrap: wrap; height: auto; padding-block: 10px; gap: 8px 12px; }
+  .mast-actions { display: contents; }
+  .logo { order: 1; font-size: 18px; }
+  .lang-switch { order: 2; }
+  .phone { order: 3; width: 100%; justify-content: flex-start; font-size: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

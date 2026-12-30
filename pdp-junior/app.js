@@ -2,6 +2,112 @@
 
 const byId = id => document.getElementById(id);
 
+let currentLang = "uz";
+
+const i18n = {
+  uz: {
+    title: "PDP Junior — Toshkentda bolalar va o'smirlar uchun IT-maktab",
+    description: "PDP Junior — Toshkentda bolalar va o'smirlar uchun IT-maktab. Mini-o'yinni o'ynang va qaysi kursdan boshlashni maktabdan so'rang.",
+    gameStart: "3 ta tanga to'pla",
+    gameProgress: ["", "Yana ikkita qoldi!", "Yana bitta!", "Bosqich yakunlandi!"],
+    tryJump: "Sakrashni sinab ko'r",
+    tryStep: "Qadamni sinab ko'r",
+    allCoins: "Barcha tangalar to'plandi",
+    nextCoin: high => `Keyingi tanga ${high ? "yuqorida" : "pastda"}`,
+    ageLabelParent: "Farzand yoshi",
+    ageLabelStudent: "Yoshingiz",
+    greeting: "Assalomu alaykum, PDP Junior!",
+    introParent: "Farzandim uchun kurs tanlashda yordam bering.",
+    introStudent: "O'zim uchun kurs tanlamoqchiman.",
+    ageLine: (parent, n) => parent ? `Farzandim ${n} yoshda.` : `Yoshim ${n} da.`,
+    ideas: {
+      games: "o'yin yaratish",
+      web: "sayt yasash",
+      robots: "robot yig'ish"
+    },
+    ideasLine: (parent, text) => parent ? `Farzandim ${text}ni xohlaydi.` : `${text}ni xohlayman.`,
+    beginner: "Dasturlashda tajribasiz boshlash mumkinmi?",
+    times: {
+      morning: "ertalab",
+      day: "kunduzi",
+      evening: "kechqurun",
+      weekend: "dam olish kunlari"
+    },
+    timeLine: time => `Darslar ${time} bo'lsa qulay.`,
+    ending: "Darslar narxi qancha va jadval qanday?",
+    instructions: "Telegram'da qoralama ochiladi. Instagram uchun matn nusxalanadi, uni chatga joylashtiring.",
+    clipboardBlocked: "Almashish buferi mavjud emas. Belgilangan matnni qo'lda nusxalang. ",
+    openIg: "Instagram'ni ochish ↗",
+    copied: "Nusxalandi. Matnni Instagram chatiga joylashtiring."
+  },
+  ru: {
+    title: "PDP Junior — IT-школа для детей и подростков в Ташкенте",
+    description: "PDP Junior — IT-школа для детей и подростков в Ташкенте. Сыграйте в мини-игру и узнайте у школы, с какого курса начать.",
+    gameStart: "Собери 3 монеты",
+    gameProgress: ["", "Осталось две!", "Ещё одна!", "Уровень пройден!"],
+    tryJump: "Попробуй прыжок",
+    tryStep: "Попробуй шаг",
+    allCoins: "Все монеты собраны",
+    nextCoin: high => `Следующая монета ${high ? "высоко" : "низко"}`,
+    ageLabelParent: "Возраст ребёнка",
+    ageLabelStudent: "Ваш возраст",
+    greeting: "Здравствуйте, PDP Junior!",
+    introParent: "Помогите выбрать курс для ребёнка.",
+    introStudent: "Хочу выбрать курс для себя.",
+    ageLine: (parent, n) => `${parent ? "Ребёнку" : "Мне"} ${n} ${yearsRu(n)}.`,
+    ideas: {
+      games: "придумать игру",
+      web: "сделать сайт",
+      robots: "собрать робота"
+    },
+    ideasLine: (parent, text) => `${parent ? "Ребёнок хочет" : "Хочу"} ${text}.`,
+    beginner: "Можно ли начать без опыта в программировании?",
+    times: {
+      morning: "утром",
+      day: "днём",
+      evening: "вечером",
+      weekend: "в выходные"
+    },
+    timeLine: time => `Удобно заниматься ${time}.`,
+    ending: "Сколько стоят занятия и какое есть расписание?",
+    instructions: "В Telegram откроется черновик. Для Instagram текст скопируется, вставьте его в чат.",
+    clipboardBlocked: "Буфер обмена недоступен. Скопируйте выделенный текст вручную. ",
+    openIg: "Открыть Instagram ↗",
+    copied: "Скопировано. Вставьте текст в чат Instagram."
+  }
+};
+
+function yearsRu(age) {
+  if (age % 100 >= 11 && age % 100 <= 14) return "лет";
+  if (age % 10 === 1) return "год";
+  return [2, 3, 4].includes(age % 10) ? "года" : "лет";
+}
+
+function formatList(items, lang) {
+  if (items.length <= 1) return items[0] || "";
+  const conj = lang === "ru" ? " и " : " va ";
+  if (items.length === 2) return items[0] + conj + items[1];
+  return items.slice(0, -1).join(", ") + conj + items[items.length - 1];
+}
+
+document.querySelectorAll("[data-ru]").forEach(el => {
+  el.dataset.uz = el.textContent;
+});
+document.querySelectorAll("[data-ru-placeholder]").forEach(el => {
+  el.dataset.uzPlaceholder = el.getAttribute("placeholder") || "";
+});
+document.querySelectorAll("[data-ru-aria]").forEach(el => {
+  el.dataset.uzAria = el.getAttribute("aria-label") || "";
+});
+document.querySelectorAll("[data-ru-title]").forEach(el => {
+  el.dataset.uzTitle = el.getAttribute("title") || "";
+});
+document.querySelectorAll("[data-ru-alt]").forEach(el => {
+  el.dataset.uzAlt = el.getAttribute("alt") || "";
+});
+
+const metaDesc = document.querySelector('meta[name="description"]');
+
 function setupMenu() {
   const button = document.querySelector(".menu");
   const opened = () => button.getAttribute("aria-expanded") === "true";
@@ -87,6 +193,9 @@ function robot() {
   </g>`;
 }
 
+let refreshGameText = () => {};
+let refreshDraft = () => {};
+
 function setupGame() {
   const player = byId("player");
   const prizes = byId("prizes");
@@ -97,12 +206,23 @@ function setupGame() {
   const x = position => 26 + position * 47;
   let level = 0;
   let collected = 0;
+  let hintState = "start";
   let frame = 0;
   byId("landscape").innerHTML = landscape();
   player.innerHTML = robot();
 
   function position(left, up) {
     player.setAttribute("transform", `translate(${Math.round(left)} ${86 - Math.round(up)})`);
+  }
+
+  function updateHint() {
+    const t = i18n[currentLang];
+    if (hintState === "start") hint.textContent = t.gameStart;
+    else if (hintState === "progress") hint.textContent = t.gameProgress[collected];
+    else if (hintState === "tryJump") hint.textContent = t.tryJump;
+    else if (hintState === "tryStep") hint.textContent = t.tryStep;
+    hint.setAttribute("aria-label", collected === 3 ? t.allCoins :
+      `${hint.textContent}. ${t.nextCoin(levels[level][collected])}`);
   }
 
   function drawCoins() {
@@ -115,17 +235,16 @@ function setupGame() {
           <use href="#spark" x="9" y="4" width="5" height="5" color="#fffa9f"/>
         </g>
       </g>`).join("");
-    hint.setAttribute("aria-label", collected === 3 ? "Все монеты собраны" :
-      `${hint.textContent}. Следующая монета ${levels[level][collected] ? "высоко" : "низко"}`);
+    updateHint();
   }
 
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
     collected = 0;
+    hintState = "start";
     position(x(0), 0);
     victory.hidden = true;
-    hint.textContent = "Собери 3 монеты";
     drawCoins();
   }
 
@@ -145,9 +264,9 @@ function setupGame() {
       frame = 0;
       if (hit) {
         collected++;
-        hint.textContent = ["", "Осталось две!", "Ещё одна!", "Уровень пройден!"][collected];
+        hintState = "progress";
       } else {
-        hint.textContent = high ? "Попробуй прыжок" : "Попробуй шаг";
+        hintState = high ? "tryJump" : "tryStep";
       }
       drawCoins();
       if (collected === 3) {
@@ -158,6 +277,7 @@ function setupGame() {
     frame = requestAnimationFrame(animate);
   }
 
+  refreshGameText = updateHint;
   byId("step").addEventListener("click", () => move(false));
   byId("jump").addEventListener("click", () => move(true));
   byId("reset").addEventListener("click", reset);
@@ -169,12 +289,6 @@ function setupGame() {
   reset();
 }
 
-function years(age) {
-  if (age % 100 >= 11 && age % 100 <= 14) return "лет";
-  if (age % 10 === 1) return "год";
-  return [2, 3, 4].includes(age % 10) ? "года" : "лет";
-}
-
 function setupDraft() {
   const form = byId("request");
   const message = byId("message");
@@ -182,52 +296,87 @@ function setupDraft() {
   const telegram = byId("telegram");
   const contact = telegram.href;
   const notice = byId("notice");
-  const instructions = notice.textContent;
-  const list = new Intl.ListFormat("ru", {type: "conjunction"});
 
   function update() {
+    const t = i18n[currentLang];
     age.value = age.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 2);
     const n = Number(age.value);
     const parent = form.elements.who.value === "parent";
-    byId("age-label").textContent = parent ? "Возраст ребёнка" : "Ваш возраст";
-    const ideas = Array.from(form.querySelectorAll("[name=idea]:checked"), input => input.value);
-    const time = byId("time").value;
-    const parts = ["Здравствуйте, PDP Junior!", parent ? "Помогите выбрать курс для ребёнка." : "Хочу выбрать курс для себя."];
-    if (n) parts.push(`${parent ? "Ребёнку" : "Мне"} ${n} ${years(n)}.`);
-    if (ideas.length) parts.push(`${parent ? "Ребёнок хочет" : "Хочу"} ${list.format(ideas)}.`);
-    if (byId("beginner").checked) parts.push("Можно ли начать без опыта в программировании?");
-    if (time) parts.push(`Удобно заниматься ${time.toLowerCase()}.`);
-    parts.push("Сколько стоят занятия и какое есть расписание?");
+    byId("age-label").textContent = parent ? t.ageLabelParent : t.ageLabelStudent;
+    const ideas = Array.from(form.querySelectorAll("[name=idea]:checked"), input => t.ideas[input.value]);
+    const timeKey = byId("time").value;
+    const parts = [t.greeting, parent ? t.introParent : t.introStudent];
+    if (n) parts.push(t.ageLine(parent, n));
+    if (ideas.length) parts.push(t.ideasLine(parent, formatList(ideas, currentLang)));
+    if (byId("beginner").checked) parts.push(t.beginner);
+    if (timeKey && t.times[timeKey]) parts.push(t.timeLine(t.times[timeKey]));
+    parts.push(t.ending);
     message.textContent = parts.join(" ");
     telegram.href = contact + "?text=" + encodeURIComponent(message.textContent);
-    notice.textContent = instructions;
+    notice.textContent = t.instructions;
   }
 
+  refreshDraft = update;
   form.addEventListener("input", update);
   form.addEventListener("submit", event => event.preventDefault());
   byId("instagram").addEventListener("click", async event => {
     event.preventDefault();
+    const t = i18n[currentLang];
     const url = event.currentTarget.href;
     try {
       await navigator.clipboard.writeText(message.textContent);
     } catch {
       const selection = window.getSelection();
       selection.selectAllChildren(message);
-      notice.textContent = "Буфер обмена недоступен. Скопируйте выделенный текст вручную. ";
+      notice.textContent = t.clipboardBlocked;
       const link = document.createElement("a");
       link.href = url;
-      link.textContent = "Открыть Instagram ↗";
+      link.textContent = t.openIg;
       link.target = "_blank";
       link.rel = "noopener";
       notice.append(link);
       return;
     }
-    notice.textContent = "Скопировано. Вставьте текст в чат Instagram.";
+    notice.textContent = t.copied;
     window.location.assign(url);
   });
   update();
 }
 
+function setLang(lang) {
+  currentLang = lang === "ru" ? "ru" : "uz";
+  document.documentElement.lang = currentLang;
+  document.title = i18n[currentLang].title;
+  if (metaDesc) metaDesc.setAttribute("content", i18n[currentLang].description);
+
+  document.querySelectorAll("[data-set-lang]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.setLang === currentLang));
+  });
+  document.querySelectorAll("[data-ru]").forEach(el => {
+    el.textContent = currentLang === "ru" ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll("[data-ru-placeholder]").forEach(el => {
+    el.setAttribute("placeholder", currentLang === "ru" ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  });
+  document.querySelectorAll("[data-ru-aria]").forEach(el => {
+    el.setAttribute("aria-label", currentLang === "ru" ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll("[data-ru-title]").forEach(el => {
+    el.setAttribute("title", currentLang === "ru" ? el.dataset.ruTitle : el.dataset.uzTitle);
+  });
+  document.querySelectorAll("[data-ru-alt]").forEach(el => {
+    el.setAttribute("alt", currentLang === "ru" ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+
+  refreshGameText();
+  refreshDraft();
+}
+
+document.querySelectorAll("[data-set-lang]").forEach(btn => {
+  btn.addEventListener("click", () => setLang(btn.dataset.setLang));
+});
+
 setupMenu();
 setupDraft();
 setupGame();
+setLang("uz");

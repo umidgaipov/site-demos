@@ -57,7 +57,7 @@ img { display: block; width: 100%; height: auto; }
 
 .mast { border-bottom: 1px solid #ffffff24; background: #0c0d0f; }
 .mast-inner, .foot-inner, .phone, nav, .logo { display: flex; align-items: center; }
-.mast-inner { height: clamp(76px, 5.8vw, 92px); justify-content: space-between; gap: 4vw; }
+.mast-inner { height: clamp(76px, 5.8vw, 92px); justify-content: space-between; gap: clamp(16px, 2.5vw, 4vw); }
 .logo {
   font: 1000 28px/1 "Arial Black", "Segoe UI", sans-serif;
   text-transform: uppercase;
@@ -72,8 +72,29 @@ img { display: block; width: 100%; height: auto; }
   background: var(--signal);
   clip-path: polygon(0 0, 43% 0, 43% 68%, 100% 68%, 100% 100%, 0 100%);
 }
-nav { gap: clamp(22px, 3vw, 56px); font-size: 15px; font-weight: 600; color: #d1d3d7; }
+nav { gap: clamp(22px, 3vw, 56px); font-size: 15px; font-weight: 600; color: #d1d3d7; margin-inline: auto; }
 .phone { gap: 10px; font-weight: 700; letter-spacing: -.025em; font-size: 19px; white-space: nowrap; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ffffff38;
+  border-radius: 3px;
+  background: #0b0c0e;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.lang-btn {
+  padding: 5px 8px;
+  font: 700 11px/1 var(--mono);
+  letter-spacing: .06em;
+  color: #d1d3d7;
+  background: transparent;
+  min-width: 31px;
+  text-align: center;
+}
+.lang-btn + .lang-btn { border-left: 1px solid #ffffff29; }
+.lang-btn[aria-pressed="true"] { background: var(--signal); color: #0a0b0c; }
+.lang-btn:focus-visible { outline-offset: -2px; position: relative; z-index: 1; }
 .phone .icon, .location .icon, .score span, .links .arrow { color: var(--signal); }
 
 /* Keep the markers in the coordinate system of the uncropped photograph. */
@@ -163,7 +184,7 @@ nav { gap: clamp(22px, 3vw, 56px); font-size: 15px; font-weight: 600; color: #d1
   letter-spacing: .11em;
   color: #e7e9ed;
 }
-.location span { width: 4px; height: 4px; margin: 0 4px; background: var(--signal); }
+.location .loc-dot { width: 4px; height: 4px; margin: 0 4px; background: var(--signal); }
 h1, h2 { font-family: var(--display); text-transform: uppercase; line-height: 1; }
 h1 {
   font-size: calc(7.78 * var(--unit));
@@ -301,6 +322,7 @@ dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
   .secondary:hover { background: #31343b; color: white; }
   .part:hover .point, .issue-grid button:hover { background: var(--signal); color: var(--ink); }
   .issue-grid button:hover::after { color: inherit; }
+  .lang-btn[aria-pressed="false"]:hover { color: var(--signal); }
 }
 @media (max-width: 1080px) {
   :root { --gutter: 4%; }
@@ -324,19 +346,21 @@ dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
   .tag::before { width: 24px; }
   .hero-inner { min-height: 395px; padding-block: 40px; }
   h1 { font-size: 8.4vw; width: 42vw; margin-block: .4em .55em; }
+  .mast-inner { gap: 14px; }
   .logo { font-size: 23px; }
-  .phone { font-size: 16px; }
-  nav { font-size: 14px; }
+  .phone { font-size: 15px; }
+  nav { gap: 16px; font-size: 13px; }
   .location { font-size: 12px; }
   .hero-actions .primary { min-width: 150px; font-size: 15px; gap: 16px; }
 }
 @media (max-width: 720px) {
   :root { --gutter: 5%; }
   nav { display: none; }
-  .mast-inner { height: 63px; }
+  .mast-inner { height: 63px; gap: 10px; }
   .phone { font-size: clamp(14px, 3.85vw, 17px); gap: 6px; }
   .phone .icon { width: 16px; }
-  .logo { font-size: clamp(16px, 4.5vw, 23px); gap: 6px; }
+  .logo { font-size: clamp(16px, 4.5vw, 23px); gap: 6px; margin-right: auto; }
+  .lang-btn { padding: 4px 7px; font-size: 11px; min-width: 28px; }
   .assembly { position: relative; top: auto; left: -7%; width: 114%; transform: none; }
   .assembly::after { background: linear-gradient(0deg, #090a0c, transparent 36%); }
   .suspension { top: 20%; }
@@ -370,6 +394,12 @@ dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
   .sheet { padding: 24px 18px 18px; }
   dialog h2 { font-size: 27px; margin-bottom: 20px; }
   dialog .primary { font-size: 15px; padding-inline: 13px; }
+}
+@media (max-width: 480px) {
+  .mast-inner { height: auto; flex-wrap: wrap; padding-block: 10px; gap: 8px 10px; }
+  .logo { font-size: clamp(16px, 4.6vw, 20px); max-width: calc(100% - 76px); }
+  .lang-switch { order: 2; }
+  .phone { order: 3; width: 100%; font-size: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

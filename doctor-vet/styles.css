@@ -32,11 +32,34 @@ svg {
 }
 .symbols { position: absolute; width: 0; height: 0; }
 .wrap { width: min(89%, 1280px); margin-inline: auto; }
-.masthead, nav, .phone, .brand, .city, .actions, .button, .eyebrow,
+.masthead, nav, .mast-actions, .phone, .brand, .city, .actions, .button, .eyebrow,
 .text-link, .meter, .contact, footer {
   display: flex;
   align-items: center;
 }
+.mast-actions { gap: 14px; flex-shrink: 0; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #ffffff45;
+  border-radius: 999px;
+  background: #ffffff14;
+  flex-shrink: 0;
+}
+.lang-btn {
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #f6cbd9;
+  font: 700 12px/1 "Golos Text", Arial, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lang-btn[aria-pressed="true"] { background: var(--peony); color: var(--plum); }
+.lang-btn:not([aria-pressed="true"]):hover { color: white; }
 .masthead, footer { justify-content: space-between; }
 .masthead { padding-block: 22px; border-bottom: 1px solid #ffffff38; }
 .brand {
@@ -78,6 +101,7 @@ h1 {
   margin: .18em auto .42em;
 }
 h1 span { display: block; color: var(--peony); }
+h1 .h1-top { display: inline; color: inherit; }
 .actions { justify-content: center; gap: 12px; }
 .button {
   width: fit-content;
@@ -102,6 +126,7 @@ h1 span { display: block; color: var(--peony); }
 .actions .outline { background: transparent; border-color: #ffabc19c; color: white; }
 .actions .button:hover { background: white; color: var(--plum); }
 .actions span, .text-link span { font-size: 1.4em; line-height: 1; }
+.actions .btn-label, .text-link .link-label { font-size: inherit; line-height: inherit; }
 .panorama {
   display: block;
   width: 100%;
@@ -267,10 +292,12 @@ footer a { font-size: 28px; width: 44px; text-align: center; }
 }
 @media (max-width: 640px) {
   .wrap { width: 90%; }
-  .masthead { padding-block: 15px; }
+  .masthead { padding-block: 15px; gap: 8px; }
   .brand { font-size: 20px; gap: 5px; }
   .brand svg { width: 32px; height: 32px; }
-  .phone { font-size: 14px; letter-spacing: -.02em; }
+  .mast-actions { gap: 8px; }
+  .lang-btn { padding: 4px 7px; font-size: 11px; }
+  .phone { font-size: 13px; letter-spacing: -.02em; gap: 6px; }
   .phone svg { display: none; }
   .city, .eyebrow { font-size: 12px; }
   h1 {
@@ -294,4 +321,14 @@ footer a { font-size: 28px; width: 44px; text-align: center; }
   #contacts img { height: 72vw; }
   .details { padding: 44px 5%; }
   footer { font-size: 12px; }
+}
+@media (max-width: 440px) {
+  .phone span { display: none; }
+  .phone {
+    padding: 8px;
+    border: 1px solid #ffffff45;
+    border-radius: 999px;
+    background: #ffffff14;
+  }
+  .phone svg { display: block; width: 18px; height: 18px; }
 }

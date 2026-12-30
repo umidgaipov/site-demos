@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f0ecff">
-  <meta name="description" content="PDP Junior — IT-школа для детей и подростков в Ташкенте. Сыграйте в мини-игру и узнайте у школы, с какого курса начать.">
-  <title>PDP Junior — IT-школа для детей и подростков в Ташкенте</title>
+  <meta name="description" content="PDP Junior — Toshkentda bolalar va o'smirlar uchun IT-maktab. Mini-o'yinni o'ynang va qaysi kursdan boshlashni maktabdan so'rang.">
+  <title>PDP Junior — Toshkentda bolalar va o'smirlar uchun IT-maktab</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -35,45 +35,49 @@
     </symbol>
   </svg>
 
-  <a class="skip" href="#main">Перейти к содержанию</a>
+  <a class="skip" href="#main" data-ru="Перейти к содержанию">Asosiy mazmunga o'tish</a>
   <div class="header-bg">
     <header class="wrap masthead">
-      <a class="brand" href="#top" aria-label="PDP Junior, в начало">
+      <a class="brand" href="#top" aria-label="PDP Junior, boshiga qaytish" data-ru-aria="PDP Junior, в начало">
         <svg aria-hidden="true"><use href="#mark"/></svg>
         <span>PDP <b>Junior</b></span>
       </a>
-      <span class="city"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент</span>
-      <nav id="nav" aria-label="Навигация">
-        <a href="#game">Мини-игра</a>
-        <a href="#choose">Подбор курса</a>
-        <a href="#contacts">Контакты</a>
+      <span class="city"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span></span>
+      <nav id="nav" aria-label="Navigatsiya" data-ru-aria="Навигация">
+        <a href="#game" data-ru="Мини-игра">Mini-o'yin</a>
+        <a href="#choose" data-ru="Подбор курса">Kurs tanlash</a>
+        <a href="#contacts" data-ru="Контакты">Aloqa</a>
       </nav>
-      <a class="phone" href="tel:+998555084747" aria-label="Позвонить +998 55 508-47-47">
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="phone" href="tel:+998555084747" aria-label="Qo'ng'iroq qilish +998 55 508-47-47" data-ru-aria="Позвонить +998 55 508-47-47">
         <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 55 508-47-47</span>
       </a>
-      <button class="menu" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <button class="menu" type="button" aria-label="Menyu" data-ru-aria="Меню" aria-expanded="false" aria-controls="nav"><span></span></button>
     </header>
   </div>
   <main id="main">
     <div class="opening">
       <section class="wrap hero" aria-labelledby="headline">
         <div class="intro">
-          <h1 id="headline">IT-школа<svg class="star" aria-hidden="true" viewBox="0 0 94 86">
+          <h1 id="headline"><span class="h1-main" data-ru="IT-школа">IT-maktab</span><svg class="star" aria-hidden="true" viewBox="0 0 94 86">
             <path d="M36 2h16v12h6v11h26v17H73v7H63v11h6v18H52v-7H41v-5h-5v5H25v7H8V60h6V49H8v-7H0V25h26V14h6V2Z" fill="#1a1726" transform="translate(4 5)"/>
             <path d="M34 2h14v12h6v11h26v15H70v7H60v12h6v15H52v-7H42v-5h-5v5H26v7H12V59h6V47h-8v-7H1V25h25V14h8Z" fill="#ffda32" stroke="#1a1726" stroke-width="3.5"/>
             <path d="M30 33h5v12h-5zm16 0h5v12h-5z" fill="#1a1726"/><path fill="white" d="M37 7h6v9h-6zM6 29h17v4H6z"/>
-          </svg><br>для детей и<br><span>подростков</span></h1>
-          <p>Курсы программирования в Ташкенте для тех, кто хочет придумать свою игру, сделать сайт или собрать робота.</p>
+          </svg><br><span class="h1-mid" data-ru="для детей и">bolalar va</span><br><span class="accent" data-ru="подростков">o'smirlar uchun</span></h1>
+          <p data-ru="Курсы программирования в Ташкенте для тех, кто хочет придумать свою игру, сделать сайт или собрать робота.">O'z o'yinini yaratish, sayt yasash yoki robot yig'ishni istaganlar uchun Toshkentdagi dasturlash kurslari.</p>
           <div class="actions">
-            <a class="button primary" href="#choose">Подобрать курс <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button primary" href="#choose"><span data-ru="Подобрать курс">Kurs tanlash</span> <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="rating" href="https://yandex.ru/maps/org/pdp_junior/226399782321/" target="_blank" rel="noopener">
-              <span><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffba14" d="m10 0 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><strong>5,0</strong> · 87 оценок</span>
-              Яндекс Карты <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+              <span><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffba14" d="m10 0 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><strong>5,0</strong> · <em class="rating-count" data-ru="87 оценок">87 ta baho</em></span>
+              <span class="map-name" data-ru="Яндекс Карты">Yandex Xaritalar</span> <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
             </a>
           </div>
         </div>
 
-        <section class="arcade" id="game" aria-label="Мини-игра. Собери монеты" tabindex="-1">
+        <section class="arcade" id="game" aria-label="Mini-o'yin. Tangalarni to'pla" data-ru-aria="Мини-игра. Собери монеты" tabindex="-1">
           <div class="window">
             <div class="titlebar">
               <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -87,19 +91,19 @@
                 <g id="player" transform="translate(26 86)"></g>
               </svg>
               <div class="victory" hidden>
-                <strong>Все монеты твои!</strong>
-                <button class="button" id="again" type="button">Новая игра</button>
+                <strong data-ru="Все монеты твои!">Barcha tangalar seniki!</strong>
+                <button class="button" id="again" type="button" data-ru="Новая игра">Yangi o'yin</button>
               </div>
             </div>
             <div class="controls">
-              <p id="hint" role="status">Собери 3 монеты</p>
-              <button class="key step" id="step" type="button"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>Шаг</button>
-              <button class="key jump" id="jump" type="button"><svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>Прыжок</button>
-              <button class="reset" id="reset" type="button" aria-label="Начать заново" title="Начать заново">
+              <p id="hint" role="status">3 ta tanga to'pla</p>
+              <button class="key step" id="step" type="button"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span data-ru="Шаг">Qadam</span></button>
+              <button class="key jump" id="jump" type="button"><svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg><span data-ru="Прыжок">Sakrash</span></button>
+              <button class="reset" id="reset" type="button" aria-label="Qaytadan boshlash" data-ru-aria="Начать заново" title="Qaytadan boshlash" data-ru-title="Начать заново">
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>
               </button>
             </div>
-            <noscript>Для игры включите JavaScript.</noscript>
+            <noscript>O'yin uchun JavaScript'ni yoqing.</noscript>
           </div>
           <svg class="rays" aria-hidden="true" viewBox="0 0 64 64"><path d="m10 32 4-24m10 31 23-26M33 52l25-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
           <svg class="cursor" viewBox="0 0 52 60" aria-hidden="true">
@@ -111,14 +115,14 @@
 
     <section id="choose" class="wrap picker" aria-labelledby="choose-title">
       <div class="section-heading">
-        <h2 id="choose-title">Что хочется создать?</h2>
-        <p>Выберите одну или несколько идей</p>
+        <h2 id="choose-title" data-ru="Что хочется создать?">Nima yaratmoqchisiz?</h2>
+        <p data-ru="Выберите одну или несколько идей">Bir yoki bir nechta g'oyani tanlang</p>
       </div>
       <form id="request" autocomplete="off">
-        <fieldset class="ideas" aria-label="Интересы">
+        <fieldset class="ideas" aria-label="Qiziqishlar" data-ru-aria="Интересы">
           <label class="idea games">
-            <input type="checkbox" name="idea" value="придумать игру">
-            <span>Свою игру</span><i></i>
+            <input type="checkbox" name="idea" value="games">
+            <span data-ru="Свою игру">O'z o'yini</span><i></i>
             <svg class="art" viewBox="0 0 80 48" aria-hidden="true" shape-rendering="crispEdges">
               <path fill="#241939" d="M12 4h16v3h24V4h16v4h4v6h3v10h3v17h-4v4H62v-3h-5v-5h-4v-5H27v5h-4v5h-5v3H6v-4H2V24h3V14h3V8h4Z"/>
               <path fill="#8250ff" d="M14 7h12v3h28V7h12v4h3v6h3v9h3v13h-4v3h-7v-3h-5v-5h-4v-5H25v5h-4v5h-5v3H8v-3H5V26h3v-9h3v-6h3Z"/>
@@ -129,8 +133,8 @@
             </svg>
           </label>
           <label class="idea web">
-            <input type="checkbox" name="idea" value="сделать сайт">
-            <span>Свой сайт</span><i></i>
+            <input type="checkbox" name="idea" value="web">
+            <span data-ru="Свой сайт">O'z sayti</span><i></i>
             <svg class="art" viewBox="0 0 80 48" aria-hidden="true" shape-rendering="crispEdges">
               <path fill="#191b38" d="M10 1h56v3h4v38h-4v4H10v-4H6V5h4Z"/>
               <path fill="#46beff" d="M10 5h56v37H10z"/><path fill="#fff" d="M10 14h56v26H10z"/>
@@ -140,8 +144,8 @@
             </svg>
           </label>
           <label class="idea robots">
-            <input type="checkbox" name="idea" value="собрать робота">
-            <span>Робота</span><i></i>
+            <input type="checkbox" name="idea" value="robots">
+            <span data-ru="Робота">Robot</span><i></i>
             <svg class="art" viewBox="0 0 80 48" aria-hidden="true" shape-rendering="crispEdges">
               <path fill="#231933" d="M36 0h8v7h-2v4h19v4h4v6h5v13h-5v6h-4v4H19v-4h-4v-6h-5V21h5v-6h4v-4h19V7h-2z"/>
               <path fill="#ff694c" d="M38 2h4v3h-4zM18 17h4v-3h36v3h4v20h-4v4H22v-4h-4zm-5 7h2v7h-2zm52 0h2v7h-2z"/>
@@ -154,28 +158,31 @@
         </fieldset>
         <div class="builder">
           <div class="fields">
-            <h3>С какого курса начать?</h3>
-            <p>Расскажите немного о себе. Спросим у PDP Junior, какой курс подойдёт и сколько стоят занятия.</p>
-            <fieldset class="who" aria-label="Кто пишет">
-              <label><input type="radio" name="who" value="parent" checked><span>Я родитель</span></label>
-              <label><input type="radio" name="who" value="student"><span>Я ученик</span></label>
+            <h3 data-ru="С какого курса начать?">Qaysi kursdan boshlash kerak?</h3>
+            <p data-ru="Расскажите немного о себе. Спросим у PDP Junior, какой курс подойдёт и сколько стоят занятия.">O'zingiz haqingizda qisqacha yozing. PDP Junior'dan qaysi kurs mos kelishi va darslar narxini so'raymiz.</p>
+            <fieldset class="who" aria-label="Kim yozyapti" data-ru-aria="Кто пишет">
+              <label><input type="radio" name="who" value="parent" checked><span data-ru="Я родитель">Men ota-onaman</span></label>
+              <label><input type="radio" name="who" value="student"><span data-ru="Я ученик">Men o'quvchiman</span></label>
             </fieldset>
             <div class="pair">
-              <label><span id="age-label">Возраст ребёнка</span>
-                <input type="text" id="age" inputmode="numeric" maxlength="2" placeholder="Полных лет" aria-labelledby="age-label">
+              <label><span id="age-label">Farzand yoshi</span>
+                <input type="text" id="age" inputmode="numeric" maxlength="2" placeholder="To'liq yosh" data-ru-placeholder="Полных лет" aria-labelledby="age-label">
               </label>
-              <label>Когда удобно?
+              <label><span class="field-lbl" data-ru="Когда удобно?">Qachon qulay?</span>
                 <select id="time">
-                  <option value="">Обсудим со школой</option>
-                  <option>Утром</option><option>Днём</option><option>Вечером</option><option>В выходные</option>
+                  <option value="" data-ru="Обсудим со школой">Maktab bilan kelishamiz</option>
+                  <option value="morning" data-ru="Утром">Ertalab</option>
+                  <option value="day" data-ru="Днём">Kunduzi</option>
+                  <option value="evening" data-ru="Вечером">Kechqurun</option>
+                  <option value="weekend" data-ru="В выходные">Dam olish kunlari</option>
                 </select>
               </label>
             </div>
-            <label class="beginner"><input type="checkbox" id="beginner">Без опыта в программировании</label>
+            <label class="beginner"><input type="checkbox" id="beginner"><span data-ru="Без опыта в программировании">Dasturlashda tajribasiz</span></label>
           </div>
           <div class="letter">
-            <h3><svg aria-hidden="true"><use href="#mark"/></svg>Сообщение школе</h3>
-            <p id="message" tabindex="0">Здравствуйте, PDP Junior! Помогите выбрать курс для ребёнка. Сколько стоят занятия и какое есть расписание?</p>
+            <h3><svg aria-hidden="true"><use href="#mark"/></svg><span data-ru="Сообщение школе">Maktabga xabar</span></h3>
+            <p id="message" tabindex="0">Assalomu alaykum, PDP Junior! Farzandim uchun kurs tanlashda yordam bering. Darslar narxi qancha va jadval qanday?</p>
             <div class="send">
               <a class="button primary" id="telegram" href="https://t.me/pdpjunior" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 3 2 10.5Q0 11.5 2.5 12.3L7 14 18 7l-8.5 8.5L9 20l3-3 5 4q2 1 2.5-1L23 4q.4-2-2-1Z"/></svg>Telegram
@@ -184,7 +191,7 @@
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Instagram
               </a>
             </div>
-            <p class="note" role="status" id="notice">В Telegram откроется черновик. Для Instagram текст скопируется, вставьте его в чат.</p>
+            <p class="note" role="status" id="notice">Telegram'da qoralama ochiladi. Instagram uchun matn nusxalanadi, uni chatga joylashtiring.</p>
           </div>
         </div>
       </form>
@@ -198,7 +205,7 @@
         <div>
           <h2>PDP Junior<svg aria-hidden="true"><use href="#spark"/></svg></h2>
           <a class="map" href="https://yandex.ru/maps/org/pdp_junior/226399782321/" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент · Яндекс Карты<svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент · Яндекс Карты">Toshkent · Yandex Xaritalar</span><svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
           <a class="number" href="tel:+998555084747">+998 55 508-47-47</a>
           <div class="socials">
@@ -207,11 +214,11 @@
           </div>
         </div>
         <div class="photos">
-          <img src="assets/pdp-campus.webp" loading="lazy" alt="Светлый класс с компьютерами и моделями роботов" width="1344" height="756">
-          <img src="assets/pdp-robotics.webp" loading="lazy" alt="Робот на колёсах рядом с ноутбуком" width="1344" height="756">
+          <img src="assets/pdp-campus.webp" loading="lazy" alt="Kompyuterlar va robot modellari bor yorug' sinfxona" data-ru-alt="Светлый класс с компьютерами и моделями роботов" width="1344" height="756">
+          <img src="assets/pdp-robotics.webp" loading="lazy" alt="Noutbuk yonidagi g'ildirakli robot" data-ru-alt="Робот на колёсах рядом с ноутбуком" width="1344" height="756">
         </div>
       </div>
-      <div class="fine"><span>Демо-концепт сайта для PDP Junior</span><a href="#top">Наверх ↑</a></div>
+      <div class="fine"><span data-ru="Демо-концепт сайта для PDP Junior">PDP Junior uchun sayt demo-konsepti</span><a href="#top" data-ru="Наверх ↑">Yuqoriga ↑</a></div>
     </div>
   </footer>
 </body>

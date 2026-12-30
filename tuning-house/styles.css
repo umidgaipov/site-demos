@@ -82,6 +82,25 @@ nav { gap: 2.5vw; }
 .direct a { justify-content: center; min-width: 38px; }
 .call { margin-right: 12px; font-size: 16px; letter-spacing: -.02em; white-space: nowrap; }
 .call .icon { width: 17px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--rule);
+  padding: 2px;
+  gap: 2px;
+  margin-right: 6px;
+}
+.lang-btn {
+  font: 700 11px/1 var(--technical);
+  letter-spacing: .06em;
+  padding: 6px 8px;
+  color: var(--muted);
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--signal);
+  color: #101304;
+}
 .kicker {
   display: flex;
   align-items: center;
@@ -339,6 +358,8 @@ input, textarea {
   .location { font-size: 13px; gap: 4px; }
   .direct { gap: 0; margin-right: -8px; }
   .direct a { width: 40px; }
+  .lang-switch { margin-right: 4px; }
+  .lang-btn { padding: 5px 6px; font-size: 11px; }
   .call { margin: 0; }
   .call .icon { width: 19px; }
   .call span { display: none; }
@@ -384,7 +405,11 @@ input, textarea {
   .send a { font-size: 14px; gap: 6px; }
   .sheet { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
 }
-@media (max-width: 370px) {
+@media (max-width: 390px) {
+  .logo { width: 44px; }
+  .identity { gap: 8px; }
+  .location .icon { display: none; }
+  .direct a { width: 34px; min-width: 34px; }
   .choices button { font-size: 12px; padding: 7px; }
   .section-line a { gap: 4px; }
 }

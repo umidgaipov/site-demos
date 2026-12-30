@@ -21,34 +21,134 @@ const hint = document.querySelector('#hint');
 const topics = document.querySelector('fieldset');
 const message = document.querySelector('#message');
 const feedback = document.querySelector('#feedback');
-const initialHint = hint.textContent;
-const initialFeedback = feedback.textContent;
-const questions = {
-  visit: ['Один визит', 'Можно ли сдать всё за один визит и нужна ли запись?'],
-  prep: ['Еда и время сдачи', 'Нужно ли приходить натощак и в какое время лучше приехать?'],
-  results: ['Получение результатов', 'Когда и как можно получить результаты?']
+const metaDesc = document.querySelector('meta[name="description"]');
+
+const I18N = {
+  uz: {
+    title: "Open Lab — Toshkentdagi tibbiy laboratoriya",
+    desc: "Tahlillar ro'yxatini tuzing va Toshkentdagi Open Lab laboratoriyasidan ularning mavjudligi, narxi hamda tayyorgarlik qoidalarini aniqlashtiring.",
+    greeting: "Assalomu alaykum!",
+    reqOne: "Iltimos, sizda quyidagi tahlilni topshirish mumkinligini ayta olasizmi?",
+    reqMany: "Iltimos, sizda quyidagi tahlillarni topshirish mumkinligini ayta olasizmi?",
+    reqEmpty: "Iltimos, sizga tahlillar ro'yxatini yuborishim mumkinmi?",
+    detailsPrefix: "Shuningdek, ",
+    detailsSuffix: " aniqlashtirmoqchiman.",
+    interests: {
+      cost: "narxini",
+      prep: "tayyorgarlik qoidalarini",
+      time: "tayyor bo'lish muddatini",
+      hours: "qabul vaqtini"
+    },
+    questions: {
+      visit: ["Bir tashrif", "Hammasini bir tashrifda topshirish mumkinmi va oldindan yozilish kerakmi?"],
+      prep: ["Ovqat va vaqt", "Och qoringa kelish kerakmi va qaysi vaqtda kelgan ma'qul?"],
+      results: ["Natijalarni olish", "Natijalarni qachon va qanday olish mumkin?"]
+    },
+    removeAria: name => "Ro'yxatdan olib tashlash — " + name,
+    enterName: "Tahlil nomini kiriting.",
+    questionAdded: label => "Savol qo'shildi. Uni olib tashlash uchun «" + label + "» belgisini oling.",
+    copied: "Nusxalandi. Matnni chatga joylang va yuborishdan oldin tekshirib ko'ring.",
+    copiedReopen: "Matn nusxalandi. Kerakli messenjerni ochish uchun yana bir bor bosing.",
+    manualCopy: "Belgilangan matnni qo'lda nusxalang, so'ng Telegram yoki Instagram'ni bosing."
+  },
+  ru: {
+    title: "Open Lab — медицинская лаборатория в Ташкенте",
+    desc: "Составьте список анализов и уточните у Open Lab в Ташкенте их доступность, стоимость и правила подготовки.",
+    greeting: "Здравствуйте!",
+    reqOne: "Подскажите, пожалуйста, можно ли сдать у вас этот анализ?",
+    reqMany: "Подскажите, пожалуйста, можно ли сдать у вас эти анализы?",
+    reqEmpty: "Подскажите, пожалуйста, можно ли прислать вам список анализов?",
+    detailsPrefix: "Хочу уточнить ",
+    detailsSuffix: ".",
+    interests: {
+      cost: "стоимость",
+      prep: "правила подготовки",
+      time: "сроки готовности",
+      hours: "время приёма"
+    },
+    questions: {
+      visit: ["Один визит", "Можно ли сдать всё за один визит и нужна ли запись?"],
+      prep: ["Еда и время сдачи", "Нужно ли приходить натощак и в какое время лучше приехать?"],
+      results: ["Получение результатов", "Когда и как можно получить результаты?"]
+    },
+    removeAria: name => "Убрать из списка — " + name,
+    enterName: "Введите название анализа.",
+    questionAdded: label => "Вопрос добавлен. Чтобы убрать его, снимите отметку «" + label + "».",
+    copied: "Скопировано. Вставьте текст в чат и проверьте его перед отправкой.",
+    copiedReopen: "Текст скопирован. Нажмите на нужный мессенджер ещё раз, чтобы открыть его.",
+    manualCopy: "Скопируйте выделенный текст вручную, затем нажмите Telegram или Instagram."
+  }
 };
-const list = new Intl.ListFormat('ru', { type: 'conjunction' });
+
+document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+document.querySelectorAll('[data-ru-html]').forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+document.querySelectorAll('[data-ru-placeholder]').forEach(el => { el.dataset.uzPlaceholder = el.placeholder; });
+document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+
+let currentLang = 'uz';
+const ruList = new Intl.ListFormat('ru', { type: 'conjunction' });
+function formatList(items) {
+  if (currentLang === 'ru') return ruList.format(items);
+  if (items.length <= 1) return items[0] || '';
+  if (items.length === 2) return items[0] + ' va ' + items[1];
+  return items.slice(0, -1).join(', ') + ' va ' + items[items.length - 1];
+}
+
 let manual = false;
 let copying = false;
 let revision = 0;
 
 function render() {
+  const t = I18N[currentLang];
   const names = Array.from(options.querySelectorAll('[aria-pressed="true"]'), item => item.textContent);
-  const interests = Array.from(topics.querySelectorAll('input:checked:not([data-extra])'), item => item.value);
-  const extra = Array.from(topics.querySelectorAll('[data-extra]:checked'), item => questions[item.value][1]);
+  const interests = Array.from(topics.querySelectorAll('input:checked:not([data-extra])'), item => t.interests[item.value]);
+  const extra = Array.from(topics.querySelectorAll('[data-extra]:checked'), item => t.questions[item.value][1]);
   const request = names.length
-    ? 'Подскажите, пожалуйста, можно ли сдать у вас ' + (names.length === 1 ? 'этот анализ?' : 'эти анализы?') +
-      '\n' + names.map(name => '• ' + name).join('\n')
-    : 'Подскажите, пожалуйста, можно ли прислать вам список анализов?';
-  const details = interests.length ? 'Хочу уточнить ' + list.format(interests) + '.' : '';
-  message.textContent = ['Здравствуйте!', request, [details, ...extra].filter(Boolean).join(' ')].filter(Boolean).join('\n\n');
+    ? (names.length === 1 ? t.reqOne : t.reqMany) + '\n' + names.map(name => '• ' + name).join('\n')
+    : t.reqEmpty;
+  const details = interests.length ? t.detailsPrefix + formatList(interests) + t.detailsSuffix : '';
+  message.textContent = [t.greeting, request, [details, ...extra].filter(Boolean).join(' ')].filter(Boolean).join('\n\n');
   message.scrollTop = 0;
-  feedback.textContent = initialFeedback;
-  hint.textContent = initialHint;
+  feedback.textContent = currentLang === 'ru' ? feedback.dataset.ru : feedback.dataset.uz;
+  hint.textContent = currentLang === 'ru' ? hint.dataset.ru : hint.dataset.uz;
   manual = false;
   revision++;
 }
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  const t = I18N[currentLang];
+  document.title = t.title;
+  if (metaDesc) metaDesc.content = t.desc;
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    el.placeholder = currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  options.querySelectorAll('[data-custom]').forEach(item => {
+    item.setAttribute('aria-label', t.removeAria(item.textContent));
+  });
+  topics.querySelectorAll('[data-extra]').forEach(cb => {
+    const labelText = cb.parentElement.querySelector('span');
+    if (labelText) labelText.textContent = t.questions[cb.value][0];
+  });
+  render();
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
 
 options.addEventListener('click', event => {
   const item = event.target.closest('button');
@@ -63,22 +163,23 @@ options.addEventListener('click', event => {
 });
 
 function addName() {
+  const t = I18N[currentLang];
   const name = input.value.trim().replace(/\s+/g, ' ');
   if (!name) {
     input.value = '';
-    hint.textContent = 'Введите название анализа.';
+    hint.textContent = t.enterName;
     input.focus();
     return false;
   }
   let item = Array.from(options.children).find(button =>
-    button.textContent.localeCompare(name, 'ru', { sensitivity: 'accent' }) === 0
+    button.textContent.localeCompare(name, currentLang, { sensitivity: 'accent' }) === 0
   );
   if (!item) {
     item = document.createElement('button');
     item.type = 'button';
     item.dataset.custom = '';
     item.textContent = name;
-    item.setAttribute('aria-label', 'Убрать из списка — ' + name);
+    item.setAttribute('aria-label', t.removeAria(name));
     options.append(item);
   }
   item.setAttribute('aria-pressed', 'true');
@@ -95,6 +196,7 @@ topics.addEventListener('change', render);
 
 document.querySelectorAll('[data-question]').forEach(link => {
   link.addEventListener('click', () => {
+    const t = I18N[currentLang];
     const key = link.dataset.question;
     let checkbox = topics.querySelector('[value="' + key + '"]');
     if (!checkbox) {
@@ -103,12 +205,14 @@ document.querySelectorAll('[data-question]').forEach(link => {
       checkbox.type = 'checkbox';
       checkbox.value = key;
       checkbox.dataset.extra = '';
-      label.append(checkbox, questions[key][0]);
+      const caption = document.createElement('span');
+      caption.textContent = t.questions[key][0];
+      label.append(checkbox, caption);
       topics.append(label);
     }
     checkbox.checked = true;
     render();
-    hint.textContent = 'Вопрос добавлен. Чтобы убрать его, снимите отметку «' + questions[key][0] + '».';
+    hint.textContent = t.questionAdded(t.questions[key][0]);
   });
 });
 
@@ -139,6 +243,7 @@ async function copyDraft(event) {
   event.preventDefault();
   if (copying) return;
   if (input.value.trim()) addName();
+  const t = I18N[currentLang];
   const version = revision;
   copying = true;
   try {
@@ -152,7 +257,7 @@ async function copyDraft(event) {
     }
     if (version !== revision) return;
     manual = false;
-    feedback.textContent = 'Скопировано. Вставьте текст в чат и проверьте его перед отправкой.';
+    feedback.textContent = t.copied;
     if (link) {
       const tab = window.open('about:blank', '_blank');
       if (tab) {
@@ -160,14 +265,14 @@ async function copyDraft(event) {
         tab.location.replace(link.href);
       } else {
         manual = true;
-        feedback.textContent = 'Текст скопирован. Нажмите на нужный мессенджер ещё раз, чтобы открыть его.';
+        feedback.textContent = t.copiedReopen;
       }
     }
   } catch {
     if (version !== revision) return;
     manual = true;
     selectMessage();
-    feedback.textContent = 'Скопируйте выделенный текст вручную, затем нажмите Telegram или Instagram.';
+    feedback.textContent = t.manualCopy;
   } finally {
     copying = false;
   }

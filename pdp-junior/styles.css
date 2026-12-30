@@ -46,6 +46,29 @@ nav a { padding-block: 10px; }
 .phone { gap: 10px; padding: 13px 22px; border-radius: 40px; background: var(--ink); color: white; font-weight: 650; font-size: 16px; white-space: nowrap; }
 .phone:hover { background: var(--violet); }
 .phone svg { width: 18px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: var(--line);
+  border-radius: 40px;
+  padding: 2px;
+  gap: 2px;
+  background: white;
+}
+.lang-btn {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 40px;
+  color: var(--muted);
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--violet);
+  color: white;
+}
 .menu { display: none; }
 
 /* The stage */
@@ -83,6 +106,7 @@ h1 span { color: var(--violet); }
 .rating span { color: var(--ink); gap: 6px; font-weight: 600; font-size: 16px; }
 .rating span svg { width: 21px; height: 21px; }
 .rating strong { font-size: 19px; }
+.rating-count { font-style: normal; }
 .rating .out { vertical-align: -3px; }
 .rating:hover { color: var(--violet); }
 .arcade { position: relative; isolation: isolate; }
@@ -222,7 +246,8 @@ footer a:hover { color: #ffdb42; }
   .fields p { max-width: none; }
 }
 @media (max-width: 900px) {
-  .phone { margin-left: auto; }
+  .lang-switch { margin-left: auto; }
+  .phone { margin-left: 0; }
   .menu { display: grid; place-items: center; width: 44px; height: 44px; border: var(--line); border-radius: 50%; }
   .menu span, .menu span::after { display: block; width: 18px; height: 2px; background: currentColor; }
   .menu span { transform: translateY(-3px); }
@@ -244,8 +269,12 @@ footer a:hover { color: #ffdb42; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 40px); }
-  .masthead { height: 72px; gap: 10px; }
-  .phone { justify-content: center; width: 44px; height: 44px; padding: 0; }
+  .masthead { height: 72px; gap: 8px; }
+  .brand { font-size: 20px; gap: 6px; }
+  .brand svg { width: 28px; height: 26px; }
+  .lang-btn { font-size: 11px; padding: 5px 6px; }
+  .phone { justify-content: center; width: 38px; height: 38px; padding: 0; flex-shrink: 0; }
+  .menu { width: 38px; height: 38px; flex-shrink: 0; }
   .phone span { display: none; }
   .hero { text-align: left; gap: 50px; padding-block: 28px 77px; }
   .intro { width: 100%; }

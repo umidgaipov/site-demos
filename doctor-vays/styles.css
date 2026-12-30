@@ -41,11 +41,32 @@ a, button, summary { -webkit-tap-highlight-color: transparent; transition: color
 .skip { position: fixed; z-index: 5; top: -100px; left: 16px; padding: 12px; background: white; }
 .skip:focus { top: 16px; }
 .wrap { width: min(1280px, 100% - 2 * var(--pad)); margin-inline: auto; }
-.mast, .brand, nav, .phone, .actions, .city, .ask, .cta, .source,
+.mast, .brand, nav, .mast-actions, .phone, .actions, .city, .ask, .cta, .source,
 details a, .route, .networks a, .end, .send a, #send-ig, .draft-head {
   display: flex;
   align-items: center;
 }
+.mast-actions { gap: 12px; flex-shrink: 0; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+.lang-btn {
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 100px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lang-btn[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .mast {
   min-height: clamp(78px, 7.2vw, 106px);
   justify-content: space-between;
@@ -290,6 +311,7 @@ textarea { resize: vertical; margin: 0; background: #f4f8ff; border-color: trans
 
 @media (hover: hover) {
   nav a:hover, .ask:hover, .rating:hover .source, summary:hover, .phone:hover { color: var(--blue); }
+  .lang-btn:not([aria-pressed="true"]):hover { color: var(--blue); }
   .cta:hover, .send a:hover { background: var(--deep); }
   .cta:hover svg, .networks a:hover svg:last-child { transform: translate(2px, -2px); }
   details a:hover, #copy:hover, .city:hover { color: var(--deep); text-decoration: underline; text-underline-offset: 4px; }
@@ -311,6 +333,9 @@ textarea { resize: vertical; margin: 0; background: #f4f8ff; border-color: trans
   nav { display: none; }
   .mast { min-height: 72px; gap: 8px; }
   .brand { font-size: clamp(19px, 5vw, 24px); }
+  .mast-actions { gap: 8px; }
+  .lang-switch { padding: 2px; }
+  .lang-btn { padding: 4px 7px; font-size: 11px; }
   .phone { font-size: 14px; padding: 10px 12px; gap: 6px; }
   .hero, .spread, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-block: 24px 36px; gap: 28px; }
@@ -349,14 +374,14 @@ textarea { resize: vertical; margin: 0; background: #f4f8ff; border-color: trans
   .send a, #send-ig { font-size: 14px; gap: 6px; }
   textarea { height: 9em; }
 }
-@media (max-width: 390px) {
-  .phone { background: transparent; padding-inline: 0; }
-  .actions { gap: 16px; }
+@media (max-width: 440px) {
+  .phone span { display: none; }
+  .phone { padding: 10px; background: white; }
+  .actions { gap: 14px; }
   .cta { padding-inline: 16px; }
 }
 @media (max-width: 350px) {
-  .phone span, .ask svg { display: none; }
-  .phone { padding: 12px; background: white; }
+  .ask svg { display: none; }
   .actions { gap: 12px; }
   .actions a { font-size: 14px; }
 }

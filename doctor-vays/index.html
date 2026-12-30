@@ -1,12 +1,12 @@
 ﻿<!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#eaf3ff">
-  <meta name="description" content="Doctor Vays — частный медицинский центр в Ташкенте. Запись на приём, вопросы перед визитом и контакты клиники.">
-  <title>Doctor Vays — частный медицинский центр в Ташкенте</title>
+  <meta name="description" content="Doctor Vays — Toshkentdagi xususiy tibbiy markaz. Qabulga yozilish, tashrifdan oldingi savollar va klinika aloqalari.">
+  <title>Doctor Vays — Toshkentdagi xususiy tibbiy markaz</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -26,45 +26,51 @@
     <symbol id="ig" viewBox="0 0 24 24"><rect x="2.7" y="2.7" width="18.6" height="18.6" rx="5.4"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
   </svg>
 
-  <a class="skip" href="#main">К содержанию</a>
+  <a class="skip" href="#main" data-ru="К содержанию">Asosiy mazmunga o'tish</a>
   <header class="wrap mast">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Doctor Vays</a>
-    <nav aria-label="По странице">
-      <a href="#contacts" data-intent="visit">Запись на приём</a>
-      <a href="#before">Перед визитом</a>
-      <a href="#contacts">Контакты</a>
+    <nav aria-label="Sahifa bo'ylab" data-ru-aria="По странице">
+      <a href="#contacts" data-intent="visit" data-ru="Запись на приём">Qabulga yozilish</a>
+      <a href="#before" data-ru="Перед визитом">Tashrifdan oldin</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
     </nav>
-    <a class="phone" href="tel:+998900006137" aria-label="Позвонить в Doctor Vays +998 90 000-61-37">
-      <svg class="icon" aria-hidden="true"><use href="#call"/></svg><span>+998 90 000-61-37</span>
-    </a>
+    <div class="mast-actions">
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="phone" href="tel:+998900006137" aria-label="Doctor Vays'ga qo'ng'iroq qilish +998 90 000-61-37" data-ru-aria="Позвонить в Doctor Vays +998 90 000-61-37">
+        <svg class="icon" aria-hidden="true"><use href="#call"/></svg><span>+998 90 000-61-37</span>
+      </a>
+    </div>
   </header>
 
   <main id="main">
     <section class="wrap hero" aria-labelledby="title">
       <div class="intro">
         <a class="city" href="https://yandex.ru/maps/org/doctor_vays/205638539512/" target="_blank" rel="noopener noreferrer">
-          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент
+          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span>
         </a>
-        <h1 id="title">Частный<br>медицинский<br>центр
+        <h1 id="title"><span data-ru="Частный">Xususiy</span><br><span data-ru="медицинский">tibbiy</span><br><span data-ru="центр">markaz</span>
           <svg class="pulse" viewBox="0 0 188 74" aria-hidden="true">
             <path d="M2 41h38c9 0 10-13 17-13s8 20 15 20S83 4 91 4s9 66 17 66 10-41 18-41 9 12 16 12h38"/>
             <circle cx="180" cy="41" r="6"/>
           </svg>
         </h1>
-        <p>Выберите удобное время для визита или&nbsp;уточните, к&nbsp;какому врачу обратиться.</p>
+        <p data-ru="Выберите удобное время для визита или уточните, к какому врачу обратиться.">Tashrif uchun qulay vaqtni tanlang yoki qaysi shifokorga murojaat qilish kerakligini aniqlashtiring.</p>
         <div class="actions">
-          <a class="cta" href="#contacts" data-intent="visit"><span>Записаться<span class="long-label"> на приём</span></span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-          <a class="ask" href="#contacts" data-intent="doctor"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Задать вопрос</a>
+          <a class="cta" href="#contacts" data-intent="visit"><span data-ru="Записаться на приём">Qabulga yozilish</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="ask" href="#contacts" data-intent="doctor"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span data-ru="Задать вопрос">Savol berish</span></a>
         </div>
       </div>
       <div class="reception">
-        <img src="assets/med-hero.webp" alt="Светлая зона приёма с деревом у стойки" width="1344" height="756" fetchpriority="high">
+        <img src="assets/med-hero.webp" alt="Ro'yxatga olish peshtaxtasi yonidagi yorug' qabul hududi" width="1344" height="756" fetchpriority="high">
         <a class="rating" href="https://yandex.ru/maps/org/doctor_vays/205638539512/" target="_blank" rel="noopener noreferrer">
           <strong>5,0</strong>
           <span class="stars" aria-hidden="true">
             <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
           </span>
-          <span class="source">265 оценок на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+          <span class="source"><span data-ru="265 оценок на Яндекс Картах">Yandex Xaritalar'da 265 ta baho</span> <svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
         </a>
       </div>
     </section>
@@ -72,29 +78,29 @@
     <section class="guide" id="before" aria-labelledby="guide-title">
       <div class="wrap spread">
         <div class="room">
-          <img src="assets/diagnostic-room.webp" alt="Медицинский кабинет с кушеткой у окна" width="1344" height="756" loading="lazy">
+          <img src="assets/diagnostic-room.webp" alt="Deraza yonida kushetkasi bor tibbiy xona" width="1344" height="756" loading="lazy">
         </div>
         <div class="questions">
-          <h2 id="guide-title">Перед визитом</h2>
+          <h2 id="guide-title" data-ru="Перед визитом">Tashrifdan oldin</h2>
           <details open>
-            <summary>К какому врачу записаться?</summary>
-            <p>Можно начать с вопроса в чате. Коротко опишите, что вас беспокоит, и спросите, к какому специалисту лучше записаться.</p>
-            <a href="#contacts" data-intent="doctor">Спросить о выборе врача <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <summary data-ru="К какому врачу записаться?">Qaysi shifokorga yozilish kerak?</summary>
+            <p data-ru="Можно начать с вопроса в чате. Коротко опишите, что вас беспокоит, и спросите, к какому специалисту лучше записаться.">Chatda savol berishdan boshlashingiz mumkin. Sizni nima bezovta qilayotganini qisqacha yozing va qaysi mutaxassisga yozilgan ma'qul ekanini so'rang.</p>
+            <a href="#contacts" data-intent="doctor"><span data-ru="Спросить о выборе врача">Shifokor tanlash bo'yicha so'rash</span> <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </details>
           <details>
-            <summary>Как подготовиться к приёму?</summary>
-            <p>Уточните, что взять с собой и нужна ли подготовка именно в вашем случае. Если вы уже записаны, добавьте в сообщение дату визита.</p>
-            <a href="#contacts" data-intent="prepare">Уточнить подготовку <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <summary data-ru="Как подготовиться к приёму?">Qabulga qanday tayyorlanish kerak?</summary>
+            <p data-ru="Уточните, что взять с собой и нужна ли подготовка именно в вашем случае. Если вы уже записаны, добавьте в сообщение дату визита.">O'zingiz bilan nima olish kerakligini va aynan sizning holatingizda tayyorgarlik kerakmi-yo'qmi aniqlashtiring. Agar allaqachon yozilgan bo'lsangiz, xabarga tashrif sanasini qo'shing.</p>
+            <a href="#contacts" data-intent="prepare"><span data-ru="Уточнить подготовку">Tayyorgarlikni aniqlashtirish</span> <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </details>
           <details>
-            <summary>Как узнать стоимость?</summary>
-            <p>Напишите, какой приём вас интересует. Можно сразу спросить, что входит в стоимость и за что нужно будет заплатить отдельно.</p>
-            <a href="#contacts" data-intent="price">Спросить о стоимости <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <summary data-ru="Как узнать стоимость?">Narxini qanday bilish mumkin?</summary>
+            <p data-ru="Напишите, какой приём вас интересует. Можно сразу спросить, что входит в стоимость и за что нужно будет заплатить отдельно.">Qaysi qabul sizni qiziqtirayotganini yozing. Narxga nimalar kirishini va nimalar uchun alohida to'lash kerakligini darhol so'rashingiz mumkin.</p>
+            <a href="#contacts" data-intent="price"><span data-ru="Спросить о стоимости">Narx haqida so'rash</span> <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </details>
           <details>
-            <summary>Где находится клиника?</summary>
-            <p>Откройте карточку Doctor Vays в Ташкенте на Яндекс Картах и постройте маршрут от вашего местоположения.</p>
-            <a href="https://yandex.ru/maps/org/doctor_vays/205638539512/" target="_blank" rel="noopener noreferrer">Перейти к карте <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <summary data-ru="Где находится клиника?">Klinika qayerda joylashgan?</summary>
+            <p data-ru="Откройте карточку Doctor Vays в Ташкенте на Яндекс Картах и постройте маршрут от вашего местоположения.">Toshkentdagi Doctor Vays kartochkasini Yandex Xaritalar'da oching va joylashuvingizdan yo'nalish tuzing.</p>
+            <a href="https://yandex.ru/maps/org/doctor_vays/205638539512/" target="_blank" rel="noopener noreferrer"><span data-ru="Перейти к карте">Xaritaga o'tish</span> <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
           </details>
         </div>
       </div>
@@ -105,10 +111,10 @@
     <div class="wrap">
       <div class="contact-grid">
         <div>
-          <h2>Связаться с клиникой</h2>
+          <h2 data-ru="Связаться с клиникой">Klinika bilan bog'lanish</h2>
           <a class="number" href="tel:+998900006137">+998 90 000-61-37</a>
           <a class="route" href="https://yandex.ru/maps/org/doctor_vays/205638539512/" target="_blank" rel="noopener noreferrer">
-            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент · Показать на карте<svg class="icon" aria-hidden="true"><use href="#out"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент · Показать на карте">Toshkent · Xaritada ko'rsatish</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg>
           </a>
         </div>
         <div class="networks">
@@ -119,50 +125,50 @@
       </div>
       <div class="end">
         <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Doctor Vays</a>
-        <small>Демо-концепт сайта для Doctor Vays</small>
-        <a class="up" href="#top" aria-label="Вернуться наверх"><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <small data-ru="Демо-концепт сайта для Doctor Vays">Doctor Vays uchun sayt demo-konsepti</small>
+        <a class="up" href="#top" aria-label="Tepaga qaytish" data-ru-aria="Вернуться наверх"><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </div>
   </footer>
 
   <dialog id="message" aria-labelledby="dialog-title">
     <div class="panel">
-      <button class="close" type="button" aria-label="Закрыть" autofocus>
+      <button class="close" type="button" aria-label="Yopish" data-ru-aria="Закрыть" autofocus>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
       </button>
-      <h2 id="dialog-title">Написать в клинику</h2>
-      <label for="topic">Тема сообщения</label>
+      <h2 id="dialog-title" data-ru="Написать в клинику">Klinikaga yozish</h2>
+      <label for="topic" data-ru="Тема сообщения">Xabar mavzusi</label>
       <select id="topic">
-        <option value="visit">Запись на приём</option>
-        <option value="doctor">Выбор врача</option>
-        <option value="prepare">Подготовка к визиту</option>
-        <option value="price">Стоимость приёма</option>
+        <option value="visit" data-ru="Запись на приём">Qabulga yozilish</option>
+        <option value="doctor" data-ru="Выбор врача">Shifokor tanlash</option>
+        <option value="prepare" data-ru="Подготовка к визиту">Tashrifga tayyorgarlik</option>
+        <option value="price" data-ru="Стоимость приёма">Qabul narxi</option>
       </select>
       <div id="preferences">
         <fieldset>
-          <legend>Когда вам удобно?</legend>
+          <legend data-ru="Когда вам удобно?">Qachon sizga qulay?</legend>
           <div class="times">
-            <label><input type="radio" name="time" value="" checked><span>Любое время</span></label>
-            <label><input type="radio" name="time" value="утром"><span>Утром</span></label>
-            <label><input type="radio" name="time" value="днём"><span>Днём</span></label>
-            <label><input type="radio" name="time" value="вечером"><span>Вечером</span></label>
+            <label><input type="radio" name="time" value="" checked><span data-ru="Любое время">Istalgan vaqt</span></label>
+            <label><input type="radio" name="time" value="morning"><span data-ru="Утром">Ertalab</span></label>
+            <label><input type="radio" name="time" value="afternoon"><span data-ru="Днём">Kunduzi</span></label>
+            <label><input type="radio" name="time" value="evening"><span data-ru="Вечером">Kechqurun</span></label>
           </div>
         </fieldset>
-        <label class="check"><input id="prep" type="checkbox" checked>Спросить о подготовке</label>
+        <label class="check"><input id="prep" type="checkbox" checked><span data-ru="Спросить о подготовке">Tayyorgarlik haqida so'rash</span></label>
       </div>
       <div class="draft-head">
-        <label for="draft">Ваше сообщение</label>
-        <button type="button" id="copy">Скопировать</button>
+        <label for="draft" data-ru="Ваше сообщение">Sizning xabaringiz</label>
+        <button type="button" id="copy" data-ru="Скопировать">Nusxalash</button>
       </div>
       <textarea id="draft" rows="4" readonly></textarea>
-      <p class="hint">Дополните и отправьте сообщение в чате. Время приёма нужно согласовать с клиникой.</p>
+      <p class="hint" data-ru="Дополните и отправьте сообщение в чате. Время приёма нужно согласовать с клиникой.">Xabarni to'ldirib chatda yuboring. Qabul vaqtini klinika bilan kelishib olish kerak.</p>
       <div class="send">
         <a id="send-tg" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#tg"/></svg>Telegram</a>
         <a id="send-wa" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
       </div>
-      <button type="button" id="send-ig"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg>Скопировать и открыть Instagram</button>
+      <button type="button" id="send-ig"><svg class="icon" aria-hidden="true"><use href="#ig"/></svg><span data-ru="Скопировать и открыть Instagram">Nusxalash va Instagram'ni ochish</span></button>
       <p id="status" role="status"></p>
-      <a id="manual" target="_blank" rel="noopener noreferrer" hidden>Открыть Instagram ↗</a>
+      <a id="manual" target="_blank" rel="noopener noreferrer" hidden data-ru="Открыть Instagram ↗">Instagram'ni ochish ↗</a>
     </div>
   </dialog>
 </body>

@@ -10,12 +10,72 @@ const time = document.querySelector("#time");
 const message = document.querySelector("#message");
 const statusLine = document.querySelector("#status");
 const instagram = document.querySelector("#instagram");
+const metaDesc = document.querySelector('meta[name="description"]');
+
+let currentLang = "uz";
+let messageEdited = false;
+
+const I18N = {
+  uz: {
+    title: "Toshkentdagi Sigma avtoservisi — avtotexmarkazga yozilish",
+    description: "Toshkentdagi Sigma avtoservisi, Xushtepa ko'chasi, 6. Avtomobilda nima bo'layotganini yozing va telefon yoki Instagram orqali tashrif vaqtini kelishib oling.",
+    topics: {
+      visit: ["Ko'rikka yozilmoqchiman.", "Nimani tekshirmoqchisiz?"],
+      suspension: ["Osma qismini tekshirtirmoqchiman.", "Yurganda yoki notekis yo'lda nimani sezdingiz?"],
+      brakes: ["Tormozlarni tekshirtirmoqchiman.", "Tormozlashda nima sodir bo'lyapti?"],
+      noise: ["Begona ovoz eshitilyapti.", "Ovoz qayerdan eshitiladi va qachon paydo bo'ladi?"],
+      vibration: ["Tebranish sezilyapti.", "Tebranish qayerda va qaysi tezlikda seziladi?"],
+      warning: ["Panelda indikator yondi.", "Belgi qanday ko'rinishda va rangi qanaqa?"],
+      other: ["Maslahat olmoqchiman.", "Servisga savolingizni yozing"]
+    },
+    greeting: "Assalomu alaykum! ",
+    carPrefix: "Avtomobil — ",
+    timePrefix: "Kelish qulay — ",
+    askTime: "Qachon kelish mumkinligini aytib bera olasizmi?",
+    emptyErr: "Xabar matnini kiriting.",
+    copied: "Matn nusxalandi. Uni Instagram'dagi xabarga joylashtiring.",
+    copyManual: "Avtomatik nusxa olib bo'lmadi. Belgilangan matnni nusxalab, Instagram chatiga joylashtiring."
+  },
+  ru: {
+    title: "Автосервис Sigma в Ташкенте — запись в автотехцентр",
+    description: "Автосервис Sigma в Ташкенте, улица Хуштепа, 6. Опишите, что происходит с машиной, и договоритесь о визите по телефону или в Instagram.",
+    topics: {
+      visit: ["Хочу записаться на осмотр.", "Что хотите проверить?"],
+      suspension: ["Хочу проверить подвеску.", "Что заметили на ходу или на неровностях?"],
+      brakes: ["Хочу проверить тормоза.", "Что происходит при торможении?"],
+      noise: ["Слышу посторонний звук.", "Откуда слышен звук и когда он появляется?"],
+      vibration: ["Чувствую вибрацию.", "Где ощущается вибрация и на какой скорости?"],
+      warning: ["На панели загорелся индикатор.", "Как выглядит значок и какого он цвета?"],
+      other: ["Хочу проконсультироваться.", "Задайте вопрос сервису"]
+    },
+    greeting: "Здравствуйте! ",
+    carPrefix: "Автомобиль — ",
+    timePrefix: "Удобно приехать — ",
+    askTime: "Подскажите, когда можно подъехать?",
+    emptyErr: "Введите текст сообщения.",
+    copied: "Текст скопирован. Вставьте его в сообщение в Instagram.",
+    copyManual: "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в чат Instagram."
+  }
+};
+
+// Preserve initial Uzbek DOM values for lossless UZ/RU switching.
+const ruTextEls = [...document.querySelectorAll("[data-ru]")];
+const ruHtmlEls = [...document.querySelectorAll("[data-ru-html]")];
+const ruPlaceholderEls = [...document.querySelectorAll("[data-ru-placeholder]")];
+const ruAriaEls = [...document.querySelectorAll("[data-ru-aria]")];
+const ruAltEls = [...document.querySelectorAll("[data-ru-alt]")];
+for (const el of ruTextEls) el.dataset.uz = el.textContent;
+for (const el of ruHtmlEls) el.dataset.uzHtml = el.innerHTML;
+for (const el of ruPlaceholderEls) el.dataset.uzPlaceholder = el.getAttribute("placeholder") || "";
+for (const el of ruAriaEls) el.dataset.uzAria = el.getAttribute("aria-label") || "";
+for (const el of ruAltEls) el.dataset.uzAlt = el.getAttribute("alt") || "";
+const langBtns = [...document.querySelectorAll("[data-set-lang]")];
 
 // Local display fonts vary in width. Keep both lines clear of the photo controls.
 const headline = document.querySelector("#headline");
 function fitHeadline() {
   for (const line of headline.children) {
-    line.style.setProperty("--fit", headline.clientWidth / line.offsetWidth);
+    if (line.offsetWidth) line.style.setProperty("--fit", headline.clientWidth / line.offsetWidth);
   }
 }
 fitHeadline();
@@ -25,18 +85,48 @@ if ("ResizeObserver" in window) {
   window.addEventListener("resize", fitHeadline);
 }
 
-const topics = {
-  visit: ["Хочу записаться на осмотр.", "Что хотите проверить?"],
-  suspension: ["Хочу проверить подвеску.", "Что заметили на ходу или на неровностях?"],
-  brakes: ["Хочу проверить тормоза.", "Что происходит при торможении?"],
-  noise: ["Слышу посторонний звук.", "Откуда слышен звук и когда он появляется?"],
-  vibration: ["Чувствую вибрацию.", "Где ощущается вибрация и на какой скорости?"],
-  warning: ["На панели загорелся индикатор.", "Как выглядит значок и какого он цвета?"],
-  other: ["Хочу проконсультироваться.", "Задайте вопрос сервису"]
-};
-
 function updatePrompt() {
-  comment.placeholder = topics[topic.value][1];
+  comment.placeholder = I18N[currentLang].topics[topic.value][1];
+}
+
+function composeMessage() {
+  const t = I18N[currentLang];
+  const lines = [t.greeting + t.topics[topic.value][0]];
+  if (car.value.trim()) lines.push(t.carPrefix + car.value.trim() + ".");
+  if (comment.value.trim()) lines.push(comment.value.trim());
+  if (time.value.trim()) lines.push(t.timePrefix + time.value.trim() + ".");
+  if (topic.value !== "other") lines.push(t.askTime);
+  return lines.join("\n");
+}
+
+function updateMessage() {
+  const text = message.value.trim();
+  statusLine.textContent = "";
+  message.setCustomValidity(text ? "" : I18N[currentLang].emptyErr);
+}
+
+function setLang(lang) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.title = I18N[lang].title;
+  if (metaDesc) metaDesc.setAttribute("content", I18N[lang].description);
+  for (const el of ruTextEls) el.textContent = lang === "ru" ? el.dataset.ru : el.dataset.uz;
+  for (const el of ruHtmlEls) el.innerHTML = lang === "ru" ? el.dataset.ruHtml : el.dataset.uzHtml;
+  for (const el of ruPlaceholderEls) el.setAttribute("placeholder", lang === "ru" ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  for (const el of ruAriaEls) el.setAttribute("aria-label", lang === "ru" ? el.dataset.ruAria : el.dataset.uzAria);
+  for (const el of ruAltEls) el.setAttribute("alt", lang === "ru" ? el.dataset.ruAlt : el.dataset.uzAlt);
+  for (const btn of langBtns) btn.setAttribute("aria-pressed", String(btn.dataset.setLang === lang));
+  updatePrompt();
+  if (!review.hidden && !messageEdited) {
+    message.value = composeMessage();
+  }
+  updateMessage();
+  fitHeadline();
+}
+
+for (const btn of langBtns) {
+  btn.addEventListener("click", () => setLang(btn.dataset.setLang));
 }
 
 function showDetails() {
@@ -61,32 +151,25 @@ booking.addEventListener("click", event => {
 });
 booking.querySelector(".back").addEventListener("click", showDetails);
 
-function updateMessage() {
-  const text = message.value.trim();
-  statusLine.textContent = "";
-  message.setCustomValidity(text ? "" : "Введите текст сообщения.");
-}
-
 details.addEventListener("submit", event => {
   event.preventDefault();
-  const lines = ["Здравствуйте! " + topics[topic.value][0]];
-  if (car.value.trim()) lines.push("Автомобиль — " + car.value.trim() + ".");
-  if (comment.value.trim()) lines.push(comment.value.trim());
-  if (time.value.trim()) lines.push("Удобно приехать — " + time.value.trim() + ".");
-  if (topic.value !== "other") lines.push("Подскажите, когда можно подъехать?");
-  message.value = lines.join("\n");
+  messageEdited = false;
+  message.value = composeMessage();
   updateMessage();
   details.hidden = true;
   review.hidden = false;
   booking.scrollTop = 0;
   message.focus({ preventScroll: true });
 });
-message.addEventListener("input", updateMessage);
+message.addEventListener("input", () => {
+  messageEdited = true;
+  updateMessage();
+});
 
 function copyManually() {
   message.focus();
   message.select();
-  statusLine.textContent = "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в чат Instagram.";
+  statusLine.textContent = I18N[currentLang].copyManual;
 }
 
 instagram.addEventListener("click", event => {
@@ -96,7 +179,7 @@ instagram.addEventListener("click", event => {
   }
   // Start copying during the click. The unmodified link opens in its own tab.
   const copied = () => {
-    statusLine.textContent = "Текст скопирован. Вставьте его в сообщение в Instagram.";
+    statusLine.textContent = I18N[currentLang].copied;
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(message.value.trim()).then(copied, copyManually);
@@ -106,3 +189,5 @@ instagram.addEventListener("click", event => {
     else copyManually();
   }
 });
+
+setLang("uz");

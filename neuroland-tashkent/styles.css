@@ -26,10 +26,33 @@ header, .intro { background: var(--wash); }
   display: flex;
   align-items: center;
 }
-.bar { justify-content: space-between; padding-block: 26px; }
-.logo { font-size: 30px; line-height: 1; font-weight: 740; letter-spacing: -.055em; gap: 8px; }
+.bar { justify-content: space-between; gap: 16px; padding-block: 26px; }
+.logo { font-size: 30px; line-height: 1; font-weight: 740; letter-spacing: -.055em; gap: 8px; flex-shrink: 0; }
 .logo svg { width: 50px; height: 47px; }
-nav { font-size: 16px; font-weight: 500; gap: clamp(24px, 3.2vw, 52px); }
+nav { font-size: 16px; font-weight: 500; gap: clamp(24px, 3.2vw, 52px); margin-inline: auto; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1.5px solid #2e234638;
+  background: white;
+  border-radius: 100px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.lang-btn {
+  border-radius: 100px;
+  padding: 5px 9px;
+  min-height: 28px;
+  font: 600 12px/1 Rubik, "Trebuchet MS", sans-serif;
+  letter-spacing: .03em;
+  background: transparent;
+  color: var(--ink);
+  transition: color .18s, background-color .18s;
+}
+.lang-btn[aria-pressed="true"] { background: var(--violet); color: white; }
+.lang-btn:focus-visible { outline: 2px solid #1460ad; outline-offset: 2px; }
+html[lang="uz"] .hello-ru, html[lang="ru"] .hello-uz { display: none; }
 nav a, .jump, .more, .number, .map-row a { transition: color .2s; }
 .call, .button, footer a {
   justify-content: center;
@@ -47,7 +70,7 @@ nav a, .jump, .more, .number, .map-row a { transition: color .2s; }
 }
 .location, .tag { font-size: clamp(14px, 1.2vw, 17px); font-weight: 510; gap: .45em; }
 .location svg, .tag, .more, .jump { color: var(--violet); }
-.location span { width: 5px; height: 5px; border-radius: 50%; background: #a68bd8; margin-inline: .3em; }
+.location span.dot { width: 5px; height: 5px; border-radius: 50%; background: #a68bd8; margin-inline: .3em; }
 h1, h2, h3 { text-wrap: balance; }
 h1 {
   margin: .27em 0 .44em -.045em;
@@ -56,7 +79,7 @@ h1 {
   line-height: .995;
   letter-spacing: -.055em;
 }
-h1 span { position: relative; color: var(--violet); white-space: nowrap; }
+h1 .h1-accent { position: relative; color: var(--violet); white-space: nowrap; }
 h1 svg { width: 102%; height: .3em; position: absolute; left: 0; top: 96%; }
 .lead, .guide p, .game p:not(.tag), .closing p {
   font-size: clamp(17px, 1.42vw, 20px);
@@ -188,8 +211,9 @@ footer svg { transform: rotate(180deg); }
   .game { padding: 36px 28px; }
 }
 @media (max-width: 940px) {
-  .bar { padding-block: 20px; }
+  .bar { padding-block: 20px; gap: 12px; }
   nav { display: none; }
+  .lang-switch { margin-left: auto; }
   .opening { grid-template-columns: 50% 48%; }
   .actions { margin-top: 24px; gap: 12px; }
   .button { font-size: 15px; padding-inline: 1em; }
@@ -209,13 +233,14 @@ footer svg { transform: rotate(180deg); }
 }
 @media (max-width: 740px) {
   :root { --edge: max(20px, 6vw); }
-  .bar { padding-block: 18px; }
-  .logo { font-size: 24px; gap: 5px; }
-  .logo svg { width: 38px; height: 36px; }
-  .call { font-size: 14px; min-height: 44px; padding-inline: 15px; gap: 6px; }
+  .bar { padding-block: 18px; gap: 8px; }
+  .logo { font-size: 22px; gap: 5px; }
+  .logo svg { width: 34px; height: 32px; }
+  .lang-btn { padding: 4px 7px; min-height: 26px; font-size: 11px; }
+  .call { font-size: 14px; min-height: 40px; padding-inline: 14px; gap: 6px; }
   .opening, .directions { grid-template-columns: 1fr; }
   .opening { padding-block: 28px 32px; gap: 28px; }
-  h1 { font-size: clamp(50px, 12.6vw, 72px); margin-top: .34em; margin-bottom: .5em; }
+  h1 { font-size: clamp(46px, 11.6vw, 72px); margin-top: .34em; margin-bottom: .5em; }
   .lead { max-width: 29em; }
   .actions { gap: 20px; }
   .portrait { width: min(95%, 460px); justify-self: center; }
@@ -247,7 +272,7 @@ footer svg { transform: rotate(180deg); }
   small { font-size: 13px; }
 }
 @media (max-width: 480px) {
-  .call { width: 44px; padding: 0; }
+  .call { width: 40px; padding: 0; flex-shrink: 0; }
   .call svg { width: 21px; height: 21px; }
   .call span { display: none; }
   .actions { gap: 0; justify-content: space-between; }

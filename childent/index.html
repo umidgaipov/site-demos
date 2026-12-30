@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#e7f5ff">
-  <title>ChilDent — детская стоматология в Ташкенте</title>
-  <meta name="description" content="Запись на приём в детскую стоматологию ChilDent в Ташкенте. Телефон, Telegram, Instagram и игра для ребёнка перед визитом.">
+  <title>ChilDent — Toshkentdagi bolalar stomatologiyasi</title>
+  <meta name="description" content="Toshkentdagi ChilDent bolalar stomatologiyasi qabuliga yozilish. Telefon, Telegram, Instagram va tashrifdan oldin bola uchun o'yin.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -32,31 +32,37 @@
   </svg>
 
   <header class="wrap bar">
-    <a href="#top" class="logo" aria-label="ChilDent, в начало">
+    <a href="#top" class="logo" aria-label="ChilDent, sahifa boshiga" data-ru-aria="ChilDent, в начало">
       <svg aria-hidden="true"><use href="#tooth"/></svg>Chil<span>Dent</span>
     </a>
-    <nav aria-label="По странице">
-      <a href="#play">Игра для детей</a>
-      <a href="#visit">Запись на приём</a>
-      <a class="map-link" href="https://yandex.ru/maps/org/childent/164486385962/" target="_blank" rel="noopener noreferrer">На карте<svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <nav aria-label="Sahifa bo'ylab" data-ru-aria="По странице">
+      <a href="#play" data-ru="Игра для детей">Bolalar uchun o'yin</a>
+      <a href="#visit" data-ru="Запись на приём">Qabulga yozilish</a>
+      <a class="map-link" href="https://yandex.ru/maps/org/childent/164486385962/" target="_blank" rel="noopener noreferrer"><span data-ru="На карте">Xaritada</span><svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
-    <a class="call" href="tel:+998983015587">
-      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 98 301-55-87
-    </a>
+    <div class="bar-actions">
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="call" href="tel:+998983015587" aria-label="Qo'ng'iroq qilish +998 98 301-55-87" data-ru-aria="Позвонить +998 98 301-55-87">
+        <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 98 301-55-87</span>
+      </a>
+    </div>
   </header>
 
   <main>
     <section class="wrap hero" aria-labelledby="title">
       <div class="intro">
-        <h1 id="title"><span>Детская<svg class="rays" viewBox="0 0 65 63" aria-hidden="true">
+        <h1 id="title"><span><span data-ru="Детская">Bolalar</span><svg class="rays" viewBox="0 0 65 63" aria-hidden="true">
           <path d="M8 29 13 6m13 34 23-24M36 55l23-5" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
-        </svg></span><br>стоматология<br><span class="city">в Ташкенте<svg viewBox="0 0 420 29" preserveAspectRatio="none" aria-hidden="true">
+        </svg></span><br><span class="h1-mid" data-ru="стоматология">stomatologiyasi</span><br><span class="city"><span data-ru="в Ташкенте">Toshkentda</span><svg viewBox="0 0 420 29" preserveAspectRatio="none" aria-hidden="true">
           <path d="M5 23Q139-9 412 15Q174 3 43 25" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
         </svg></span></h1>
-        <p>Спросите, как проходит первый приём, или договоритесь о визите в ChilDent.</p>
+        <p data-ru="Спросите, как проходит первый приём, или договоритесь о визите в ChilDent.">Birinchi qabul qanday o'tishini so'rang yoki ChilDent'ga tashrifni kelishib oling.</p>
       </div>
       <div class="portrait">
-        <img src="assets/childent-doctor.webp" width="864" height="1152" alt="Врач показывает ребёнку большую модель зуба" fetchpriority="high">
+        <img src="assets/childent-doctor.webp" width="864" height="1152" alt="Shifokor bolaga katta tish modelini ko'rsatmoqda" fetchpriority="high">
         <svg class="sun" viewBox="0 0 160 160" aria-hidden="true">
           <g stroke="#ffae21" fill="none" stroke-width="10" stroke-linecap="round">
             <path d="M80 9v13m0 116v13M9 80h13m116 0h13M30 30l9 9m82 82 9 9m0-100-9 9m-82 82-9 9"/>
@@ -78,14 +84,14 @@
         </svg>
       </div>
       <div class="actions">
-        <a class="button primary" href="#visit">Записать ребёнка<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="button primary" href="#visit"><span data-ru="Записать ребёнка">Bolani yozdirish</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="play-link" href="#play">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h6c4 0 5 2 6 7l1 5c.3 3-2.4 3-4 1l-3-3H9l-3 3c-1.6 2-4.3 2-4-1l1-5c1-5 2-7 6-7Z"/><path d="M6 11h4m-2-2v4m7-1h.1M18 10h.1"/></svg>
-          Игра для детей
+          <span data-ru="Игра для детей">Bolalar uchun o'yin</span>
         </a>
         <a class="rating" href="https://yandex.ru/maps/org/childent/164486385962/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb01c" d="M10.4 2.5a1.8 1.8 0 0 1 3.2 0l2.5 5 5.5.8a1.8 1.8 0 0 1 1 3.1l-4 3.9.9 5.5a1.8 1.8 0 0 1-2.6 1.8L12 20l-4.9 2.6a1.8 1.8 0 0 1-2.6-1.8l.9-5.5-4-3.9a1.8 1.8 0 0 1 1-3.1l5.5-.8Z"/></svg>
-          <strong>5,0</strong><span>492 оценки на Яндекс Картах</span>
+          <strong>5,0</strong><span data-ru="492 оценки на Яндекс Картах">Yandex Xaritalar'da 492 ta baho</span>
           <svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </div>
@@ -95,42 +101,42 @@
       <div class="wrap">
         <div class="game-head">
           <div>
-            <h2 id="play-title">Сыграем в прятки?</h2>
-            <p>Вместе с ребёнком найдите на картинках три предмета. Нажимайте на них!</p>
+            <h2 id="play-title" data-ru="Сыграем в прятки?">Berkinmachoq o'ynaymizmi?</h2>
+            <p data-ru="Вместе с ребёнком найдите на картинках три предмета. Нажимайте на них!">Bola bilan birga rasmlardan uchta buyumni toping. Ularning ustiga bosing!</p>
           </div>
           <div class="progress" hidden>
-            <span aria-live="polite" id="score">Найдено 0 из 3</span>
+            <span aria-live="polite" id="score">Topildi 0 / 3</span>
           </div>
         </div>
         <div class="scenes">
           <article class="scene lounge">
-            <h3>Где пирамидка?</h3>
+            <h3 data-ru="Где пирамидка?">Piramida qayerda?</h3>
             <div class="picture">
-              <img src="assets/childent-lounge.webp" width="1344" height="756" alt="Светлая игровая с игрушками на круглой полке" loading="lazy">
-              <button class="object" type="button" aria-label="Пирамидка на нижней полке" hidden></button>
+              <img src="assets/childent-lounge.webp" width="1344" height="756" alt="Dumaloq tokchada o'yinchoqlari bor yorug' o'yin xonasi" loading="lazy">
+              <button class="object" type="button" aria-label="Pastki tokchadagi piramida" data-ru-aria="Пирамидка на нижней полке" hidden></button>
             </div>
-            <button class="hint" type="button" data-clue="Посмотри на нижнюю полку" hidden>Подсказка</button>
+            <button class="hint" type="button" data-clue="Pastki tokchaga qara" data-ru-clue="Посмотри на нижнюю полку" hidden>Yordam</button>
           </article>
           <article class="scene room">
-            <h3>А где облачко?</h3>
+            <h3 data-ru="А где облачко?">Bulutcha-chi, qayerda?</h3>
             <div class="picture">
-              <img src="assets/childent-room.webp" width="1152" height="864" alt="Кабинет с голубым креслом и фигурной лампой" loading="lazy">
-              <button class="object" type="button" aria-label="Облачко на потолке" hidden></button>
+              <img src="assets/childent-room.webp" width="1152" height="864" alt="Ko'k kreslo va shaklli chiroqli xona" loading="lazy">
+              <button class="object" type="button" aria-label="Shiftdagi bulutcha" data-ru-aria="Облачко на потолке" hidden></button>
             </div>
-            <button class="hint" type="button" data-clue="Взгляни на потолок" hidden>Подсказка</button>
+            <button class="hint" type="button" data-clue="Shiftga qara" data-ru-clue="Взгляни на потолок" hidden>Yordam</button>
           </article>
           <article class="scene kit">
-            <h3>Где песочные часы?</h3>
+            <h3 data-ru="Где песочные часы?">Qumsoat qayerda?</h3>
             <div class="picture">
-              <img src="assets/childent-care-kit.webp" width="1024" height="1024" alt="Разноцветные зубные щётки, зеркальце и часы" loading="lazy">
-              <button class="object" type="button" aria-label="Песочные часы слева от зеркальца" hidden></button>
+              <img src="assets/childent-care-kit.webp" width="1024" height="1024" alt="Rang-barang tish cho'tkalari, oynacha va soat" loading="lazy">
+              <button class="object" type="button" aria-label="Oynachaning chap tomonidagi qumsoat" data-ru-aria="Песочные часы слева от зеркальца" hidden></button>
             </div>
-            <button class="hint" type="button" data-clue="Ищи слева от зеркальца" hidden>Подсказка</button>
+            <button class="hint" type="button" data-clue="Oynachaning chap tomonidan qidir" data-ru-clue="Ищи слева от зеркальца" hidden>Yordam</button>
           </article>
         </div>
         <div class="game-result">
           <p class="feedback" role="status"></p>
-          <button type="button" id="again" hidden>Сыграть ещё раз</button>
+          <button type="button" id="again" hidden data-ru="Сыграть ещё раз">Yana o'ynash</button>
         </div>
       </div>
     </section>
@@ -138,21 +144,21 @@
     <section id="visit" aria-labelledby="visit-title">
       <div class="wrap visit-grid">
         <div class="invite">
-          <h2 id="visit-title">Запишемся<br>на приём?</h2>
-          <p>Позвоните в ChilDent или выберите сообщение для переписки с клиникой.</p>
+          <h2 id="visit-title"><span data-ru="Запишемся">Qabulga</span><br><span data-ru="на приём?">yozilamizmi?</span></h2>
+          <p data-ru="Позвоните в ChilDent или выберите сообщение для переписки с клиникой.">ChilDent'ga qo'ng'iroq qiling yoki klinika bilan yozishish uchun xabarni tanlang.</p>
           <a class="number" href="tel:+998983015587"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 98 301-55-87</a>
           <address id="contacts">
-            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент
-            <a href="https://yandex.ru/maps/org/childent/164486385962/" target="_blank" rel="noopener noreferrer">Как добраться<svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span>
+            <a href="https://yandex.ru/maps/org/childent/164486385962/" target="_blank" rel="noopener noreferrer"><span data-ru="Как добраться">Qanday boriladi</span><svg class="icon external" aria-hidden="true"><use href="#arrow"/></svg></a>
           </address>
         </div>
         <div class="conversation">
-          <div class="topics" role="group" aria-label="Тема сообщения" hidden>
-            <button type="button" aria-pressed="true">Запись</button>
-            <button type="button" aria-pressed="false" data-message="Здравствуйте! Ребёнок впервые идёт к стоматологу. Как проходит первый приём и что взять с собой?">Первый визит</button>
-            <button type="button" aria-pressed="false" data-message="Здравствуйте! Ребёнок волнуется перед визитом. Как нам подготовиться и можно ли мне быть рядом на приёме?">Ребёнок волнуется</button>
+          <div class="topics" role="group" aria-label="Xabar mavzusi" data-ru-aria="Тема сообщения" hidden>
+            <button type="button" aria-pressed="true" data-ru="Запись">Yozilish</button>
+            <button type="button" aria-pressed="false" data-ru="Первый визит" data-message="Assalomu alaykum! Bolam stomatologga birinchi marta kelmoqda. Birinchi qabul qanday o'tadi va o'zimiz bilan nima olish kerak?" data-ru-message="Здравствуйте! Ребёнок впервые идёт к стоматологу. Как проходит первый приём и что взять с собой?">Birinchi tashrif</button>
+            <button type="button" aria-pressed="false" data-ru="Ребёнок волнуется" data-message="Assalomu alaykum! Bolam tashrifdan oldin hayajonlanmoqda. Qanday tayyorlanamiz va qabulda yonida bo'lishim mumkinmi?" data-ru-message="Здравствуйте! Ребёнок волнуется перед визитом. Как нам подготовиться и можно ли мне быть рядом на приёме?">Bola hayajonlanmoqda</button>
           </div>
-          <p class="message" aria-live="polite">Здравствуйте! Хочу записать ребёнка к стоматологу. Подскажите, пожалуйста, когда можно прийти?</p>
+          <p class="message" aria-live="polite" data-ru="Здравствуйте! Хочу записать ребёнка к стоматологу. Подскажите, пожалуйста, когда можно прийти?">Assalomu alaykum! Bolamni stomatolog qabuliga yozdirmoqchiman. Iltimos, qachon kelish mumkinligini ayta olasizmi?</p>
           <div class="channels">
             <a class="button primary" href="https://t.me/Childent_uz" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 19 20.1c-.2 1.1-1 1.4-1.9.8l-6.5-4.8c-.8-.6-.7-1.1 0-1.8l7-6.6c.5-.5.2-.7-.4-.3l-9.3 5.9c-.9.6-1.5.6-2.5.3l-4-1.3c-1.1-.4-1.1-1.1.3-1.7L20 3.2c1.3-.5 2.1-.2 1.9 1.1Z"/></svg>Telegram
@@ -161,15 +167,15 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>Instagram
             </a>
           </div>
-          <p class="notice" role="status">Скопируйте текст и вставьте его в чат с клиникой.</p>
+          <p class="notice" role="status">Matnni nusxalang va klinika bilan chatga joylang.</p>
         </div>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <span>Демо-концепт сайта для ChilDent</span>
-      <a href="#top">Наверх<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <span data-ru="Демо-концепт сайта для ChilDent">ChilDent uchun sayt demo-konsepti</span>
+      <a href="#top"><span data-ru="Наверх">Tepaga</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
 </body>

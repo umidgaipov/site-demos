@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f5f5ff">
-  <title>Open Lab — медицинская лаборатория в Ташкенте</title>
-  <meta name="description" content="Составьте список анализов и уточните у Open Lab в Ташкенте их доступность, стоимость и правила подготовки.">
+  <title>Open Lab — Toshkentdagi tibbiy laboratoriya</title>
+  <meta name="description" content="Tahlillar ro'yxatini tuzing va Toshkentdagi Open Lab laboratoriyasidan ularning mavjudligi, narxi hamda tayyorgarlik qoidalarini aniqlashtiring.">
   <link rel="canonical" href="https://umidgaipov.github.io/site-demos/open-lab/">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -34,19 +34,23 @@
     </defs>
   </svg>
 
-  <a class="skip" href="#main">К содержанию</a>
+  <a class="skip" href="#main" data-ru="К содержанию">Asosiy mazmunga o'tish</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Open Lab, начало страницы"><svg aria-hidden="true"><use href="#mark"/></svg>Open Lab</a>
-      <nav aria-label="Разделы">
-        <a href="#tests">Выбор анализов</a>
-        <a href="#visit">Перед визитом</a>
-        <a href="#contacts">Контакты</a>
+      <a class="brand" href="#top" aria-label="Open Lab, sahifa boshiga" data-ru-aria="Open Lab, начало страницы"><svg aria-hidden="true"><use href="#mark"/></svg>Open Lab</a>
+      <nav aria-label="Bo'limlar" data-ru-aria="Разделы">
+        <a href="#tests" data-ru="Выбор анализов">Tahlillarni tanlash</a>
+        <a href="#visit" data-ru="Перед визитом">Tashrifdan oldin</a>
+        <a href="#contacts" data-ru="Контакты">Aloqa</a>
       </nav>
       <div class="direct">
-        <a class="number" href="tel:+998900237997" aria-label="Позвонить +998 90 023-79-97"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 90 023-79-97</span></a>
+        <a class="number" href="tel:+998900237997" aria-label="Qo'ng'iroq qilish +998 90 023-79-97" data-ru-aria="Позвонить +998 90 023-79-97"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 90 023-79-97</span></a>
+        <div class="lang-switch" role="group" aria-label="Til / Язык">
+          <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+        </div>
         <details class="channels">
-          <summary><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Написать</summary>
+          <summary><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span data-ru="Написать">Yozish</span></summary>
           <div class="menu">
             <a href="https://t.me/openlab_uz" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
             <a href="https://www.instagram.com/openlab.uz/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Instagram</a>
@@ -64,61 +68,61 @@
       </div>
       <canvas id="wave" aria-hidden="true"></canvas>
       <div class="wrap intro">
-        <div class="eyebrow">Медицинская лаборатория</div>
-        <h1 id="headline">Сдать анализы<br><span>в Ташкенте</span></h1>
-        <p>Уточните в Open Lab, можно ли сдать нужные анализы, сколько это стоит и как подготовиться.</p>
+        <div class="eyebrow" data-ru="Медицинская лаборатория">Tibbiy laboratoriya</div>
+        <h1 id="headline"><span class="h1-main" data-ru="Сдать анализы">Tahlil topshirish</span><br><span data-ru="в Ташкенте">Toshkentda</span></h1>
+        <p data-ru="Уточните в Open Lab, можно ли сдать нужные анализы, сколько это стоит и как подготовиться.">Kerakli tahlillarni topshirish mumkinligini, narxini va qanday tayyorlanish kerakligini Open Lab'dan aniqlashtiring.</p>
         <div class="actions">
-          <a class="button primary" href="#tests">Выбрать анализы<svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="button light" href="tel:+998900237997"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить</a>
+          <a class="button primary" href="#tests"><span data-ru="Выбрать анализы">Tahlillarni tanlash</span><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button light" href="tel:+998900237997"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span data-ru="Позвонить">Qo'ng'iroq qilish</span></a>
         </div>
         <a class="rating" href="https://yandex.ru/maps/org/open_lab/174728825964/" target="_blank" rel="noopener noreferrer">
           <strong>5,0</strong>
           <span class="stars" aria-hidden="true">
             <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
           </span>
-          <span>107 оценок на Яндекс Картах</span><svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
+          <span data-ru="107 оценок на Яндекс Картах">Yandex Xaritalar'da 107 ta baho</span><svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </div>
     </section>
 
     <section class="wrap builder section" id="tests" aria-labelledby="choose-title">
       <div class="choices">
-        <div class="eyebrow">Запрос в Open Lab</div>
-        <h2 id="choose-title">Какие анализы нужны?</h2>
-        <p>Выберите названия из направления или добавьте свои. Лаборатория подтвердит, какие анализы можно сдать.</p>
-        <noscript>Чтобы собрать сообщение, включите JavaScript. Или позвоните по номеру <a href="tel:+998900237997">+998 90 023-79-97</a>.</noscript>
-        <div class="chips" id="options" role="group" aria-label="Примеры анализов для запроса">
-          <button type="button" aria-pressed="false">Общий анализ крови</button>
-          <button type="button" aria-pressed="false">Ферритин</button>
-          <button type="button" aria-pressed="false">Глюкоза</button>
-          <button type="button" aria-pressed="false">ТТГ</button>
-          <button type="button" aria-pressed="false">Витамин D</button>
-          <button type="button" aria-pressed="false">Общий анализ мочи</button>
+        <div class="eyebrow" data-ru="Запрос в Open Lab">Open Lab'ga so'rov</div>
+        <h2 id="choose-title" data-ru="Какие анализы нужны?">Qaysi tahlillar kerak?</h2>
+        <p data-ru="Выберите названия из направления или добавьте свои. Лаборатория подтвердит, какие анализы можно сдать.">Yo'llanmadagi nomlarni tanlang yoki o'zingiznikini qo'shing. Laboratoriya qaysi tahlillarni topshirish mumkinligini tasdiqlaydi.</p>
+        <noscript>Xabar tuzish uchun JavaScript'ni yoqing. Yoki <a href="tel:+998900237997">+998 90 023-79-97</a> raqamiga qo'ng'iroq qiling.</noscript>
+        <div class="chips" id="options" role="group" aria-label="So'rov uchun tahlil namunalari" data-ru-aria="Примеры анализов для запроса">
+          <button type="button" aria-pressed="false" data-ru="Общий анализ крови">Umumiy qon tahlili</button>
+          <button type="button" aria-pressed="false" data-ru="Ферритин">Ferritin</button>
+          <button type="button" aria-pressed="false" data-ru="Глюкоза">Glyukoza</button>
+          <button type="button" aria-pressed="false" data-ru="ТТГ">TTG</button>
+          <button type="button" aria-pressed="false" data-ru="Витамин D">D vitamini</button>
+          <button type="button" aria-pressed="false" data-ru="Общий анализ мочи">Umumiy siydik tahlili</button>
         </div>
         <form id="custom">
           <div class="field">
-            <input id="name" aria-label="Название другого анализа" placeholder="Другой анализ" maxlength="90" autocomplete="off" required aria-describedby="hint">
-            <button type="submit">Добавить<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <input id="name" aria-label="Boshqa tahlil nomi" data-ru-aria="Название другого анализа" placeholder="Boshqa tahlil" data-ru-placeholder="Другой анализ" maxlength="90" autocomplete="off" required aria-describedby="hint">
+            <button type="submit"><span data-ru="Добавить">Qo'shish</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
-          <small id="hint" role="status">Укажите только название, без личных данных.</small>
+          <small id="hint" role="status" data-ru="Укажите только название, без личных данных.">Faqat tahlil nomini yozing, shaxsiy ma'lumotlarni kiritmang.</small>
         </form>
         <fieldset>
-          <legend>Что ещё уточнить?</legend>
-          <label><input type="checkbox" value="стоимость" checked>Стоимость</label>
-          <label><input type="checkbox" value="правила подготовки" checked>Подготовку</label>
-          <label><input type="checkbox" value="сроки готовности">Сроки готовности</label>
-          <label><input type="checkbox" value="время приёма">Время приёма</label>
+          <legend data-ru="Что ещё уточнить?">Yana nimani aniqlashtirish kerak?</legend>
+          <label><input type="checkbox" value="cost" checked><span data-ru="Стоимость">Narxini</span></label>
+          <label><input type="checkbox" value="prep" checked><span data-ru="Подготовку">Tayyorgarlikni</span></label>
+          <label><input type="checkbox" value="time"><span data-ru="Сроки готовности">Tayyor bo'lish muddatini</span></label>
+          <label><input type="checkbox" value="hours"><span data-ru="Время приёма">Qabul vaqtini</span></label>
         </fieldset>
       </div>
       <aside class="draft" aria-labelledby="draft-title">
         <div class="draft-head">
-          <h3 id="draft-title">Ваше сообщение</h3>
-          <button id="clear" type="button">Сбросить</button>
+          <h3 id="draft-title" data-ru="Ваше сообщение">Sizning xabaringiz</h3>
+          <button id="clear" type="button" data-ru="Сбросить">Tozalash</button>
         </div>
         <div class="message" id="message" aria-live="polite" tabindex="0"></div>
-        <button class="copy" id="copy-text" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Скопировать текст</button>
+        <button class="copy" id="copy-text" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span data-ru="Скопировать текст">Matnni nusxalash</span></button>
         <div class="tear" aria-hidden="true"></div>
-        <p id="feedback" role="status">Выберите, куда написать. Текст скопируется, и вы сможете вставить его в чат перед отправкой.</p>
+        <p id="feedback" role="status" data-ru="Выберите, куда написать. Текст скопируется, и вы сможете вставить его в чат перед отправкой.">Qayerga yozishni tanlang. Matn nusxalanadi, uni yuborishdan oldin chatga joylashingiz mumkin.</p>
         <div class="send">
           <a class="button primary" href="https://t.me/openlab_uz" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
           <a class="button light" href="https://www.instagram.com/openlab.uz/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Instagram</a>
@@ -128,24 +132,24 @@
 
     <section class="visit section" id="visit" aria-labelledby="visit-title">
       <div class="wrap visit-grid">
-        <img src="assets/lab-hero.webp" alt="Светлое помещение с лабораторным оборудованием" width="1344" height="756" loading="lazy">
+        <img src="assets/lab-hero.webp" alt="Laboratoriya uskunalari joylashgan yorug' xona" width="1344" height="756" loading="lazy">
         <div>
-          <div class="eyebrow">Вопросы лаборатории</div>
-          <h2 id="visit-title">Перед визитом</h2>
+          <div class="eyebrow" data-ru="Вопросы лаборатории">Laboratoriyaga savollar</div>
+          <h2 id="visit-title" data-ru="Перед визитом">Tashrifdan oldin</h2>
           <details open>
-            <summary>Можно ли сдать всё за один визит?</summary>
-            <p>Перечислите анализы из направления в одном сообщении. Спросите, можно ли сдать их вместе и нужна ли запись.</p>
-            <a href="#tests" data-question="visit">Добавить вопрос <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <summary data-ru="Можно ли сдать всё за один визит?">Hammasini bir tashrifda topshirish mumkinmi?</summary>
+            <p data-ru="Перечислите анализы из направления в одном сообщении. Спросите, можно ли сдать их вместе и нужна ли запись.">Yo'llanmadagi tahlillarni bitta xabarda sanab o'ting. Ularni birga topshirish mumkinmi va oldindan yozilish kerakmi — so'rang.</p>
+            <a href="#tests" data-question="visit"><span data-ru="Добавить вопрос">Savolni qo'shish</span> <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
           </details>
           <details>
-            <summary>Как подготовиться к анализам?</summary>
-            <p>Уточните правила для каждого анализа. Спросите, нужно ли приходить натощак и в какое время лучше приехать.</p>
-            <a href="#tests" data-question="prep">Добавить вопрос <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <summary data-ru="Как подготовиться к анализам?">Tahlillarga qanday tayyorlanish kerak?</summary>
+            <p data-ru="Уточните правила для каждого анализа. Спросите, нужно ли приходить натощак и в какое время лучше приехать.">Har bir tahlil uchun qoidalarni aniqlashtiring. Och qoringa kelish kerakmi va qaysi vaqtda kelgan ma'qul ekanini so'rang.</p>
+            <a href="#tests" data-question="prep"><span data-ru="Добавить вопрос">Savolni qo'shish</span> <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
           </details>
           <details>
-            <summary>Когда и как получить результаты?</summary>
-            <p>Уточните сроки по каждому анализу и спросите, каким способом можно получить результаты.</p>
-            <a href="#tests" data-question="results">Добавить вопрос <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <summary data-ru="Когда и как получить результаты?">Natijalarni qachon va qanday olish mumkin?</summary>
+            <p data-ru="Уточните сроки по каждому анализу и спросите, каким способом можно получить результаты.">Har bir tahlil muddatini va natijalarni qaysi usulda olish mumkinligini aniqlashtiring.</p>
+            <a href="#tests" data-question="results"><span data-ru="Добавить вопрос">Savolni qo'shish</span> <svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
           </details>
         </div>
       </div>
@@ -156,7 +160,7 @@
     <div class="wrap">
       <div class="contact-grid">
         <div>
-          <h2>Связаться с Open Lab</h2>
+          <h2 data-ru="Связаться с Open Lab">Open Lab bilan bog'lanish</h2>
           <a class="big-phone" href="tel:+998900237997">+998 90 023-79-97</a>
         </div>
         <div class="contact-links">
@@ -164,13 +168,13 @@
           <a href="https://www.instagram.com/openlab.uz/" target="_blank" rel="noopener noreferrer">Instagram<svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="place">
-          <span>Ташкент</span>
-          <a href="https://yandex.ru/maps/org/open_lab/174728825964/" target="_blank" rel="noopener noreferrer">Открыть Яндекс Карты<svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <span data-ru="Ташкент">Toshkent</span>
+          <a href="https://yandex.ru/maps/org/open_lab/174728825964/" target="_blank" rel="noopener noreferrer"><span data-ru="Открыть Яндекс Карты">Yandex Xaritalar'ni ochish</span><svg class="icon out" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <div class="end">
-        <small>Демо-концепт сайта для Open Lab</small>
-        <a href="#top" aria-label="Наверх"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <small data-ru="Демо-концепт сайта для Open Lab">Open Lab uchun sayt demo-konsepti</small>
+        <a href="#top" aria-label="Tepaga" data-ru-aria="Наверх"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </footer>

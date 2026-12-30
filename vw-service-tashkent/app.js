@@ -10,12 +10,43 @@ const time = document.querySelector("#time");
 const message = document.querySelector("#message");
 const telegram = document.querySelector("#telegram");
 const telegramBase = telegram.href;
+const metaDesc = document.querySelector('meta[name="description"]');
+
+// Snapshot original Uzbek strings before any toggle.
+for (const el of document.querySelectorAll("[data-ru]")) el.dataset.uz = el.textContent;
+for (const el of document.querySelectorAll("[data-ru-html]")) el.dataset.uzHtml = el.innerHTML;
+for (const el of document.querySelectorAll("[data-ru-placeholder]")) el.dataset.uzPlaceholder = el.placeholder;
+for (const el of document.querySelectorAll("[data-ru-aria]")) el.dataset.uzAria = el.getAttribute("aria-label") || "";
+for (const el of document.querySelectorAll("[data-ru-alt]")) el.dataset.uzAlt = el.getAttribute("alt") || "";
+
+let currentLang = "uz";
+
+const i18n = {
+  uz: {
+    title: document.title,
+    description: metaDesc ? metaDesc.getAttribute("content") : "",
+    greeting: "Assalomu alaykum! ",
+    carPrefix: "Avtomobil — ",
+    timePrefix: "Kelishga qulay vaqt — ",
+    askWhen: "Qayerga va qachon kelish mumkin, aytib bera olasizmi?",
+    emptyMsg: "Xabar matnini kiriting."
+  },
+  ru: {
+    title: "Фольксваген сервис в Ташкенте — запись в автотехцентр",
+    description: "Фольксваген сервис в Ташкенте. Опишите, что происходит с машиной, и договоритесь о визите по телефону или в Telegram.",
+    greeting: "Здравствуйте! ",
+    carPrefix: "Автомобиль — ",
+    timePrefix: "Удобно приехать — ",
+    askWhen: "Подскажите, куда и когда можно подъехать?",
+    emptyMsg: "Введите текст сообщения."
+  }
+};
 
 // Local display fonts vary in width. Keep both lines clear of the photo controls.
 const headline = document.querySelector("#headline");
 function fitHeadline() {
   for (const line of headline.children) {
-    line.style.setProperty("--fit", headline.clientWidth / line.offsetWidth);
+    if (line.offsetWidth) line.style.setProperty("--fit", headline.clientWidth / line.offsetWidth);
   }
 }
 fitHeadline();
@@ -25,18 +56,29 @@ if ("ResizeObserver" in window) {
   window.addEventListener("resize", fitHeadline);
 }
 
-const topics = {
-  visit: ["Хочу записаться на осмотр.", "Что хотите проверить?"],
-  suspension: ["Хочу проверить подвеску.", "Что заметили на ходу или на неровностях?"],
-  brakes: ["Хочу проверить тормоза.", "Что происходит при торможении?"],
-  noise: ["Слышу посторонний звук.", "Откуда слышен звук и когда он появляется?"],
-  vibration: ["Чувствую вибрацию.", "Где ощущается вибрация и на какой скорости?"],
-  warning: ["На панели загорелся индикатор.", "Как выглядит значок и какого он цвета?"],
-  other: ["Хочу проконсультироваться.", "Задайте вопрос сервису"]
+const topicsByLang = {
+  uz: {
+    visit: ["Ko'rikka yozilmoqchiman.", "Nimani tekshirmoqchisiz?"],
+    suspension: ["Podveskani tekshirtirmoqchiman.", "Yurishda yoki notekisliklarda nima sezdingiz?"],
+    brakes: ["Tormozlarni tekshirtirmoqchiman.", "Tormozlaganda nima sodir bo'lmoqda?"],
+    noise: ["Begona ovoz eshitilmoqda.", "Ovoz qayerdan va qachon chiqmoqda?"],
+    vibration: ["Vibratsiya sezilmoqda.", "Vibratsiya qayerda va qaysi tezlikda sezilyapti?"],
+    warning: ["Panelda ogohlantirish chirog'i yondi.", "Belgi qanday ko'rinishda va rangi qanaqa?"],
+    other: ["Maslahat olmoqchiman.", "Servisga savolingizni yozing"]
+  },
+  ru: {
+    visit: ["Хочу записаться на осмотр.", "Что хотите проверить?"],
+    suspension: ["Хочу проверить подвеску.", "Что заметили на ходу или на неровностях?"],
+    brakes: ["Хочу проверить тормоза.", "Что происходит при торможении?"],
+    noise: ["Слышу посторонний звук.", "Откуда слышен звук и когда он появляется?"],
+    vibration: ["Чувствую вибрацию.", "Где ощущается вибрация и на какой скорости?"],
+    warning: ["На панели загорелся индикатор.", "Как выглядит значок и какого он цвета?"],
+    other: ["Хочу проконсультироваться.", "Задайте вопрос сервису"]
+  }
 };
 
 function updatePrompt() {
-  comment.placeholder = topics[topic.value][1];
+  comment.placeholder = topicsByLang[currentLang][topic.value][1];
 }
 
 function showDetails() {
@@ -44,6 +86,59 @@ function showDetails() {
   details.hidden = false;
   booking.scrollTop = 0;
   topic.focus({ preventScroll: true });
+}
+
+function updateLinks() {
+  const text = message.value.trim();
+  message.setCustomValidity(text ? "" : i18n[currentLang].emptyMsg);
+  const url = new URL(telegramBase);
+  if (text) url.searchParams.set("text", text);
+  telegram.href = url.href;
+}
+
+function composeMessage() {
+  const t = i18n[currentLang];
+  const lines = [t.greeting + topicsByLang[currentLang][topic.value][0]];
+  if (car.value.trim()) lines.push(t.carPrefix + car.value.trim() + ".");
+  if (comment.value.trim()) lines.push(comment.value.trim());
+  if (time.value.trim()) lines.push(t.timePrefix + time.value.trim() + ".");
+  if (topic.value !== "other") lines.push(t.askWhen);
+  message.value = lines.join("\n");
+  updateLinks();
+}
+
+function setLang(lang) {
+  currentLang = lang === "ru" ? "ru" : "uz";
+  const isRu = currentLang === "ru";
+  document.documentElement.lang = currentLang;
+  document.title = i18n[currentLang].title;
+  if (metaDesc) metaDesc.setAttribute("content", i18n[currentLang].description);
+  for (const el of document.querySelectorAll("[data-ru]")) {
+    el.textContent = isRu ? el.dataset.ru : el.dataset.uz;
+  }
+  for (const el of document.querySelectorAll("[data-ru-html]")) {
+    el.innerHTML = isRu ? el.dataset.ruHtml : el.dataset.uzHtml;
+  }
+  for (const el of document.querySelectorAll("[data-ru-placeholder]")) {
+    el.placeholder = isRu ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder;
+  }
+  for (const el of document.querySelectorAll("[data-ru-aria]")) {
+    el.setAttribute("aria-label", isRu ? el.dataset.ruAria : el.dataset.uzAria);
+  }
+  for (const el of document.querySelectorAll("[data-ru-alt]")) {
+    el.setAttribute("alt", isRu ? el.dataset.ruAlt : el.dataset.uzAlt);
+  }
+  for (const btn of document.querySelectorAll("[data-set-lang]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.setLang === currentLang));
+  }
+  updatePrompt();
+  if (!review.hidden) composeMessage();
+  else message.setCustomValidity(message.value.trim() ? "" : i18n[currentLang].emptyMsg);
+  fitHeadline();
+}
+
+for (const btn of document.querySelectorAll("[data-set-lang]")) {
+  btn.addEventListener("click", () => setLang(btn.dataset.setLang));
 }
 
 for (const button of document.querySelectorAll("[data-topic]")) {
@@ -61,23 +156,9 @@ booking.addEventListener("click", event => {
 });
 booking.querySelector(".back").addEventListener("click", showDetails);
 
-function updateLinks() {
-  const text = message.value.trim();
-  message.setCustomValidity(text ? "" : "Введите текст сообщения.");
-  const url = new URL(telegramBase);
-  if (text) url.searchParams.set("text", text);
-  telegram.href = url.href;
-}
-
 details.addEventListener("submit", event => {
   event.preventDefault();
-  const lines = ["Здравствуйте! " + topics[topic.value][0]];
-  if (car.value.trim()) lines.push("Автомобиль — " + car.value.trim() + ".");
-  if (comment.value.trim()) lines.push(comment.value.trim());
-  if (time.value.trim()) lines.push("Удобно приехать — " + time.value.trim() + ".");
-  if (topic.value !== "other") lines.push("Подскажите, куда и когда можно подъехать?");
-  message.value = lines.join("\n");
-  updateLinks();
+  composeMessage();
   details.hidden = true;
   review.hidden = false;
   booking.scrollTop = 0;
@@ -88,3 +169,5 @@ message.addEventListener("input", updateLinks);
 telegram.addEventListener("click", event => {
   if (!message.reportValidity()) event.preventDefault();
 });
+
+setLang("uz");

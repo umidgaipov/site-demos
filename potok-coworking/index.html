@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#223fdf">
-  <title>Поток — коворкинг в Ташкенте</title>
-  <meta name="description" content="Посмотрите пространство коворкинга «Поток» в Ташкенте и уточните в Telegram, есть ли места на нужный день.">
+  <title data-ru="Поток — коворкинг в Ташкенте">Поток — Toshkentdagi kovorking</title>
+  <meta name="description" content="Toshkentdagi «Поток» kovorking makonini ko'ring va kerakli kunga bo'sh joy bor-yo'qligini Telegramda aniqlang." data-ru="Посмотрите пространство коворкинга «Поток» в Ташкенте и уточните в Telegram, есть ли места на нужный день.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -34,17 +34,21 @@
   </svg>
 
   <header class="mast wrap">
-    <a class="brand" href="#top" aria-label="Поток, в начало">
+    <a class="brand" href="#top" aria-label="Поток, boshiga" data-ru-aria="Поток, в начало">
       <svg aria-hidden="true"><use href="#mark"/></svg>Поток
     </a>
-    <nav aria-label="По странице">
-      <a href="#space">Пространство</a>
-      <a href="#contacts">Контакты</a>
+    <nav aria-label="Sahifa bo'limlari" data-ru-aria="По странице">
+      <a href="#space" data-ru="Пространство">Makon</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
     </nav>
-    <a class="phone" href="tel:+998500068881" aria-label="Позвонить +998 50 006-88-81">
+    <a class="phone" href="tel:+998500068881" aria-label="Qo'ng'iroq qilish +998 50 006-88-81" data-ru-aria="Позвонить +998 50 006-88-81">
       <svg class="icon" aria-hidden="true"><path d="M6 3H4a2 2 0 0 0-2 2c.5 8.5 8.5 16.5 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2-2-5Z"/></svg>
       <span>+998 50 006-88-81</span>
     </a>
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
     <a class="pill telegram" href="https://t.me/potokspace" target="_blank" rel="noopener">
       <svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Telegram
     </a>
@@ -53,14 +57,15 @@
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="wrap">
-        <h1 id="title">Коворкинг<br>в Ташкенте</h1>
+        <h1 id="title"><span data-ru="Коворкинг">Toshkentda</span><br><span data-ru="в Ташкенте">kovorking</span></h1>
         <div class="actions">
-          <a class="pill primary" href="#visit">Узнать о местах
+          <a class="pill primary" href="#visit">
+            <span data-ru="Узнать о местах">Joylar haqida bilish</span>
             <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
-          <a class="rating" href="https://yandex.ru/maps/org/potok/64798718918/" target="_blank" rel="noopener" aria-label="5,0 из 5, 86 оценок на Яндекс Картах">
+          <a class="rating" href="https://yandex.ru/maps/org/potok/64798718918/" target="_blank" rel="noopener" aria-label="5 dan 5,0, Yandeks Xaritalarda 86 ta baho" data-ru-aria="5,0 из 5, 86 оценок на Яндекс Картах">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 3.2 7 7.8.9-5.8 5.4 1.6 7.7-6.8-4-6.8 4 1.6-7.7L1 8.9 8.8 8Z"/></svg>
-            <strong>5,0</strong><span>86 оценок</span>
+            <strong>5,0</strong><span data-ru="86 оценок">86 ta baho</span>
             <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
           </a>
         </div>
@@ -69,7 +74,7 @@
             <circle cx="12" cy="12" r="10"/>
             <path id="hour" d="M12 12V7"/><path id="minute" d="M12 12V4"/>
           </svg>
-          Ташкент <time id="clock"></time>
+          <span data-ru="Ташкент">Toshkent</span> <time id="clock"></time>
         </div>
       </div>
       <svg class="flow" viewBox="0 0 800 480" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true">
@@ -88,8 +93,8 @@
     </section>
 
     <figure class="photo hall" id="space">
-      <img src="assets/coworking-hall.webp" width="1344" height="756" alt="Общий зал с длинными рабочими столами, деревьями и светом из окон в потолке" fetchpriority="high">
-      <button class="round enlarge" type="button" aria-label="Развернуть фото зала" hidden>
+      <img src="assets/coworking-hall.webp" width="1344" height="756" alt="Uzun ish stollari, daraxtlar va shiftdagi derazalardan tushadigan yorug'likka ega umumiy zal" data-ru-alt="Общий зал с длинными рабочими столами, деревьями и светом из окон в потолке" fetchpriority="high">
+      <button class="round enlarge" type="button" aria-label="Zal suratini kattalashtirish" data-ru-aria="Развернуть фото зала" hidden>
         <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
       </button>
     </figure>
@@ -97,46 +102,46 @@
     <section id="visit" aria-labelledby="visit-title">
       <div class="wrap visit-grid">
         <div class="planner">
-          <h2 id="visit-title">Когда придёте?</h2>
-          <p class="intro">Выберите день и уточните в Telegram, есть ли свободные места и сколько стоит визит.</p>
+          <h2 id="visit-title" data-ru="Когда придёте?">Qachon kelasiz?</h2>
+          <p class="intro" data-ru="Выберите день и уточните в Telegram, есть ли свободные места и сколько стоит визит.">Kunni tanlang va bo'sh joylar hamda tashrif narxini Telegramda aniqlang.</p>
           <div id="options" hidden>
             <div class="week">
               <h3 id="month" aria-live="polite"></h3>
-              <button class="round" id="previous" type="button" aria-label="Предыдущая неделя" disabled>
+              <button class="round" id="previous" type="button" aria-label="Oldingi hafta" data-ru-aria="Предыдущая неделя" disabled>
                 <svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg>
               </button>
-              <button class="round" id="next" type="button" aria-label="Следующая неделя">
+              <button class="round" id="next" type="button" aria-label="Keyingi hafta" data-ru-aria="Следующая неделя">
                 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
               </button>
             </div>
-            <div id="days" role="group" aria-label="День визита"></div>
+            <div id="days" role="group" aria-label="Tashrif kuni" data-ru-aria="День визита"></div>
             <div class="guests">
-              <span id="people-label">Сколько человек?</span>
-              <button class="round" id="less" type="button" aria-label="На одного меньше" disabled>
+              <span id="people-label" data-ru="Сколько человек?">Necha kishi?</span>
+              <button class="round" id="less" type="button" aria-label="Bir kishiga kamaytirish" data-ru-aria="На одного меньше" disabled>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
               </button>
               <output id="people" aria-labelledby="people-label">1</output>
-              <button class="round" id="more" type="button" aria-label="На одного больше">
+              <button class="round" id="more" type="button" aria-label="Bir kishiga oshirish" data-ru-aria="На одного больше">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
               </button>
             </div>
-            <label class="meeting"><input id="room" type="checkbox">Спросить о переговорной</label>
+            <label class="meeting"><input id="room" type="checkbox"><span data-ru="Спросить о переговорной">Muzokara xonasi haqida so'rash</span></label>
             <div class="draft">
               <p id="message" aria-live="polite"></p>
-              <button id="copy" type="button" aria-label="Скопировать сообщение" title="Скопировать сообщение">
+              <button id="copy" type="button" aria-label="Xabarni nusxalash" data-ru-aria="Скопировать сообщение" title="Xabarni nusxalash" data-ru-title="Скопировать сообщение">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5c0-1.1-.9-2-2-2H5a2 2 0 0 0-2 2v9c0 1.1.9 2 2 2"/></svg>
               </button>
               <span id="feedback" role="status"></span>
             </div>
           </div>
           <a class="pill send" id="send" href="https://t.me/potokspace" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#plane"/></svg>Написать в Telegram
+            <svg class="icon" aria-hidden="true"><use href="#plane"/></svg><span data-ru="Написать в Telegram">Telegramda yozish</span>
           </a>
-          <p class="note">Сообщение вы отправите сами в чате.</p>
+          <p class="note" data-ru="Сообщение вы отправите сами в чате.">Xabarni chatda o'zingiz yuborasiz.</p>
         </div>
         <figure class="photo lounge">
-          <img src="assets/coworking-lounge.webp" width="1344" height="756" alt="Терракотовый диван у окна и комната со столом за стеклянной перегородкой" loading="lazy">
-          <button class="round enlarge" type="button" aria-label="Развернуть фото зоны встреч" hidden>
+          <img src="assets/coworking-lounge.webp" width="1344" height="756" alt="Deraza yonidagi terrakota divan va shisha to'siq ortidagi stolli xona" data-ru-alt="Терракотовый диван у окна и комната со столом за стеклянной перегородкой" loading="lazy">
+          <button class="round enlarge" type="button" aria-label="Uchrashuv hududi suratini kattalashtirish" data-ru-aria="Развернуть фото зоны встреч" hidden>
             <svg class="icon" aria-hidden="true"><use href="#expand"/></svg>
           </button>
         </figure>
@@ -146,26 +151,26 @@
 
   <footer class="wrap" id="contacts">
     <div class="contact-row">
-      <h2>На связи</h2>
+      <h2 data-ru="На связи">Aloqadamiz</h2>
       <a href="tel:+998500068881">+998 50 006-88-81</a>
     </div>
     <div class="contact-row">
       <a href="https://yandex.ru/maps/org/potok/64798718918/" target="_blank" rel="noopener">
-        Поток на Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+        <span data-ru="Поток на Яндекс Картах">Поток — Yandeks Xaritalarda</span> <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
       </a>
       <a href="https://t.me/potokspace" target="_blank" rel="noopener">
         @potokspace <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
       </a>
     </div>
     <div class="signoff">
-      <small>Демо-концепт сайта для Поток</small>
-      <a href="#top" aria-label="В начало страницы">Наверх <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <small data-ru="Демо-концепт сайта для Поток">Поток uchun sayt demo-konsepti</small>
+      <a href="#top" aria-label="Sahifa boshiga" data-ru-aria="В начало страницы"><span data-ru="Наверх">Yuqoriga</span> <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
 
-  <dialog id="viewer" aria-label="Просмотр фотографии">
+  <dialog id="viewer" aria-label="Suratni ko'rish" data-ru-aria="Просмотр фотографии">
     <form method="dialog">
-      <button class="round" aria-label="Закрыть фотографию" autofocus>
+      <button class="round" aria-label="Suratni yopish" data-ru-aria="Закрыть фотографию" autofocus>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
       </button>
     </form>

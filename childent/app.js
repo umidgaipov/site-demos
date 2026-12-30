@@ -1,15 +1,65 @@
 'use strict';
 
+const metaDesc = document.querySelector('meta[name="description"]');
 const scenes = Array.from(document.querySelectorAll('.scene'));
 const score = document.querySelector('#score');
 const again = document.querySelector('#again');
 const feedback = document.querySelector('.feedback');
 
+const I18N = {
+  uz: {
+    title: "ChilDent — Toshkentdagi bolalar stomatologiyasi",
+    desc: "Toshkentdagi ChilDent bolalar stomatologiyasi qabuliga yozilish. Telefon, Telegram, Instagram va tashrifdan oldin bola uchun o'yin.",
+    scoreText: (c, total) => `Topildi ${c} / ${total}`,
+    won: "Urra! Barcha buyumlar topildi.",
+    hintLabel: "Yordam",
+    revealHint: "Aylanadagi buyum ustiga bosing",
+    foundHint: "Topildi!",
+    instruction: "Messenjerni bosing. Matn nusxalanadi, uni chatga joylash qoladi.",
+    copied: "Matn nusxalandi. Uni chatga joylang va tayyor bo'lganingizda yuboring.",
+    manualCopy: "Yuqoridagi xabarni qo'lda nusxalang va chatga joylang."
+  },
+  ru: {
+    title: "ChilDent — детская стоматология в Ташкенте",
+    desc: "Запись на приём в детскую стоматологию ChilDent в Ташкенте. Телефон, Telegram, Instagram и игра для ребёнка перед визитом.",
+    scoreText: (c, total) => `Найдено ${c} из ${total}`,
+    won: "Ура! Все предметы нашлись.",
+    hintLabel: "Подсказка",
+    revealHint: "Нажми на предмет в кружке",
+    foundHint: "Нашли!",
+    instruction: "Нажмите на мессенджер. Текст скопируется, останется вставить его в чат.",
+    copied: "Текст скопирован. Вставьте его в чат и отправьте, когда будете готовы.",
+    manualCopy: "Скопируйте сообщение выше вручную и вставьте его в чат."
+  }
+};
+
+document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+document.querySelectorAll('[data-ru-html]').forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+
+let currentLang = 'uz';
+let noticeState = 'instruction';
+
 function updateScore() {
+  const t = I18N[currentLang];
   const count = scenes.filter(scene => scene.classList.contains('found')).length;
-  score.textContent = `Найдено ${count} из ${scenes.length}`;
+  score.textContent = t.scoreText(count, scenes.length);
   again.hidden = count !== scenes.length;
-  feedback.textContent = again.hidden ? '' : 'Ура! Все предметы нашлись.';
+  feedback.textContent = again.hidden ? '' : t.won;
+}
+
+function updateSceneHint(scene) {
+  const t = I18N[currentLang];
+  const hint = scene.querySelector('.hint');
+  if (scene.classList.contains('found')) {
+    hint.textContent = t.foundHint;
+  } else if (scene.classList.contains('revealed')) {
+    hint.textContent = t.revealHint;
+  } else if (scene.classList.contains('hinted')) {
+    hint.textContent = currentLang === 'ru' ? hint.dataset.ruClue : hint.dataset.clue;
+  } else {
+    hint.textContent = t.hintLabel;
+  }
 }
 
 document.querySelector('.progress').hidden = false;
@@ -23,11 +73,10 @@ scenes.forEach(scene => {
     if (object.disabled) return;
     if (scene.classList.contains('hinted')) {
       scene.classList.add('revealed');
-      hint.textContent = 'Нажми на предмет в кружке';
     } else {
       scene.classList.add('hinted');
-      hint.textContent = hint.dataset.clue;
     }
+    updateSceneHint(scene);
   }
 
   hint.addEventListener('click', showHint);
@@ -39,7 +88,7 @@ scenes.forEach(scene => {
     }
     scene.classList.add('found');
     object.disabled = hint.disabled = true;
-    hint.textContent = 'Нашли!';
+    updateSceneHint(scene);
     updateScore();
   });
 });
@@ -50,26 +99,62 @@ again.addEventListener('click', () => {
     scene.querySelector('.object').disabled = false;
     const hint = scene.querySelector('.hint');
     hint.disabled = false;
-    hint.textContent = 'Подсказка';
+    updateSceneHint(scene);
   });
   updateScore();
   scenes[0].querySelector('.hint').focus();
 });
 
 const message = document.querySelector('.message');
-const initialText = message.textContent;
+const initialUz = message.textContent;
+const initialRu = message.dataset.ru;
 const notice = document.querySelector('.notice');
-const instruction = 'Нажмите на мессенджер. Текст скопируется, останется вставить его в чат.';
 const topics = document.querySelectorAll('.topics button');
 
+function getActiveMessage() {
+  const active = Array.from(topics).find(b => b.getAttribute('aria-pressed') === 'true') || topics[0];
+  if (!active) return currentLang === 'ru' ? initialRu : initialUz;
+  if (currentLang === 'ru') return active.dataset.ruMessage || initialRu;
+  return active.dataset.message || initialUz;
+}
+
 document.querySelector('.topics').hidden = false;
-notice.textContent = instruction;
+notice.textContent = I18N[currentLang].instruction;
 topics.forEach(topic => {
   topic.addEventListener('click', () => {
     topics.forEach(button => button.setAttribute('aria-pressed', String(button === topic)));
-    message.textContent = topic.dataset.message || initialText;
-    notice.textContent = instruction;
+    message.textContent = getActiveMessage();
+    noticeState = 'instruction';
+    notice.textContent = I18N[currentLang].instruction;
   });
+});
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  const t = I18N[currentLang];
+  document.title = t.title;
+  if (metaDesc) metaDesc.content = t.desc;
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  scenes.forEach(updateSceneHint);
+  updateScore();
+  message.textContent = getActiveMessage();
+  notice.textContent = t[noticeState] || t.instruction;
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
 });
 
 function copySelection() {
@@ -100,9 +185,8 @@ async function copyMessage() {
   }
   if (message.textContent !== text) return;
   if (!copied) copied = copySelection();
-  notice.textContent = copied
-    ? 'Текст скопирован. Вставьте его в чат и отправьте, когда будете готовы.'
-    : 'Скопируйте сообщение выше вручную и вставьте его в чат.';
+  noticeState = copied ? 'copied' : 'manualCopy';
+  notice.textContent = I18N[currentLang][noticeState];
 }
 
 // Native links open even if clipboard access is unavailable.

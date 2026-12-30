@@ -78,6 +78,30 @@ svg { display: block; }
 .score svg:first-child { width: 1.13em; fill: currentColor; }
 .score b { font-size: 1.2em; }
 .score span { font-weight: 400; margin-left: .28em; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1.5px solid rgb(32 23 43 / 42%);
+  border-radius: 100px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.lang-btn {
+  border-radius: 100px;
+  padding: 5px 8px;
+  min-height: 28px;
+  font: 700 12px/1 var(--display);
+  letter-spacing: .04em;
+  color: var(--ink);
+  transition: color .18s, background-color .18s;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--light);
+}
+.lang-btn:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+html[lang="uz"] .type-ru, html[lang="ru"] .type-uz { display: none; }
 .call, .directions a {
   border-radius: 100px;
   gap: .6em;
@@ -211,17 +235,20 @@ footer a { margin-left: auto; color: var(--light); }
 @media (max-width: 700px) {
   .mast {
     display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "brand phone" "city score";
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "brand phone phone" "city score lang";
     min-height: 0;
     padding-top: 13px;
-    gap: 4px 8px;
+    gap: 6px 8px;
     border: 0;
   }
   .identity { grid-area: brand; font-size: clamp(13px, 3.7vw, 18px); }
   .mast .call { grid-area: phone; justify-self: end; }
-  .city { grid-area: city; }
-  .score { grid-area: score; gap: 4px; }
+  .city { grid-area: city; font-size: 13px; }
+  .score { grid-area: score; justify-self: end; gap: 4px; font-size: 13px; min-height: 36px; }
+  .score span { margin-left: 0; }
+  .lang-switch { grid-area: lang; justify-self: end; }
+  .lang-btn { padding: 4px 7px; min-height: 26px; font-size: 11px; }
   .scene { height: auto; padding-bottom: 81vw; }
   .intro { border-top: 1px solid rgb(32 23 43 / 40%); padding-top: 7vw; }
   .type { width: 100%; transform: scaleY(1.32); transform-origin: top; }
@@ -241,8 +268,12 @@ footer a { margin-left: auto; color: var(--light); }
   footer a { margin-left: 0; width: 100%; }
 }
 @media (max-width: 460px) {
-  .mast .call { padding: 0 11px; font-size: 13px; }
+  .mast { gap: 5px 6px; }
+  .mast .call { padding: 0 10px; font-size: 12px; min-height: 38px; }
   .mast .call svg { display: none; }
+  .city, .score { font-size: 12px; }
+  .score { gap: 3px; }
+  .lang-btn { padding: 4px 6px; font-size: 11px; }
   .actions .call { width: 100%; }
 }
 @media (max-width: 350px) {
