@@ -10,12 +10,161 @@ const time = document.querySelector("#time");
 const message = document.querySelector("#message");
 const statusLine = document.querySelector("#status");
 const telegram = document.querySelector("#telegram");
+const metaDesc = document.querySelector('meta[name="description"]');
+const langButtons = document.querySelectorAll("[data-set-lang]");
+
+const META = {
+  "uz": {
+    "title": "Toshkentdagi Avto Tabib Markaz — avtoservis va yuk avtomobillari ta'miri",
+    "desc": "Toshkentdagi Avto Tabib Markaz avtoservisi, avtotexmarkazi va yuk avtomobillarini ta'mirlash. Avtomobildagi holatni yozing va telefon yoki Telegram-kanal orqali bog'laning."
+  },
+  "ru": {
+    "title": "Avto Tabib Markaz в Ташкенте — автосервис и ремонт грузовых авто",
+    "desc": "Автосервис, автотехцентр и ремонт грузовых автомобилей Avto Tabib Markaz в Ташкенте. Опишите, что происходит с машиной, и свяжитесь по телефону или через Telegram-канал."
+  }
+};
+
+const I18N = {
+  uz: {
+    greeting: "Assalomu alaykum! ",
+    carPrefix: "Avtomobil: ",
+    timePrefix: "Kelish uchun qulay vaqt: ",
+    closing: "Qachon kelsam bo'lishini ayta olasizmi?",
+    emptyMsg: "Xabar matnini kiriting.",
+    fallbackCopy: "Assalomu alaykum! Avto Tabib Markaz'ga yozilmoqchiman.",
+    igCopied: "Matn nusxalandi. Uni Instagram xabariga joylashtiring.",
+    igManual: "Avtomatik nusxalab bo'lmadi. Belgilangan matnni nusxalab, Instagram chatiga joylashtiring.",
+    tgGroupCopied: "Matn nusxalandi. Uni Telegram-guruh xabariga joylashtiring.",
+    tgGroupManual: "Avtomatik nusxalab bo'lmadi. Belgilangan matnni nusxalab, Telegram-guruhga joylashtiring.",
+    tgChCopied: "Matn nusxalandi. Uni Telegram-kanalga joylashtiring.",
+    tgChManual: "Avtomatik nusxalab bo'lmadi. Belgilangan matnni nusxalab, Telegram-kanalga joylashtiring.",
+    copyOkPrefix: "Matn nusxalandi. Uni ",
+    copyManualPrefix: "Avtomatik nusxalab bo'lmadi. Belgilangan matnni nusxalab, ",
+    copySuffix: " joylashtiring.",
+    destTg: "Telegram-kanalga",
+    destIg: "Instagram xabariga"
+  },
+  ru: {
+    greeting: "Здравствуйте! ",
+    carPrefix: "Автомобиль — ",
+    timePrefix: "Удобно приехать — ",
+    closing: "Подскажите, когда можно подъехать?",
+    emptyMsg: "Введите текст сообщения.",
+    fallbackCopy: "Здравствуйте! Хочу записаться в Avto Tabib Markaz.",
+    igCopied: "Текст скопирован. Вставьте его в сообщение в Instagram.",
+    igManual: "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в чат Instagram.",
+    tgGroupCopied: "Текст скопирован. Вставьте его в сообщение в Telegram-группе.",
+    tgGroupManual: "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в Telegram-группу.",
+    tgChCopied: "Текст скопирован. Вставьте его в Telegram-канал.",
+    tgChManual: "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в Telegram-канал.",
+    copyOkPrefix: "Текст скопирован. Вставьте его в ",
+    copyManualPrefix: "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в ",
+    copySuffix: ".",
+    destTg: "Telegram-канал",
+    destIg: "сообщение в Instagram"
+  }
+};
+
+const topics = {
+  "visit": {
+    "uz": [
+      "Ko'rikka yozilmoqchiman.",
+      "Nimani tekshirmoqchisiz?"
+    ],
+    "ru": [
+      "Хочу записаться на осмотр.",
+      "Что хотите проверить?"
+    ]
+  },
+  "suspension": {
+    "uz": [
+      "Yurish qismini tekshirtirmoqchiman.",
+      "Yurishda yoki notekis yo'lda nimani sezdingiz?"
+    ],
+    "ru": [
+      "Хочу проверить подвеску.",
+      "Что заметили на ходу или на неровностях?"
+    ]
+  },
+  "brakes": {
+    "uz": [
+      "Tormoz tizimini tekshirtirmoqchiman.",
+      "Tormoz bosganda nima sodir bo'lyapti?"
+    ],
+    "ru": [
+      "Хочу проверить тормоза.",
+      "Что происходит при торможении?"
+    ]
+  },
+  "noise": {
+    "uz": [
+      "Begona tovush eshitilyapti.",
+      "Tovush qayerdan va qachon paydo bo'lyapti?"
+    ],
+    "ru": [
+      "Слышу посторонний звук.",
+      "Откуда слышен звук и когда он появляется?"
+    ]
+  },
+  "vibration": {
+    "uz": [
+      "Titrash sezilyapti.",
+      "Titrash qayerda va qaysi tezlikda sezilyapti?"
+    ],
+    "ru": [
+      "Чувствую вибрацию.",
+      "Где ощущается вибрация и на какой скорости?"
+    ]
+  },
+  "warning": {
+    "uz": [
+      "Panelda indikator yondi.",
+      "Belgi qanday ko'rinishda va qaysi rangda?"
+    ],
+    "ru": [
+      "На панели загорелся индикатор.",
+      "Как выглядит значок и какого он цвета?"
+    ]
+  },
+  "other": {
+    "uz": [
+      "Maslahat olmoqchiman.",
+      "Servisga savolingizni yozing"
+    ],
+    "ru": [
+      "Хочу проконсультироваться.",
+      "Задайте вопрос сервису"
+    ]
+  }
+};
+
+let currentLang = "uz";
+let messageDirty = false;
+
+// Cache original Uzbek DOM values before any switching happens.
+for (const el of document.querySelectorAll("[data-ru]")) {
+  el.dataset.uz = el.textContent;
+}
+for (const el of document.querySelectorAll("[data-ru-html]")) {
+  el.dataset.uzHtml = el.innerHTML;
+}
+for (const el of document.querySelectorAll("[data-ru-placeholder]")) {
+  el.dataset.uzPlaceholder = el.getAttribute("placeholder") || "";
+}
+for (const el of document.querySelectorAll("[data-ru-aria]")) {
+  el.dataset.uzAria = el.getAttribute("aria-label") || "";
+}
+for (const el of document.querySelectorAll("[data-ru-alt]")) {
+  el.dataset.uzAlt = el.getAttribute("alt") || "";
+}
 
 // Local display fonts vary in width. Keep both lines clear of the photo controls.
 const headline = document.querySelector("#headline");
 function fitHeadline() {
   for (const line of headline.children) {
-    line.style.setProperty("--fit", headline.clientWidth / line.offsetWidth);
+    if (line.offsetWidth > 0) {
+      line.style.setProperty("--fit", headline.clientWidth / line.offsetWidth);
+    }
   }
 }
 fitHeadline();
@@ -25,18 +174,66 @@ if ("ResizeObserver" in window) {
   window.addEventListener("resize", fitHeadline);
 }
 
-const topics = {
-  visit: ["Хочу записаться на осмотр.", "Что хотите проверить?"],
-  suspension: ["Хочу проверить подвеску.", "Что заметили на ходу или на неровностях?"],
-  brakes: ["Хочу проверить тормоза.", "Что происходит при торможении?"],
-  noise: ["Слышу посторонний звук.", "Откуда слышен звук и когда он появляется?"],
-  vibration: ["Чувствую вибрацию.", "Где ощущается вибрация и на какой скорости?"],
-  warning: ["На панели загорелся индикатор.", "Как выглядит значок и какого он цвета?"],
-  other: ["Хочу проконсультироваться.", "Задайте вопрос сервису"]
-};
-
 function updatePrompt() {
-  comment.placeholder = topics[topic.value][1];
+  const entry = topics[topic.value];
+  if (entry && entry[currentLang]) {
+    comment.placeholder = entry[currentLang][1];
+  }
+}
+
+function compose() {
+  const dict = I18N[currentLang];
+  const lines = [dict.greeting + topics[topic.value][currentLang][0]];
+  if (car.value.trim()) lines.push(dict.carPrefix + car.value.trim() + ".");
+  if (comment.value.trim()) lines.push(comment.value.trim());
+  if (time.value.trim()) lines.push(dict.timePrefix + time.value.trim() + ".");
+  if (topic.value !== "other") lines.push(dict.closing);
+  return lines.join("\n");
+}
+
+function updateLinks() {
+  const text = message.value.trim();
+  statusLine.textContent = "";
+  message.setCustomValidity(text ? "" : I18N[currentLang].emptyMsg);
+
+}
+
+function setLang(lang) {
+  currentLang = lang === "ru" ? "ru" : "uz";
+  document.documentElement.lang = currentLang;
+  document.title = META[currentLang].title;
+  if (metaDesc) metaDesc.setAttribute("content", META[currentLang].desc);
+
+  for (const btn of langButtons) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.setLang === currentLang));
+  }
+  for (const el of document.querySelectorAll("[data-ru]")) {
+    el.textContent = currentLang === "ru" ? el.dataset.ru : el.dataset.uz;
+  }
+  for (const el of document.querySelectorAll("[data-ru-html]")) {
+    el.innerHTML = currentLang === "ru" ? el.dataset.ruHtml : el.dataset.uzHtml;
+  }
+  for (const el of document.querySelectorAll("[data-ru-placeholder]")) {
+    el.setAttribute("placeholder", currentLang === "ru" ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  }
+  for (const el of document.querySelectorAll("[data-ru-aria]")) {
+    el.setAttribute("aria-label", currentLang === "ru" ? el.dataset.ruAria : el.dataset.uzAria);
+  }
+  for (const el of document.querySelectorAll("[data-ru-alt]")) {
+    el.setAttribute("alt", currentLang === "ru" ? el.dataset.ruAlt : el.dataset.uzAlt);
+  }
+
+  updatePrompt();
+  if (!review.hidden && !messageDirty) {
+    message.value = compose();
+  }
+  updateLinks();
+  fitHeadline();
+  if (window.requestAnimationFrame) window.requestAnimationFrame(fitHeadline);
+}
+
+for (const btn of langButtons) {
+  btn.addEventListener("click", () => setLang(btn.dataset.setLang));
 }
 
 function showDetails() {
@@ -61,37 +258,46 @@ booking.addEventListener("click", event => {
 });
 booking.querySelector(".back").addEventListener("click", showDetails);
 
-function resetStatus() {
-  const text = message.value.trim();
-  statusLine.textContent = "";
-  message.setCustomValidity(text ? "" : "Введите текст сообщения.");
-}
-
 details.addEventListener("submit", event => {
   event.preventDefault();
-  const lines = ["Здравствуйте! " + topics[topic.value][0]];
-  if (car.value.trim()) lines.push("Автомобиль — " + car.value.trim() + ".");
-  if (comment.value.trim()) lines.push(comment.value.trim());
-  if (time.value.trim()) lines.push("Удобно приехать — " + time.value.trim() + ".");
-  if (topic.value !== "other") lines.push("Подскажите, когда можно подъехать?");
-  message.value = lines.join("\n");
-  resetStatus();
+  messageDirty = false;
+  message.value = compose();
+  updateLinks();
   details.hidden = true;
   review.hidden = false;
   booking.scrollTop = 0;
   message.focus({ preventScroll: true });
 });
-message.addEventListener("input", resetStatus);
+message.addEventListener("input", () => {
+  messageDirty = true;
+  updateLinks();
+});
 
-function copyManually() {
-  message.focus();
-  message.select();
-  statusLine.textContent = "Не удалось скопировать автоматически. Скопируйте выделенный текст и вставьте его в Telegram-канал.";
-}
+telegram.addEventListener("click", event => {
+  if (!message.reportValidity()) {
+    event.preventDefault();
+    return;
+  }
+  const copied = () => {
+    statusLine.textContent = I18N[currentLang].tgChCopied;
+  };
+  const copyManually = () => {
+    message.focus();
+    message.select();
+    statusLine.textContent = I18N[currentLang].tgChManual;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(message.value.trim()).then(copied, copyManually);
+  } else {
+    message.select();
+    if (document.execCommand && document.execCommand("copy")) copied();
+    else copyManually();
+  }
+});
 
 document.querySelectorAll("[data-copy-contact]").forEach(link => {
   link.addEventListener("click", () => {
-    const text = (message.value || "").trim() || "Здравствуйте! Хочу записаться в Avto Tabib Markaz.";
+    const text = (message.value || "").trim() || I18N[currentLang].fallbackCopy;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).catch(() => {});
     } else if (document.execCommand) {
@@ -102,20 +308,4 @@ document.querySelectorAll("[data-copy-contact]").forEach(link => {
   });
 });
 
-telegram.addEventListener("click", event => {
-  if (!message.reportValidity()) {
-    event.preventDefault();
-    return;
-  }
-  // Start copying during the click. The unmodified channel link opens in its own tab.
-  const copied = () => {
-    statusLine.textContent = "Текст скопирован. Вставьте его в Telegram-канал.";
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(message.value.trim()).then(copied, copyManually);
-  } else {
-    message.select();
-    if (document.execCommand && document.execCommand("copy")) copied();
-    else copyManually();
-  }
-});
+setLang("uz");

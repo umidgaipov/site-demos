@@ -381,6 +381,66 @@ dialog .primary { min-height: 52px; margin-top: 18px; width: 100%; gap: 12px; fo
   dialog h2 { font-size: 27px; margin-bottom: 20px; }
   dialog .primary { font-size: 15px; padding-inline: 13px; }
 }
+.location em { font-style: normal; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ffffff30;
+  border-radius: 3px;
+  background: #14161a;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.lang-btn {
+  font: 700 11px/1 var(--mono);
+  letter-spacing: .04em;
+  padding: 5px 7px;
+  border-radius: 2px;
+  color: #b4b8bf;
+  min-width: 30px;
+  text-align: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--signal);
+  color: #0a0b0c;
+}
+@media (hover: hover) {
+  .lang-btn:hover:not([aria-pressed="true"]) { color: #ffffff; }
+}
+@media (max-width: 960px) and (min-width: 721px) {
+  .mast-inner { gap: 12px; }
+  nav { gap: 14px; font-size: 13px; white-space: nowrap; }
+  .phone { font-size: 14px; gap: 6px; }
+  .lang-btn { padding: 4px 6px; min-width: 27px; }
+}
+@media (max-width: 720px) {
+  .phone { margin-left: auto; }
+  .lang-btn { padding: 4px 6px; min-width: 27px; }
+}
+@media (max-width: 520px) {
+  .mast-inner {
+    height: auto;
+    min-height: 62px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding-block: 8px;
+  }
+  .logo { max-width: calc(100% - 76px); }
+  .lang-switch { order: 2; margin-left: auto; }
+  .phone {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    font-size: 13.5px;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .phone .icon { width: 14px; height: 14px; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .hero-inner { animation: lift .45s ease-out; }
