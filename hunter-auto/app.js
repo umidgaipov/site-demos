@@ -32,7 +32,7 @@ const metaDesc = document.querySelector('meta[name="description"]');
 const I18N = {
   uz: {
     title: "Hunter avtoservisi Toshkentda — avtotexmarkazga yozilish",
-    desc: "Toshkentda Hunter avtoservisining ikkita filiali. Mashinada nima bo'layotganini yozing va telefon, Telegram yoki Instagram orqali tashrifni kelishing.",
+    desc: "Toshkentda Hunter avtoservisining ikkita filiali. Mashinada nima bo'layotganini yozing va telefon, Telegram yoki Instagram orqali tashrifni kelishib oling.",
     greeting: "Assalomu alaykum! ",
     carPrefix: "Avtomobil — ",
     timePrefix: "Kelish qulay vaqt — ",
@@ -75,6 +75,7 @@ const I18N = {
 document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
 document.querySelectorAll('[data-ru-placeholder]').forEach(el => { el.dataset.uzPlaceholder = el.placeholder; });
 document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+document.querySelectorAll('[data-ru-alt]').forEach(el => { el.dataset.uzAlt = el.getAttribute('alt') || ''; });
 
 let currentLang = 'uz';
 let messageDirty = false;
@@ -141,6 +142,9 @@ function setLang(lang) {
   });
   document.querySelectorAll('[data-ru-aria]').forEach(el => {
     el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
   });
   updatePrompt();
   if (!review.hidden && !messageDirty) {

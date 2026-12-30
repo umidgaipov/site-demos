@@ -36,6 +36,7 @@ const I18N = {
 document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
 document.querySelectorAll('[data-ru-html]').forEach(el => { el.dataset.uzHtml = el.innerHTML; });
 document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+document.querySelectorAll('[data-ru-alt]').forEach(el => { el.dataset.uzAlt = el.getAttribute('alt') || ''; });
 
 let currentLang = 'uz';
 let noticeState = 'instruction';
@@ -146,6 +147,9 @@ function setLang(lang) {
   });
   document.querySelectorAll('[data-ru-aria]').forEach(el => {
     el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
   });
   scenes.forEach(updateSceneHint);
   updateScore();
