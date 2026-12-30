@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#cc391c">
+  <title>Классика — лестницы и ограждения на заказ в Барнауле</title>
+  <meta name="description" content="Выберите форму лестницы и ограждение на объёмном эскизе. Обсудите лестницу или мебель на заказ с мастерской «Классика» в Барнауле.">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="mark" viewBox="0 0 48 42">
+        <path fill="currentColor" stroke="none" d="M0 41V30h10V20h10V10h10V0h17v8h-9v10H28v10H18v10H8v3zm24 0 15-15h8v15z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 2.7 3.4 5 6 6l2-3 5 2v4c0 1-1 2-2 2C11 21 3 13 3 5c0-1 1-2 2-2Z"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 4-8 12-8-8-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5"/></symbol>
+      <symbol id="plan" viewBox="0 0 24 24"><path d="M2 5h20v14H2Zm5 0v14m5-14v14m5-14v14"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <section class="studio" id="sketch" aria-labelledby="title">
+      <header class="frame">
+        <a class="brand" href="#sketch"><svg aria-hidden="true"><use href="#mark"/></svg>Классика</a>
+        <nav aria-label="Навигация">
+          <a href="#choices">Выбрать лестницу</a>
+          <a href="#furniture">Мебель</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <a class="call" href="tel:+79133665009"><svg aria-hidden="true"><use href="#phone"/></svg>+7 913 366-50-09</a>
+      </header>
+      <div class="frame stage">
+        <div class="intro">
+          <p class="kicker"><svg aria-hidden="true"><use href="#pin"/></svg>Барнаул<span></span>Столярная мастерская</p>
+          <h1 id="title">Лестницы<br> и ограждения</h1>
+          <p class="lead">Изготовим на заказ по вашим размерам. Выберите форму лестницы и примерьте ограждение на эскизе.</p>
+        </div>
+        <figure class="drawing">
+          <svg id="model" role="img" viewBox="0 0 800 660" aria-label="Объёмный эскиз лестницы"></svg>
+          <button class="view" type="button" id="change-view" aria-controls="model">
+            <svg aria-hidden="true"><use href="#plan"/></svg><span>Вид сверху</span>
+          </button>
+          <figcaption class="visually-hidden" id="summary" aria-live="polite"></figcaption>
+        </figure>
+        <button class="cta" type="button" data-topic="stairs" aria-haspopup="dialog">Обсудить эскиз<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <div class="controls" id="choices">
+          <fieldset>
+            <legend>Форма лестницы</legend>
+            <div class="options">
+              <label>
+                <input type="radio" name="shape" value="straight" checked>
+                <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 21h6v-6h6V9h6V3h6"/></svg>Прямая
+              </label>
+              <label>
+                <input type="radio" name="shape" value="corner">
+                <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 21h6v-6h6V3h12m-12 6h6V3m0 6h6"/></svg>С поворотом
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Ограждение</legend>
+            <div class="options">
+              <label>
+                <input type="radio" name="rail" value="posts" checked>
+                <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M2 8 26 2M5 8v14m6-16v14m6-15v14m6-16v14"/></svg>Стойки
+              </label>
+              <label>
+                <input type="radio" name="rail" value="glass">
+                <svg viewBox="0 0 28 24" aria-hidden="true"><path d="m3 8 22-6v14L3 22Zm6 6 4-5m-1 7 6-8"/></svg>Стекло
+              </label>
+              <label>
+                <input type="radio" name="rail" value="none">
+                <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 12h22"/></svg>Без перил
+              </label>
+            </div>
+          </fieldset>
+          <a class="down" href="#furniture" aria-label="К мебели под лестницей"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="furniture frame" id="furniture" aria-labelledby="furniture-title">
+      <div class="storage">
+        <svg viewBox="0 0 600 410" role="img" aria-label="Эскиз шкафа с полками под лестничным маршем">
+          <defs>
+            <linearGradient id="door"><stop stop-color="#df9d61"/><stop offset=".6" stop-color="#efbb80"/><stop offset="1" stop-color="#f7d39f"/></linearGradient>
+            <linearGradient id="inside" x2="0" y2="1"><stop stop-color="#682e16"/><stop offset="1" stop-color="#c1844e"/></linearGradient>
+            <pattern id="grain" width="23" height="280" patternUnits="userSpaceOnUse">
+              <path d="M3 0Q0 70 4 167T3 280M11 0Q14 110 11 158T11 280M14 0q4 90 3 150T14 280M18 0v280" fill="none" stroke="#763615" opacity=".18"/>
+            </pattern>
+          </defs>
+          <path fill="#242123" d="M85 357v-10h60v-44h60v-44h60v-44h60v-44h60v-44h60V83h60V39h67v318Z"/>
+          <g id="cabinet"></g>
+          <path stroke="#242123" stroke-width="2" d="M15 358h570"/>
+          <path fill="none" stroke="#cb391d" stroke-width="2" d="M30 301 438 2m-403 283-10 20 22-3"/>
+        </svg>
+        <button id="open-storage" type="button" aria-pressed="false" aria-controls="cabinet">Показать полки</button>
+      </div>
+      <div>
+        <p class="kicker">Мебель на заказ</p>
+        <h2 id="furniture-title">Что под<br> лестницей?</h2>
+        <p class="lead">Под нижними ступенями можно спрятать обувь, под верхними — устроить шкаф для пальто. Расскажите, что хотите хранить, и обсудим наполнение.</p>
+        <button class="text-link" type="button" data-topic="storage" aria-haspopup="dialog">Обсудить мебель<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="frame">
+      <p class="kicker">Мастерская «Классика»</p>
+      <div class="contact-row">
+        <a class="number" href="tel:+79133665009">+7 913 366-50-09</a>
+        <a class="cta" href="https://wa.me/79133665009" target="_blank" rel="noopener noreferrer">Написать в WhatsApp<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <a class="address" href="https://yandex.ru/maps/org/klassika/1125823004/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#pin"/></svg>Барнаул, Сельскохозяйственная ул., 1Д<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="end"><small>Демо-концепт сайта для Классика</small><a href="#sketch">Наверх ↑</a></div>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="request-title" id="request">
+    <form method="dialog">
+      <button class="close" aria-label="Закрыть" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
+      <p class="kicker">Классика · Барнаул</p>
+      <h2 id="request-title">Обсудить эскиз</h2>
+      <label for="message">Ваше сообщение</label>
+      <textarea id="message" rows="5" maxlength="1400"></textarea>
+      <p id="hint">Если есть размеры, добавьте их в текст. Фото можно прикрепить уже в чате.</p>
+      <a class="cta" id="send" href="https://wa.me/79133665009" target="_blank" rel="noopener noreferrer">Открыть WhatsApp<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </form>
+  </dialog>
+</body>
+</html>

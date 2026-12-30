@@ -1,0 +1,192 @@
+* { box-sizing: border-box }
+:root {
+  --paper: #f7f8f5;
+  --chalk: #fffaf2;
+  --ink: #201f1e;
+  --oxide: #bd3018;
+  --line: #fffaf260;
+  --display: Bahnschrift, Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 Arial, sans-serif }
+button, textarea { font: inherit; color: inherit }
+a { color: inherit; text-decoration: none }
+button { padding: 0; border: 0; background: none; cursor: pointer }
+h1, h2, p, figure, fieldset, legend { margin: 0; padding: 0; border: 0 }
+a, button { transition: color .2s, background .2s, transform .2s }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 5px }
+svg { display: block }
+svg:not(#model, .storage > svg) { width: 1.3em; height: 1.3em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round }
+.symbols, .visually-hidden, .options input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.frame { width: min(89%, 1520px); margin-inline: auto }
+.studio {
+  color: var(--chalk);
+  background: radial-gradient(ellipse at 75% 26%, #f25a32 0%, #de4020 44%, #c73319 100%);
+  overflow: clip;
+}
+header, .brand, nav, .call, .kicker, .cta, .view, .controls, .options, .options label,
+.down, .text-link, .contact-row, .address, .end, .close { display: flex; align-items: center }
+header { height: clamp(78px, 6.5vw, 104px); justify-content: space-between; border-bottom: 1px solid var(--line) }
+.brand { gap: .36em; font: 700 clamp(25px, 2.4vw, 40px)/1 var(--display); letter-spacing: -.05em }
+.brand svg { transform: translateY(-.06em) }
+nav { gap: 3vw; font-size: clamp(14px, 1.1vw, 18px) }
+.call { gap: .6em; font: 600 clamp(17px, 1.42vw, 24px)/1 var(--display); letter-spacing: -.02em }
+.call svg { padding: .12em }
+.stage {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  grid-template-rows: 1fr auto auto;
+  align-items: end;
+  padding-top: clamp(20px, 2.2vw, 42px);
+}
+.intro { grid-area: 1/1; position: relative; z-index: 1; padding-top: 18px }
+.kicker, legend {
+  text-transform: uppercase;
+  font: 600 clamp(11px, .88vw, 14px)/1.3 var(--display);
+  letter-spacing: .115em;
+}
+.kicker { gap: 10px }
+.kicker span { width: 26px; height: 1px; background: currentColor; opacity: .8 }
+h1, h2 { font: 700 min(6.32vw, 108px)/.99 var(--display); letter-spacing: -.057em }
+h1 { margin: .43em 0 .3em; width: max-content }
+.lead { max-width: 24em; font-size: clamp(16px, 1.34vw, 23px); line-height: 1.48; letter-spacing: -.015em; text-wrap: pretty }
+.intro .lead { width: 86% }
+.drawing { grid-area: 1/2/3; width: 110%; margin-left: -8%; position: relative; align-self: center }
+#model { width: 100%; height: auto; overflow: visible; pointer-events: none }
+.view {
+  position: absolute; right: 2%; bottom: 9%; gap: .65em;
+  padding: 10px 15px; border: 1px solid var(--line); border-radius: 2em;
+  font-size: clamp(13px, 1vw, 16px);
+  background: #9e1d102e;
+}
+.view.on-left { left: 6%; right: auto }
+.cta {
+  width: fit-content; justify-content: space-between; gap: 2.8em;
+  border-radius: 3em; padding: 1.12em 1.55em;
+  background: var(--chalk); color: var(--ink);
+  font: 600 clamp(16px, 1.24vw, 21px)/1.2 var(--display); letter-spacing: -.02em;
+}
+.cta svg { transition: transform .25s }
+.stage > .cta { grid-area: 2/1; margin: clamp(25px, 2.45vw, 43px) 0 clamp(44px, 7.7vw, 135px); z-index: 1 }
+.controls {
+  scroll-margin-top: min(48vw, 650px);
+  grid-area: 3/1/4/3; gap: clamp(36px, 7.2vw, 133px);
+  padding: clamp(22px, 1.9vw, 35px) 0 clamp(28px, 2.5vw, 42px);
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+fieldset { min-width: 0 }
+legend { margin-bottom: 13px }
+.options { gap: 8px; font-size: clamp(14px, 1.12vw, 18px) }
+.options label {
+  justify-content: center; gap: .66em; white-space: nowrap;
+  padding: .74em 1.12em; border: 1px solid var(--line); border-radius: 8px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.options label:has(:checked) { background: var(--chalk); color: var(--ink); border-color: transparent }
+.options label:has(:focus-visible) { outline: 2px solid var(--chalk); outline-offset: 4px }
+.options label:has(:checked) svg { color: var(--oxide) }
+.down { justify-content: center; margin-left: auto; width: 50px; height: 50px; border: 1px solid var(--line); border-radius: 50%; align-self: flex-end }
+.furniture {
+  display: grid; align-items: center; grid-template-columns: 47% 42%; justify-content: space-between;
+  padding-block: clamp(80px, 8vw, 150px);
+}
+.storage > svg { width: 100%; height: auto }
+.storage button { display: block; margin: 8px auto 0; border: 1px solid #201f1e60; padding: 10px 20px; border-radius: 2em }
+.doors { transform-box: fill-box; transform-origin: left; transition: transform .55s cubic-bezier(.2,.68,.1,1) }
+.storage.open .doors { transform: scaleX(.045) }
+.furniture .kicker, dialog .kicker { color: var(--oxide) }
+h2 { font-size: min(5.9vw, 102px); margin: .42em 0 .34em }
+.text-link, .address { width: fit-content; gap: .8em }
+.text-link { font: 600 clamp(17px, 1.45vw, 24px)/1.5 var(--display); padding-bottom: .22em; margin-top: 1.8em; border-bottom: 2px solid }
+footer { padding-top: clamp(52px, 6vw, 120px); background: var(--ink); color: var(--paper) }
+.contact-row, .end { justify-content: space-between }
+.contact-row { margin-block: 28px 22px }
+.number { font: 600 min(5.9vw, 100px)/1.1 var(--display); letter-spacing: -.045em }
+footer .cta, dialog .cta { background: var(--oxide); color: white }
+.address { font-size: clamp(16px, 1.3vw, 22px) }
+.end { margin-top: 6vw; padding-block: 24px; border-top: 1px solid var(--line); font-size: 14px }
+small { color: #cccac8; font: inherit }
+dialog { width: min(94%, 494px); padding: 0; background: var(--paper); border: 0; border-radius: 16px; color: var(--ink) }
+dialog::backdrop { background: #1c130eb3 }
+body:has(dialog[open]) { overflow: hidden }
+form { padding: clamp(24px, 4vw, 40px) }
+.close { justify-content: center; position: absolute; right: 10px; top: 10px; width: 44px; height: 44px }
+dialog h2 { margin: .75em 0; font-size: clamp(30px, 6vw, 43px) }
+dialog label { font-weight: 600 }
+textarea { width: 100%; resize: vertical; margin: 8px 0; padding: 12px; border: 1px solid #9b9896; border-radius: 6px }
+#hint { color: #635e5b; font-size: 14px; margin-bottom: 24px }
+@media (hover: hover) {
+  nav a:hover, .call:hover, .address:hover, .end a:hover { text-decoration: underline; text-underline-offset: .3em }
+  .cta:hover, .storage button:hover { background: var(--ink); color: white }
+  footer .cta:hover { background: var(--paper); color: var(--ink) }
+  .cta:hover svg { transform: translate(2px, -2px) }
+  .view:hover, .down:hover, .options label:hover { background: #fff2 }
+  .text-link:hover, .number:hover { color: #ec512e }
+}
+@media (max-width: 1040px) {
+  .frame { width: 92% }
+  .controls { gap: 4vw }
+  .options label { padding: .76em .85em; gap: .45em }
+  .down { display: none }
+  .stage > .cta { margin-bottom: 46px }
+  .view { bottom: 4% }
+  .cta { gap: 1.55em }
+  .furniture { grid-template-columns: 46% 48% }
+}
+@media (max-width: 880px) {
+  nav { display: none }
+  .kicker { gap: 6px; letter-spacing: .08em }
+  .kicker span { width: 16px }
+  .options { gap: 6px }
+  .options label { padding: .77em .66em }
+  .controls { gap: 3vw }
+  .intro .lead { width: 98% }
+  .view { padding: 9px 12px }
+  .drawing { margin-left: -7% }
+  .furniture { padding-block: 65px }
+}
+@media (max-width: 740px) {
+  .frame { width: calc(100% - 40px) }
+  header { height: 68px }
+  .brand { font-size: 22px; gap: .28em }
+  .call { font-size: 15px; gap: .25em }
+  .stage { display: flex; flex-direction: column; align-items: stretch; padding-block: 30px 32px }
+  .intro { padding: 0 }
+  .kicker, legend { font-size: 10.5px }
+  h1 { font-size: min(13.5vw, 76px); margin: .38em 0 .29em }
+  .lead { max-width: 30em; font-size: 16px }
+  .drawing { width: min(105%, 510px); margin: 0 }
+  .view { right: 3%; bottom: 5%; font-size: 12px; min-height: 39px; padding: 7px 11px }
+  .controls { flex-direction: column; align-items: stretch; padding: 20px 0 0; gap: 19px; scroll-margin-top: 94vw }
+  legend { margin-bottom: 9px }
+  .options label { padding: 11px 4px; min-height: 46px; flex: 1; font-size: 14px }
+  .stage > .cta { order: 1; margin: 24px 0 0; width: 100% }
+  .furniture { display: flex; flex-direction: column-reverse; gap: 36px; align-items: start; padding-block: 54px }
+  .storage { width: min(100%, 480px); align-self: center }
+  .storage button { font-size: 14px }
+  h2 { font-size: min(12vw, 62px) }
+  .text-link { margin-top: 20px }
+  .contact-row { flex-direction: column; align-items: start; margin: 22px 0; gap: 18px }
+  .number { font-size: min(10.4vw, 60px) }
+  .address { font-size: 15px; gap: .45em }
+  .end { margin-top: 44px; font-size: 12px }
+}
+@media (max-width: 425px) {
+  fieldset:last-of-type label { flex-direction: column; gap: 5px }
+  .options label { font-size: 13px }
+  .drawing { margin-block: 6px }
+  .view { min-height: 37px; gap: .4em; padding: 6px 8px }
+  .end { gap: 12px }
+}
+@media (max-width: 359px) {
+  .frame { width: calc(100% - 28px) }
+  .brand { font-size: 20px }
+  .call { font-size: 14px }
+  .call svg { display: none }
+  .kicker { letter-spacing: .04em }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, .cta svg, .doors { transition: none }
+}
