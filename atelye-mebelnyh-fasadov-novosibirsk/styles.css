@@ -1,0 +1,328 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #251b31;
+  --plum: #502661;
+  --lilac: #e3d2fd;
+  --fog: #f5f4fa;
+  --line: #d7d3df;
+  --display: Constantia, Georgia, "Times New Roman", serif;
+  --wall: clamp(38px, 4.1vw, 66px);
+  color: var(--ink);
+  background: var(--fog);
+  font: 18px/1.35 Corbel, "Segoe UI", Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+body, h1, h2, p { margin: 0 }
+h1, h2 { font: 400 1.1em/1.08 var(--display); letter-spacing: -.045em }
+a { color: inherit; text-decoration: none }
+button, textarea { font: inherit; color: inherit }
+button { cursor: pointer; background: none; border: none; padding: 0 }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+:focus-visible { outline: 3px solid #ae69ef; outline-offset: 3px }
+svg { display: block }
+[hidden] { display: none !important }
+.library { position: absolute; pointer-events: none }
+.wrap { width: min(90%, 1320px); margin-inline: auto }
+.icon {
+  width: 1.16em;
+  height: 1.16em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mast, .brand, .place, .mast nav, .call, .action, .finishes, .settings,
+.caption, .caption a, address a { display: flex; align-items: center }
+.mast {
+  min-height: 90px;
+  border-bottom: 1px solid var(--line);
+  gap: clamp(22px, 4.3vw, 72px);
+  font-weight: 600;
+}
+.brand { gap: 13px; font: 20px/1.01 var(--display); letter-spacing: -.03em }
+.brand svg { width: 41px; color: var(--plum) }
+.place { gap: 6px; font-weight: 400 }
+.mast nav { margin-left: auto; gap: 36px }
+.call { gap: 10px; font-size: 20px; white-space: nowrap }
+.call .icon { width: 18px }
+.mast a:hover, .contact a:hover { color: #813cac }
+#samples { scroll-margin-top: 90px; text-align: center }
+.intro { padding-top: clamp(44px, 3.9vw, 69px) }
+h1 { font-size: min(6.15vw, 92px) }
+.intro p { font-size: clamp(18px, 1.63vw, 25px); margin-top: 13px; color: #514a5c }
+
+/* Выставочная полка */
+.showroom {
+  position: relative;
+  isolation: isolate;
+  padding-top: var(--wall);
+  overflow: hidden;
+  overflow: clip;
+  --sill: 82px;
+}
+.showroom::before, .showroom::after {
+  position: absolute;
+  content: "";
+  inset: 0 0 var(--sill);
+  z-index: -1;
+}
+.showroom::before {
+  background:
+    linear-gradient(180deg, var(--fog), transparent 48%),
+    linear-gradient(119deg, #cdcbd9 -12%, transparent 25% 45%, #c1becd40 49% 54%, transparent 57%),
+    linear-gradient(0deg, #c7c4d4, #e3e1ec 32%, var(--fog));
+}
+.showroom::after {
+  top: auto;
+  height: 14px;
+  bottom: calc(var(--sill) - 11px);
+  background: linear-gradient(#fdfcff, #e8e7ef 64%, #cbc6d6 69%, #b5b0c0);
+  box-shadow: 0 8px 12px #2818391a;
+}
+.tray { display: flex; justify-content: center; gap: min(2.9vw, 42px) }
+.sample {
+  position: relative;
+  flex: 0 0 min(15.55vw, 225px);
+  min-width: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto var(--sill);
+  justify-items: center;
+}
+[data-tone="fig"] { --paint: #683f65 }
+[data-tone="sage"] { --paint: #91a398 }
+[data-tone="chalk"] { --paint: #f1e9dc }
+[data-tone="oak"] { --paint: #d6aa77; --grain: 1 }
+[data-tone="walnut"] { --paint: #956340; --grain: 1 }
+.door {
+  width: 100%;
+  aspect-ratio: 220 / 312;
+  border-radius: 2px;
+  background: var(--paint);
+  box-shadow: 3px 1px 0 #0004, 3px 1px 0 var(--paint), 4px 3px 4px #1c112f36,
+    13px 12px 19px -7px #2d1c3b55, 31px -2px 35px -18px #28122e42;
+  transform-origin: 50% 100%;
+  transition: transform .32s ease, box-shadow .32s ease;
+}
+.sample::before {
+  content: "";
+  position: absolute;
+  bottom: calc(var(--sill) - 3px);
+  left: -4%;
+  width: 116%;
+  height: 7px;
+  border-radius: 50%;
+  background: #130b26a1;
+  filter: blur(4px);
+}
+.sample[aria-pressed=true] .door {
+  transform: scale(1.085);
+  box-shadow: 4px 1px 0 #0005, 4px 1px 0 var(--paint), 7px 3px 7px #180b2142,
+    19px 8px 22px -5px #26142a55;
+}
+.tag {
+  align-self: center;
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 40px;
+}
+.tag svg { width: 42px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round }
+.sample[aria-pressed=true] .tag { color: var(--plum); background: #e5daf2 }
+.arrows { display: none }
+.settings { gap: clamp(25px, 4vw, 68px); justify-content: center; padding-top: 18px }
+.finishes { gap: 3px }
+.tone-caption { margin-right: 12px; text-align: left; font-size: 16px; color: #5a5262 }
+.tone-caption strong { display: block; font-size: 19px; color: var(--ink); min-width: 78px }
+.finishes button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 46px;
+}
+.finishes button::before {
+  content: "";
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff3, transparent 52%, #25092621), var(--paint);
+  box-shadow: inset 0 0 0 1px #21112826;
+}
+.finishes :is([data-tone="oak"],[data-tone="walnut"])::before {
+  background: repeating-linear-gradient(78deg, #260a071f, transparent 1px 3px, #ffefdc40 4px 5px, transparent 6px 7px), var(--paint);
+}
+.finishes [aria-pressed=true]::before { outline: 2px solid var(--plum); outline-offset: 4px }
+.action {
+  justify-content: center;
+  gap: 28px;
+  padding: 17px 29px;
+  color: white;
+  background: var(--plum);
+  border-radius: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  transition: background .2s;
+}
+.down { transform: rotate(90deg) }
+.action:hover { background: #663777 }
+.note { padding: 22px 0 38px; color: #655f70; font-size: 16px }
+
+/* Примерка и состав заказа */
+#fitting { color: var(--fog); background: #291d32 }
+.atelier {
+  display: grid;
+  grid-template-columns: 1.42fr 1fr;
+  gap: 7%;
+  padding: clamp(52px, 6vw, 96px) 0;
+}
+.atelier > * { min-width: 0 }
+h2 { font-size: clamp(32px, 3.65vw, 58px) }
+.preview { display: flex; flex-direction: column; align-items: center; justify-content: space-between }
+.rooms { display: flex; gap: 22px; margin: 21px 0 30px }
+.rooms button { padding: 10px 4px; border-bottom: 2px solid transparent; color: #cbc0d3 }
+.rooms [aria-pressed=true] { color: white; border-color: var(--lilac) }
+.elevation { width: 100%; max-width: 670px }
+.draft { stroke: #d3c1e1; stroke-width: 1.4; fill: none; opacity: .79 }
+.caption { justify-content: space-between; width: 100%; gap: 10px; padding-top: 16px; font-weight: bold }
+.caption a, address a { gap: 7px; width: fit-content; font-weight: 600; border-bottom: 1px solid }
+.caption a { color: var(--lilac) }
+.caption .icon { transform: rotate(-90deg) }
+#relief { width: 100%; color: #d3c9dc; font-size: 17px; margin-top: 12px; min-height: 2.7em }
+.order { align-self: center }
+.tasks { display: grid; margin: 24px 0 30px }
+.tasks button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 0;
+  text-align: left;
+  border-bottom: 1px solid #ffffff38;
+  font-size: 20px;
+}
+.tasks button::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid #cabbd2;
+}
+.tasks [aria-pressed=true]::before { background: var(--lilac); box-shadow: inset 0 0 0 4px #291d32 }
+.tasks [aria-pressed=true] { color: var(--lilac); font-weight: 700 }
+.order label { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px }
+.order label span, .order p { font-size: 16px; color: #d3c9dc }
+textarea {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  padding: 12px 15px;
+  background: #392a43;
+  border: 1px solid #80728b;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+textarea::placeholder { color: #c6b7d0 }
+.order .action { margin: 26px 0 12px; background: var(--lilac); color: var(--ink) }
+.order .action:hover { background: #f0e8ff }
+.order .icon, address .icon { transform: rotate(-45deg) }
+.info { text-align: center }
+.contact { padding-block: 80px; display: flex; justify-content: space-between; align-items: center; gap: 32px }
+.number { display: inline-block; font-size: clamp(24px, 2.5vw, 40px); margin-top: 16px; color: var(--plum) }
+address { font-size: 20px; font-style: normal; flex: none }
+address a { margin-top: 18px; font-size: 18px; color: var(--plum) }
+footer { border-top: 1px solid var(--line); padding-block: 24px; color: #645a70; font-size: 16px }
+
+@media (hover: hover) {
+  .sample[aria-pressed=false]:hover .door { transform: scale(1.035) }
+  .finishes button:hover::before { transform: scale(1.08) }
+  .rooms button:hover, .tasks button:hover, .caption a:hover { color: white }
+}
+@media (max-width: 1050px) {
+  .mast nav { display: none }
+  .place { margin-left: auto }
+  .tag { font-size: 16px; gap: 6px; padding: 7px 9px }
+  .tag svg { width: 30px }
+  .atelier { gap: 5%; grid-template-columns: 1.18fr 1fr }
+  .preview { justify-content: center }
+  .contact { padding-block: 60px }
+}
+@media (max-width: 900px) {
+  .atelier { grid-template-columns: 100%; gap: 52px; max-width: 630px }
+  .order { border-top: 1px solid #ffffff38; padding-top: 40px }
+  .tasks { margin-top: 14px }
+  .action { font-size: 18px; gap: 16px; padding: 16px 22px }
+  .caption { font-size: 17px }
+  .settings { gap: 26px }
+  .contact { flex-direction: column; align-items: flex-start }
+}
+@media (max-width: 739px) {
+  :root { --wall: 40px }
+  .mast { min-height: 75px; gap: 10px; justify-content: space-between }
+  .brand { font-size: 17px; gap: 8px }
+  .brand svg { width: 32px }
+  .place { display: none }
+  .call { justify-content: center; width: 44px; height: 44px; background: #e6deef; border-radius: 50% }
+  .call span { display: none }
+  .call .icon { width: 20px }
+  .intro { padding-top: 29px }
+  h1 { font-size: min(11.2vw, 60px); line-height: 1.02 }
+  h1 span { display: block }
+  .intro p { font-size: 17px; max-width: 340px; margin: 14px auto 0; text-wrap: balance }
+  .showroom { --sill: 74px; touch-action: pan-y pinch-zoom }
+  .tray { gap: 5vw; transform: translateX(calc(var(--offset, 0) * 49vw)); transition: transform .36s ease }
+  .sample { flex-basis: 44vw }
+  .tag { font-size: 17px; gap: 7px; padding: 7px 12px }
+  .tag svg { width: 32px }
+  .sample[aria-pressed=false] .tag { opacity: 0 }
+  .sample:focus-visible { outline-offset: -3px }
+  .arrows {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    width: min(86%, 350px);
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .arrows button {
+    pointer-events: auto;
+    display: grid;
+    place-items: center;
+    height: 44px;
+    width: 44px;
+    border: 1px solid #b7b0c4;
+    border-radius: 50%;
+  }
+  .arrows button:first-child { transform: rotate(180deg) }
+  .settings { flex-direction: column; gap: 20px; padding-top: 8px }
+  .settings .action { width: min(100%, 380px) }
+  .tone-caption { margin-right: 6px }
+  .tone-caption strong { font-size: 17px; min-width: 66px }
+  .finishes { gap: 0 }
+  .finishes button { width: min(12.45vw, 48px) }
+  .finishes button::before { width: 28px; height: 28px }
+  .note { font-size: 15px; padding: 16px 0 28px; text-wrap: balance }
+  .atelier { padding-block: 46px; gap: 32px }
+  h2 { font-size: clamp(28px, 8.2vw, 38px) }
+  .rooms { margin: 12px 0 20px }
+  .caption { font-size: 16px; flex-wrap: wrap }
+  .caption a { gap: 3px }
+  .order { padding-top: 30px }
+  .order label { font-size: 17px }
+  .order label span { font-size: 15px }
+  .contact { padding-block: 44px; gap: 24px }
+  .number { margin-top: 10px }
+  footer { font-size: 15px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important }
+}
