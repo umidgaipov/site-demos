@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Geelos AD — Toshkentda interyer dizayni</title>
+  <meta name="description" content="Toshkentdagi Geelos AD. Interyer dizayni. Palitrani tanlang va o'z so'rovingizni yig'ing.">
+  <link rel="canonical" href="https://umidgaipov.github.io/site-demos/geelos-ad-tashkent/">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 64 56">
+      <path d="M9 4h50v12H21v24h26v-8H33V22h26v30H9z"/>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24">
+      <path d="M4 20 20 4M4 4h16v16" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="tick" viewBox="0 0 20 20">
+      <path d="m3 10 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <header class="frame mast" id="top">
+    <div class="identity">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span data-ru-html="Дизайн&lt;br&gt;интерьеров">Interyer<br>dizayni</span>
+    </div>
+    <span class="city" data-ru="Ташкент">Toshkent</span>
+    <nav aria-label="Sahifa bo'limlari" data-ru-aria="Разделы страницы">
+      <a href="#project" data-ru="Направления">Yo'nalishlar</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="phone" href="tel:+998914018000">+998 91 401 80 00</a>
+    <a class="primary" href="#project"><span data-ru="Обсудить проект">Muhokama qilish</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+  </header>
+
+  <main>
+    <section class="frame cover" aria-labelledby="title">
+      <h1 id="title">Geelos AD</h1>
+      <div class="index">
+        <div class="disciplines">
+          <a href="#interior" data-ru="Дизайн интерьера">Interyer dizayni</a>
+          <a href="#planning" data-ru="Планировка">Rejalashtirish</a>
+          <a href="#visual" data-ru="3D-визуализация">3D-vizualizatsiya</a>
+        </div>
+        <a class="maps" href="https://yandex.ru/maps/org/geelos_ad/118903423342/" target="_blank" rel="noopener noreferrer">
+          <span data-ru="Яндекс Карты">Yandex Xaritalar</span>
+          <svg aria-hidden="true"><use href="#out"/></svg>
+        </a>
+      </div>
+
+      <div class="montage" data-tone="original">
+        <div class="room">
+          <img src="assets/design-atelier.webp" alt="Baland kamin va haykaltarosh oq kreslo bilan mehmonxona" data-ru-alt="Гостиная с высоким камином и скульптурным белым креслом" width="1344" height="756" fetchpriority="high">
+        </div>
+        <div class="yard">
+          <img src="assets/design-landscape.webp" alt="Panoramali oynalar va terrasa bilan zamonaviy uy" data-ru-alt="Современный дом с панорамным остеклением и террасой" width="1344" height="756">
+        </div>
+        <div class="kitchen">
+          <img src="assets/design-kitchen.webp" alt="To'q tosh orol va deraza oldidagi ovqatlanish stoli bilan oshxona" data-ru-alt="Кухня с тёмным каменным островом и обеденным столом у окна" width="1344" height="756">
+        </div>
+        <div class="palette" role="group" aria-label="Palitrani uchala fotosuratga qo'llash" data-ru-aria="Примерить палитру ко всем трём фотографиям">
+          <svg class="fan" viewBox="0 0 160 88" aria-hidden="true">
+            <path d="m4 56 72 28 80-28-72-28z"/>
+            <path d="m4 44 72 28 80-28-72-28z"/>
+            <path d="m4 32 72 28 80-28L84 4z"/>
+            <path d="m24 25 72 28m-52-35 72 28M64 11l72 28"/>
+          </svg>
+          <div class="palette-title" data-ru="Палитра">Palitra</div>
+          <output id="chosen" aria-live="polite">Asl</output>
+          <div class="samples">
+            <button type="button" data-key="original" aria-pressed="true" aria-label="Asl" title="Asl" data-ru-aria="Оригинал" data-ru-title="Оригинал"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="ice" aria-pressed="false" aria-label="Muzlik" title="Muzlik" data-ru-aria="Ледник" data-ru-title="Ледник"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="leaf" aria-pressed="false" aria-label="Evkalipt" title="Evkalipt" data-ru-aria="Эвкалипт" data-ru-title="Эвкалипт"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="ink" aria-pressed="false" aria-label="Siyoh" title="Siyoh" data-ru-aria="Тушь" data-ru-title="Тушь"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="planner frame" id="project" aria-labelledby="tasks">
+      <div class="lead">
+        <h2 id="tasks" data-ru="Что хочется изменить?">Nimani o'zgartirmoqchisiz?</h2>
+        <p data-ru="Отметьте нужные задачи. Дизайн интерьера, планировку и визуализацию можно объединить в одном сообщении.">Kerakli vazifalarni belgilang. Interyer dizayni, rejalashtirish va vizualizatsiyani bitta xabarda birlashtirish mumkin.</p>
+      </div>
+
+      <div class="blueprints">
+        <section class="drawing" id="interior" aria-labelledby="interior-title">
+          <svg viewBox="0 0 320 164" aria-hidden="true">
+            <path class="guide" d="M5 98 137 32l178 89M5 112l96 48m108 0 106-53M33 27v105M278 21v104"/>
+            <path class="plane" d="m33 106 106-53 139 70-106 36z"/>
+            <path d="M33 106V61l106-53 139 70v45M139 8v45M58 93V60l47-23v33m-23-22v34M173 70V39l68 34v31"/>
+            <path class="solid" d="m82 104 77-38 67 34-76 38z"/>
+            <path d="M82 104v13m68 21v13m76-51v13m-117-22 67 34m-42-46 67 34"/>
+            <path class="plane" d="m128 99 34-17 34 17-34 17z"/>
+            <path d="M128 99v11l34 17 34-17V99m-34 17v11M162 21v33m-13 6 13-6 13 6-13 6z"/>
+          </svg>
+          <h3 id="interior-title" data-ru="Дизайн интерьера">Interyer dizayni</h3>
+          <label><input type="checkbox" value="interyer konsepsiyasini ishlab chiqish" data-ru-value="разработать концепцию интерьера"><span data-ru="Разработать концепцию интерьера">Interyer konsepsiyasini ishlab chiqish</span></label>
+          <label><input type="checkbox" value="rang va materiallarni tanlash" data-ru-value="подобрать цвета и материалы"><span data-ru="Подобрать цвета и материалы">Rang va materiallarni tanlash</span></label>
+          <label><input type="checkbox" value="yoritish yechimini o'ylab chiqish" data-ru-value="продумать решение по свету"><span data-ru="Продумать решение по свету">Yoritish yechimini o'ylab chiqish</span></label>
+        </section>
+
+        <section class="drawing" id="planning" aria-labelledby="planning-title">
+          <svg viewBox="0 0 320 164" aria-hidden="true">
+            <path class="guide" d="M5 91 144 22l171 86M5 112l96 48m108 0 106-53M50 23v112M282 50v80"/>
+            <path class="plane" d="m22 99 108-54 164 82-107 33z"/>
+            <path class="solid" d="M50 101V65l92-46 140 70v34l-92 30z"/>
+            <path d="M50 65l140 70 92-46m-92 46v18M67 109V83l102 51v12M92 96v26m24-14v26m24-14v22m76-20v23m24-35v27m24-39v32"/>
+            <path class="plane" d="m38 65 104-52 151 75-103 52z"/>
+            <path class="solid" d="M100 68V42l64-32 78 39v26l-64 32z"/>
+            <path d="m100 42 78 39 64-32m-64 32v26m-64-58v26m32-10v26m55-21v26m24-38v26"/>
+            <path class="plane" d="m89 42 75-37 89 44-75 37z"/>
+          </svg>
+          <h3 id="planning-title" data-ru="Планировка">Rejalashtirish</h3>
+          <label><input type="checkbox" value="rejalashtirishni o'ylab chiqish" data-ru-value="продумать планировку"><span data-ru="Продумать планировку">Rejalashtirishni o'ylab chiqish</span></label>
+          <label><input type="checkbox" value="xonalarni zonalarga ajratish" data-ru-value="продумать зонирование помещений"><span data-ru="Продумать зонирование помещений">Xonalarni zonalarga ajratish</span></label>
+          <label><input type="checkbox" value="loyiha chizmalarini tayyorlash" data-ru-value="подготовить проектные чертежи"><span data-ru="Подготовить проектные чертежи">Loyiha chizmalarini tayyorlash</span></label>
+        </section>
+
+        <section class="drawing" id="visual" aria-labelledby="visual-title">
+          <svg viewBox="0 0 320 164" aria-hidden="true">
+            <path class="guide" d="M5 98 137 32l178 89M5 112l96 48m108 0 106-53M72 24v94M248 24v94"/>
+            <path class="plane" d="m160 64 88 44-88 44-88-44z"/>
+            <path class="guide" d="m116 86 88 44m-66-55 88 44m-132-22 88 44m22-55-88 44m66-55-88 44m132-22-88 44"/>
+            <path class="solid" d="M72 108 160 64V10L72 54z"/>
+            <path class="solid" d="M160 64 248 108V54L160 10z"/>
+            <path class="plane" d="m94 65 42-21v30l-42 21z"/>
+            <path d="M115 54.5v30M94 80l42-21"/>
+            <path class="plane" d="m184 56 34 17v20l-34-17z"/>
+            <path class="solid" d="M100 104v14l18 9v-14zM118 113v14l46-23v-14z"/>
+            <path class="plane" d="m100 104 46-23 18 9-46 23z"/>
+            <path class="solid" d="M166 114v12l20 10v-12zM186 124v12l30-15v-12z"/>
+            <path class="plane" d="m166 114 30-15 20 10-30 15z"/>
+            <path d="M191 34v47"/>
+            <path class="plane" d="m191 81 12 6-12 6-12-6z"/>
+          </svg>
+          <h3 id="visual-title" data-ru="3D-визуализация">3D-vizualizatsiya</h3>
+          <label><input type="checkbox" value="3D-vizualizatsiya qilish" data-ru-value="сделать 3D-визуализацию"><span data-ru="Сделать 3D-визуализацию">3D-vizualizatsiya qilish</span></label>
+          <label><input type="checkbox" value="materiallarni rasmda ko'rish" data-ru-value="посмотреть материалы в кадре"><span data-ru="Посмотреть материалы в кадре">Materiallarni rasmda ko'rish</span></label>
+          <label><input type="checkbox" value="loyiha bo'yicha maslahat olish" data-ru-value="получить консультацию по проекту"><span data-ru="Получить консультацию по проекту">Loyiha bo'yicha maslahat olish</span></label>
+        </section>
+      </div>
+
+      <div class="review">
+        <p id="summary" aria-live="polite">O'z savolingizdan boshlashingiz mumkin.</p>
+        <button class="primary" id="open" type="button" aria-haspopup="dialog"><span data-ru="Собрать сообщение">Xabar yig'ish</span> <svg aria-hidden="true"><use href="#out"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="frame">
+      <div class="reach">
+        <h2 data-ru="Связаться с нами">Biz bilan bog'laning</h2>
+        <div>
+          <a href="tel:+998914018000">+998 91 401 80 00</a>
+          <a class="external" data-instagram href="https://www.instagram.com/geelos_arch_design/" target="_blank" rel="noopener noreferrer"><span data-ru="Написать в Instagram">Instagramda yozish</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div>
+          <address data-ru="Ташкент">Toshkent</address>
+          <a class="external" href="https://yandex.ru/maps/org/geelos_ad/118903423342/" target="_blank" rel="noopener noreferrer"><span data-ru="Открыть на Яндекс Картах">Yandex Xaritalarda ochish</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div class="foot">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <span data-ru="Демо-концепт сайта для Geelos AD">Geelos AD uchun demo-konsept</span>
+        <a href="#top" data-ru="Наверх ↑">Yuqoriga ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="letter" aria-labelledby="letter-title">
+    <div class="sheet">
+      <button type="button" id="close" aria-label="Xabarni yopish" data-ru-aria="Закрыть сообщение">×</button>
+      <h2 id="letter-title" data-ru="Ваше сообщение">Sizning xabaringiz</h2>
+      <p id="body"></p>
+      <label for="personal" data-ru="Добавьте пару слов от себя">O'zingizdan bir-ikki so'z qo'shing</label>
+      <textarea id="personal" maxlength="500" rows="4" placeholder="Masalan, kvartira bor va interyer dizayni kerak…" data-ru-placeholder="Например, есть квартира и нужен дизайн интерьера…"></textarea>
+      <a class="primary" id="send" data-instagram href="https://www.instagram.com/geelos_arch_design/" target="_blank" rel="noopener noreferrer"><span data-ru="Перейти в Instagram">Instagramga o'tish</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <p class="info" data-ru="Текст скопируется, и откроется профиль в Instagram. Вставьте сообщение в переписку.">Matn nusxalanadi va Instagram profili ochiladi. Xabarni yozishmaga joylashtiring.</p>
+      <button type="button" id="copy" data-ru="Скопировать текст">Matnni nusxalash</button>
+      <span id="status" role="status"></span>
+      <textarea id="manual" hidden readonly aria-label="Qo'lda nusxalash uchun matn" data-ru-aria="Текст для ручного копирования"></textarea>
+    </div>
+  </dialog>
+</body>
+</html>
