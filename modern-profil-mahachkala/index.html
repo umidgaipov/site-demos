@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#043f40">
+  <title>Напольные покрытия в Махачкале · Модерн профиль</title>
+  <meta name="description" content="Сравните рисунки укладки и фактуры пола на объёмном образце. Выберите комнату и подготовьте вопрос для Модерн профиль в Махачкале.">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo" viewBox="0 0 46 42">
+      <path fill="currentColor" stroke="none" d="M3 4h8l12 12L35 4h8v6h-5.5L23 24.5 8.5 10H3zM3 15h6v23H3zm34 0h6v23h-6zm-22 17h16v6H15z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24">
+      <path d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2.2 2a17 17 0 0 1-7-7L9 8Z"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+    </symbol>
+  </svg>
+
+  <header class="wrap">
+    <a class="logo" href="#sample"><svg aria-hidden="true"><use href="#logo"/></svg>Модерн профиль</a>
+    <span class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Махачкала</span>
+    <nav aria-label="По странице">
+      <a href="#rooms">Подбор по комнате</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="call" href="tel:+79282430706" aria-label="Позвонить +7 928 243-07-06">
+      <svg aria-hidden="true"><use href="#phone"/></svg><span>+7 928 243-07-06</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="workshop wrap" id="sample" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Напольные<br>покрытия</h1>
+        <p>Меняйте фактуру и рисунок укладки. Сравните, как выглядит один и тот же пол с разным направлением планок.</p>
+      </div>
+      <div class="viewer">
+        <div class="stage">
+          <canvas width="1200" height="850" id="board" role="img" aria-label="Образец пола"></canvas>
+          <button class="rotate" type="button" title="Повернуть на 90°" aria-label="Повернуть образец на 90 градусов">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="m16 9 11 6-11 6-11-6zM5 9c-5 4-6 13 9 16h9m-4-4 4 4-4 4M27 9q3 2 3 5"/>
+            </svg>
+          </button>
+        </div>
+        <div class="patterns" role="group" aria-label="Рисунок укладки">
+          <button type="button" data-pattern="herringbone" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 1l4 4L6 15zm4 4 4 4 8-8m-8 8 4 4 8-8M14 7l8 8M16 5l6 6M2 15l8 8"/></svg>
+            Ёлочка
+          </button>
+          <button type="button" data-pattern="deck" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20v18H2zM2 9h20M2 15h20M9 3v6m7 0v6m-9 0v6"/></svg>
+            Палуба
+          </button>
+          <button type="button" data-pattern="chevron" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-7 10 7M2 15l10-7 10 7M2 21l10-7 10 7M12 2v12"/></svg>
+            Шеврон
+          </button>
+        </div>
+      </div>
+      <div class="materials">
+        <p>Фактура <strong id="finish">Дуб</strong></p>
+        <div class="swatches" role="group" aria-label="Фактура">
+          <button type="button" data-wood="oak" aria-pressed="true" aria-label="Дуб" title="Дуб"><canvas width="180" height="130"></canvas></button>
+          <button type="button" data-wood="nut" aria-pressed="false" aria-label="Орех" title="Орех"><canvas width="180" height="130"></canvas></button>
+          <button type="button" data-wood="stone" aria-pressed="false" aria-label="Камень" title="Камень"><canvas width="180" height="130"></canvas></button>
+          <button type="button" data-wood="cork" aria-pressed="false" aria-label="Пробка" title="Пробка"><canvas width="180" height="130"></canvas></button>
+        </div>
+        <a class="action" href="#rooms">Подобрать для комнаты <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <p class="sr-only" role="status" id="selection"></p>
+    </section>
+
+    <section class="rooms" id="rooms" aria-labelledby="room-title">
+      <div class="wrap room-grid">
+        <div class="guide">
+          <h2 id="room-title">Где будет<br>лежать пол?</h2>
+          <p>Выберите комнату на плане, чтобы узнать, на что обратить внимание в магазине.</p>
+        </div>
+        <div class="plan" role="group" aria-label="План квартиры">
+          <button type="button" data-room="bedroom" aria-pressed="false"><span>Спальня</span></button>
+          <button type="button" data-room="kitchen" aria-pressed="false"><span>Кухня</span></button>
+          <button type="button" data-room="living" aria-pressed="true"><span>Гостиная</span></button>
+          <button type="button" data-room="hall" aria-pressed="false"><span>Прихожая</span></button>
+        </div>
+        <div class="advice" aria-live="polite" aria-atomic="true">
+          <h3 id="room-name">Гостиная</h3>
+          <p id="tip">Положите рядом несколько планок и посмотрите на них от окна. На боковом свету лучше видно, как выделяются стыки и повторяется рисунок.</p>
+          <a class="jump" href="#contacts">К вопросу для магазина <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title">Вопрос для магазина</h2>
+          <p id="question" aria-live="polite"></p>
+          <button type="button" class="copy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></svg>
+            Скопировать вопрос
+          </button>
+          <p role="status" id="notice"></p>
+        </div>
+        <div class="links">
+          <a href="tel:+79282430706"><svg aria-hidden="true"><use href="#phone"/></svg>+7 928 243-07-06</a>
+          <a href="https://wa.me/79282430706" target="_blank" rel="noopener noreferrer" data-wa data-copy>WhatsApp<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p>Махачкала, 4-й пр. Бейбулатова, 8. При переходе в WhatsApp вопрос подставится в сообщение и скопируется.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div>
+      <a class="logo" href="#sample"><svg aria-hidden="true"><use href="#logo"/></svg>Модерн профиль</a>
+      <p>Потолочные системы, светильники, напольные покрытия · Махачкала, 4-й пр. Бейбулатова, 8</p>
+    </div>
+    <a class="rating" href="https://yandex.ru/maps/org/modern_profil/181632815881/" target="_blank" rel="noopener noreferrer">
+      <strong><span aria-hidden="true">★</span> 4,3</strong> 8 оценок на Яндекс Картах
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+    <div class="note">
+      <span>Демо-концепт сайта для Модерн профиль</span>
+      <span>Фактуры показаны для примера. Наличие уточняйте в магазине.</span>
+    </div>
+  </footer>
+</body>
+</html>

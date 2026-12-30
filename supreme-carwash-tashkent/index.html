@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#faf8f1">
+  <title>Supreme carwash — автомойка и детейлинг в Ташкенте</title>
+  <meta name="description" content="Отметьте на фото, какой уход нужен автомобилю, и обсудите стоимость и удобное время с Supreme carwash в Ташкенте.">
+  <link rel="canonical" href="https://umidgaipov.github.io/site-demos/supreme-carwash-tashkent/">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="crest" viewBox="0 0 44 48">
+      <path fill="currentColor" stroke="none" d="M22 2 40 9v14c0 12-7.8 20.4-18 23C11.8 43.4 4 35 4 23V9Z"/>
+      <path fill="var(--paper)" stroke="none" d="M12.5 29 10.5 18.5 17 23l5-9 5 9 6.5-4.5L31.5 29Zm0 3.2h19v3h-19Z"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M2 10.8 20.7 3c1.1-.5 1.8.1 1.5 1.5l-3 15.2c-.2 1.4-1.2 1.7-2.3.8l-6.2-4.6q-1.2-.9.1-2l7-6.6c.6-.6 0-.7-.4-.4L8 13c-.8.5-1.3.6-2.1.3l-4-1.2q-1.8-.6.1-1.3Z"/>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path d="M20.4 11.8a8.4 8.4 0 0 1-12.4 7.4L3.6 20.4l1.3-4.2A8.4 8.4 0 1 1 20.4 11.8Z"/>
+      <path fill="currentColor" stroke="none" d="M9.1 8.2h.8l.8 1.6-.6.8c1 1.6 1.6 2.2 2.6 2.7l.7-.6 1.7.8v.8c-.2.5-.6.9-1.1.9-1.9-.2-4.8-2.4-5.7-5-.2-.8.2-1.6.8-2Z"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r=".65"/>
+    </symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="location" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></symbol>
+  </svg>
+  <header class="shell mast">
+    <a href="#care" class="logo" aria-label="Supreme carwash"><svg aria-hidden="true"><use href="#crest"/></svg>Supreme carwash</a>
+    <nav aria-label="Навигация">
+      <a href="#care">Выбрать уход</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+998930002888">+998 93 000-28-88</a>
+    <div class="social">
+      <a href="https://t.me/+998930002888" target="_blank" rel="noopener noreferrer" aria-label="Telegram Supreme carwash"><svg aria-hidden="true"><use href="#plane"/></svg></a>
+      <a href="https://wa.me/998930002888" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Supreme carwash"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+      <a href="https://www.instagram.com/supreme_carwash_" target="_blank" rel="noopener noreferrer" aria-label="Instagram Supreme carwash"><svg aria-hidden="true"><use href="#camera"/></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell inspection" id="care" aria-labelledby="title">
+      <div class="intro">
+        <a class="rating" href="https://yandex.ru/maps/org/supreme_carwash/30168239833/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z"/></svg>
+          <b>4,3</b><span>117 оценок на Яндекс Картах</span>
+          <svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <h1 id="title">Детейлинг<br>в Ташкенте</h1>
+        <p id="instruction">Что хочется привести в порядок? Отметьте на фото одну или несколько зон.</p>
+      </div>
+
+      <div class="car" role="group" aria-label="Выбор ухода за автомобилем" aria-describedby="instruction">
+        <img class="overview" src="assets/detailing-hero.webp" alt="Чёрный внедорожник под световыми сотами" width="1344" height="756" fetchpriority="high">
+        <button class="spot bodywork" type="button" data-zone="body" aria-pressed="false"><span>Кузов</span></button>
+        <button class="spot interior" type="button" data-zone="interior" aria-pressed="false"><span>Салон</span></button>
+        <button class="spot rims" type="button" data-zone="rims" aria-pressed="false"><span>Диски</span></button>
+        <button class="lens" type="button" data-zone="polish" aria-pressed="false">
+          <img src="assets/detailing-polish.webp" alt="" width="1344" height="756">
+          <span>Полировка</span>
+        </button>
+      </div>
+
+      <div class="invitation">
+        <button class="action" id="discuss" type="button" aria-haspopup="dialog">
+          Обсудить уход
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 11c0 4.6-3.8 8-8.5 8-1.1 0-2.1-.2-3-.5L3 21l1.4-5.2A7.5 7.5 0 0 1 3.5 11a8.5 8.5 0 0 1 17 0Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>
+        </button>
+        <p id="selection" role="status">Можно попросить совет по уходу</p>
+      </div>
+    </section>
+
+    <aside class="shell photo-note" aria-labelledby="note-title">
+      <svg class="focus" aria-hidden="true" viewBox="0 0 64 64">
+        <path d="M6 22V11q0-5 5-5h11m20 0h11q5 0 5 5v11m0 20v11q0 5-5 5H42m-20 0H11q-5 0-5-5V42"/>
+        <path d="M30 15q1 16 16 17-15 1-16 17-1-16-16-17 15-1 16-17Z" fill="currentColor" stroke="none"/>
+        <path d="M45 13v10m-5-5h10"/>
+      </svg>
+      <h2 id="note-title">Как снять деталь</h2>
+      <p id="tip" aria-live="polite">Сделайте общий кадр, затем подойдите ближе. Прикрепите оба снимка в чате, чтобы показать, где именно нужен уход.</p>
+    </aside>
+  </main>
+
+  <footer class="shell" id="contacts">
+    <div class="directory">
+      <div>
+        <h2>Автомойка и детейлинг Supreme carwash</h2>
+        <a class="map" href="https://yandex.ru/maps/org/supreme_carwash/30168239833/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#location"/></svg>Ташкент · Яндекс Карты<svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+      </div>
+      <a class="contact" href="tel:+998930002888"><span>Телефон</span>+998 93 000-28-88</a>
+      <a class="contact" href="https://t.me/+998930002888" target="_blank" rel="noopener noreferrer"><span>Telegram</span>+998 93 000-28-88</a>
+      <a class="contact" href="https://wa.me/998930002888" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span>+998 93 000-28-88</a>
+      <a class="contact" href="https://www.instagram.com/supreme_carwash_" target="_blank" rel="noopener noreferrer"><span>Instagram</span>@supreme_carwash_</a>
+    </div>
+    <p class="signature">Демо-концепт сайта для Supreme carwash</p>
+  </footer>
+
+  <dialog id="inquiry" aria-labelledby="inquiry-title">
+    <button class="close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <h2 id="inquiry-title">Обсудить уход</h2>
+    <div class="chosen">
+      <p id="subject"></p>
+      <button id="edit" type="button">Изменить</button>
+    </div>
+    <label for="vehicle">Класс автомобиля</label>
+    <select id="vehicle">
+      <option value="">Не указывать</option>
+      <option>Седан</option><option>Кроссовер</option><option>Внедорожник</option>
+      <option>Хэтчбек</option><option>Минивэн</option><option>Другой</option>
+    </select>
+    <label for="question">Что вы заметили?</label>
+    <textarea id="question" rows="2" maxlength="320" placeholder="Например, на солнце видны мелкие царапины"></textarea>
+    <label for="visit">Когда удобно приехать?</label>
+    <input id="visit" type="text" maxlength="90" placeholder="Укажите день или время по желанию">
+    <p class="guide">В Telegram и WhatsApp откроется черновик. Для Instagram скопируем текст, чтобы вы могли вставить его в чат. Фото можно добавить перед отправкой.</p>
+    <div class="channels">
+      <a class="action" id="telegram" href="https://t.me/+998930002888" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#plane"/></svg>Telegram</a>
+      <a class="action" id="whatsapp" href="https://wa.me/998930002888" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+      <a class="action" id="instagram" href="https://www.instagram.com/supreme_carwash_" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#camera"/></svg>Instagram</a>
+    </div>
+    <p id="feedback" role="status"></p>
+    <textarea id="manual" aria-label="Сообщение для копирования" rows="4" readonly hidden></textarea>
+  </dialog>
+</body>
+</html>
