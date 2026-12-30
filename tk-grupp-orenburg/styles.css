@@ -135,8 +135,9 @@ header {
   display: grid;
   place-items: center;
   flex: none;
-  width: 1.14em;
+  min-width: 1.5em;
   height: 1.04em;
+  padding-inline: .14em;
   background: var(--accent);
   color: #161a18;
   font: 700 .56em/1 var(--heading);

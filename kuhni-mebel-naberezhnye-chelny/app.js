@@ -45,7 +45,7 @@
     status.textContent = 'Не удалось скопировать. Откройте «Текст сообщения» и скопируйте вручную.';
   }
 
-  // Telegram-канал не принимает готовый текст, поэтому копируем его; ссылка открывается сама.
+  // Ссылка на группу Telegram не принимает готовый текст, поэтому копируем его; ссылка открывается сама.
   document.querySelectorAll('[data-telegram]').forEach(link => {
     link.addEventListener('click', () => {
       updateMessage();
