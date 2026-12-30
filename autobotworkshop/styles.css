@@ -77,8 +77,31 @@ img { width: 100%; height: auto; }
 .identity { gap: 26px; }
 .location { gap: 6px; }
 .location .icon { width: 17px; }
-nav { gap: 2.5vw; }
-.direct { gap: 8px; }
+nav { gap: 2.2vw; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--rule);
+  padding: 2px;
+  background: var(--bg);
+  flex-shrink: 0;
+  font-family: var(--technical);
+}
+.lang-btn {
+  min-width: 30px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--signal);
+  color: #101304;
+}
+.direct { gap: 8px; flex-shrink: 0; }
 .direct a { justify-content: center; min-width: 38px; }
 .call { margin-right: 12px; font-size: 16px; letter-spacing: -.02em; white-space: nowrap; }
 .call .icon { width: 17px; }
@@ -203,7 +226,7 @@ h1 svg:last-of-type { width: 53.17%; }
 .rating { justify-self: end; font-size: 14px; line-height: 1.25; }
 .rating b { color: var(--signal); font-size: 20px; white-space: nowrap; }
 .rating b span { color: var(--ink); }
-.rating span span { display: block; color: var(--muted); }
+.rating .r-src { display: block; color: var(--muted); }
 .rating .icon, .section-line .icon, .text-link .icon { width: 16px; height: 16px; }
 
 /* Two full photographic studies with selectable requests. */
@@ -302,7 +325,7 @@ input, textarea {
 .tip { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
 @media (hover:hover) {
-  a:hover, nav button:hover, #close:hover, .text-link:hover { color: var(--signal); }
+  a:hover, nav button:hover, #close:hover, .text-link:hover, .lang-btn[aria-pressed="false"]:hover { color: var(--signal); }
   .action:hover, #telegram:hover { background-color: var(--ink); color: var(--bg); }
   .action:hover .icon { transform: translate(2px, -2px); }
   .hotspots button:hover::before { transform: scale(1.12); }
@@ -310,6 +333,7 @@ input, textarea {
 }
 @media (max-width: 1000px) {
   nav { display: none; }
+  .lang-switch { margin-left: auto; margin-right: 12px; }
   .console { margin-top: -4vw; column-gap: 14px; }
   .hotspots button { gap: 8px; font-size: 13px; }
   .hint { max-width: 210px; }
@@ -333,12 +357,14 @@ input, textarea {
   .hotspots [data-part="equipment"], .hotspots [data-part="exhaust"] { top: 78%; }
 }
 @media (max-width: 700px) {
-  .mast { min-height: 64px; }
-  .logo { width: 54px; }
-  .identity { gap: 14px; }
-  .location { font-size: 13px; gap: 4px; }
-  .direct { gap: 0; margin-right: -8px; }
-  .direct a { width: 40px; }
+  .mast { min-height: 64px; gap: 6px; }
+  .logo { width: 48px; }
+  .identity { gap: 10px; min-width: 0; }
+  .location { font-size: 12px; gap: 4px; }
+  .lang-switch { margin-right: 2px; }
+  .lang-btn { min-width: 26px; padding: 4px 6px; font-size: 11px; }
+  .direct { gap: 0; margin-right: -6px; }
+  .direct a { width: 36px; min-width: 36px; }
   .call { margin: 0; }
   .call .icon { width: 19px; }
   .call span { display: none; }
@@ -365,7 +391,7 @@ input, textarea {
   .action { width: 100%; min-height: 56px; padding-inline: 20px; }
   .rating { justify-self: center; gap: 10px; min-height: 38px; }
   .rating b { font-size: 16px; }
-  .rating span span, .rating .icon { display: inline; }
+  .rating .r-src, .rating .icon { display: inline; }
   .section-line { min-height: 78px; }
   .section-line p, .section-line a { font-size: 13px; text-align: right; }
   .section-line p { max-width: 46%; }
@@ -385,10 +411,18 @@ input, textarea {
   .send a { font-size: 14px; gap: 6px; }
   .sheet { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
 }
+@media (max-width: 380px) {
+  .logo { width: 42px; }
+  .identity { gap: 6px; }
+  .location { font-size: 11px; gap: 3px; }
+  .location .icon { width: 14px; height: 14px; }
+  .lang-btn { min-width: 24px; padding: 4px 5px; font-size: 10px; }
+  .direct a { width: 32px; min-width: 32px; }
+  .direct .icon { width: 18px; height: 18px; }
+}
 @media (max-width: 370px) {
   .choices button { font-size: 12px; padding: 7px; }
   .section-line a { gap: 4px; }
-  .direct a { width: 36px; }
   .send { gap: 6px; }
   .send a { font-size: 13px; gap: 4px; }
   .send .icon { width: 17px; }

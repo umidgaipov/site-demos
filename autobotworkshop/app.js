@@ -17,6 +17,50 @@
   const selected = new Set();
   const wishes = new Set();
 
+  let currentLang = 'uz';
+  let statusState = ''; // '' | 'copied' | 'selected'
+
+  const MSG = {
+    uz: {
+      hello: 'Assalomu alaykum, Autobotworkshop!',
+      carPrefix: 'Avtomobil — ',
+      discuss: "Quyidagi ishlar bo'yicha maslahatlashmoqchiman:",
+      fallback: 'Avtomobilim uchun tyuning variantlarini muhokama qilmoqchiman.',
+      closing: 'Nimalar qilish mumkinligini va taxminiy narxini ayta olasizmi?',
+      removeWish: label => `«${label}» istagini olib tashlash`,
+      copied: 'Matn nusxalandi. Uni yozishmaga joylashtiring.',
+      selected: "So'rov matni belgilandi. Uni qo'lda nusxalab yozishmaga joylashtiring.",
+    },
+    ru: {
+      hello: 'Здравствуйте, Autobotworkshop!',
+      carPrefix: 'Автомобиль — ',
+      discuss: 'Хочу обсудить доработки.',
+      fallback: 'Хочу обсудить варианты тюнинга для своей машины.',
+      closing: 'Подскажите, что можно сделать и сколько это будет стоить?',
+      removeWish: label => 'Убрать пожелание «' + label + '»',
+      copied: 'Текст скопирован. Вставьте его в переписку.',
+      selected: 'Выделили текст заявки. Скопируйте его вручную и вставьте в переписку.',
+    },
+  };
+
+  all('[data-ru]').forEach(el => {
+    el.dataset.uz = el.textContent;
+  });
+  all('[data-ru-placeholder]').forEach(el => {
+    el.dataset.uzPlaceholder = el.getAttribute('placeholder') || '';
+  });
+  all('[data-ru-aria]').forEach(el => {
+    el.dataset.uzAria = el.getAttribute('aria-label') || '';
+  });
+  all('[data-ru-alt]').forEach(el => {
+    el.dataset.uzAlt = el.getAttribute('alt') || '';
+  });
+  all('[data-ru-content]').forEach(el => {
+    el.dataset.uzContent = el.getAttribute('content') || '';
+  });
+
+  const labelOf = el => (currentLang === 'ru' ? el.dataset.ru || el.textContent : el.dataset.uz || el.textContent);
+
   // A wish selects its section implicitly. A separate manual selection survives removal of the wish.
   const hasPart = key => selected.has(key) || options.some(option =>
     option.dataset.option === key && wishes.has(option)
@@ -37,7 +81,9 @@
   const extras = find('#extras');
   const removers = options.map(option => {
     const remove = option.cloneNode(true);
-    remove.setAttribute('aria-label', 'Убрать пожелание «' + option.textContent + '»');
+    remove.dataset.uz = option.dataset.uz;
+    remove.dataset.ru = option.dataset.ru;
+    remove.setAttribute('aria-label', MSG[currentLang].removeWish(labelOf(option)));
     remove.removeAttribute('aria-pressed');
     remove.hidden = true;
     extras.append(remove);
@@ -59,28 +105,29 @@
   const controls = all('[data-part]');
   const guides = all('[data-guide]');
   const summary = find('#selection');
-  const prompt = summary.textContent;
 
   function updateMessage() {
-    const lines = ['Здравствуйте, Autobotworkshop!'];
-    if (car.value.trim()) lines.push('Автомобиль — ' + car.value.trim() + '.');
+    const t = MSG[currentLang];
+    const lines = [t.hello];
+    if (car.value.trim()) lines.push(t.carPrefix + car.value.trim() + '.');
     const active = parts.filter(part => hasPart(part.dataset.part));
     if (active.length) {
-      lines.push('Хочу обсудить доработки.');
+      lines.push(t.discuss);
       active.forEach(part => {
         const details = options
           .filter(option => option.dataset.option === part.dataset.part && wishes.has(option))
-          .map(option => option.textContent.toLowerCase());
-        lines.push('• ' + part.textContent + (details.length ? ' — ' + details.join(', ') : ''));
+          .map(option => labelOf(option).toLowerCase());
+        lines.push('• ' + labelOf(part) + (details.length ? ' — ' + details.join(', ') : ''));
       });
     } else if (!notes.value.trim()) {
-      lines.push('Хочу обсудить варианты тюнинга для своей машины.');
+      lines.push(t.fallback);
     }
     if (notes.value.trim()) lines.push(notes.value.trim());
-    lines.push('Подскажите, что можно сделать и сколько это будет стоить?');
+    lines.push(t.closing);
     message.value = lines.join('\n');
     telegram.href = telegramBase + '?text=' + encodeURIComponent(message.value);
     whatsapp.href = whatsappBase + '?text=' + encodeURIComponent(message.value);
+    statusState = '';
     status.textContent = '';
   }
 
@@ -92,12 +139,54 @@
     options.forEach((option, index) => {
       option.setAttribute('aria-pressed', String(wishes.has(option)));
       removers[index].hidden = !wishes.has(option);
+      removers[index].textContent = labelOf(option);
+      removers[index].setAttribute('aria-label', MSG[currentLang].removeWish(labelOf(option)));
     });
     extras.hidden = !wishes.size;
-    const labels = parts.filter(part => hasPart(part.dataset.part)).map(part => part.textContent);
-    summary.textContent = labels.join(' · ') || prompt;
+    const labels = parts.filter(part => hasPart(part.dataset.part)).map(part => labelOf(part));
+    summary.textContent = labels.join(' · ') || labelOf(summary);
     updateMessage();
   }
+
+  function setLang(lang) {
+    currentLang = lang === 'ru' ? 'ru' : 'uz';
+    document.documentElement.lang = currentLang;
+
+    all('[data-set-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+    });
+    all('[data-ru]').forEach(el => {
+      el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    });
+    all('[data-ru-placeholder]').forEach(el => {
+      el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+    });
+    all('[data-ru-aria]').forEach(el => {
+      el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+    });
+    all('[data-ru-alt]').forEach(el => {
+      el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+    });
+    all('[data-ru-content]').forEach(el => {
+      el.setAttribute('content', currentLang === 'ru' ? el.dataset.ruContent : el.dataset.uzContent);
+    });
+
+    const titleEl = find('title');
+    if (titleEl && titleEl.dataset.ru) {
+      document.title = currentLang === 'ru' ? titleEl.dataset.ru : titleEl.dataset.uz;
+    }
+
+    const prevStatus = statusState;
+    render();
+    if (prevStatus) {
+      statusState = prevStatus;
+      status.textContent = MSG[currentLang][prevStatus];
+    }
+  }
+
+  all('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+  });
 
   controls.forEach(button => button.addEventListener('click', () => togglePart(button.dataset.part)));
   [car, notes].forEach(field => field.addEventListener('input', updateMessage));
@@ -132,12 +221,11 @@
       }
     }
     if (message.value !== text) return;
-    status.textContent = copied
-      ? 'Текст скопирован. Вставьте его в переписку.'
-      : 'Выделили текст заявки. Скопируйте его вручную и вставьте в переписку.';
+    statusState = copied ? 'copied' : 'selected';
+    status.textContent = MSG[currentLang][statusState];
   }
 
   find('#copy-text').addEventListener('click', copyMessage);
   find('#instagram').addEventListener('click', copyMessage);
-  render();
+  setLang('uz');
 })();

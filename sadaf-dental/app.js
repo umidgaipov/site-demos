@@ -3,10 +3,58 @@
 const menu = document.querySelector('.menu');
 const header = document.querySelector('.masthead');
 const navigation = document.querySelector('#navigation');
+const metaDesc = document.querySelector('meta[name="description"]');
+
+const META = {
+  uz: {
+    title: "Sadaf Dental Clinic — Toshkentdagi stomatologiya",
+    desc: "Sadaf Dental Clinic — Toshkentdagi stomatologiya klinikasi. Klinika bilan telefon, Telegram yoki Instagram orqali bog'laning. Yandex Xaritalardagi sahifa."
+  },
+  ru: {
+    title: "Sadaf Dental Clinic — стоматология в Ташкенте",
+    desc: "Sadaf Dental Clinic — стоматологическая клиника в Ташкенте. Свяжитесь с клиникой по телефону, в Telegram или Instagram. Карточка на Яндекс Картах."
+  }
+};
+
+const I18N = {
+  uz: {
+    menuOpen: "Menyuni ochish",
+    menuClose: "Menyuni yopish",
+    defaultDraft: "Assalomu alaykum! Sadaf Dental Clinic qabuliga yozilmoqchiman. Qaysi vaqt bo'sh?",
+    copyLabel: "Matnni nusxalash",
+    copied: "Matn nusxalandi",
+    selectManual: "Matn belgilandi. Uni qo'lda nusxalang"
+  },
+  ru: {
+    menuOpen: "Открыть меню",
+    menuClose: "Закрыть меню",
+    defaultDraft: "Здравствуйте! Хочу записаться на приём в Sadaf Dental Clinic. Подскажите, какое время свободно?",
+    copyLabel: "Скопировать текст",
+    copied: "Текст скопирован",
+    selectManual: "Текст выделен. Скопируйте его вручную"
+  }
+};
+
+let currentLang = 'uz';
+let activeBookLink = null;
+let copyState = 'idle';
+
+for (const el of document.querySelectorAll('[data-ru]')) {
+  el.dataset.uz = el.textContent;
+}
+for (const el of document.querySelectorAll('[data-ru-html]')) {
+  el.dataset.uzHtml = el.innerHTML;
+}
+for (const el of document.querySelectorAll('[data-ru-aria]')) {
+  el.dataset.uzAria = el.getAttribute('aria-label') || '';
+}
+for (const el of document.querySelectorAll('[data-ru-alt]')) {
+  el.dataset.uzAlt = el.getAttribute('alt') || '';
+}
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  menu.setAttribute('aria-label', open ? I18N[currentLang].menuClose : I18N[currentLang].menuOpen);
 }
 
 menu.hidden = false;
@@ -28,8 +76,54 @@ document.addEventListener('keydown', event => {
 const booking = document.querySelector('#booking');
 const message = booking.querySelector('#message');
 const copy = booking.querySelector('.copy');
-const defaultText = message.textContent;
-const copyLabel = copy.textContent;
+
+function renderDraft() {
+  if (activeBookLink) {
+    const text = currentLang === 'ru'
+      ? (activeBookLink.dataset.bookRu || I18N.ru.defaultDraft)
+      : (activeBookLink.dataset.book || I18N.uz.defaultDraft);
+    message.textContent = text;
+  } else {
+    message.textContent = I18N[currentLang].defaultDraft;
+  }
+  if (copyState === 'copied') {
+    copy.textContent = I18N[currentLang].copied;
+  } else if (copyState === 'manual') {
+    copy.textContent = I18N[currentLang].selectManual;
+  } else {
+    copy.textContent = I18N[currentLang].copyLabel;
+  }
+}
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  document.title = META[currentLang].title;
+  if (metaDesc) metaDesc.setAttribute('content', META[currentLang].desc);
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+
+  setMenu(menu.getAttribute('aria-expanded') === 'true');
+  renderDraft();
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
 
 if (typeof booking.showModal === 'function') {
   document.querySelectorAll('[data-book]').forEach(link => {
@@ -37,8 +131,9 @@ if (typeof booking.showModal === 'function') {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      message.textContent = link.dataset.book || defaultText;
-      copy.textContent = copyLabel;
+      activeBookLink = link;
+      copyState = 'idle';
+      renderDraft();
       booking.showModal();
     });
   });
@@ -57,7 +152,8 @@ if (typeof booking.showModal === 'function') {
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    copy.textContent = 'Текст выделен. Скопируйте его вручную';
+    copyState = 'manual';
+    copy.textContent = I18N[currentLang].selectManual;
   }
 
   function copyMessage() {
@@ -66,7 +162,8 @@ if (typeof booking.showModal === 'function') {
       return;
     }
     navigator.clipboard.writeText(message.textContent).then(() => {
-      copy.textContent = 'Текст скопирован';
+      copyState = 'copied';
+      copy.textContent = I18N[currentLang].copied;
     }, selectMessage);
   }
 
@@ -74,3 +171,5 @@ if (typeof booking.showModal === 'function') {
   // Instagram cannot prefill a chat, so the text goes to the clipboard on the way there.
   booking.querySelector('.channels a[href*="instagram.com"]').addEventListener('click', copyMessage);
 }
+
+setLang('uz');

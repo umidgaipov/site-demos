@@ -1,12 +1,61 @@
 'use strict';
 
+let currentLang = 'uz';
+
+const i18n = {
+  uz: {
+    menuOpen: 'Menyuni ochish',
+    menuClose: 'Menyuni yopish',
+    copyIdle: 'Matnni nusxalash',
+    copyDone: 'Matn nusxalandi',
+    copySelected: "Matn belgilandi. Uni qo'lda nusxalang",
+  },
+  ru: {
+    menuOpen: 'Открыть меню',
+    menuClose: 'Закрыть меню',
+    copyIdle: 'Скопировать текст',
+    copyDone: 'Текст скопирован',
+    copySelected: 'Текст выделен. Скопируйте его вручную',
+  },
+};
+
+const titleEl = document.querySelector('title');
+const metaDesc = document.querySelector('meta[name="description"]');
+const uzTitle = document.title;
+const ruTitle = titleEl ? titleEl.dataset.ru || uzTitle : uzTitle;
+const uzDesc = metaDesc ? metaDesc.content : '';
+const ruDesc = metaDesc ? metaDesc.dataset.ru || uzDesc : uzDesc;
+
+document.querySelectorAll('body [data-ru]').forEach(el => {
+  el.dataset.uz = el.textContent;
+});
+document.querySelectorAll('body [data-ru-html]').forEach(el => {
+  el.dataset.uzHtml = el.innerHTML;
+});
+document.querySelectorAll('body [data-ru-placeholder]').forEach(el => {
+  el.dataset.uzPlaceholder = el.getAttribute('placeholder') || '';
+});
+document.querySelectorAll('body [data-ru-aria]').forEach(el => {
+  el.dataset.uzAria = el.getAttribute('aria-label') || '';
+});
+document.querySelectorAll('body [data-ru-title]').forEach(el => {
+  el.dataset.uzTitle = el.getAttribute('title') || '';
+});
+document.querySelectorAll('body [data-ru-alt]').forEach(el => {
+  el.dataset.uzAlt = el.getAttribute('alt') || '';
+});
+document.querySelectorAll('body [data-ru-book]').forEach(el => {
+  el.dataset.uzBook = el.dataset.book || '';
+});
+
 const menu = document.querySelector('.menu');
 const header = document.querySelector('.masthead');
 const navigation = document.querySelector('#navigation');
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  const labels = i18n[currentLang];
+  menu.setAttribute('aria-label', open ? labels.menuClose : labels.menuOpen);
 }
 
 menu.hidden = false;
@@ -28,16 +77,74 @@ document.addEventListener('keydown', event => {
 const booking = document.querySelector('#booking');
 const message = booking.querySelector('#message');
 const copy = booking.querySelector('.copy');
-const defaultText = message.textContent;
-const copyLabel = copy.textContent;
+let activeBookLink = null;
+let copyState = 'idle';
+
+function getDefaultText() {
+  return currentLang === 'ru' ? (message.dataset.ru || '') : (message.dataset.uz || '');
+}
+
+function getDraftText(link) {
+  if (!link) return getDefaultText();
+  const key = currentLang === 'ru' ? 'ruBook' : 'uzBook';
+  return link.dataset[key] || getDefaultText();
+}
+
+function renderCopyButton() {
+  const labels = i18n[currentLang];
+  copy.textContent = copyState === 'copied' ? labels.copyDone
+    : copyState === 'selected' ? labels.copySelected
+    : labels.copyIdle;
+}
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  document.title = currentLang === 'ru' ? ruTitle : uzTitle;
+  if (metaDesc) metaDesc.content = currentLang === 'ru' ? ruDesc : uzDesc;
+
+  document.querySelectorAll('.lang-btn[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+
+  document.querySelectorAll('body [data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('body [data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('body [data-ru-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  });
+  document.querySelectorAll('body [data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('body [data-ru-title]').forEach(el => {
+    el.setAttribute('title', currentLang === 'ru' ? el.dataset.ruTitle : el.dataset.uzTitle);
+  });
+  document.querySelectorAll('body [data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+
+  setMenu(menu.getAttribute('aria-expanded') === 'true');
+  message.textContent = getDraftText(activeBookLink);
+  renderCopyButton();
+}
+
+document.querySelectorAll('.lang-btn[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
 
 // Instagram не принимает текст в ссылке: копируем заявку, ссылка открывается без параметров.
 document.querySelectorAll('a[href*="instagram.com"]').forEach(link => {
   link.addEventListener('click', () => {
     if (!navigator.clipboard) return;
     const inSheet = booking.contains(link);
-    navigator.clipboard.writeText(inSheet ? message.textContent : defaultText).then(() => {
-      if (inSheet) copy.textContent = 'Текст скопирован';
+    navigator.clipboard.writeText(inSheet ? message.textContent : getDefaultText()).then(() => {
+      if (inSheet) {
+        copyState = 'copied';
+        renderCopyButton();
+      }
     }, () => {});
   });
 });
@@ -48,8 +155,10 @@ if (typeof booking.showModal === 'function') {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      message.textContent = link.dataset.book || defaultText;
-      copy.textContent = copyLabel;
+      activeBookLink = link;
+      message.textContent = getDraftText(link);
+      copyState = 'idle';
+      renderCopyButton();
       booking.showModal();
     });
   });
@@ -68,7 +177,8 @@ if (typeof booking.showModal === 'function') {
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    copy.textContent = 'Текст выделен. Скопируйте его вручную';
+    copyState = 'selected';
+    renderCopyButton();
   }
 
   copy.addEventListener('click', () => {
@@ -77,7 +187,10 @@ if (typeof booking.showModal === 'function') {
       return;
     }
     navigator.clipboard.writeText(message.textContent).then(() => {
-      copy.textContent = 'Текст скопирован';
+      copyState = 'copied';
+      renderCopyButton();
     }, selectMessage);
   });
 }
+
+setLang('uz');

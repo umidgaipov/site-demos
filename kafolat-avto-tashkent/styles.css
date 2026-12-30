@@ -77,6 +77,25 @@ img { display: block; width: 100%; height: auto; }
 nav { gap: clamp(22px, 3vw, 56px); font-size: 15px; font-weight: 600; color: #d1d3d7; white-space: nowrap; }
 .phone { gap: 10px; font-weight: 700; letter-spacing: -.025em; font-size: 19px; white-space: nowrap; flex: none; }
 .phone .icon, .location .icon, .score span, .links .arrow { color: var(--signal); }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ffffff38;
+  border-radius: 3px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #15171b;
+}
+.lang-btn {
+  font: 700 12px/1 var(--mono);
+  letter-spacing: .04em;
+  padding: 6px 9px;
+  color: #cfd3d9;
+  white-space: nowrap;
+}
+.lang-btn[aria-pressed="true"] { background: var(--signal); color: #0a0b0c; }
+.lang-btn[aria-pressed="false"]:hover { color: #fff; }
+.logo b { font: inherit; }
 
 /* Keep the markers in the coordinate system of the uncropped photograph. */
 .hero {
@@ -166,6 +185,7 @@ nav { gap: clamp(22px, 3vw, 56px); font-size: 15px; font-weight: 600; color: #d1
   color: #e7e9ed;
 }
 .location span { width: 4px; height: 4px; margin: 0 4px; background: var(--signal); }
+.location b, .rating b { font: inherit; }
 h1, h2 { font-family: var(--display); text-transform: uppercase; line-height: 1; }
 h1 {
   font-size: calc(7.78 * var(--unit));
@@ -319,26 +339,28 @@ dialog .primary { min-height: 52px; margin-top: 18px; width: 100%; gap: 12px; fo
   .links a { font-size: 14px; }
 }
 @media (min-width: 721px) and (max-width: 960px) {
-  .mast-inner { gap: 2.2vw; }
+  .mast-inner { gap: 1.8vw; }
   .assembly { width: 96%; left: 26%; }
   .brakes { left: 50%; }
   .tag { font-size: 11px; margin-left: 24px; padding-inline: 8px; }
   .tag::before { width: 24px; }
   .hero-inner { min-height: 395px; padding-block: 40px; }
   h1 { font-size: 8.4vw; width: 42vw; margin-block: .4em .55em; }
-  .logo { font-size: 18px; gap: 7px; transform: skewX(-11deg); }
-  .phone { font-size: 15px; gap: 7px; }
-  nav { font-size: 13px; gap: 18px; }
+  .logo { font-size: 17px; gap: 6px; transform: skewX(-11deg); }
+  .phone { font-size: 14px; gap: 6px; }
+  nav { font-size: 13px; gap: 16px; }
+  .lang-btn { font-size: 11px; padding: 5px 7px; }
   .location { font-size: 12px; }
   .hero-actions .primary { min-width: 150px; font-size: 15px; gap: 16px; }
 }
 @media (max-width: 720px) {
   :root { --gutter: 5%; }
   nav { display: none; }
-  .mast-inner { height: 63px; gap: 10px; }
-  .phone { font-size: clamp(13px, 3.6vw, 17px); gap: 5px; }
-  .phone .icon { width: 15px; }
-  .logo { font-size: clamp(13px, 3.6vw, 19px); gap: 5px; transform: skewX(-11deg); }
+  .mast-inner { height: 60px; gap: 6px; }
+  .phone { font-size: clamp(11px, 3.1vw, 16px); gap: 4px; }
+  .phone .icon { width: 13px; height: 13px; }
+  .logo { font-size: clamp(11px, 3.1vw, 18px); gap: 4px; transform: skewX(-11deg); min-width: 0; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; }
   .assembly { position: relative; top: auto; left: -7%; width: 114%; transform: none; }
   .assembly::after { background: linear-gradient(0deg, #090a0c, transparent 36%); }
   .suspension { top: 20%; }
