@@ -7,21 +7,67 @@ const area = form.elements.area;
 const works = Array.from(form.querySelectorAll('[name="work"]'));
 const preview = document.querySelector('#preview');
 const requests = document.querySelectorAll('[data-request]');
+const titleEl = document.querySelector('title');
+const metaDesc = document.querySelector('meta[name="description"]');
 const telegram = requests[0].href;
 let selected = rooms[0];
 let worksEdited = false;
+let currentLang = 'uz';
+
+const COPY = {
+  uz: {
+    invalidArea: "Maydonni noldan katta son qilib kvadrat metrda kiriting.",
+    greeting: "Assalomu alaykum! Smeta so'ramoqchiman.",
+    noWorks: "Ishlar tarkibini muhokama qilmoqchiman.",
+    unit: "m²"
+  },
+  ru: {
+    invalidArea: "Введите площадь больше нуля в квадратных метрах.",
+    greeting: "Здравствуйте! Хочу запросить смету.",
+    noWorks: "Хочу обсудить состав работ.",
+    unit: "м²"
+  }
+};
+
+function snapshotUz() {
+  if (titleEl) titleEl.dataset.uz = titleEl.textContent;
+  if (metaDesc) metaDesc.dataset.uzContent = metaDesc.getAttribute('content') || '';
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    if (el.tagName !== 'TITLE' && el.dataset.uz === undefined) el.dataset.uz = el.textContent;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    if (el.dataset.uzHtml === undefined) el.dataset.uzHtml = el.innerHTML;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    if (el.dataset.uzAria === undefined) el.dataset.uzAria = el.getAttribute('aria-label') || '';
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    if (el.dataset.uzPlaceholder === undefined) el.dataset.uzPlaceholder = el.getAttribute('placeholder') || '';
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    if (el.dataset.uzAlt === undefined) el.dataset.uzAlt = el.getAttribute('alt') || '';
+  });
+  document.querySelectorAll('[data-ru-val]').forEach(el => {
+    if (el.dataset.uzVal === undefined) el.dataset.uzVal = el.value;
+  });
+}
 
 // Миниатюра повторяет геометрию плана без интерактивных элементов.
 const miniature = document.createElement('span');
 miniature.className = 'floor';
+const roomOptions = [];
 rooms.forEach(button => {
   const id = button.getAttribute('aria-controls');
+  const labelSpan = button.querySelector('span');
   const shape = document.createElement('span');
   shape.className = button.className;
   button.querySelectorAll('i').forEach(line => shape.append(line.cloneNode()));
   miniature.append(shape);
 
-  room.add(new Option(button.textContent.trim(), id));
+  const opt = new Option(labelSpan.textContent.trim(), id);
+  room.add(opt);
+  roomOptions.push({ opt, span: labelSpan });
+
   button.addEventListener('click', () => {
     selected = button;
     rooms.forEach(item => {
@@ -33,15 +79,28 @@ rooms.forEach(button => {
 });
 document.querySelector('.mini').append(miniature);
 
+function syncRoomOptions() {
+  const allOpt = room.options[0];
+  if (allOpt && allOpt.dataset.uz !== undefined) {
+    allOpt.text = currentLang === 'ru' ? allOpt.dataset.ru : allOpt.dataset.uz;
+  }
+  roomOptions.forEach(({ opt, span }) => {
+    opt.text = span.textContent.trim();
+  });
+}
+
 function updateDraft() {
+  const t = COPY[currentLang];
   const size = area.value.trim();
   const valid = /^\d+(?:[.,]\d+)?$/.test(size) && Number(size.replace(',', '.')) > 0;
-  area.setCustomValidity(size && !valid ? 'Введите площадь больше нуля в квадратных метрах.' : '');
+  area.setCustomValidity(size && !valid ? t.invalidArea : '');
 
-  const tasks = works.filter(item => item.checked).map(item => item.value);
-  const lines = ['Здравствуйте! Хочу запросить смету.'];
-  lines.push(room.selectedOptions[0].text + (valid ? ' · ' + size.replace('.', ',') + ' м²' : ''));
-  lines.push(tasks.length ? tasks.join(', ') : 'Хочу обсудить состав работ.');
+  const tasks = works.filter(item => item.checked).map(item =>
+    currentLang === 'ru' ? (item.dataset.ruVal || item.value) : (item.dataset.uzVal || item.value)
+  );
+  const lines = [t.greeting];
+  lines.push(room.selectedOptions[0].text + (valid ? ' · ' + size.replace('.', ',') + ' ' + t.unit : ''));
+  lines.push(tasks.length ? tasks.join(', ') : t.noWorks);
   preview.textContent = lines.join('\n');
 }
 
@@ -54,6 +113,44 @@ function changeRoom(target) {
   }
   updateDraft();
 }
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  if (titleEl && titleEl.dataset.ru) {
+    document.title = currentLang === 'ru' ? titleEl.dataset.ru : titleEl.dataset.uz;
+  }
+  if (metaDesc && metaDesc.dataset.ruContent) {
+    metaDesc.setAttribute('content', currentLang === 'ru' ? metaDesc.dataset.ruContent : metaDesc.dataset.uzContent);
+  }
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    if (el.tagName !== 'TITLE') {
+      el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    }
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  syncRoomOptions();
+  updateDraft();
+}
+
+snapshotUz();
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
 
 requests.forEach(link => {
   link.addEventListener('click', event => {
@@ -85,3 +182,5 @@ form.addEventListener('submit', event => {
   destination.searchParams.set('text', preview.textContent);
   window.location.assign(destination.href);
 });
+
+setLang('uz');

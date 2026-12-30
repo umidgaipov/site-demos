@@ -1,28 +1,101 @@
 (() => {
   'use strict';
 
-  const sheet = document.querySelector('#brief');
-  if (typeof sheet.showModal !== 'function') return;
+  const META = {
+    uz: {
+      title: 'Toshkentda buyurtma asosida oshxona — Bunisa',
+      description: "Tarhni tanlang, fasad rangi va oshxona o'lchamlarini ko'rsating. Toshkentdagi Bunisa studiyasiga hisob-kitob so'rovini yuboring.",
+      statusIdle: "Telegram uchun so'rov matni nusxalanadi: uni chatga joylashtiring.",
+      statusCopied: "Matn nusxalandi. Uni Telegram chatiga joylashtiring.",
+      statusFail: "Nusxalab bo'lmadi. Yuqoridagi «Xabar matni»ni nusxalab chatga joylashtiring.",
+    },
+    ru: {
+      title: 'Кухни на заказ в Ташкенте — Bunisa',
+      description: 'Выберите планировку, укажите цвет фасадов и размеры кухни. Отправьте запрос на расчёт в Bunisa в Ташкенте.',
+      statusIdle: 'Для Telegram текст запроса копируется: вставьте его в чат.',
+      statusCopied: 'Текст скопирован. Вставьте его в чат Telegram.',
+      statusFail: 'Не удалось скопировать. Скопируйте «Текст сообщения» выше и вставьте в чат.',
+    }
+  };
 
-  const form = sheet.querySelector('form');
-  const body = sheet.querySelector('.sheet-body');
-  const preview = sheet.querySelector('#message');
+  let currentLang = 'uz';
+  let statusState = 'Idle';
+
+  document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+  document.querySelectorAll('[data-ru-html]').forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => { el.dataset.uzAlt = el.getAttribute('alt') || ''; });
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const sheet = document.querySelector('#brief');
+  const form = sheet ? sheet.querySelector('form') : null;
+  const body = sheet ? sheet.querySelector('.sheet-body') : null;
+  const preview = sheet ? sheet.querySelector('#message') : null;
+  const status = sheet ? sheet.querySelector('#send-status') : null;
+
+  function renderStatus() {
+    if (!status) return;
+    status.textContent = META[currentLang]['status' + statusState];
+  }
 
   function updateMessage() {
-    const lines = ['Здравствуйте! Хочу узнать стоимость кухни на заказ.'];
+    if (!form || !preview) return;
     const plan = form.querySelector('[name="plan"]:checked');
     const finish = form.querySelector('[name="finish"]:checked');
     const sizes = form.elements.sizes.value.trim();
     const notes = form.elements.notes.value.trim();
+    let lines;
 
-    if (plan) lines.push('Планировка — ' + plan.labels[0].textContent.trim() + '.');
-    if (finish) lines.push('По цвету и материалам нравится сочетание «' + finish.labels[0].textContent.trim() + '».');
-    if (sizes) lines.push('Длина стен (см) — ' + sizes);
-    if (notes) lines.push(notes);
-    lines.push('Подскажите, пожалуйста, что ещё нужно для расчёта?');
+    if (currentLang === 'ru') {
+      lines = ['Здравствуйте! Хочу узнать стоимость кухни на заказ.'];
+      if (plan) lines.push('Планировка — ' + plan.labels[0].textContent.trim() + '.');
+      if (finish) lines.push('По цвету и материалам нравится сочетание «' + finish.labels[0].textContent.trim() + '».');
+      if (sizes) lines.push('Длина стен (см) — ' + sizes);
+      if (notes) lines.push(notes);
+      lines.push('Подскажите, пожалуйста, что ещё нужно для расчёта?');
+    } else {
+      lines = ["Assalomu alaykum! Buyurtma asosida oshxona narxini bilmoqchi edim."];
+      if (plan) lines.push("Tarh — " + plan.labels[0].textContent.trim() + '.');
+      if (finish) lines.push("Rang va material bo'yicha «" + finish.labels[0].textContent.trim() + "» uyg'unligi yoqdi.");
+      if (sizes) lines.push("Devorlar uzunligi (sm) — " + sizes);
+      if (notes) lines.push(notes);
+      lines.push("Hisob-kitob uchun yana nima kerak bo'ladi?");
+    }
 
     preview.textContent = lines.join('\n');
   }
+
+  function setLang(lang) {
+    currentLang = lang === 'ru' ? 'ru' : 'uz';
+    document.documentElement.lang = currentLang;
+    document.title = META[currentLang].title;
+    if (metaDesc) metaDesc.setAttribute('content', META[currentLang].description);
+
+    document.querySelectorAll('[data-ru]').forEach(el => {
+      el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    });
+    document.querySelectorAll('[data-ru-html]').forEach(el => {
+      el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+    });
+    document.querySelectorAll('[data-ru-aria]').forEach(el => {
+      el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+    });
+    document.querySelectorAll('[data-ru-alt]').forEach(el => {
+      el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+    });
+
+    updateMessage();
+    renderStatus();
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+  });
+
+  if (!sheet || typeof sheet.showModal !== 'function') return;
 
   document.querySelectorAll('[data-brief]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
@@ -32,6 +105,8 @@
       event.preventDefault();
       if (link.dataset.plan) form.elements.plan.value = link.dataset.plan;
       if (link.dataset.finish) form.elements.finish.value = link.dataset.finish;
+      statusState = 'Idle';
+      renderStatus();
       updateMessage();
       sheet.showModal();
       body.scrollTop = 0;
@@ -46,20 +121,23 @@
     updateMessage();
     window.open(form.action + '?text=' + encodeURIComponent(preview.textContent), '_blank', 'noopener');
   });
-  const status = sheet.querySelector('#send-status');
   sheet.querySelector('[data-telegram]').addEventListener('click', () => {
     updateMessage();
     const failed = () => {
       sheet.querySelector('details').open = true;
-      status.textContent = 'Не удалось скопировать. Скопируйте «Текст сообщения» выше и вставьте в чат.';
+      statusState = 'Fail';
+      renderStatus();
     };
     if (!navigator.clipboard) return failed();
     navigator.clipboard.writeText(preview.textContent).then(() => {
-      status.textContent = 'Текст скопирован. Вставьте его в чат Telegram.';
+      statusState = 'Copied';
+      renderStatus();
     }, failed);
   });
   sheet.querySelector('.close').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', event => {
     if (event.target === sheet && event.clientX < sheet.getBoundingClientRect().left) sheet.close();
   });
+
+  setLang('uz');
 })();

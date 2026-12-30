@@ -123,7 +123,23 @@ h2 { font-size: clamp(48px, 5.7vw, 100px); }
     linear-gradient(90deg, #0e120f85, #0e120f25 46%, transparent 76%);
 }
 
-.mast, .direct, .brand, nav, .chat, .sample, .line-link { display: flex; align-items: center; }
+.mast, .direct, .brand, nav, .chat, .sample, .line-link, .lang-switch { display: flex; align-items: center; }
+.lang-switch {
+  padding: 2px;
+  border: 1px solid #ffffff70;
+  border-radius: 3px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.lang-btn {
+  padding: 5px 8px;
+  min-height: 28px;
+  font: 600 12px/1 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .03em;
+  color: white;
+}
+.lang-btn[aria-pressed="true"] { background: var(--leaf); color: var(--ink); }
+.lang-btn:focus-visible { outline: 3px solid #678bdd; outline-offset: 2px; }
 .mast {
   justify-content: space-between;
   gap: 20px;
@@ -394,6 +410,7 @@ summary { cursor: pointer; padding-block: 14px; }
   :root { --side: 20px; --space: 60px; }
   .mast { gap: 8px; min-height: 70px; }
   .brand { font-size: 17px; gap: 8px; }
+  .lang-btn { padding: 4px 7px; min-height: 26px; font-size: 11px; }
   .phone { font-size: 14px; letter-spacing: -.035em; }
   .chat { display: none; }
   .hero { min-height: clamp(535px, 76svh, 690px); }
@@ -433,6 +450,8 @@ summary { cursor: pointer; padding-block: 14px; }
 }
 
 @media (max-width: 490px) {
+  .lang-switch { padding: 1px; }
+  .lang-btn { padding: 4px 6px; min-height: 24px; font-size: 10.5px; }
   .brand { font-size: 13.5px; gap: 6px; letter-spacing: -.045em; }
   .mark { width: 1.45em; height: 1.26em; }
   .phone { font-size: 12.5px; letter-spacing: -.03em; }

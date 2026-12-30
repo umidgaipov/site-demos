@@ -8,33 +8,77 @@ surface.width = surface.height = size;
 surface.setAttribute('aria-hidden', 'true');
 
 const samples = {
-  oak:   { rgb: [201, 150, 96], name: 'дуб' },
-  nut:   { rgb: [125, 78, 53], name: 'орех' },
-  stone: { rgb: [181, 182, 175], name: 'камень' },
-  cork:  { rgb: [185, 118, 65], name: 'пробка' }
+  oak:   { rgb: [201, 150, 96], uz: 'Eman', ru: 'Дуб', uzLower: 'eman', ruLower: 'дуб' },
+  nut:   { rgb: [125, 78, 53], uz: "Yong'oq", ru: 'Орех', uzLower: "yong'oq", ruLower: 'орех' },
+  stone: { rgb: [181, 182, 175], uz: 'Tosh', ru: 'Камень', uzLower: 'tosh', ruLower: 'камень' },
+  cork:  { rgb: [185, 118, 65], uz: 'Probka', ru: 'Пробка', uzLower: 'probka', ruLower: 'пробка' }
 };
 const rooms = {
-  bedroom: {
-    place: 'спальни',
-    tip: 'Пройдитесь по образцу босиком. Если под спальней есть жилая комната, уточните, какая подложка подходит к покрытию и как она приглушает шаги.',
-    ask: 'Какой вариант будет приятным босиком и тише при ходьбе?'
+  uz: {
+    bedroom: {
+      place: 'yotoqxona',
+      tip: "Namuna ustida yalangoyoq yurib ko'ring. Agar yotoqxona ostida yashash xonasi bo'lsa, qoplamaga qaysi ostqatlam mos kelishini va qadam tovushini qanday yumshatishini aniqlashtiring.",
+      ask: "Yalangoyoq yurishga qulay va jimroq qaysi variant bor?"
+    },
+    kitchen: {
+      place: 'oshxona',
+      tip: "Ikki taxtaning tutashgan joyini ko'zdan kechiring. Rakovina atrofidagi suv tomchilariga chidamliligini va qoplamani nima bilan yuvish mumkinligini so'rang. Choklarni qo'shimcha himoyalash kerakmi, aniqlashtiring.",
+      ask: "Rakovina atrofi uchun nima mos keladi va choklarni suvdan qanday himoya qilish mumkin?"
+    },
+    living: {
+      place: 'mehmonxona',
+      tip: "Bir nechta taxtani yonma-yon qo'yib, deraza tomondan qarang. Yon yorug'likda choklar qanday ajralishi va naqsh takrorlanishi yaxshiroq ko'rinadi.",
+      ask: "Naqsh va choklarni solishtirish uchun bir nechta taxtani yonma-yon ko'rsangiz bo'ladimi?"
+    },
+    hall: {
+      place: 'dahliz',
+      tip: "Kirish eshigi ostidagi bo'shliqni tekshiring. Qoplamaning ostqatlam bilan umumiy qalinligini aniqlashtiring va qo'shni xona poli bilan tutashuv qanday bo'lishini ko'ring.",
+      ask: "Kirish qismi uchun nimani tavsiya qilasiz va ostqatlam bilan polning qalinligi qancha bo'ladi?"
+    }
   },
-  kitchen: {
-    place: 'кухни',
-    tip: 'Рассмотрите стык двух планок. Спросите, как он переносит брызги у мойки и чем можно мыть покрытие. Уточните, нужна ли дополнительная защита швов.',
-    ask: 'Что подойдёт для зоны у мойки и как защитить стыки от воды?'
-  },
-  living: {
-    place: 'гостиной',
-    tip: $('#tip').textContent,
-    ask: 'Можно посмотреть несколько планок рядом, чтобы сравнить рисунок и стыки?'
-  },
-  hall: {
-    place: 'прихожей',
-    tip: 'Проверьте зазор под входной дверью. Уточните общую толщину покрытия с подложкой и посмотрите, как будет устроен переход к полу в соседней комнате.',
-    ask: 'Что посоветуете для зоны у входа и какой будет толщина пола с подложкой?'
+  ru: {
+    bedroom: {
+      place: 'спальни',
+      tip: 'Пройдитесь по образцу босиком. Если под спальней есть жилая комната, уточните, какая подложка подходит к покрытию и как она приглушает шаги.',
+      ask: 'Какой вариант будет приятным босиком и тише при ходьбе?'
+    },
+    kitchen: {
+      place: 'кухни',
+      tip: 'Рассмотрите стык двух планок. Спросите, как он переносит брызги у мойки и чем можно мыть покрытие. Уточните, нужна ли дополнительная защита швов.',
+      ask: 'Что подойдёт для зоны у мойки и как защитить стыки от воды?'
+    },
+    living: {
+      place: 'гостиной',
+      tip: 'Положите рядом несколько планок и посмотрите на них от окна. На боковом свету лучше видно, как выделяются стыки и повторяется рисунок.',
+      ask: 'Можно посмотреть несколько планок рядом, чтобы сравнить рисунок и стыки?'
+    },
+    hall: {
+      place: 'прихожей',
+      tip: 'Проверьте зазор под входной дверью. Уточните общую толщину покрытия с подложкой и посмотрите, как будет устроен переход к полу в соседней комнате.',
+      ask: 'Что посоветуете для зоны у входа и какой будет толщина пола с подложкой?'
+    }
   }
 };
+const uiText = {
+  uz: {
+    copied: 'Savol nusxalandi',
+    manual: "Belgilangan matnni qo'lda nusxalang",
+    desc: (label, style, deg) => label + ', «' + style + '» terish usuli, burilish ' + deg + '°',
+    question: (info, woodName, style) =>
+      'Assalomu alaykum! ' + info.place.charAt(0).toUpperCase() + info.place.slice(1) +
+      ' uchun pol tanlayapman. «' + woodName + '» fakturasi va «' + style +
+      "» terish usuli yoqdi. Shunga o'xshash variantlar bormi? " + info.ask
+  },
+  ru: {
+    copied: 'Вопрос скопирован',
+    manual: 'Скопируйте выделенный текст вручную',
+    desc: (label, style, deg) => label + ', укладка «' + style + '», поворот ' + deg + '°',
+    question: (info, woodName, style) =>
+      'Здравствуйте! Подбираю пол для ' + info.place + '. Нравится фактура «' + woodName +
+      '» и укладка «' + style + '». Есть ли похожие варианты? ' + info.ask
+  }
+};
+let currentLang = 'uz';
 
 // Reproducible grain keeps a plank's character when the sample is turned.
 function generator(seed) {
@@ -281,34 +325,68 @@ function update(repaint) {
   const finish = selected('[data-wood]');
   const pattern = selected('[data-pattern]');
   const room = selected('[data-room]');
-  const info = rooms[room.dataset.room];
+  const info = rooms[currentLang][room.dataset.room];
   const wood = finish.dataset.wood;
-  const label = finish.getAttribute('aria-label');
+  const label = currentLang === 'ru' ? samples[wood].ru : samples[wood].uz;
+  const woodLower = currentLang === 'ru' ? samples[wood].ruLower : samples[wood].uzLower;
   const style = pattern.textContent.trim().toLowerCase();
   if (repaint) {
     paintFloor(wood, pattern.dataset.pattern, turn);
     project(wood);
-    $('#finish').textContent = label;
-    const description = label + ', укладка «' + style + '», поворот ' + turn * 90 + '°';
-    board.setAttribute('aria-label', description);
-    $('#selection').textContent = description;
     board.classList.remove('changed');
     requestAnimationFrame(() => board.classList.add('changed'));
   }
+  $('#finish').textContent = label;
+  const description = uiText[currentLang].desc(label, style, turn * 90);
+  board.setAttribute('aria-label', description);
+  $('#selection').textContent = description;
   room.appendChild(surface);
   $('#room-name').textContent = room.querySelector('span').textContent;
   $('#tip').textContent = info.tip;
-  $('#question').textContent = 'Здравствуйте! Подбираю пол для ' + info.place +
-    '. Нравится фактура «' + samples[wood].name + '» и укладка «' + style +
-    '». Есть ли похожие варианты? ' + info.ask;
+  $('#question').textContent = uiText[currentLang].question(info, woodLower, style);
   notice.textContent = '';
 }
+
+const titleEl = $('title');
+const metaDesc = $('meta[name="description"]');
+const langBtns = document.querySelectorAll('[data-set-lang]');
+const textNodes = document.querySelectorAll('[data-ru]');
+const htmlNodes = document.querySelectorAll('[data-ru-html]');
+const ariaNodes = document.querySelectorAll('[data-ru-aria]');
+const titleNodes = document.querySelectorAll('[data-ru-title]');
+
+textNodes.forEach(el => { if (el.tagName !== 'TITLE') el.dataset.uz = el.textContent; });
+htmlNodes.forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+ariaNodes.forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+titleNodes.forEach(el => { el.dataset.uzTitle = el.getAttribute('title') || ''; });
+if (titleEl) titleEl.dataset.uz = titleEl.textContent;
+if (metaDesc) metaDesc.dataset.uzContent = metaDesc.getAttribute('content') || '';
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  if (titleEl) document.title = currentLang === 'ru' ? (titleEl.dataset.ru || titleEl.dataset.uz) : titleEl.dataset.uz;
+  if (metaDesc) metaDesc.setAttribute('content', currentLang === 'ru' ? (metaDesc.dataset.ruContent || metaDesc.dataset.uzContent) : metaDesc.dataset.uzContent);
+  textNodes.forEach(el => { if (el.tagName !== 'TITLE') el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz; });
+  htmlNodes.forEach(el => { el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml; });
+  ariaNodes.forEach(el => { el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria); });
+  titleNodes.forEach(el => { el.setAttribute('title', currentLang === 'ru' ? el.dataset.ruTitle : el.dataset.uzTitle); });
+  document.querySelectorAll('[data-wood]').forEach(btn => {
+    const lbl = currentLang === 'ru' ? samples[btn.dataset.wood].ru : samples[btn.dataset.wood].uz;
+    btn.setAttribute('aria-label', lbl);
+    btn.setAttribute('title', lbl);
+  });
+  langBtns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang)));
+  update(false);
+}
+
+langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.setLang)));
 
 document.querySelectorAll('[data-wood]').forEach(button => {
   const ctx = button.querySelector('canvas').getContext('2d');
   ctx.drawImage(texture(button.dataset.wood, 5, 180, 130), 0, 0);
 });
-document.querySelectorAll('[role="group"]').forEach(group => {
+document.querySelectorAll('.patterns, .swatches, .plan').forEach(group => {
   group.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button.getAttribute('aria-pressed') === 'true') return;
@@ -322,6 +400,7 @@ $('.rotate').addEventListener('click', () => {
   update(true);
 });
 update(true);
+setLang('uz');
 if (window.requestIdleCallback) window.requestIdleCallback(prepareTextures);
 
 function manualCopy() {
@@ -350,7 +429,7 @@ async function copyQuestion() {
   } catch {
     copied = manualCopy();
   }
-  notice.textContent = copied ? 'Вопрос скопирован' : 'Скопируйте выделенный текст вручную';
+  notice.textContent = copied ? uiText[currentLang].copied : uiText[currentLang].manual;
 }
 
 document.querySelectorAll('.copy, [data-copy]').forEach(link => {

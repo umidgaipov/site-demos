@@ -98,6 +98,30 @@ header {
 nav { gap: clamp(24px, 3vw, 62px); }
 nav a { padding-block: 12px; }
 nav a:hover, #manual { text-decoration: underline; text-underline-offset: 5px; }
+.hdr-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #164c4055;
+  border-radius: 40px;
+  padding: 2px;
+  background: #ffffff55;
+  flex-shrink: 0;
+}
+.lang-btn {
+  font: bold 11px/1 "Trebuchet MS", Arial, sans-serif;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 8px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--pine);
+  color: #fff;
+}
 .call {
   gap: 10px;
   border: 1px solid #164c4066;
@@ -315,7 +339,9 @@ footer a {
   :root { --edge: 5.55556vw; }
   .cover { min-height: 0; }
   header { min-height: 76px; gap: 8px; }
-  .brand { font-size: clamp(21px, 5.94vw, 27px); gap: 6px; }
+  .brand { font-size: clamp(20px, 5.4vw, 26px); gap: 6px; }
+  .hdr-actions { gap: 6px; }
+  .lang-btn { font-size: 11px; padding: 5px 7px; }
   .call { padding: 10px 13px; gap: 6px; font-size: 14px; min-height: 44px; }
   .call svg { width: 16px; height: 16px; }
   .short { display: inline; }
@@ -347,8 +373,11 @@ footer a {
   footer { font-size: 13px; }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 480px) {
+  .call { width: 42px; min-height: 42px; padding: 0; justify-content: center; }
   .call .short { display: none; }
+}
+@media (max-width: 359px) {
   .trail label { font-size: 15px; }
   .recipient span { padding-inline: 9px; }
 }

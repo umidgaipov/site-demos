@@ -76,6 +76,23 @@ nav a, .foot a { padding-block: 13px; }
 .actions { justify-self: end; }
 .call { gap: 9px; font-weight: 500; white-space: nowrap; }
 .call .icon { width: 18px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid #f4d3a378;
+  border-radius: 4px;
+  overflow: hidden;
+  background: transparent;
+}
+.lang-btn {
+  padding: 5px 8px;
+  font: 600 12px/1 "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+  letter-spacing: .04em;
+  color: var(--champagne);
+}
+.lang-btn[aria-pressed="true"] { background: var(--champagne); color: var(--wine); }
+.lang-btn:hover:not([aria-pressed="true"]) { color: white; }
 .masthead .button {
   gap: 13px;
   min-height: 43px;
@@ -392,6 +409,7 @@ textarea { resize: vertical; line-height: 1.4; background: var(--sand); border-c
   .call span { display: none; }
   .masthead .button { min-height: 40px; padding-inline: 15px; gap: 6px; font-size: 14px; }
   .masthead .button .icon { width: 15px; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; }
   .visit, .lenses { grid-template-columns: 100%; gap: 30px; }
   .address { padding-right: 0; }
   .location { font-size: 10px; gap: 12px; letter-spacing: .16em; }
@@ -428,9 +446,11 @@ textarea { resize: vertical; line-height: 1.4; background: var(--sand); border-c
   .send #ig { grid-column: 1 / -1; }
   .send .button { font-size: 14px; gap: 6px; }
 }
-@media (max-width: 390px) {
-  .brand { font-size: 18px; }
-  .brand svg { width: 27px; height: 22px; }
+@media (max-width: 420px) {
+  .brand { font-size: 17px; gap: 5px; }
+  .brand svg { width: 25px; height: 21px; }
+  .call { width: 34px; }
+  .masthead .button { padding-inline: 10px; font-size: 13px; }
   .masthead .button .icon, .rating .icon { display: none; }
   .rating { gap: 4px; font-size: 12px; flex-wrap: wrap; }
   .channels a { padding-inline: 14px; }

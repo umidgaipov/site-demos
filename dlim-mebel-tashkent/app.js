@@ -3,13 +3,12 @@
 const project = document.querySelector('#project');
 const viewer = document.querySelector('#viewer');
 const choices = Array.from(document.querySelectorAll('[data-choice]'));
-const facades = new Set(choices.filter(button => button.hasAttribute('data-facade'))
-  .map(button => button.dataset.choice));
+const facadeKeys = new Set(choices.filter(button => button.hasAttribute('data-facade'))
+  .map(button => button.dataset.choiceKey));
 const selected = new Set();
 const selection = document.querySelector('#selection');
 const notice = document.querySelector('.notice');
 const copyStatus = document.querySelector('#copy-status');
-const defaultCopyStatus = copyStatus.textContent;
 const count = document.querySelector('#count');
 const kind = document.querySelector('#kind');
 const size = document.querySelector('#size');
@@ -17,7 +16,106 @@ const note = document.querySelector('#note');
 const message = document.querySelector('#message');
 const send = document.querySelector('#send');
 const telegram = document.querySelector('#telegram').href;
+const titleEl = document.querySelector('title');
+const metaDesc = document.querySelector('meta[name="description"]');
 let noticeTimer;
+let currentLang = 'uz';
+let copyState = 'default';
+
+const CHOICE_LABELS = {
+  uz: {
+    oak: 'Relyefli eman',
+    light: 'Javon yoritilishi',
+    enamel: 'Mot emal',
+    slat: 'Reykali panel',
+    headboard: 'Yumshoq boshliq',
+    nightstands: 'Osma tumbalar',
+    organizer: 'Tortma organayzeri',
+    handles: 'Bronza tutqichlar'
+  },
+  ru: {
+    oak: 'Рифлёный дуб',
+    light: 'Подсветка полок',
+    enamel: 'Матовая эмаль',
+    slat: 'Реечная панель',
+    headboard: 'Мягкое изголовье',
+    nightstands: 'Подвесные тумбы',
+    organizer: 'Органайзер для ящика',
+    handles: 'Бронзовые ручки'
+  }
+};
+
+const KIND_LABELS = {
+  uz: {
+    '': "buyurtma bo'yicha mebel",
+    wardrobe: 'shkaf yoki garderob',
+    bedroom: 'yotoqxona',
+    both: 'shkaf va yotoqxona',
+    other: 'boshqa korpusli mebel'
+  },
+  ru: {
+    '': 'мебель на заказ',
+    wardrobe: 'шкаф или гардеробную',
+    bedroom: 'спальню',
+    both: 'шкаф и спальню',
+    other: 'другую корпусную мебель'
+  }
+};
+
+const COPY = {
+  uz: {
+    greeting: f => `Assalomu alaykum! ${f.charAt(0).toUpperCase() + f.slice(1)} bo'yicha muhokama qilmoqchiman.`,
+    sizePrefix: "Taxminiy o'lchamlar — ",
+    facadePrefix: 'Fasadlar — ',
+    detailPrefix: 'Detallar — ',
+    closing: "Hisob-kitob uchun yana nimalar kerakligini ayta olasizmi?",
+    added: 'Loyihada · ',
+    removed: 'Loyihadan olindi · ',
+    removeAria: 'Loyihadan olib tashlash — ',
+    defaultCopy: "Telegramda matn o'zi qo'yiladi, Instagram uchun esa buferga nusxalanadi.",
+    igCopied: 'Ariza matni nusxalandi — uni Instagramga joylashtiring.'
+  },
+  ru: {
+    greeting: f => `Здравствуйте! Хочу обсудить ${f}.`,
+    sizePrefix: 'Примерные размеры — ',
+    facadePrefix: 'Фасады — ',
+    detailPrefix: 'Детали — ',
+    closing: 'Подскажите, что ещё нужно для расчёта?',
+    added: 'В проекте · ',
+    removed: 'Убрали из проекта · ',
+    removeAria: 'Убрать из проекта — ',
+    defaultCopy: 'В Telegram текст подставится сам, для Instagram он скопируется в буфер.',
+    igCopied: 'Текст заявки скопирован — вставьте его в Instagram.'
+  }
+};
+
+function labelFor(key) {
+  return CHOICE_LABELS[currentLang][key] || key;
+}
+
+function snapshotUz() {
+  if (titleEl) titleEl.dataset.uz = titleEl.textContent;
+  if (metaDesc) metaDesc.dataset.uzContent = metaDesc.getAttribute('content') || '';
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    if (el.tagName !== 'TITLE' && el.dataset.uz === undefined) el.dataset.uz = el.textContent;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    if (el.dataset.uzHtml === undefined) el.dataset.uzHtml = el.innerHTML;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    if (el.dataset.uzAria === undefined) el.dataset.uzAria = el.getAttribute('aria-label') || '';
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    if (el.dataset.uzAlt === undefined) el.dataset.uzAlt = el.getAttribute('alt') || '';
+  });
+  const cap = document.querySelector('#wardrobe figcaption');
+  if (cap) cap.setAttribute('data-ru', 'Гардеробная во всю стену');
+}
+
+function renderCopyStatus() {
+  const t = COPY[currentLang];
+  copyStatus.textContent = copyState === 'ig' ? t.igCopied : t.defaultCopy;
+}
 
 function showNotice(text) {
   clearTimeout(noticeTimer);
@@ -50,35 +148,45 @@ function fallbackCopy(text) {
 }
 
 function updateMessage() {
-  const furniture = kind.value ? kind.value.toLowerCase() : 'мебель на заказ';
-  const materials = Array.from(selected).filter(item => facades.has(item));
-  const details = Array.from(selected).filter(item => !facades.has(item));
-  const lines = [`Здравствуйте! Хочу обсудить ${furniture}.`];
-  if (size.value.trim()) lines.push(`Примерные размеры — ${size.value.trim()}`);
-  if (materials.length) lines.push(`Фасады — ${materials.join(', ')}`);
-  if (details.length) lines.push(`Детали — ${details.join(', ')}`);
+  const t = COPY[currentLang];
+  const furniture = KIND_LABELS[currentLang][kind.value] || KIND_LABELS[currentLang][''];
+  const materials = Array.from(selected).filter(k => facadeKeys.has(k)).map(labelFor);
+  const details = Array.from(selected).filter(k => !facadeKeys.has(k)).map(labelFor);
+  const lines = [t.greeting(furniture)];
+  if (size.value.trim()) lines.push(t.sizePrefix + size.value.trim());
+  if (materials.length) lines.push(t.facadePrefix + materials.join(', '));
+  if (details.length) lines.push(t.detailPrefix + details.join(', '));
   if (note.value.trim()) lines.push(note.value.trim());
-  lines.push('Подскажите, что ещё нужно для расчёта?');
+  lines.push(t.closing);
   message.textContent = lines.join('\n');
   send.href = telegram + '?text=' + encodeURIComponent(message.textContent);
 }
 
 function renderProject() {
+  const t = COPY[currentLang];
   count.textContent = selected.size;
   choices.forEach(button => {
-    button.setAttribute('aria-pressed', String(selected.has(button.dataset.choice)));
+    const key = button.dataset.choiceKey;
+    const lbl = labelFor(key);
+    button.dataset.choice = lbl;
+    button.setAttribute('aria-label', lbl);
+    button.setAttribute('aria-pressed', String(selected.has(key)));
+    if (!button.classList.contains('pin')) {
+      button.textContent = lbl;
+    }
   });
 
   selection.textContent = '';
-  selected.forEach(item => {
-    if (facades.has(item)) return;
+  selected.forEach(key => {
+    if (facadeKeys.has(key)) return;
+    const lbl = labelFor(key);
     const remove = document.createElement('button');
     remove.className = 'selected-item';
-    remove.textContent = item;
-    remove.setAttribute('aria-label', 'Убрать из проекта — ' + item);
+    remove.textContent = lbl;
+    remove.setAttribute('aria-label', t.removeAria + lbl);
     remove.addEventListener('click', () => {
       const index = Array.from(selection.children).indexOf(remove);
-      selected.delete(item);
+      selected.delete(key);
       renderProject();
       const next = selection.children[index] || selection.lastElementChild || project.querySelector('.back');
       next.focus();
@@ -88,16 +196,47 @@ function renderProject() {
   updateMessage();
 }
 
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  if (titleEl && titleEl.dataset.ru) {
+    document.title = currentLang === 'ru' ? titleEl.dataset.ru : titleEl.dataset.uz;
+  }
+  if (metaDesc && metaDesc.dataset.ruContent) {
+    metaDesc.setAttribute('content', currentLang === 'ru' ? metaDesc.dataset.ruContent : metaDesc.dataset.uzContent);
+  }
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    if (el.tagName !== 'TITLE' && !el.hasAttribute('data-choice')) {
+      if (el.dataset.uz === undefined) el.dataset.uz = el.textContent;
+      el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    }
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  renderProject();
+  renderCopyStatus();
+}
+
 choices.forEach(button => {
-  const item = button.dataset.choice;
-  button.setAttribute('aria-label', item);
+  const key = button.dataset.choiceKey;
   button.addEventListener('click', () => {
-    const adding = !selected.has(item);
-    if (adding) selected.add(item);
-    else selected.delete(item);
+    const adding = !selected.has(key);
+    if (adding) selected.add(key);
+    else selected.delete(key);
     renderProject();
     if (project.open) return;
-    showNotice((adding ? 'В проекте · ' : 'Убрали из проекта · ') + item);
+    const t = COPY[currentLang];
+    showNotice((adding ? t.added : t.removed) + labelFor(key));
   });
 });
 
@@ -107,9 +246,10 @@ document.querySelectorAll('[data-instagram]').forEach(link => {
   link.addEventListener('click', () => {
     copyText(message.textContent);
     if (project.open) {
-      copyStatus.textContent = 'Текст заявки скопирован — вставьте его в Instagram.';
+      copyState = 'ig';
+      renderCopyStatus();
     } else {
-      showNotice('Текст заявки скопирован — вставьте его в Instagram.');
+      showNotice(COPY[currentLang].igCopied);
     }
   });
 });
@@ -117,7 +257,8 @@ document.querySelectorAll('[data-instagram]').forEach(link => {
 document.querySelectorAll('[data-project]').forEach(button => {
   button.addEventListener('click', () => {
     notice.textContent = '';
-    copyStatus.textContent = defaultCopyStatus;
+    copyState = 'default';
+    renderCopyStatus();
     updateMessage();
     project.showModal();
     project.scrollTop = 0;
@@ -150,5 +291,9 @@ viewer.addEventListener('close', () => viewer.querySelector('img').remove());
   });
 });
 
-renderProject();
+snapshotUz();
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
+setLang('uz');
 document.documentElement.classList.add('ready');

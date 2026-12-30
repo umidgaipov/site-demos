@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#ffd6e4">
-  <title>Прокат автомобилей в Ташкенте — Ultra24uz</title>
-  <meta name="description" content="Выберите даты и уточните наличие машин и стоимость аренды в Ultra24uz. Ташкент, 8-й пр. Мироншаха, 18.">
+  <title>Toshkentda avtomobil ijarasi — Ultra24uz</title>
+  <meta name="description" content="Sanalarni tanlang va Ultra24uzda mashinalar mavjudligi hamda ijara narxini aniqlang. Toshkent, Mironshoh 8-tor ko'chasi, 18.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -49,8 +49,12 @@
         Ultra24uz
       </div>
       <a class="address" href="https://yandex.ru/maps/org/ultra24uz/19588893142/" target="_blank" rel="noopener noreferrer">
-        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент, 8-й пр. Мироншаха, 18
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент, 8-й пр. Мироншаха, 18">Toshkent, Mironshoh 8-tor ko'chasi, 18</span>
       </a>
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
       <a class="call" href="tel:+998772634444">
         <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 77 263 44 44
       </a>
@@ -61,11 +65,11 @@
     <div class="wrap layout">
       <a class="rating" href="https://yandex.ru/maps/org/ultra24uz/19588893142/" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 3.4 7 7.7 1.1-5.6 5.5 1.4 7.7-6.9-3.6-6.9 3.6 1.4-7.7L.9 9.1 8.6 8Z"/></svg>
-        <strong>4,5</strong> 5 оценок на Яндекс Картах
+        <strong>4,5</strong> <span data-ru="5 оценок на Яндекс Картах">Yandex Xaritalarda 5 ta baho</span>
         <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
       </a>
-      <h1>Прокат <span>автомобилей</span> <span>в Ташкенте</span></h1>
-      <p class="intro">Выберите даты и узнайте в чате, какие машины свободны и сколько стоит аренда.</p>
+      <h1 data-ru-html="Прокат &lt;span&gt;автомобилей&lt;/span&gt; &lt;span&gt;в Ташкенте&lt;/span&gt;">Avtomobil <span>ijarasi</span> <span>Toshkentda</span></h1>
+      <p class="intro" data-ru="Выберите даты и узнайте в чате, какие машины свободны и сколько стоит аренда.">Sanalarni tanlang va chatda qaysi mashinalar bo'shligi hamda ijara narxini biling.</p>
 
       <div class="map" aria-hidden="true">
         <svg viewBox="0 0 800 800" class="art">
@@ -160,48 +164,48 @@
         </svg>
       </div>
 
-      <form id="rental" aria-label="Запрос автомобиля">
+      <form id="rental" aria-label="Avtomobil so'rovi" data-ru-aria="Запрос автомобиля">
         <div class="dates">
           <label class="field">
             <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
-            <span>Получение</span>
+            <span data-ru="Получение">Olish</span>
             <strong id="start-label" aria-hidden="true"></strong>
-            <input type="date" id="start" aria-label="Дата получения" required>
+            <input type="date" id="start" aria-label="Olish sanasi" data-ru-aria="Дата получения" required>
           </label>
-          <output for="start end" id="duration" aria-label="Срок аренды"></output>
+          <output for="start end" id="duration" aria-label="Ijara muddati" data-ru-aria="Срок аренды"></output>
           <label class="field">
             <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
-            <span>Возврат</span>
+            <span data-ru="Возврат">Qaytarish</span>
             <strong id="end-label" aria-hidden="true"></strong>
-            <input type="date" id="end" aria-label="Дата возврата" required>
+            <input type="date" id="end" aria-label="Qaytarish sanasi" data-ru-aria="Дата возврата" required>
           </label>
         </div>
         <label class="field purpose">
           <svg class="icon" aria-hidden="true"><use href="#route"/></svg>
-          <span>Формат поездки</span>
+          <span data-ru="Формат поездки">Safar turi</span>
           <strong id="trip-label" aria-hidden="true"></strong>
-          <select id="trip" aria-label="Формат поездки">
-            <option value="для поездок по городу">По городу</option>
-            <option value="для поездки за город">За город</option>
-            <option value="для поездки с семьёй">С семьёй</option>
-            <option value="для деловых поездок">По делам</option>
-            <option value="">Пока не знаю</option>
+          <select id="trip" aria-label="Safar turi" data-ru-aria="Формат поездки">
+            <option value="shahar bo'ylab safarlar uchun" data-ru="По городу" data-ru-value="для поездок по городу">Shahar bo'ylab</option>
+            <option value="shahar tashqarisiga safar uchun" data-ru="За город" data-ru-value="для поездки за город">Shahar tashqarisiga</option>
+            <option value="oila bilan safar uchun" data-ru="С семьёй" data-ru-value="для поездки с семьёй">Oila bilan</option>
+            <option value="ish yuzasidan safarlar uchun" data-ru="По делам" data-ru-value="для деловых поездок">Ish yuzasidan</option>
+            <option value="" data-ru="Пока не знаю">Hozircha bilmayman</option>
           </select>
           <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
         </label>
         <button class="ask" type="submit" aria-haspopup="dialog">
-          Узнать наличие
+          <span data-ru="Узнать наличие">Mavjudligini bilish</span>
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
         </button>
       </form>
-      <noscript>Для выбора дат нужен JavaScript. Позвоните в прокат по номеру вверху страницы.</noscript>
+      <noscript data-ru="Для выбора дат нужен JavaScript. Позвоните в прокат по номеру вверху страницы.">Sanalarni tanlash uchun JavaScript kerak. Sahifa yuqorisidagi raqamga qo'ng'iroq qiling.</noscript>
     </div>
   </main>
 
   <footer>
     <div class="wrap foot">
       <a class="address" href="https://yandex.ru/maps/org/ultra24uz/19588893142/" target="_blank" rel="noopener noreferrer">
-        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент, 8-й пр. Мироншаха, 18
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент, 8-й пр. Мироншаха, 18">Toshkent, Mironshoh 8-tor ko'chasi, 18</span>
       </a>
       <div class="social">
         <a href="https://t.me/ultra24uz" data-chat target="_blank" rel="noopener noreferrer">
@@ -211,21 +215,21 @@
           <svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Instagram
         </a>
       </div>
-      <small>Демо-концепт сайта для Ultra24uz</small>
+      <small data-ru="Демо-концепт сайта для Ultra24uz">Ultra24uz uchun sayt demo-konsepti</small>
     </div>
     <p id="feedback" role="status"></p>
   </footer>
 
   <dialog id="request" aria-labelledby="request-title">
-    <button class="close" type="button" aria-label="Закрыть">
+    <button class="close" type="button" aria-label="Yopish" data-ru-aria="Закрыть">
       <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-    <h2 id="request-title">Запрос в прокат</h2>
+    <h2 id="request-title" data-ru="Запрос в прокат">Ijara so'rovi</h2>
     <div class="preview">
       <p id="message"></p>
       <button type="button" id="copy">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg>
-        Скопировать текст
+        <span data-ru="Скопировать текст">Matnni nusxalash</span>
       </button>
     </div>
     <p id="status" role="status"></p>
@@ -238,7 +242,7 @@
       </a>
     </div>
     <a class="direct" href="tel:+998772634444">
-      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить +998 77 263 44 44
+      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span data-ru="Позвонить +998 77 263 44 44">Qo'ng'iroq qilish +998 77 263 44 44</span>
     </a>
   </dialog>
 </body>

@@ -56,8 +56,26 @@ img { display: block; width: 100%; height: auto; }
 }
 
 .mast { border-bottom: 1px solid #ffffff24; background: #0c0d0f; }
-.mast-inner, .foot-inner, .phone, nav, .logo { display: flex; align-items: center; }
-.mast-inner { height: clamp(76px, 5.8vw, 92px); justify-content: space-between; gap: 4vw; }
+.mast-inner, .foot-inner, .head-right, .phone, nav, .logo { display: flex; align-items: center; }
+.mast-inner { height: clamp(76px, 5.8vw, 92px); justify-content: space-between; gap: 3vw; }
+.head-right { gap: 16px; flex-shrink: 0; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid #ffffff3d;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ffffff0c;
+}
+.lang-btn {
+  padding: 5px 8px;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: .04em;
+  color: var(--steel);
+}
+.lang-btn[aria-pressed="true"] { background: var(--signal); color: #0a0b0c; }
+.lang-btn:hover:not([aria-pressed="true"]) { color: white; }
 .logo {
   font: 1000 28px/1 "Arial Black", "Segoe UI", sans-serif;
   text-transform: uppercase;
@@ -335,10 +353,12 @@ dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
 @media (max-width: 720px) {
   :root { --gutter: 5%; }
   nav { display: none; }
-  .mast-inner { height: 63px; }
-  .phone { font-size: clamp(14px, 3.85vw, 17px); gap: 6px; }
-  .phone .icon { width: 16px; }
-  .logo { font-size: clamp(15px, 4.3vw, 23px); gap: 5px; }
+  .mast-inner { height: 63px; gap: 8px; }
+  .head-right { gap: 8px; }
+  .phone { font-size: clamp(13px, 3.6vw, 16px); gap: 5px; }
+  .phone .icon { width: 15px; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; }
+  .logo { font-size: clamp(15px, 4vw, 22px); gap: 5px; }
   .assembly { position: relative; top: auto; left: -7%; width: 114%; transform: none; }
   .assembly::after { background: linear-gradient(0deg, #090a0c, transparent 36%); }
   .alignment { top: 20%; }
@@ -372,6 +392,12 @@ dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
   .sheet { padding: 24px 18px 18px; }
   dialog h2 { font-size: 27px; margin-bottom: 20px; }
   dialog .primary { font-size: 15px; padding-inline: 13px; }
+}
+@media (max-width: 440px) {
+  .logo { font-size: 14px; }
+  .phone { font-size: 12.5px; }
+  .phone .icon { display: none; }
+  .lang-btn { padding: 4px 5px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

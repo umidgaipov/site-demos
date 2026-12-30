@@ -50,6 +50,37 @@ nav { gap: 3vw; margin-inline: auto; font-size: clamp(15px, 1.13vw, 20px); }
 .chat svg { width: 22px; }
 .chat:first-child svg { margin-right: 2px; }
 .channels { gap: 8px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid #10392f55;
+  border-radius: 99px;
+  padding: 2px;
+  gap: 2px;
+  background: #ffffff66;
+}
+.lang-btn {
+  font: 700 12px/1 var(--display);
+  letter-spacing: .04em;
+  padding: 5px 8px;
+  border-radius: 99px;
+  color: var(--ink);
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.lang-btn:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+html[lang="uz"] .title-ru { display: none; }
+html[lang="ru"] .title-uz { display: none; }
+.title-uz {
+  display: block;
+  font: 700 min(8.2vw, 130px)/0.92 var(--display);
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
 .intro { padding: clamp(56px, 5.2vw, 94px) 0 130px; }
 .place { gap: 8px; font: 700 clamp(13px, 1vw, 17px)/1 var(--display); letter-spacing: .16em; text-transform: uppercase; }
 .place svg { width: 19px; height: 21px; }
@@ -150,7 +181,8 @@ footer { background: #092a23; color: #f7faf5; padding: 60px 0 34px; }
 }
 @media (max-width: 940px) {
   nav { display: none; }
-  .phone { margin-left: auto; }
+  .lang-switch { margin-left: auto; }
+  .phone { margin-left: 0; }
   .panorama { min-height: 650px; }
   .intro p { font-size: 16px; width: 43vw; }
   .workbench { grid-template-columns: 1fr; gap: 28px; }
@@ -158,13 +190,17 @@ footer { background: #092a23; color: #f7faf5; padding: 60px 0 34px; }
   .contact-line h2 { width: 100%; }
 }
 @media (max-width: 700px) {
-  :root { --gutter: max(20px, 5vw); }
-  header { min-height: 72px; gap: 8px; }
-  .channels { gap: 6px; }
-  .brand { font-size: 19px; gap: 8px; }
-  .phone, .chat { width: 40px; height: 40px; border-radius: 50%; justify-content: center; }
+  :root { --gutter: max(18px, 4.5vw); }
+  header { min-height: 72px; gap: 6px; }
+  .channels { gap: 5px; }
+  .brand { font-size: 17px; gap: 6px; }
+  .brand svg { width: 1.5em; height: 1.6em; }
+  .lang-btn { font-size: 10.5px; padding: 4px 5px; }
+  .phone, .chat { width: 36px; height: 36px; border-radius: 50%; justify-content: center; }
   .phone { border: 1px solid #10392f70; }
   .phone span { display: none; }
+  .chat svg { width: 18px; }
+  .title-uz { font-size: min(14vw, 76px); }
   .panorama { min-height: clamp(740px, 134vw, 860px); }
   .intro { padding: 32px 0 285px; }
   .place { font-size: 12px; }

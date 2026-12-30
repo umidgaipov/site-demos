@@ -97,14 +97,56 @@
 
   document.querySelectorAll('[data-message]').forEach(link => {
     link.addEventListener('click', () => {
-      const text = link.dataset.message;
+      const text = currentLang === 'ru' && link.dataset.ruMessage ? link.dataset.ruMessage : link.dataset.message;
       const copy = navigator.clipboard
         ? navigator.clipboard.writeText(text).catch(() => legacyCopy(text))
         : legacyCopy(text);
       copy.then(
-        () => notify('Текст скопирован. Вставьте его в сообщение в Instagram.'),
-        () => notify(`Напишите в Instagram: «${text}»`)
+        () => notify(currentLang === 'ru'
+          ? 'Текст скопирован. Вставьте его в сообщение в Instagram.'
+          : 'Matn nusxalandi. Uni Instagram xabariga joylashtiring.'),
+        () => notify(currentLang === 'ru'
+          ? `Напишите в Instagram: «${text}»`
+          : `Instagram'ga yozing: «${text}»`)
       );
     });
   });
+
+  // UZ / RU switcher
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const uzTitle = document.title;
+  const ruTitle = 'Кровельные работы в Ташкенте · Oxmetal Construction';
+  const uzDesc = metaDesc ? metaDesc.content : '';
+  const ruDesc = 'Обсудите кровельные работы в Ташкенте с Oxmetal Construction. Отправьте эскиз или фото крыши в Instagram или позвоните.';
+  const i18nNodes = Array.from(document.querySelectorAll('[data-ru], [data-ru-html], [data-ru-placeholder], [data-ru-aria]'));
+  i18nNodes.forEach(el => {
+    if (el.hasAttribute('data-ru')) el.dataset.uz = el.textContent;
+    if (el.hasAttribute('data-ru-html')) el.dataset.uzHtml = el.innerHTML;
+    if (el.hasAttribute('data-ru-placeholder')) el.dataset.uzPlaceholder = el.getAttribute('placeholder') || '';
+    if (el.hasAttribute('data-ru-aria')) el.dataset.uzAria = el.getAttribute('aria-label') || '';
+  });
+  let currentLang = 'uz';
+  function setLang(lang) {
+    currentLang = lang === 'ru' ? 'ru' : 'uz';
+    document.documentElement.lang = currentLang;
+    document.title = currentLang === 'ru' ? ruTitle : uzTitle;
+    if (metaDesc) metaDesc.setAttribute('content', currentLang === 'ru' ? ruDesc : uzDesc);
+    i18nNodes.forEach(el => {
+      if (el.hasAttribute('data-ru')) el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+      if (el.hasAttribute('data-ru-html')) el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+      if (el.hasAttribute('data-ru-placeholder')) el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+      if (el.hasAttribute('data-ru-aria')) el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+    });
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+    });
+    if (toast.textContent) {
+      clearTimeout(toastTimer);
+      toast.textContent = '';
+    }
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+  });
+  setLang('uz');
 })();

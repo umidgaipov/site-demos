@@ -47,9 +47,14 @@ header { border-bottom: 2px solid; }
   letter-spacing: -.045em;
 }
 .brand svg { width: 1.68em; }
-nav { gap: 3.5vw; font-size: 16px; font-weight: 700; }
+nav { gap: 3.5vw; font-size: 16px; font-weight: 700; margin-right: 1vw; }
 nav a { gap: .25em; min-height: 44px; }
+.lang-switch { display: inline-flex; align-items: center; border: 2px solid var(--ink); padding: 2px; gap: 2px; flex-shrink: 0; }
+.lang-btn { border: 0; background: none; font: 900 12px/1 var(--heavy); padding: 6px 9px; color: var(--ink); letter-spacing: .04em; }
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+.lang-btn[aria-pressed="false"]:hover { background: #1025221a; }
 .phone { gap: .45em; font-size: clamp(18px, 1.52vw, 26px); font-weight: 700; letter-spacing: -.035em; }
+.phone .mob { display: none; }
 header .phone { min-height: 44px; }
 nav a:hover, .phone:hover, .rating:hover, summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -71,6 +76,14 @@ nav a:hover, .phone:hover, .rating:hover, summary:hover { text-decoration: under
   margin-bottom: clamp(16px, 1.7vw, 30px);
 }
 h1 svg { width: 100%; }
+.hl-uz {
+  display: block;
+  font: 900 clamp(38px, 5vw, 84px)/.93 var(--heavy);
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+html[lang="uz"] .hl-ru { display: none; }
+html[lang="ru"] .hl-uz { display: none; }
 .action p {
   max-width: 20em;
   margin: clamp(18px, 1.75vw, 30px) 0 clamp(22px, 2.1vw, 38px);
@@ -207,9 +220,11 @@ footer .brand svg, .rating strong { color: var(--paint); }
   .choices button { font-size: 13px; }
 }
 @media (max-width: 680px) {
-  header { gap: 6px; padding-block: 10px; }
-  header .brand { font-size: clamp(14.5px, 4.15vw, 22px); }
+  header { gap: 8px; padding-block: 10px; }
+  header .brand { font-size: clamp(14px, 3.9vw, 20px); }
+  .lang-btn { font-size: 11px; padding: 5px 7px; }
   header .phone { font-size: clamp(13px, 3.6vw, 19px); gap: .24em; }
+  .hl-uz { font-size: clamp(32px, 10vw, 56px); }
   .hero { grid-template-columns: 100%; padding-block: 28px 36px; }
   .rig {
     grid-column: 1;
@@ -232,6 +247,16 @@ footer .brand svg, .rating strong { color: var(--paint); }
   .foot-row { flex-direction: column; align-items: flex-start; gap: 22px; padding-block: 30px; }
   .rating { font-size: 15px; }
 }
+@media (max-width: 520px) {
+  .wrap { width: 93%; }
+  header .brand { font-size: clamp(13px, 3.7vw, 17px); gap: .22em; }
+  header .brand svg { width: 1.35em; }
+  .lang-btn { font-size: 10.5px; padding: 4px 6px; }
+  header .phone .num { display: none; }
+  header .phone .mob { display: inline; }
+  header .phone { min-height: 36px; font-size: 12.5px; padding: 7px 10px; border: 2px solid var(--ink); }
+  header .phone .icon { width: 14px; height: 14px; }
+}
 @media (max-width: 460px) {
   h3 { font-size: 20px; }
   .channels { gap: 4px; }
@@ -239,8 +264,10 @@ footer .brand svg, .rating strong { color: var(--paint); }
   .channels .icon { width: 1em; height: 1em; }
   .choices button { padding-inline: 4px; }
 }
-@media (max-width: 359px) {
+@media (max-width: 365px) {
   header .phone .icon { display: none; }
+  header .phone { font-size: 12px; padding: 6px 8px; }
+  .hl-uz { font-size: clamp(30px, 9.5vw, 48px); }
   .channels { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {

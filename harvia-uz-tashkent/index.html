@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Строительство бань и саун в Ташкенте | Harvia. uz</title>
-  <meta name="description" content="Harvia. uz, Ташкент. Обсудите строительство бани или сауны, место для парной и расположение полков.">
+  <title>Toshkentda hammom va sauna qurilishi | Harvia. uz</title>
+  <meta name="description" content="Harvia. uz, Toshkent. Hammom yoki sauna qurilishi, bug'xona joyi va o'rindiqlar joylashuvini muhokama qiling.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -29,16 +29,22 @@
   </svg>
 
   <header class="mast wrap">
-    <a class="brand" href="#top" aria-label="Harvia. uz, в начало">
+    <a class="brand" href="#top" aria-label="Harvia. uz, boshiga" data-ru-aria="Harvia. uz, в начало">
       <svg viewBox="0 0 50 46" aria-hidden="true"><use href="#mark"/></svg>Harvia. uz
     </a>
-    <nav aria-label="По странице">
-      <a href="#project">С чего начать</a>
-      <a href="#contacts">Контакты</a>
+    <nav aria-label="Sahifa bo'ylab" data-ru-aria="По странице">
+      <a href="#project" data-ru="С чего начать">Nimadan boshlash</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
     </nav>
-    <a class="number" href="tel:+998946744540">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#phone"/></svg>+998 94 674 45 40
-    </a>
+    <div class="mast-end">
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="number" href="tel:+998946744540">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#phone"/></svg>+998 94 674 45 40
+      </a>
+    </div>
   </header>
 
   <main>
@@ -47,11 +53,12 @@
         <p class="place">
           <svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M18 10Q18 14 10 22Q2 14 2 10a8 8 0 1 1 16 0Z"/><circle cx="10" cy="10" r="2.5"/>
-          </svg>Ташкент
+          </svg><span data-ru="Ташкент">Toshkent</span>
         </p>
         <h1 id="headline">
-          <span class="sr">Строим бани и сауны</span>
-          <svg class="title" viewBox="-1 -2 626 239" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+          <span class="sr" data-ru="Строим бани и сауны">Hammom va saunalar quramiz</span>
+          <span class="title-uz" aria-hidden="true">HAMMOM VA<br>SAUNALAR<br>QURAMIZ</span>
+          <svg class="title title-ru" viewBox="-1 -2 626 239" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
             <use href="#letter-c"/>
             <path d="M57 0H109V18H93V100H73V18H57Z"/>
             <path d="M115 0H141Q167 0 167 24V39Q167 62 141 62H134V100H115ZM134 17V45H141Q148 45 148 37V25Q148 17 141 17Z"/>
@@ -69,20 +76,20 @@
             <path fill="var(--fire)" d="M82 228Q202 209 408 222L377 223L420 227Q244 222 106 235L128 230Z"/>
           </svg>
         </h1>
-        <p class="lead">Баня во дворе или сауна в доме? Обсудим, где разместить парную и сколько места оставить для полков.</p>
-        <a class="action" href="#project">Обсудить проект
+        <p class="lead" data-ru="Баня во дворе или сауна в доме? Обсудим, где разместить парную и сколько места оставить для полков.">Hovlida hammommi yoki uyda saunami? Bug'xonani qayerga joylashtirish va o'rindiqlar uchun qancha joy qoldirishni muhokama qilamiz.</p>
+        <a class="action" href="#project"><span data-ru="Обсудить проект">Loyihani muhokama qilish</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </div>
 
       <div class="print">
-        <svg id="woodcut" viewBox="0 0 800 760" role="img" aria-label="Гравюра. Деревянная бадья, ковш и веник на фоне гор и заходящего солнца">
+        <svg id="woodcut" viewBox="0 0 800 760" role="img" aria-label="Gravyura. Tog'lar va botayotgan quyosh fonida yog'och chelak, cho'mich va supurgi" data-ru-aria="Гравюра. Деревянная бадья, ковш и веник на фоне гор и заходящего солнца">
           <circle fill="#fa602b" cx="405" cy="350" r="297"/>
         </svg>
         <button class="pour" type="button" hidden>
           <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
             <path d="M15 17a6 6 0 1 1-12 0Q3 14 9 6Q15 14 15 17ZM23 9a3 3 0 1 1-6 0Q17 7 20 3Q23 7 23 9Z"/>
-          </svg>Поддать пару
+          </svg><span data-ru="Поддать пару">Bug' berish</span>
         </button>
       </div>
     </section>
@@ -90,19 +97,21 @@
     <section id="project" aria-labelledby="start">
       <div class="wrap brief">
         <div>
-          <h2 id="start">С чего начать</h2>
-        <p class="instruction">Нажмите на подчёркнутые слова и выберите, какую парную хотите обсудить с мастером.</p>
+          <h2 id="start" data-ru="С чего начать">Nimadan boshlash</h2>
+        <p class="instruction" data-ru="Нажмите на подчёркнутые слова и выберите, какую парную хотите обсудить с мастером.">Tagiga chizilgan so'zlarni bosing va usta bilan qanday bug'xonani muhokama qilmoqchi ekaningizni tanlang.</p>
           <svg class="twig" viewBox="0 0 300 150" aria-hidden="true"></svg>
         </div>
         <div class="phrase">
-          <div class="sentence">Хочу построить
-            <label><span>баню</span><select id="kind" aria-label="Что построить"><option>баню</option><option>сауну</option></select></label>
-            <label><span>на участке</span><select id="site" aria-label="Где будет парная"><option>на участке</option><option>в доме</option><option>в пристройке</option></select></label>.
-            <br>Будем париться
-            <label><span>вдвоём</span><select id="company" aria-label="Сколько человек"><option>вдвоём</option><option>втроём</option><option>вчетвером</option><option>компанией</option></select></label>.
+          <div class="sentence">
+            <span id="s-part-1"></span>
+            <label><span>hammom</span><select id="kind" aria-label="Nima qurmoqchisiz" data-ru-aria="Что построить"><option value="hammom">hammom</option><option value="sauna">sauna</option></select></label>
+            <label><span>hovlida</span><select id="site" aria-label="Bug'xona qayerda bo'ladi" data-ru-aria="Где будет парная"><option value="hovlida">hovlida</option><option value="uyda">uyda</option><option value="qo'shimcha binoda">qo'shimcha binoda</option></select></label>
+            <span id="s-part-2"></span>
+            <label><span>ikki kishi</span><select id="company" aria-label="Nechta odam" data-ru-aria="Сколько человек"><option value="ikki kishi">ikki kishi</option><option value="uch kishi">uch kishi</option><option value="to'rt kishi">to'rt kishi</option><option value="ko'pchilik bo'lib">ko'pchilik bo'lib</option></select></label>
+            <span id="s-part-3">.</span>
           </div>
           <p class="hint" aria-live="polite"></p>
-          <a class="call" href="tel:+998946744540">Позвонить мастеру
+          <a class="call" href="tel:+998946744540"><span data-ru="Позвонить мастеру">Ustaga qo'ng'iroq qilish</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
         </div>
@@ -111,25 +120,25 @@
   </main>
 
   <footer id="contacts" class="wrap">
-    <h2>Контакты</h2>
+    <h2 data-ru="Контакты">Aloqa</h2>
     <div class="contacts">
       <div>
-        <p>Harvia. uz · Ташкент</p>
+        <p data-ru="Harvia. uz · Ташкент">Harvia. uz · Toshkent</p>
         <a class="direct" href="tel:+998946744540">+998 94 674 45 40</a>
       </div>
       <div>
         <a id="channel" href="https://www.instagram.com/harvia_uz" target="_blank" rel="noopener noreferrer">
           Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
-        <p id="status" role="status">При переходе скопируем ваш запрос. Сообщение не отправляется.</p>
-        <textarea id="manual" aria-label="Текст запроса для копирования вручную" readonly hidden></textarea>
+        <p id="status" role="status">O'tish paytida so'rovingiz nusxalanadi. Xabar yuborilmaydi.</p>
+        <textarea id="manual" aria-label="Qo'lda nusxalash uchun so'rov matni" data-ru-aria="Текст запроса для копирования вручную" readonly hidden></textarea>
       </div>
       <a class="maps" href="https://yandex.ru/maps/org/harvia_uz/97168526207/" target="_blank" rel="noopener noreferrer">
-        <span>Яндекс Карты <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span>
-        <span><b>★</b> 4,2 · 38 оценок</span>
+        <span><span data-ru="Яндекс Карты">Yandex Xaritalar</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span>
+        <span data-ru-html="&lt;b&gt;★&lt;/b&gt; 4,2 · 38 оценок"><b>★</b> 4,2 · 38 ta baho</span>
       </a>
     </div>
-    <small>Демо-концепт сайта для Harvia. uz</small>
+    <small data-ru="Демо-концепт сайта для Harvia. uz">Harvia. uz uchun sayt demo-konsepti</small>
   </footer>
   <svg class="grain" width="100%" height="100%" aria-hidden="true">
     <defs>

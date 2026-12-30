@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#ffb074">
-  <meta name="description" content="Auto Leader в Ташкенте. Уточните наличие автомобилей или обсудите выкуп своей машины по телефону +998 90 910 19 91.">
-  <title>Auto Leader — автосалон и выкуп авто в Ташкенте</title>
+  <meta name="description" content="Toshkentdagi Auto Leader avtosaloni. Mavjud avtomobillarni aniqlang yoki o'z mashinangizni sotishni +998 90 910 19 91 raqami orqali muhokama qiling." data-ru-content="Auto Leader в Ташкенте. Уточните наличие автомобилей или обсудите выкуп своей машины по телефону +998 90 910 19 91.">
+  <title data-ru="Auto Leader — автосалон и выкуп авто в Ташкенте">Auto Leader — Toshkentda avtosalon va avto sotib olish</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -28,13 +28,17 @@
           <svg viewBox="0 0 60 32" aria-hidden="true"><use href="#brand"/></svg>
           Auto Leader
         </div>
-        <span class="city"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент</span>
-        <a class="score" href="https://yandex.ru/maps/org/auto_leader/44470129337/" target="_blank" rel="noopener noreferrer" aria-label="Яндекс Карты, 4,9 из 5, 90 оценок">
+        <span class="city"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span></span>
+        <a class="score" href="https://yandex.ru/maps/org/auto_leader/44470129337/" target="_blank" rel="noopener noreferrer" aria-label="Yandex Xaritalar, 5 dan 4,9, 90 ta baho" data-ru-aria="Яндекс Карты, 4,9 из 5, 90 оценок">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
-          <b>4,9</b><span>90 оценок</span>
+          <b>4,9</b><span data-ru="90 оценок">90 ta baho</span>
           <svg viewBox="0 0 24 24" class="icon up" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
-        <a class="call" href="tel:+998909101991" aria-label="Позвонить +998 90 910 19 91">
+        <div class="lang-switch" role="group" aria-label="Til / Язык">
+          <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="call" href="tel:+998909101991" aria-label="Qo'ng'iroq qilish +998 90 910 19 91" data-ru-aria="Позвонить +998 90 910 19 91">
           <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#phone"/></svg>
           <span>+998 90 910 19 91</span>
         </a>
@@ -43,8 +47,9 @@
       <div class="scene">
         <div class="intro wrap">
           <h1 id="headline">
-            <span class="sr">Автосалон и выкуп авто</span>
-            <svg class="type" viewBox="0 0 1062 214" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+            <span class="sr" data-ru="Автосалон и выкуп авто">Avtosalon va avto sotib olish</span>
+            <span class="type-uz" aria-hidden="true">AVTOSALON<br>VA AVTO XARIDI</span>
+            <svg class="type type-ru" viewBox="0 0 1062 214" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
               <defs>
                 <path id="a" d="M0 100 34 0h42l34 100H80l-5-18H35l-5 18ZM42 60h26L55 17Z"/>
                 <path id="b" d="M0 0h62Q94 0 94 26q0 17-15 22 18 4 18 24 0 28-33 28H0Zm28 21v18h27q11 0 11-9T55 21zm0 38v20h29q11 0 11-10T57 59Z"/>
@@ -69,8 +74,8 @@
             </svg>
           </h1>
           <div class="directions">
-            <a href="#conversation" data-route="buy">Купить авто<svg viewBox="0 0 24 24" class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="#conversation" data-route="sell">Продать авто<svg viewBox="0 0 24 24" class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#conversation" data-route="buy"><span data-ru="Купить авто">Mashina olish</span><svg viewBox="0 0 24 24" class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#conversation" data-route="sell"><span data-ru="Продать авто">Mashina sotish</span><svg viewBox="0 0 24 24" class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
         <div class="sun" aria-hidden="true"></div>
@@ -217,44 +222,44 @@
 
     <section class="brief wrap" id="conversation" aria-labelledby="brief-title" tabindex="-1">
       <div class="choices">
-        <h2 id="brief-title">Перед звонком</h2>
-        <div class="mode" role="group" aria-label="Тема разговора">
-          <button type="button" data-mode="buy" aria-pressed="true">Покупка</button>
-          <button type="button" data-mode="sell" aria-pressed="false">Выкуп</button>
+        <h2 id="brief-title" data-ru="Перед звонком">Qo'ng'iroqdan oldin</h2>
+        <div class="mode" role="group" aria-label="Suhbat mavzusi" data-ru-aria="Тема разговора">
+          <button type="button" data-mode="buy" aria-pressed="true" data-ru="Покупка">Xarid</button>
+          <button type="button" data-mode="sell" aria-pressed="false" data-ru="Выкуп">Sotish</button>
         </div>
-        <p id="instructions">Что хотите уточнить? Выберите вопросы для разговора.</p>
+        <p id="instructions" data-ru="Что хотите уточнить? Выберите вопросы для разговора.">Nimani aniqlashtirmoqchisiz? Suhbat uchun savollarni tanlang.</p>
         <div class="questions" role="group" aria-labelledby="instructions">
-          <button type="button" aria-pressed="false">Цена</button>
-          <button type="button" aria-pressed="false">Пробег</button>
-          <button type="button" aria-pressed="false">Осмотр</button>
+          <button type="button" aria-pressed="false">Narx</button>
+          <button type="button" aria-pressed="false">Yurgan masofa</button>
+          <button type="button" aria-pressed="false">Ko'rish</button>
         </div>
       </div>
 
       <div class="script">
         <div class="script-head">
-          <span>Ваш текст</span>
+          <span data-ru="Ваш текст">Sizning matningiz</span>
           <button id="copy" type="button">
             <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5q0-2 2-2h10q2 0 2 2v1"/></svg>
-            Скопировать
+            <span data-ru="Скопировать">Nusxa olish</span>
           </button>
         </div>
-        <p id="message" aria-live="polite">Здравствуйте! Хочу купить автомобиль. Какие машины сейчас есть в салоне?</p>
+        <p id="message" aria-live="polite">Assalomu alaykum! Avtomobil sotib olmoqchiman. Hozir salonda qanday mashinalar bor?</p>
         <div class="actions">
           <a class="call" href="tel:+998909101991"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 90 910 19 91</a>
           <a id="channel" href="https://instagram.com/auto.leader" target="_blank" rel="noopener noreferrer" aria-describedby="hint">
             Instagram<svg viewBox="0 0 24 24" class="icon up" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
         </div>
-        <p id="hint">При переходе в Instagram текст копируется для вас — его удобно вставить в сообщение. Можно и сразу позвонить.</p>
+        <p id="hint" data-ru="При переходе в Instagram текст копируется для вас — его удобно вставить в сообщение. Можно и сразу позвонить.">Instagramga o'tishda matn avtomatik nusxalanadi — uni xabarga osongina joylashtirasiz. Darhol qo'ng'iroq qilsangiz ham bo'ladi.</p>
         <p id="status" role="status"></p>
       </div>
     </section>
   </main>
   <footer class="wrap">
     <svg viewBox="0 0 60 32" aria-hidden="true"><use href="#brand"/></svg>
-    <span>Демо-концепт сайта для Auto Leader</span>
+    <span data-ru="Демо-концепт сайта для Auto Leader">Auto Leader uchun sayt demo-konsepti</span>
     <a href="https://yandex.ru/maps/org/auto_leader/44470129337/" target="_blank" rel="noopener noreferrer">
-      Ташкент на Яндекс Картах<svg viewBox="0 0 24 24" class="icon up" aria-hidden="true"><use href="#arrow"/></svg>
+      <span data-ru="Ташкент на Яндекс Картах">Toshkent Yandex Xaritalarda</span><svg viewBox="0 0 24 24" class="icon up" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   </footer>
 </body>

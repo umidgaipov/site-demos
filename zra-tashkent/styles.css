@@ -75,6 +75,28 @@ img { display: block; width: 100%; height: auto; }
 nav { gap: clamp(22px, 3vw, 56px); font-size: 15px; font-weight: 600; color: #d1d3d7; }
 .channel { gap: 10px; font-weight: 700; letter-spacing: -.025em; font-size: 19px; white-space: nowrap; }
 .channel .icon, .location .icon, .score span, .links .arrow { color: var(--signal); }
+.loc-txt { font-weight: inherit; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid #ffffff38;
+  border-radius: 4px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-btn {
+  font: 700 12px/1 var(--mono);
+  letter-spacing: .05em;
+  padding: 5px 8px;
+  border-radius: 2px;
+  color: #e7e9ed;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--signal);
+  color: var(--ink);
+}
+.lang-btn:focus-visible { outline-color: var(--signal); outline-offset: 2px; }
 
 /* Keep the markers in the coordinate system of the uncropped photograph. */
 .hero {
@@ -333,8 +355,10 @@ dialog .secondary { margin-top: 10px; color: white; background: var(--ink); }
 @media (max-width: 720px) {
   :root { --gutter: 5%; }
   nav { display: none; }
-  .mast-inner { height: 63px; }
-  .channel { font-size: clamp(14px, 3.85vw, 17px); gap: 6px; }
+  .mast-inner { height: 63px; gap: 10px; }
+  .lang-switch { margin-left: auto; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; }
+  .channel { font-size: clamp(13px, 3.6vw, 17px); gap: 6px; }
   .channel .icon { width: 16px; }
   .logo { font-size: clamp(18px, 5vw, 23px); gap: 6px; }
   .assembly { position: relative; top: auto; left: -7%; width: 114%; transform: none; }

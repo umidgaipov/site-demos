@@ -39,7 +39,26 @@ svg { display: block; flex: none; }
 }
 .mast, .foot { justify-content: space-between; }
 header { border-bottom: 1px solid #29163629; }
-.mast { min-height: clamp(74px, 6.4vw, 102px); }
+.mast { min-height: clamp(74px, 6.4vw, 102px); gap: 16px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.lang-btn {
+  padding: 5px 8px;
+  min-height: 28px;
+  font: 700 12px/1 var(--body);
+  letter-spacing: .03em;
+  color: var(--ink);
+  border-radius: 50px;
+}
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.lang-btn:focus-visible { outline: 3px solid #b21043; outline-offset: 2px; }
 .brand {
   font: 900 clamp(24px, 2vw, 32px)/1 var(--display);
   letter-spacing: -.032em;
@@ -297,10 +316,11 @@ a, button, .field { transition: background-color .2s, color .2s; }
 }
 @media (max-width: 740px) {
   .wrap { width: 90%; }
-  .mast { min-height: 68px; }
+  .mast { min-height: 68px; gap: 8px; }
   .mast .address, .intro { display: none; }
-  .brand { font-size: clamp(19px, 5.4vw, 27px); }
+  .brand { font-size: clamp(16px, 4.6vw, 24px); }
   .brand svg { width: 1.18em; }
+  .lang-btn { padding: 4px 7px; min-height: 26px; font-size: 11px; }
   .call { font-size: clamp(14px, 3.9vw, 17px); padding: .72em .8em; gap: .45em; }
   .layout { padding-block: 24px 30px; }
   .rating { font-size: clamp(13px, 3.55vw, 16px); }
@@ -335,6 +355,8 @@ a, button, .field { transition: background-color .2s, color .2s; }
 }
 @media (max-width: 400px) {
   .call { padding-inline: .6em; }
+  .lang-switch { padding: 1px; }
+  .lang-btn { padding: 4px 6px; min-height: 24px; font-size: 10.5px; }
   .channels a, .direct { font-size: 14px; }
   output { min-width: 0; padding-inline: 6px; }
 }

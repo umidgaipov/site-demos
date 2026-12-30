@@ -1,8 +1,38 @@
 (() => {
   'use strict';
 
-  const defaultGreeting = 'Здравствуйте! Хочу узнать стоимость кухни на заказ.';
   const sheet = document.querySelector('#brief');
+  const preview = document.querySelector('#message');
+  const status = document.querySelector('#copy-status');
+  const metaDesc = document.querySelector('meta[name="description"]');
+  let currentLang = 'uz';
+  let defaultStatus = status ? status.textContent : '';
+
+  const PAGE_META = {
+    uz: {
+      title: document.title,
+      description: metaDesc ? metaDesc.content : ''
+    },
+    ru: {
+      title: 'Кухни на заказ в Ташкенте — Yld Фурнитуре Ташкент',
+      description: 'Выберите планировку, укажите цвет фасадов и размеры кухни. Соберите запрос на расчёт для Yld Фурнитуре Ташкент.'
+    }
+  };
+
+  function cacheUzTexts() {
+    document.querySelectorAll('[data-ru]').forEach(el => {
+      el.dataset.uz = el.textContent;
+    });
+    document.querySelectorAll('[data-ru-html]').forEach(el => {
+      el.dataset.uzHtml = el.innerHTML;
+    });
+    document.querySelectorAll('[data-ru-aria]').forEach(el => {
+      el.dataset.uzAria = el.getAttribute('aria-label') || '';
+    });
+    document.querySelectorAll('[data-ru-alt]').forEach(el => {
+      el.dataset.uzAlt = el.getAttribute('alt') || '';
+    });
+  }
 
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -30,10 +60,72 @@
     return ok;
   }
 
+  function defaultGreeting() {
+    return currentLang === 'ru'
+      ? 'Здравствуйте! Хочу узнать стоимость кухни на заказ.'
+      : "Assalomu alaykum! Buyurtma asosidagi oshxona narxini bilmoqchiman.";
+  }
+
+  function updateMessage() {
+    if (!preview) return;
+    const form = sheet ? sheet.querySelector('form') : null;
+    const lines = [defaultGreeting()];
+    if (form) {
+      const plan = form.querySelector('[name="plan"]:checked');
+      const finish = form.querySelector('[name="finish"]:checked');
+      const sizes = form.elements.sizes.value.trim();
+      const notes = form.elements.notes.value.trim();
+
+      if (plan) {
+        lines.push((currentLang === 'ru' ? 'Планировка — ' : 'Joylashuv — ') + plan.labels[0].textContent.trim() + '.');
+      }
+      if (finish) {
+        lines.push(currentLang === 'ru'
+          ? 'По цвету и материалам нравится сочетание «' + finish.labels[0].textContent.trim() + '».'
+          : "Rang va materiallar bo'yicha «" + finish.labels[0].textContent.trim() + "» uyg'unligi yoqadi.");
+      }
+      if (sizes) lines.push((currentLang === 'ru' ? 'Длина стен (см) — ' : 'Devor uzunligi (sm) — ') + sizes);
+      if (notes) lines.push(notes);
+      lines.push(currentLang === 'ru'
+        ? 'Подскажите, пожалуйста, что ещё нужно для расчёта?'
+        : "Hisob uchun yana nima kerakligini ayting.");
+    }
+    preview.textContent = lines.join('\n');
+  }
+
+  function setLang(lang) {
+    currentLang = lang === 'ru' ? 'ru' : 'uz';
+    document.documentElement.lang = currentLang;
+    document.title = PAGE_META[currentLang].title;
+    if (metaDesc) metaDesc.setAttribute('content', PAGE_META[currentLang].description);
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+    });
+    document.querySelectorAll('[data-ru]').forEach(el => {
+      el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    });
+    document.querySelectorAll('[data-ru-html]').forEach(el => {
+      el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+    });
+    document.querySelectorAll('[data-ru-aria]').forEach(el => {
+      el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+    });
+    document.querySelectorAll('[data-ru-alt]').forEach(el => {
+      el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+    });
+    defaultStatus = status ? (currentLang === 'ru' ? status.dataset.ru : status.dataset.uz) : '';
+    if (status) status.textContent = defaultStatus;
+    updateMessage();
+  }
+
+  cacheUzTexts();
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+  });
+
   document.querySelectorAll('a[href^="https://t.me/"]:not([data-brief])').forEach(link => {
     link.addEventListener('click', () => {
-      const preview = document.querySelector('#message');
-      copyText((preview && preview.textContent.trim()) || defaultGreeting);
+      copyText((preview && preview.textContent.trim()) || defaultGreeting());
     });
   });
 
@@ -41,25 +133,6 @@
 
   const form = sheet.querySelector('form');
   const body = sheet.querySelector('.sheet-body');
-  const preview = sheet.querySelector('#message');
-  const status = sheet.querySelector('#copy-status');
-  const defaultStatus = status ? status.textContent : '';
-
-  function updateMessage() {
-    const lines = [defaultGreeting];
-    const plan = form.querySelector('[name="plan"]:checked');
-    const finish = form.querySelector('[name="finish"]:checked');
-    const sizes = form.elements.sizes.value.trim();
-    const notes = form.elements.notes.value.trim();
-
-    if (plan) lines.push('Планировка — ' + plan.labels[0].textContent.trim() + '.');
-    if (finish) lines.push('По цвету и материалам нравится сочетание «' + finish.labels[0].textContent.trim() + '».');
-    if (sizes) lines.push('Длина стен (см) — ' + sizes);
-    if (notes) lines.push(notes);
-    lines.push('Подскажите, пожалуйста, что ещё нужно для расчёта?');
-
-    preview.textContent = lines.join('\n');
-  }
 
   document.querySelectorAll('[data-brief]').forEach(link => {
     link.setAttribute('aria-haspopup', 'dialog');
@@ -93,12 +166,17 @@
     copyPromise.then(copied => {
       if (!status) return;
       status.textContent = copied
-        ? 'Текст скопирован в буфер. Вставьте его при обращении в Telegram-канале.'
-        : 'Не удалось скопировать автоматически — возьмите текст из блока «Текст сообщения».';
+        ? (currentLang === 'ru'
+          ? 'Текст скопирован в буфер. Вставьте его при обращении в Telegram-канале.'
+          : "Matn buferga nusxalandi. Telegram-kanalga murojaat qilganda uni joylang.")
+        : (currentLang === 'ru'
+          ? 'Не удалось скопировать автоматически — возьмите текст из блока «Текст сообщения».'
+          : "Avtomatik nusxalab bo'lmadi — matnni «Xabar matni» blokidan oling.");
     });
   });
   sheet.querySelector('.close').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', event => {
     if (event.target === sheet && event.clientX < sheet.getBoundingClientRect().left) sheet.close();
   });
+  updateMessage();
 })();

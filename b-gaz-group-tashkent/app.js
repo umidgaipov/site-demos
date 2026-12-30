@@ -11,33 +11,100 @@ const message = byId("message");
 const statusLine = byId("status");
 const telegramLink = byId("telegram");
 const whatsappLink = byId("whatsapp");
-const instruction = statusLine.textContent;
-
 const telegramBase = "https://t.me/+998981241807";
 const whatsappBase = "https://wa.me/998981241807";
 
-const units = {
-  tank: {
-    label: "Спросить о баллоне",
-    text: byId("explanation").textContent,
-    question: "Где можно разместить баллон и сколько места останется в багажнике?"
+const metaDesc = document.querySelector('meta[name="description"]');
+const uzTitle = document.title;
+const ruTitle = "Установка ГБО в Ташкенте | B-Gaz Group";
+const uzDesc = metaDesc ? metaDesc.content : "";
+const ruDesc = "Метан или пропан для вашего автомобиля. Посмотрите схему ГБО и задайте вопрос об установке в B-Gaz Group в Ташкенте.";
+let currentLang = "uz";
+
+const i18nData = {
+  uz: {
+    instruction: "Telegram yoki WhatsApp'da tayyor matn bilan chat ochiladi. Uni yuqoridagi tugma bilan ham nusxalashingiz mumkin.",
+    copied: "Matn nusxalandi. Uni Telegram yoki WhatsApp'da B-Gaz Group bilan yozishmaga joylashtiring.",
+    manual: "Ajratilgan matnni qo'lda nusxalang va B-Gaz Group bilan yozishmaga joylashtiring.",
+    greeting: "Assalomu alaykum!",
+    carPrefix: "Avtomobil — ",
+    gasHelp: "Gaz turini aniqlashtirmoqchiman.",
+    gasPrefix: "Gaz turi — ",
+    gasNames: { cng: "metan", lpg: "propan" },
+    questions: {
+      install: "Mashinamga qaysi to'plam mos keladi va o'rnatishga qanday yozilsa bo'ladi?",
+      compare: "Mashinam uchun qaysi biri yaxshiroq — metanmi yoki propan?"
+    },
+    units: {
+      tank: {
+        label: "Ballon haqida so'rash",
+        text: "Gaz ballonda saqlanadi. Tanlashda yukxonada qancha bo'sh joy qoldirishni xohlashingizni hisobga olish muhim.",
+        question: "Ballonni qayerga joylashtirish mumkin va yukxonada qancha joy qoladi?"
+      },
+      reducer: {
+        label: "Reduktor haqida so'rash",
+        text: "Reduktor gazni forsunkalarga uzatishdan oldin bosimni pasaytiradi. Tanlashda u dvigatel quvvatiga qarab hisoblanadi.",
+        question: "Mashinam uchun qaysi reduktor mos keladi?"
+      },
+      injectors: {
+        label: "Forsunkalar haqida so'rash",
+        text: "Forsunkalar gazni har bir silindrga me'yorlab beradi. Ular motor salt yurishda ham, tezlanishda ham tekis ishlashi uchun tanlanadi.",
+        question: "Modelim uchun qaysi gaz forsunkalari mos keladi?"
+      },
+      selector: {
+        label: "O'zgartirgich haqida so'rash",
+        text: "Salondagi tugma gaz yoki benzinni tanlash imkonini beradi va ballondagi yoqilg'i darajasini ko'rsatadi.",
+        question: "O'zgartirgich tugmasini salonda qayerga o'rnatish mumkin?"
+      }
+    }
   },
-  reducer: {
-    label: "Спросить о редукторе",
-    text: "Редуктор снижает давление газа перед подачей к форсункам. При подборе его рассчитывают под мощность двигателя.",
-    question: "Какой редуктор подойдёт для моей машины?"
-  },
-  injectors: {
-    label: "Спросить о форсунках",
-    text: "Форсунки дозируют газ для каждого цилиндра. Их подбирают так, чтобы мотор ровно работал на холостом ходу и при разгоне.",
-    question: "Какие газовые форсунки подойдут на мою модель?"
-  },
-  selector: {
-    label: "Спросить о переключателе",
-    text: "Кнопка в салоне позволяет выбирать газ или бензин и показывает уровень топлива в баллоне.",
-    question: "Куда можно установить кнопку переключения в салоне?"
+  ru: {
+    instruction: "Откроется чат в Telegram или WhatsApp с готовым текстом. Также можно скопировать его кнопкой выше.",
+    copied: "Текст скопирован. Вставьте его в переписку с B-Gaz Group в Telegram или WhatsApp.",
+    manual: "Скопируйте выделенный текст вручную и вставьте в переписку с B-Gaz Group.",
+    greeting: "Здравствуйте!",
+    carPrefix: "Автомобиль — ",
+    gasHelp: "Вид газа хочу уточнить.",
+    gasPrefix: "Вид газа — ",
+    gasNames: { cng: "метан", lpg: "пропан" },
+    questions: {
+      install: "Какой комплект подойдёт для моей машины и как записаться на установку?",
+      compare: "Что лучше подойдёт для моей машины — метан или пропан?"
+    },
+    units: {
+      tank: {
+        label: "Спросить о баллоне",
+        text: "В баллоне хранится газ. При подборе важно учесть, сколько места в багажнике вы хотите оставить свободным.",
+        question: "Где можно разместить баллон и сколько места останется в багажнике?"
+      },
+      reducer: {
+        label: "Спросить о редукторе",
+        text: "Редуктор снижает давление газа перед подачей к форсункам. При подборе его рассчитывают под мощность двигателя.",
+        question: "Какой редуктор подойдёт для моей машины?"
+      },
+      injectors: {
+        label: "Спросить о форсунках",
+        text: "Форсунки дозируют газ для каждого цилиндра. Их подбирают так, чтобы мотор ровно работал на холостом ходу и при разгоне.",
+        question: "Какие газовые форсунки подойдут на мою модель?"
+      },
+      selector: {
+        label: "Спросить о переключателе",
+        text: "Кнопка в салоне позволяет выбирать газ или бензин и показывает уровень топлива в баллоне.",
+        question: "Куда можно установить кнопку переключения в салоне?"
+      }
+    }
   }
 };
+
+const i18nNodes = Array.from(document.querySelectorAll("[data-ru], [data-ru-html], [data-ru-placeholder], [data-ru-aria], [data-ru-title], [data-ru-label]"));
+i18nNodes.forEach(el => {
+  if (el.hasAttribute("data-ru")) el.dataset.uz = el.textContent;
+  if (el.hasAttribute("data-ru-html")) el.dataset.uzHtml = el.innerHTML;
+  if (el.hasAttribute("data-ru-placeholder")) el.dataset.uzPlaceholder = el.getAttribute("placeholder") || "";
+  if (el.hasAttribute("data-ru-aria")) el.dataset.uzAria = el.getAttribute("aria-label") || "";
+  if (el.hasAttribute("data-ru-title")) el.dataset.uzTitle = el.getAttribute("title") || "";
+  if (el.hasAttribute("data-ru-label")) el.dataset.uzLabel = el.getAttribute("label") || "";
+});
 
 function drawScale(gas) {
   const scale = byId("scale");
@@ -71,24 +138,46 @@ function drawScale(gas) {
 }
 
 function updateDraft() {
+  const dict = i18nData[currentLang];
   const gas = document.querySelector('input[name="gas"]:checked').value;
-  const choice = gas === "cng" ? "Метан" : "Пропан";
-  const fuel = gas === "help" ? "Вид газа хочу уточнить." : "Вид газа — " + choice.toLowerCase() + ".";
-  const questions = {
-    install: "Какой комплект подойдёт для моей машины и как записаться на установку?",
-    compare: "Что лучше подойдёт для моей машины — метан или пропан?"
-  };
-  const question = questions[job.value] || units[job.value].question;
+  const fuel = gas === "help" ? dict.gasHelp : dict.gasPrefix + dict.gasNames[gas] + ".";
+  const question = dict.questions[job.value] || dict.units[job.value].question;
   const text = [
-    "Здравствуйте!",
-    car.value.trim() && "Автомобиль — " + car.value.trim() + ".",
+    dict.greeting,
+    car.value.trim() && dict.carPrefix + car.value.trim() + ".",
     fuel, question, details.value.trim()
   ].filter(Boolean).join("\n");
   message.textContent = text;
   const encoded = encodeURIComponent(text);
   telegramLink.href = telegramBase + "?text=" + encoded;
   whatsappLink.href = whatsappBase + "?text=" + encoded;
-  statusLine.textContent = instruction;
+  statusLine.textContent = dict.instruction;
+}
+
+function updatePartNote() {
+  const dict = i18nData[currentLang];
+  byId("explanation").textContent = dict.units[selected].text;
+  byId("ask-part").firstChild.textContent = dict.units[selected].label + " ";
+}
+
+function setLang(lang) {
+  currentLang = lang === "ru" ? "ru" : "uz";
+  document.documentElement.lang = currentLang;
+  document.title = currentLang === "ru" ? ruTitle : uzTitle;
+  if (metaDesc) metaDesc.setAttribute("content", currentLang === "ru" ? ruDesc : uzDesc);
+  i18nNodes.forEach(el => {
+    if (el.hasAttribute("data-ru")) el.textContent = currentLang === "ru" ? el.dataset.ru : el.dataset.uz;
+    if (el.hasAttribute("data-ru-html")) el.innerHTML = currentLang === "ru" ? el.dataset.ruHtml : el.dataset.uzHtml;
+    if (el.hasAttribute("data-ru-placeholder")) el.setAttribute("placeholder", currentLang === "ru" ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+    if (el.hasAttribute("data-ru-aria")) el.setAttribute("aria-label", currentLang === "ru" ? el.dataset.ruAria : el.dataset.uzAria);
+    if (el.hasAttribute("data-ru-title")) el.setAttribute("title", currentLang === "ru" ? el.dataset.ruTitle : el.dataset.uzTitle);
+    if (el.hasAttribute("data-ru-label")) el.setAttribute("label", currentLang === "ru" ? el.dataset.ruLabel : el.dataset.uzLabel);
+  });
+  document.querySelectorAll("[data-set-lang]").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.setLang === currentLang));
+  });
+  updatePartNote();
+  updateDraft();
 }
 
 function setFuel(value) {
@@ -107,8 +196,7 @@ let selected = "tank";
 parts.forEach(button => button.addEventListener("click", () => {
   selected = button.dataset.part;
   parts.forEach(part => part.setAttribute("aria-pressed", String(part === button)));
-  byId("explanation").textContent = units[selected].text;
-  byId("ask-part").firstChild.textContent = units[selected].label + " ";
+  updatePartNote();
 }));
 
 byId("ask-part").addEventListener("click", () => {
@@ -118,9 +206,10 @@ byId("ask-part").addEventListener("click", () => {
 
 function copyDraft() {
   const text = message.textContent;
+  const dict = i18nData[currentLang];
   const copied = () => {
     if (text === message.textContent) {
-      statusLine.textContent = "Текст скопирован. Вставьте его в переписку с B-Gaz Group в Telegram или WhatsApp.";
+      statusLine.textContent = dict.copied;
     }
   };
   const selectDraft = () => {
@@ -139,7 +228,7 @@ function copyDraft() {
     } catch (error) {
       // При запрете доступа оставляем текст выделенным для ручного копирования.
     }
-    statusLine.textContent = "Скопируйте выделенный текст вручную и вставьте в переписку с B-Gaz Group.";
+    statusLine.textContent = dict.manual;
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(copied, selectDraft);
@@ -148,5 +237,9 @@ function copyDraft() {
   }
 }
 
+document.querySelectorAll("[data-set-lang]").forEach(btn => {
+  btn.addEventListener("click", () => setLang(btn.dataset.setLang));
+});
 byId("copy").addEventListener("click", copyDraft);
 setFuel(document.querySelector('input[name="gas"]:checked').value);
+setLang("uz");

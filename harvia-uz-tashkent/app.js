@@ -228,31 +228,128 @@ pour.addEventListener('click', () => {
 const kind = document.querySelector('#kind');
 const site = document.querySelector('#site');
 const company = document.querySelector('#company');
+const sentence = document.querySelector('.sentence');
+const kindLabel = kind.parentElement;
+const siteLabel = site.parentElement;
+const companyLabel = company.parentElement;
 const statusText = document.querySelector('#status');
-const defaultStatus = statusText.textContent;
 const manual = document.querySelector('#manual');
-const siteNotes = [
-  'Прикиньте, сколько места во дворе можно отвести под баню.',
-  'Запишите длину, ширину и высоту комнаты, отметьте положение двери.',
-  'Подготовьте размеры пристройки и укажите, откуда будет вход в парную.'
-];
-const benchNotes = [
-  'Хотите два места лёжа или достаточно сидеть рядом?',
-  'Обсудите, нужно ли место, чтобы один человек мог лечь, пока двое сидят.',
-  'Подумайте, удобно ли будет всем четверым сидеть на одном уровне.',
-  'Прикиньте, сколько человек будут заходить в парную одновременно.'
-];
-function refresh() {
-  for (const choice of [kind, site, company]) {
-    choice.previousElementSibling.textContent = choice.value;
+const metaDesc = document.querySelector('meta[name="description"]');
+const uzTitle = document.title;
+const ruTitle = 'Строительство бань и саун в Ташкенте | Harvia. uz';
+const uzDesc = metaDesc ? metaDesc.content : '';
+const ruDesc = 'Harvia. uz, Ташкент. Обсудите строительство бани или сауны, место для парной и расположение полков.';
+
+const i18nData = {
+  uz: {
+    kinds: ['hammom', 'sauna'],
+    sites: ['hovlida', 'uyda', "qo'shimcha binoda"],
+    companies: ['ikki kishi', 'uch kishi', "to'rt kishi", "ko'pchilik bo'lib"],
+    siteNotes: [
+      "Hovlida {kind} uchun qancha joy ajratish mumkinligini chamalab ko'ring.",
+      "Xonaning uzunligi, eni va balandligini yozib oling, eshik o'rnini belgilang.",
+      "Qo'shimcha binoning o'lchamlarini tayyorlang va bug'xonaga kirish qayerdan bo'lishini ko'rsating."
+    ],
+    benchNotes: [
+      "Yotish uchun ikkita joy kerakmi yoki yonma-yon o'tirish yetarlimi?",
+      "Ikki kishi o'tirganda bir kishi yota olishi kerakmi — o'ylab ko'ring.",
+      "To'rt kishi bir qatorda o'tirishi qulay bo'lishini tekshiring.",
+      "Bug'xonaga bir vaqtning o'zida nechta odam kirishini chamalab ko'ring."
+    ],
+    defaultStatus: "O'tish paytida so'rovingiz nusxalanadi. Xabar yuborilmaydi.",
+    copied: "So'rov nusxalandi. Uni Instagram xabariga joylashtiring.",
+    manualCopy: "Avtomatik nusxalab bo'lmadi. Quyidagi matnni qo'lda nusxalang.",
+    request: (k, s, c) => `Assalomu alaykum! Toshkentda ${s} ${k} qurmoqchiman. ${c} bug'lanamiz. Bug'xona uchun qanday reja tavsiya qilasiz va sizga qanday o'lchamlar kerak?`
+  },
+  ru: {
+    kinds: ['баню', 'сауну'],
+    sites: ['на участке', 'в доме', 'в пристройке'],
+    companies: ['вдвоём', 'втроём', 'вчетвером', 'компанией'],
+    siteNotes: [
+      'Прикиньте, сколько места во дворе можно отвести под {kind}.',
+      'Запишите длину, ширину и высоту комнаты, отметьте положение двери.',
+      'Подготовьте размеры пристройки и укажите, откуда будет вход в парную.'
+    ],
+    benchNotes: [
+      'Хотите два места лёжа или достаточно сидеть рядом?',
+      'Обсудите, нужно ли место, чтобы один человек мог лечь, пока двое сидят.',
+      'Подумайте, удобно ли будет всем четверым сидеть на одном уровне.',
+      'Прикиньте, сколько человек будут заходить в парную одновременно.'
+    ],
+    defaultStatus: 'При переходе скопируем ваш запрос. Сообщение не отправляется.',
+    copied: 'Запрос скопирован. Вставьте его в сообщение в Instagram.',
+    manualCopy: 'Не удалось скопировать автоматически. Скопируйте текст ниже вручную.',
+    request: (k, s, c) => `Здравствуйте! Хочу построить ${k} ${s} в Ташкенте. Будем париться ${c}. Какую планировку парной вы посоветуете и какие размеры вам нужны?`
   }
-  const placeNote = siteNotes[site.selectedIndex].replace('баню', kind.value);
-  document.querySelector('.hint').textContent = placeNote + ' ' + benchNotes[company.selectedIndex];
-  manual.hidden = true;
-  statusText.textContent = defaultStatus;
+};
+
+const i18nNodes = Array.from(document.querySelectorAll('[data-ru], [data-ru-html], [data-ru-aria]'));
+i18nNodes.forEach(el => {
+  if (el.hasAttribute('data-ru')) el.dataset.uz = el.textContent;
+  if (el.hasAttribute('data-ru-html')) el.dataset.uzHtml = el.innerHTML;
+  if (el.hasAttribute('data-ru-aria')) el.dataset.uzAria = el.getAttribute('aria-label') || '';
+});
+
+let currentLang = 'uz';
+
+function applySelectLabels() {
+  const dict = i18nData[currentLang];
+  Array.from(kind.options).forEach((opt, i) => { opt.textContent = dict.kinds[i]; opt.value = dict.kinds[i]; });
+  Array.from(site.options).forEach((opt, i) => { opt.textContent = dict.sites[i]; opt.value = dict.sites[i]; });
+  Array.from(company.options).forEach((opt, i) => { opt.textContent = dict.companies[i]; opt.value = dict.companies[i]; });
 }
+
+function buildSentence() {
+  sentence.innerHTML = '';
+  if (currentLang === 'uz') {
+    sentence.append(
+      'Men ', siteLabel, ' ', kindLabel, ' qurmoqchiman.',
+      document.createElement('br'),
+      'Birga ', companyLabel, " bug'lanamiz."
+    );
+  } else {
+    sentence.append(
+      'Хочу построить ', kindLabel, ' ', siteLabel, '.',
+      document.createElement('br'),
+      'Будем париться ', companyLabel, '.'
+    );
+  }
+}
+
+function refresh() {
+  const dict = i18nData[currentLang];
+  for (const choice of [kind, site, company]) {
+    choice.previousElementSibling.textContent = choice.options[choice.selectedIndex].textContent;
+  }
+  const placeNote = dict.siteNotes[site.selectedIndex].replace('{kind}', kind.value);
+  document.querySelector('.hint').textContent = placeNote + ' ' + dict.benchNotes[company.selectedIndex];
+  manual.hidden = true;
+  statusText.textContent = dict.defaultStatus;
+}
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  document.title = currentLang === 'ru' ? ruTitle : uzTitle;
+  if (metaDesc) metaDesc.setAttribute('content', currentLang === 'ru' ? ruDesc : uzDesc);
+  i18nNodes.forEach(el => {
+    if (el.hasAttribute('data-ru')) el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    if (el.hasAttribute('data-ru-html')) el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+    if (el.hasAttribute('data-ru-aria')) el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  applySelectLabels();
+  buildSentence();
+  refresh();
+}
+
 for (const choice of [kind, site, company]) choice.addEventListener('change', refresh);
-refresh();
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
+setLang('uz');
 
 function copyManually(text) {
   manual.value = text;
@@ -271,7 +368,8 @@ function copyManually(text) {
 
 // Let the link open the channel normally, without delaying navigation on a permission prompt.
 document.querySelector('#channel').addEventListener('click', async () => {
-  const request = `Здравствуйте! Хочу построить ${kind.value} ${site.value} в Ташкенте. Будем париться ${company.value}. Какую планировку парной вы посоветуете и какие размеры вам нужны?`;
+  const dict = i18nData[currentLang];
+  const request = dict.request(kind.value, site.value, company.value);
   let copied;
   try {
     await navigator.clipboard.writeText(request);
@@ -280,7 +378,5 @@ document.querySelector('#channel').addEventListener('click', async () => {
     copied = copyManually(request);
   }
   manual.hidden = copied;
-  statusText.textContent = copied
-    ? 'Запрос скопирован. Вставьте его в сообщение в Instagram.'
-    : 'Не удалось скопировать автоматически. Скопируйте текст ниже вручную.';
+  statusText.textContent = copied ? dict.copied : dict.manualCopy;
 });

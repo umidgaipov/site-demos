@@ -143,7 +143,29 @@ h2 { font-size: clamp(48px, 5.7vw, 100px); }
 
 .mark svg { display: block; width: 100%; height: 100%; }
 nav { gap: clamp(18px, 2.5vw, 48px); }
-.direct { gap: clamp(20px, 2vw, 36px); }
+.direct { gap: clamp(14px, 1.8vw, 30px); flex-shrink: 0; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ffffff66;
+  border-radius: 3px;
+  padding: 2px;
+  background: #1c211f77;
+  flex-shrink: 0;
+}
+.lang-btn {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 2px;
+  color: #ffffffcc;
+  transition: background .18s, color .18s;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--leaf);
+  color: var(--ink);
+}
 .phone { white-space: nowrap; font-weight: 500; font-size: 16px; }
 .chat { gap: 16px; padding: 11px 17px; border: 1px solid #ffffff99; border-radius: 3px; white-space: nowrap; }
 .intro { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 58px 38px; }
@@ -411,8 +433,10 @@ summary { cursor: pointer; padding-block: 14px; }
 @media (max-width: 680px) {
   :root { --side: 20px; --space: 60px; }
   .mast { gap: 8px; min-height: 70px; }
-  .brand { font-size: 18px; gap: 8px; }
-  .phone { font-size: 14px; letter-spacing: -.035em; }
+  .brand { font-size: 18px; gap: 7px; }
+  .direct { gap: 8px; }
+  .lang-btn { font-size: 11px; padding: 4px 7px; }
+  .phone { font-size: 13px; letter-spacing: -.035em; }
   .chat { display: none; }
   .hero { min-height: clamp(535px, 76svh, 690px); }
   .hero-photo { object-position: 53% center; }

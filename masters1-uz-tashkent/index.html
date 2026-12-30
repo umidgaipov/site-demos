@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f2f4f5">
-  <title>Кузовной ремонт и покраска авто в Ташкенте · Masters1 uz</title>
+  <title data-ru="Кузовной ремонт и покраска авто в Ташкенте · Masters1 uz">Toshkentda avto kuzov ta'miri va bo'yash · Masters1 uz</title>
+  <meta name="description" content="Toshkentdagi Masters1 uz avtoservisida kuzov ta'miri va bo'yash. Zararlanishni belgilab, ustaga tayyor xabar yuboring." data-ru-content="Кузовной ремонт и покраска автомобилей в автосервисе Masters1 uz в Ташкенте. Отметьте повреждение и отправьте готовое сообщение мастеру.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -32,27 +33,33 @@
   </svg>
   <header class="wrap mast">
     <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Masters1 uz</div>
-    <div class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент</div>
-    <a class="score" href="https://yandex.ru/maps/org/masters1_uz/49620328399/" target="_blank" rel="noopener noreferrer" aria-label="Яндекс Карты, рейтинг 4,4, 5 оценок">
-      <svg aria-hidden="true"><use href="#star"/></svg><b>4,4</b><span>5 оценок</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+    <div class="place" data-ru-html="&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#pin&quot;/&gt;&lt;/svg&gt;Ташкент"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Toshkent</div>
+    <a class="score" href="https://yandex.ru/maps/org/masters1_uz/49620328399/" target="_blank" rel="noopener noreferrer" aria-label="Yandex Xaritalar, reyting 4,4, 5 ta baho" data-ru-aria="Яндекс Карты, рейтинг 4,4, 5 оценок">
+      <svg aria-hidden="true"><use href="#star"/></svg><b>4,4</b><span data-ru="5 оценок">5 ta baho</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
-    <a class="call" href="tel:+998335885505" aria-label="Позвонить +998 33 588 55 05">
-      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 33 588 55 05</span>
-    </a>
+    <div class="mast-actions">
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="call" href="tel:+998335885505" aria-label="Qo'ng'iroq qilish +998 33 588 55 05" data-ru-aria="Позвонить +998 33 588 55 05">
+        <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 33 588 55 05</span>
+      </a>
+    </div>
   </header>
 
   <main>
     <section aria-labelledby="title">
       <div class="wrap intro">
-        <h1 id="title"><span>Кузовной ремонт</span> <span>и покраска авто</span></h1>
+        <h1 id="title" data-ru-html="&lt;span&gt;Кузовной ремонт&lt;/span&gt; &lt;span&gt;и покраска авто&lt;/span&gt;"><span>Avto kuzov ta'miri</span> <span>va bo'yash</span></h1>
         <div class="lead">
-          <p>Задели крыло или поцарапали дверь? Покажите повреждение мастеру в чате.</p>
-          <a href="#damage" class="action">Обсудить ремонт<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p data-ru="Задели крыло или поцарапали дверь? Покажите повреждение мастеру в чате.">Qanotni urib oldingizmi yoki eshik tirnaldimi? Zararlanishni ustaga chatda ko'rsating.</p>
+          <a href="#damage" class="action" data-ru-html="Обсудить ремонт&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#arrow&quot;/&gt;&lt;/svg&gt;">Ta'mirni muhokama qilish<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
 
       <div class="studio">
-        <svg class="car" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Иллюстрация заднего крыла автомобиля с бликами на лаке">
+        <svg class="car" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lakdagi shu'lalar bilan avtomobilning orqa qanoti tasviri" data-ru-aria="Иллюстрация заднего крыла автомобиля с бликами на лаке">
           <defs>
             <linearGradient id="body" x1="0" y1="0" x2=".042" y2="1">
               <stop stop-color="var(--deep)"/><stop offset=".018" stop-color="var(--shine)"/>
@@ -135,7 +142,6 @@
           </defs>
           <g clip-path="url(#outline)">
             <path fill="url(#body)" d="M0 0h1600v560H0z"/>
-            <!-- Стойка, стекло и линия крыши -->
             <path d="M-20 7Q290 0 498 41T1011 153Q570 87 320 42T-20 12" fill="url(#haze)"/>
             <path d="M264 15C560 40 755 185 1104 164L1010 146 473 20Z" fill="url(#glass)"/>
             <path d="M416 32Q769 150 1007 153Q657 66 416 32" fill="url(#haze)" opacity=".52"/>
@@ -149,7 +155,6 @@
             <path d="M111 27 55 210" stroke="#94a4b0" opacity=".48"/>
             <path d="M395 92Q494 134 513 140L422 169Z" fill="#06080b"/>
             <path d="M0 227 450 177Q592 159 514 127" fill="none" stroke="#eef8ff" stroke-width="2" opacity=".55"/>
-            <!-- Плечо крыла и отражения -->
             <path d="M0 239C591 180 575 158 984 176C1242 190 1345 141 1600 158V560H0Z" fill="url(#side)"/>
             <ellipse cx="789" cy="243" rx="552" ry="101" fill="url(#paintGlow)"/>
             <path d="M0 269C431 229 593 137 1027 181Q715 160 528 209T0 277Z" fill="url(#haze)"/>
@@ -162,7 +167,6 @@
             <path d="M0 220 437 176Q717 72 993 161L1600 139V560H0Z" fill="url(#flank)"/>
             <path d="M930 174Q1102 184 1500 137L1600 146Q1456 146 1146 183Z" fill="url(#haze)"/>
             <path d="M1228 173Q1434 162 1518 139" stroke="white" opacity=".69" fill="none" stroke-width="3"/>
-            <!-- Зазор двери и утопленная ручка -->
             <path d="M424 186C444 204 480 226 462 283S387 447 399 568" fill="none" stroke="var(--shine)" stroke-width="7" opacity=".5"/>
             <path d="M422 185C442 204 478 226 460 283S385 447 397 568" fill="none" stroke="#16080e" stroke-width="4"/>
             <g transform="translate(243 287) rotate(-8)">
@@ -174,7 +178,6 @@
               <path d="M-93-7Q-71-19 92-13L-74-8Z" fill="white" opacity=".75"/>
               <path d="M60-15V2M70-7h12" stroke="#200e14" stroke-width="2.4"/>
             </g>
-            <!-- Лючок и шов бампера -->
             <g transform="translate(979 271) skewX(-7) rotate(-4)">
               <rect x="-64" y="-43" width="128" height="86" rx="23" fill="none" stroke="var(--shine)" opacity=".6" stroke-width="5"/>
               <rect x="-65" y="-44" width="128" height="86" rx="23" fill="none" stroke="#180711" stroke-width="3.5"/>
@@ -185,7 +188,6 @@
             <path d="M1155 405Q1480 430 1604 365V560H1113Z" fill="#03060a" opacity=".32" filter="url(#soft)"/>
             <path d="M1352 534Q1442 501 1600 481V521Z" fill="#030507" stroke="var(--dark)" stroke-width="4"/>
             <path d="M1397 522 1600 490V499Z" fill="#b21920"/>
-            <!-- Задний фонарь -->
             <path d="M1107 213Q1137 192 1219 184C1413 166 1485 138 1610 161V310Q1434 354 1289 322Z" fill="#08090e" stroke="#130d12" stroke-width="9" stroke-linejoin="round"/>
             <path d="M1113 211Q1460 140 1602 159V301Q1417 341 1293 316Z" fill="url(#lamp)"/>
             <path d="M1121 211Q1464 148 1602 164L1600 179Q1436 162 1121 211" fill="url(#chrome)" opacity=".85"/>
@@ -198,7 +200,6 @@
             <path d="M1118 207Q1449 138 1543 158L1281 241Z" fill="url(#haze)" opacity=".31"/>
             <path d="M1494 153 1483 321" stroke="#08050a" stroke-width="7"/>
             <path d="M1500 160 1489 319" stroke="#cdd2da" opacity=".44" stroke-width="2"/>
-            <!-- Арка, шина и диск -->
             <path d="M466 564C535 223 1036 182 1191 560Z" fill="var(--deep)" opacity=".3" filter="url(#soft)"/>
             <path d="M467 574C562 190 1081 221 1182 574Z" fill="url(#lip)"/>
             <path d="M471 560C557 231 1006 209 1163 526C1043 261 608 246 471 560" fill="url(#haze)" opacity=".77"/>
@@ -218,26 +219,26 @@
           </g>
         </svg>
         <fieldset class="paints">
-          <legend class="sr">Цвет автомобиля на иллюстрации</legend>
+          <legend class="sr" data-ru="Цвет автомобиля на иллюстрации">Tasvirdagi avtomobil rangi</legend>
           <div class="chips">
-            <label class="chip" data-tone="ruby"><input type="radio" name="paint" value="Рубин" aria-label="Рубин" title="Рубин" checked><i></i></label>
-            <label class="chip" data-tone="ocean"><input type="radio" name="paint" value="Океан" aria-label="Океан" title="Океан"><i></i></label>
-            <label class="chip" data-tone="titan"><input type="radio" name="paint" value="Титан" aria-label="Титан" title="Титан"><i></i></label>
-            <label class="chip" data-tone="amber"><input type="radio" name="paint" value="Янтарь" aria-label="Янтарь" title="Янтарь"><i></i></label>
-            <label class="chip" data-tone="cobalt"><input type="radio" name="paint" value="Кобальт" aria-label="Кобальт" title="Кобальт"><i></i></label>
+            <label class="chip" data-tone="ruby"><input type="radio" name="paint" value="Yoqut" data-ru="Рубин" aria-label="Yoqut" data-ru-aria="Рубин" title="Yoqut" data-ru-title="Рубин" checked><i></i></label>
+            <label class="chip" data-tone="ocean"><input type="radio" name="paint" value="Okean" data-ru="Океан" aria-label="Okean" data-ru-aria="Океан" title="Okean" data-ru-title="Океан"><i></i></label>
+            <label class="chip" data-tone="titan"><input type="radio" name="paint" value="Titan" data-ru="Титан" aria-label="Titan" data-ru-aria="Титан" title="Titan" data-ru-title="Титан"><i></i></label>
+            <label class="chip" data-tone="amber"><input type="radio" name="paint" value="Qahrabo" data-ru="Янтарь" aria-label="Qahrabo" data-ru-aria="Янтарь" title="Qahrabo" data-ru-title="Янтарь"><i></i></label>
+            <label class="chip" data-tone="cobalt"><input type="radio" name="paint" value="Kobalt" data-ru="Кобальт" aria-label="Kobalt" data-ru-aria="Кобальт" title="Kobalt" data-ru-title="Кобальт"><i></i></label>
           </div>
-          <div class="caption">Цвет на макете <output id="finish">Рубин</output></div>
+          <div class="caption"><span data-ru="Цвет на макете">Maketdagi rang</span> <output id="finish">Yoqut</output></div>
         </fieldset>
       </div>
     </section>
 
     <section id="damage" class="wrap consult" aria-labelledby="damage-title">
       <div class="selection">
-        <h2 id="damage-title">Что с кузовом?</h2>
-        <p>Отметьте одно или несколько повреждений.</p>
+        <h2 id="damage-title" data-ru="Что с кузовом?">Kuzovga nima bo'ldi?</h2>
+        <p data-ru="Отметьте одно или несколько повреждений.">Bir yoki bir nechta zararlanishni belgilang.</p>
         <div class="samples" role="group" aria-labelledby="damage-title">
           <label>
-            <input type="checkbox" value="царапина">
+            <input type="checkbox" value="tirnalish" data-ru-val="царапина">
             <span class="panel scratch">
               <svg viewBox="0 0 180 160" preserveAspectRatio="none" aria-hidden="true">
                 <path d="m14 112 67-31-6-1 86-30-75 31 7-1Z" fill="#270810"/>
@@ -245,38 +246,38 @@
                 <path d="m42 105 84-34-57 25Zm18-26 81-34-26 14Zm61-9 41-14-20 8Z" fill="#d4d3ce"/>
               </svg>
             </span>
-            <span class="choice">Царапина<i></i></span>
+            <span class="choice" data-ru-html="Царапина&lt;i&gt;&lt;/i&gt;">Tirnalish<i></i></span>
           </label>
           <label>
-            <input type="checkbox" value="вмятина">
+            <input type="checkbox" value="ezilish" data-ru-val="вмятина">
             <span class="panel dent"></span>
-            <span class="choice">Вмятина<i></i></span>
+            <span class="choice" data-ru-html="Вмятина&lt;i&gt;&lt;/i&gt;">Ezilish<i></i></span>
           </label>
           <label>
-            <input type="checkbox" value="скол">
+            <input type="checkbox" value="bo'yoq ko'chishi" data-ru-val="скол">
             <span class="panel chipmark">
               <svg viewBox="0 0 180 160" aria-hidden="true">
                 <path d="m92 84 7-10 6 2 5-7 8 6-1 10-7 3-8 9-9-3Zm-20-4 4-7 6-3 1 6-7 6Zm5 19 6-4 3 3-5 5Z" fill="url(#chrome)" stroke="#241d25" stroke-width="2"/>
                 <path d="m92 93 10 5 9-9 6-3M71 80l5 3 8-6" fill="none" stroke="#fff" stroke-width="1.8"/>
               </svg>
             </span>
-            <span class="choice">Скол<i></i></span>
+            <span class="choice" data-ru-html="Скол&lt;i&gt;&lt;/i&gt;">Bo'yoq ko'chishi<i></i></span>
           </label>
         </div>
       </div>
       <div class="contact">
-        <h3>Сообщение мастеру</h3>
+        <h3 data-ru="Сообщение мастеру">Ustaga xabar</h3>
         <div class="draft">
-          <p id="message" aria-live="polite">Здравствуйте! Хочу обсудить кузовной ремонт и покраску авто. Когда можно подъехать на осмотр?</p>
-          <button type="button" id="copy" aria-label="Скопировать сообщение" title="Скопировать сообщение">
+          <p id="message" aria-live="polite">Assalomu alaykum! Avto kuzov ta'miri va bo'yash bo'yicha maslahatlashmoqchiman. Ko'rikka qachon kelishim mumkin?</p>
+          <button type="button" id="copy" aria-label="Xabarni nusxalash" data-ru-aria="Скопировать сообщение" title="Xabarni nusxalash" data-ru-title="Скопировать сообщение">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></svg>
           </button>
         </div>
-        <p id="hint" role="status">В Telegram-канале или Instagram вставьте скопированный текст. В сообщении добавьте фото детали и модель авто.</p>
+        <p id="hint" role="status">Telegram-kanal yoki Instagramda nusxalangan matnni joylashtiring. Xabarga detal surati va avtomobil modelini ham qo'shing.</p>
         <div class="channels">
-          <a href="https://t.me/masters1_uz" target="_blank" rel="noopener noreferrer" data-copy>
+          <a href="https://t.me/masters1_uz" target="_blank" rel="noopener noreferrer" data-copy data-ru-html="&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M21.7 3.4c.6.3.5 1.5.3 2.4L19 20.2q-.3 1.8-2.2.9l-6.6-4.9q-1-.8.1-1.8l6.7-6.6q.6-.9-.6-.2L7.8 13q-1 .8-2.3.4L1.9 12q-1.5-.7.1-1.4L19.7 3.5q1.2-.5 2-.1Z&quot;/&gt;&lt;/svg&gt;Telegram-канал&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#arrow&quot;/&gt;&lt;/svg&gt;">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.4c.6.3.5 1.5.3 2.4L19 20.2q-.3 1.8-2.2.9l-6.6-4.9q-1-.8.1-1.8l6.7-6.6q.6-.9-.6-.2L7.8 13q-1 .8-2.3.4L1.9 12q-1.5-.7.1-1.4L19.7 3.5q1.2-.5 2-.1Z"/></svg>
-            Telegram-канал<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            Telegram-kanal<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
           <a href="https://www.instagram.com/masters1_uz" target="_blank" rel="noopener noreferrer" data-copy>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.6" r=".65"/></svg>
@@ -287,8 +288,8 @@
     </section>
   </main>
   <footer class="wrap">
-    <span>Демо-концепт сайта для Masters1 uz</span>
-    <a href="https://yandex.ru/maps/org/masters1_uz/49620328399/" target="_blank" rel="noopener noreferrer">Яндекс Карты<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <span data-ru="Демо-концепт сайта для Masters1 uz">Masters1 uz uchun sayt demo-konsepti</span>
+    <a href="https://yandex.ru/maps/org/masters1_uz/49620328399/" target="_blank" rel="noopener noreferrer" data-ru-html="Яндекс Карты&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#arrow&quot;/&gt;&lt;/svg&gt;">Yandex Xaritalar<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     <a href="tel:+998335885505">+998 33 588 55 05</a>
   </footer>
 </body>

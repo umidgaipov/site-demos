@@ -62,7 +62,28 @@ svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
 nav { margin-left: auto; gap: clamp(20px, 2.3vw, 48px); }
 nav a, .phone { padding-block: 12px; }
 .phone { font-weight: 600; white-space: nowrap; }
-.mast .primary { font-size: inherit; min-height: 48px; gap: 20px; padding-inline: 18px; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  padding: 2px;
+  background: var(--ice);
+  flex-shrink: 0;
+}
+.lang-btn {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 8px;
+  color: var(--gray);
+  transition: background .18s, color .18s;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.cta-short { display: none; }
+.mast .primary { font-size: inherit; min-height: 48px; gap: 20px; padding-inline: 18px; flex-shrink: 0; }
 .mast .primary svg { width: 17px; }
 h1 {
   margin: .22em 0 .235em -.055em;
@@ -291,7 +312,7 @@ textarea {
 }
 @media (max-width: 900px) {
   nav { display: none; }
-  .phone { margin-left: auto; }
+  .lang-switch { margin-left: auto; }
   .maps span { display: none; }
   .montage { height: 48vw; grid-template-columns: minmax(0,52fr) minmax(0,24fr) minmax(0,24fr); }
   .palette { padding: 12px; }
@@ -309,9 +330,12 @@ textarea {
   .frame { width: 90vw; }
   .mast { min-height: 74px; justify-content: space-between; gap: 8px; }
   .identity { gap: 8px; font-size: 12px; }
-  .identity svg { width: 37px; height: 35px; }
-  .mast .primary { padding-inline: 12px; gap: 9px; min-height: 43px; font-size: 13px; }
-  .mast .primary svg { width: 15px; }
+  .identity svg { width: 34px; height: 32px; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; }
+  .cta-full { display: none; }
+  .cta-short { display: inline; }
+  .mast .primary { padding-inline: 12px; gap: 8px; min-height: 40px; font-size: 13px; }
+  .mast .primary svg { width: 14px; }
   .phone, .maps { display: none; }
   h1 { font-size: 18vw; line-height: .91; margin: .4em 0 .32em -.045em; }
   .disciplines { font-size: 18px; flex-wrap: wrap; gap: 4px .55em; }

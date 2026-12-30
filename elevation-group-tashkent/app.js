@@ -11,6 +11,67 @@ const personal = document.querySelector('#personal');
 const send = document.querySelector('#send');
 const statusText = document.querySelector('#status');
 const manual = document.querySelector('#manual');
+const titleEl = document.querySelector('title');
+const metaDesc = document.querySelector('meta[name="description"]');
+
+const COPY = {
+  uz: {
+    greeting: "Assalomu alaykum! Elevation Group byurosi bilan loyihani muhokama qilmoqchiman.",
+    paletteLine: p => `Saytda «${p}» palitrasi yoqdi.`,
+    fallbackLine: "Nimadan boshlash yaxshiroq bo'lishini ayta olasizmi?",
+    selectedTasks: n => `Tanlangan vazifalar: ${n}`,
+    paletteSummary: p => `«${p}» palitrasi`,
+    emptySummary: "O'z savolingizdan boshlashingiz mumkin.",
+    manualHint: "Ajratilgan xabarni qo'lda nusxalang.",
+    igCopied: "Matn nusxalandi — uni Instagram direktiga joylashtiring.",
+    copied: "Matn nusxalandi."
+  },
+  ru: {
+    greeting: "Здравствуйте! Хочу обсудить проект с бюро Elevation Group.",
+    paletteLine: p => `На сайте мне понравилась палитра «${p}».`,
+    fallbackLine: "Подскажите, с чего лучше начать?",
+    selectedTasks: n => `Выбрано задач: ${n}`,
+    paletteSummary: p => `Палитра «${p}»`,
+    emptySummary: "Можно начать со своего вопроса.",
+    manualHint: "Скопируйте выделенное сообщение вручную.",
+    igCopied: "Текст скопирован — вставьте его в директ Instagram.",
+    copied: "Текст скопирован."
+  }
+};
+
+let currentLang = 'uz';
+let statusState = '';
+
+function snapshotUz() {
+  if (titleEl) titleEl.dataset.uz = titleEl.textContent;
+  if (metaDesc) metaDesc.dataset.uzContent = metaDesc.getAttribute('content') || '';
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    if (el.tagName !== 'TITLE' && el.dataset.uz === undefined) el.dataset.uz = el.textContent;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    if (el.dataset.uzHtml === undefined) el.dataset.uzHtml = el.innerHTML;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    if (el.dataset.uzAria === undefined) el.dataset.uzAria = el.getAttribute('aria-label') || '';
+  });
+  document.querySelectorAll('[data-ru-title]').forEach(el => {
+    if (el.dataset.uzTitle === undefined) el.dataset.uzTitle = el.getAttribute('title') || '';
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    if (el.dataset.uzPlaceholder === undefined) el.dataset.uzPlaceholder = el.getAttribute('placeholder') || '';
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    if (el.dataset.uzAlt === undefined) el.dataset.uzAlt = el.getAttribute('alt') || '';
+  });
+  document.querySelectorAll('[data-ru-val]').forEach(el => {
+    if (el.dataset.uzVal === undefined) el.dataset.uzVal = el.value;
+  });
+}
+
+function activePaletteLabel() {
+  const active = swatches.find(item => item.getAttribute('aria-pressed') === 'true') || swatches[0];
+  return currentLang === 'ru' ? active.dataset.ruAria : active.dataset.uzAria;
+}
 
 function message() {
   return [bodyText.textContent, personal.value.trim()].filter(Boolean).join('\n\n');
@@ -19,48 +80,92 @@ function message() {
 function resetStatus() {
   manual.hidden = true;
   manual.value = '';
+  statusState = '';
   statusText.textContent = '';
 }
 
 function compose() {
+  const t = COPY[currentLang];
   const sections = [];
   let total = 0;
   for (const group of groups) {
     const selected = [...group.querySelectorAll('input:checked')];
     if (!selected.length) continue;
     const title = group.querySelector('h3').textContent;
-    const goals = selected.map(input => input.value).join(', ');
+    const goals = selected.map(input =>
+      currentLang === 'ru' ? (input.dataset.ruVal || input.value) : (input.dataset.uzVal || input.value)
+    ).join(', ');
     sections.push(title + ' — ' + goals + '.');
     total += selected.length;
   }
 
+  chosen.textContent = activePaletteLabel();
   const palette = montage.dataset.tone === 'original' ? '' : chosen.textContent;
-  const lines = ['Здравствуйте! Хочу обсудить проект с бюро Elevation Group.'];
+  const lines = [t.greeting];
   if (sections.length) lines.push(sections.join('\n'));
-  if (palette) lines.push('На сайте мне понравилась палитра «' + palette + '».');
-  if (!sections.length && !palette) lines.push('Подскажите, с чего лучше начать?');
+  if (palette) lines.push(t.paletteLine(palette));
+  if (!sections.length && !palette) lines.push(t.fallbackLine);
   bodyText.textContent = lines.join('\n\n');
 
   const parts = [];
-  if (total) parts.push('Выбрано задач: ' + total);
-  if (palette) parts.push('Палитра «' + palette + '»');
-  summary.textContent = parts.join(' · ') || 'Можно начать со своего вопроса.';
+  if (total) parts.push(t.selectedTasks(total));
+  if (palette) parts.push(t.paletteSummary(palette));
+  summary.textContent = parts.join(' · ') || t.emptySummary;
   resetStatus();
 }
 
-async function copyMessage(successText) {
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  if (titleEl && titleEl.dataset.ru) {
+    document.title = currentLang === 'ru' ? titleEl.dataset.ru : titleEl.dataset.uz;
+  }
+  if (metaDesc && metaDesc.dataset.ruContent) {
+    metaDesc.setAttribute('content', currentLang === 'ru' ? metaDesc.dataset.ruContent : metaDesc.dataset.uzContent);
+  }
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    if (el.tagName !== 'TITLE') {
+      el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    }
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-title]').forEach(el => {
+    el.setAttribute('title', currentLang === 'ru' ? el.dataset.ruTitle : el.dataset.uzTitle);
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  compose();
+}
+
+async function copyMessage(mode) {
+  const t = COPY[currentLang];
+  const successText = mode === 'ig' ? t.igCopied : t.copied;
   const text = message();
   try {
     await navigator.clipboard.writeText(text);
     if (text !== message()) return;
     manual.hidden = true;
+    statusState = mode;
     statusText.textContent = successText;
   } catch {
     manual.value = message();
     manual.hidden = false;
     manual.focus();
     manual.select();
-    statusText.textContent = 'Скопируйте выделенное сообщение вручную.';
+    statusState = 'manual';
+    statusText.textContent = t.manualHint;
   }
 }
 
@@ -68,7 +173,6 @@ for (const swatch of swatches) {
   swatch.addEventListener('click', () => {
     for (const item of swatches) item.setAttribute('aria-pressed', String(item === swatch));
     montage.dataset.tone = swatch.dataset.key;
-    chosen.textContent = swatch.getAttribute('aria-label');
     compose();
   });
 }
@@ -84,11 +188,15 @@ letter.addEventListener('click', event => {
 });
 personal.addEventListener('input', resetStatus);
 send.addEventListener('click', () => {
-  copyMessage('Текст скопирован — вставьте его в директ Instagram.');
+  copyMessage('ig');
 });
 document.querySelector('#copy').addEventListener('click', () => {
-  copyMessage('Текст скопирован.');
+  copyMessage('btn');
 });
 
+snapshotUz();
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
 window.addEventListener('pageshow', compose);
-compose();
+setLang('uz');

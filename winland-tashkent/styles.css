@@ -30,11 +30,28 @@ a, button, summary, label, input { cursor: pointer; touch-action: manipulation; 
 .up { transform: rotate(-90deg); }
 .diagonal { transform: rotate(-45deg); }
 
-.masthead, .brand, nav, .chat, .action, .location, .zoom, .text-link, .base, .base a {
+.masthead, .brand, nav, .chat, .action, .location, .zoom, .text-link, .base, .base a, .lang-switch {
   display: flex;
   align-items: center;
 }
-.masthead { min-height: clamp(80px, 6.4vw, 108px); gap: clamp(16px, 1.8vw, 32px); }
+.masthead { min-height: clamp(80px, 6.4vw, 108px); gap: clamp(14px, 1.8vw, 28px); }
+.lang-switch {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: var(--sky);
+  flex-shrink: 0;
+}
+.lang-btn {
+  padding: 5px 8px;
+  border-radius: 100px;
+  font: 700 11.5px/1 var(--display);
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: white; }
+.lang-btn[aria-pressed="false"]:hover { background: #d5e6f3; color: var(--ink); }
 .brand {
   gap: .28em;
   font: 750 clamp(28px, 2.3vw, 40px)/1 var(--display);
@@ -267,10 +284,11 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 680px) {
   :root { --inset: 8px; --gutter: max(20px, 5vw); }
-  .masthead { gap: 10px; min-height: 70px; }
-  .brand { font-size: clamp(19px, 5.8vw, 28px); gap: .22em; }
-  .phone { font-size: clamp(13px, 3.9vw, 17px); letter-spacing: -.035em; padding-block: 13px; }
-  .chat, .zoom { width: 42px; height: 42px; padding: 0; justify-content: center; flex: none; }
+  .masthead { gap: 8px; min-height: 70px; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; }
+  .brand { font-size: clamp(18px, 5.2vw, 26px); gap: .2em; }
+  .phone { font-size: clamp(12.5px, 3.6vw, 16px); letter-spacing: -.035em; padding-block: 10px; }
+  .chat, .zoom { width: 38px; height: 38px; padding: 0; justify-content: center; flex: none; }
   .chat span, .zoom span { display: none; }
   .hero { min-height: clamp(536px, 122vw, 620px); align-items: end; }
   .vista { object-position: 73% center; }
@@ -300,6 +318,14 @@ html:has(dialog[open]) { overflow: hidden; }
   .number, address { margin: 8px 0; font-size: clamp(28px, 8.4vw, 40px); }
   .base { font-size: 12px; }
   .base a { gap: 4px; }
+}
+@media (max-width: 430px) {
+  :root { --gutter: 12px; }
+  .masthead { gap: 6px; }
+  .brand { font-size: 17px; }
+  .phone { font-size: 12px; }
+  .chat { width: 32px; height: 32px; }
+  .lang-btn { font-size: 10.5px; padding: 4px 5px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

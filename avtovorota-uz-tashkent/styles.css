@@ -110,6 +110,27 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
 .location svg, .jump .arrow, .star, .social .arrow { color: var(--flame); }
 .phone { font-size: 1.15em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .jump { white-space: nowrap; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-btn {
+  font: 700 12px/1 "Onest", Arial, sans-serif;
+  letter-spacing: .04em;
+  padding: 5px 8px;
+  border-radius: 2px;
+  color: var(--wine);
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--flame);
+  color: var(--white);
+}
+.lang-btn:focus-visible { outline-color: var(--wine); outline-offset: 2px; }
 .mast a, footer a { transition: color .2s; }
 .mast a:hover, footer a:hover { color: var(--flame); }
 
@@ -282,7 +303,7 @@ figcaption {
   font-size: clamp(14px, 1vw, 20px);
   letter-spacing: -.02em;
 }
-figcaption span { color: #724556; }
+figcaption span.cap-note { color: #724556; }
 .contacts { padding-block: clamp(60px, 6.6vw, 140px); gap: 32px; }
 address { margin: 1.1em 0 .6em; font-size: clamp(18px, 1.7vw, 34px); font-style: normal; letter-spacing: -.03em; }
 .map, .credit { color: #724556; font-size: clamp(14px, 1.1vw, 20px); }
@@ -325,9 +346,10 @@ textarea {
   .caption { padding-inline: 1.65vw; }
 }
 @media (max-width: 900px) {
-  .mast { justify-content: flex-start; gap: 30px; }
+  .mast { justify-content: flex-start; gap: 18px; }
   .location { display: none; }
-  .phone { margin-left: auto; }
+  .lang-switch { margin-left: auto; }
+  .phone { margin-left: 0; }
   .intro .action { font-size: 15px; gap: .9em; margin-top: .25em; }
   .panels { height: clamp(384px, 51vw, 450px); }
   .caption { gap: 8px; padding: 0 16px 24px; }
@@ -344,9 +366,10 @@ textarea {
   figure img { aspect-ratio: 1.78; }
 }
 @media (max-width: 700px) {
-  .mast { min-height: 68px; gap: 10px; }
-  .brand { font-size: clamp(16.5px, 4.9vw, 24px); }
-  .phone { font-size: clamp(12.5px, 3.6vw, 18px); }
+  .mast { min-height: 68px; gap: 8px; }
+  .brand { font-size: clamp(16px, 4.7vw, 23px); gap: .38em; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; }
+  .phone { font-size: clamp(12px, 3.3vw, 17px); }
   .jump { display: none; }
   .intro h1 { font-size: 11.25vw; line-height: 1.06; }
   h1 span { display: block; }
@@ -370,7 +393,7 @@ textarea {
   .tips h2 br { display: revert; }
   .tips .lead { margin-bottom: 22px; }
   figure img { aspect-ratio: 1.12; }
-  figcaption span { display: none; }
+  figcaption span.cap-note { display: none; }
   .contacts { align-items: start; flex-direction: column; padding-block: 50px; }
   .contacts h2 { font-size: 9.2vw; }
   .map { font-size: 14px; gap: .38em; }
@@ -378,6 +401,12 @@ textarea {
   .social { margin-top: 20px; }
   .credit { font-size: 13px; }
   .credit span:first-child { max-width: 24ch; }
+}
+@media (max-width: 420px) {
+  .mast { gap: 6px; }
+  .brand { font-size: 15px; gap: .3em; }
+  .lang-btn { font-size: 10.5px; padding: 4px 5px; }
+  .phone { font-size: 11.5px; }
 }
 @media (max-width: 390px) {
   .messengers .action { padding-inline: .72em; font-size: 15px; }

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#ff591f">
-  <title>Ремонт грузовиков в Ташкенте — Амортипро</title>
-  <meta name="description" content="Ремонт грузовых автомобилей в Ташкенте. Позвоните в Амортипро или опишите поломку и передайте заявку в удобный мессенджер.">
+  <title>Toshkentda yuk mashinalari ta'miri — Амортипро</title>
+  <meta name="description" content="Toshkentda yuk mashinalarini ta'mirlash. Амортипрога qo'ng'iroq qiling yoki nosozlikni yozib, qulay messenjerga yuboring.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -28,13 +28,17 @@
         <svg viewBox="0 0 64 40" aria-hidden="true"><use href="#amorti-mark"/></svg>
         Амортипро
       </div>
-      <nav aria-label="Навигация">
-        <a href="#request">Заявка на ремонт</a>
-        <a href="https://yandex.ru/maps/org/amortipro/239117911769/" target="_blank" rel="noopener noreferrer">На карте <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <nav aria-label="Navigatsiya" data-ru-aria="Навигация">
+        <a href="#request" data-ru="Заявка на ремонт">Ta'mirga ariza</a>
+        <a href="https://yandex.ru/maps/org/amortipro/239117911769/" target="_blank" rel="noopener noreferrer"><span data-ru="На карте">Xaritada</span> <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
       </nav>
-      <a class="phone" href="tel:+998909766740" aria-label="Позвонить +998 90 976 67 40">
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="phone" href="tel:+998909766740" aria-label="Qo'ng'iroq qilish +998 90 976 67 40" data-ru-aria="Позвонить +998 90 976 67 40">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#call"/></svg>
-        <span>+998 90 976 67 40</span>
+        <span class="num">+998 90 976 67 40</span><span class="mob" data-ru="Позвонить">Qo'ng'iroq</span>
       </a>
     </header>
 
@@ -45,11 +49,12 @@
             <svg viewBox="0 0 24 24" class="icon" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M12 23C10 20 3 14 3 10a9 9 0 1 1 18 0c0 4-7 10-9 13Zm-3-13a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
             </svg>
-            Ташкент
+            <span data-ru="Ташкент">Toshkent</span>
           </div>
           <h1 id="headline">
-            <span class="sr">Ремонт грузовиков</span>
-            <svg viewBox="0 0 575 230" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+            <span class="sr" data-ru="Ремонт грузовиков">Yuk mashinalari ta'miri</span>
+            <span class="hl-uz" aria-hidden="true">Yuk<br>mashinalari<br>ta'miri</span>
+            <svg class="hl-ru" viewBox="0 0 575 230" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
               <defs>
                 <path id="letter-r" d="M0 0h34q18 0 18 19v36q0 19-18 19H20v36H0zm20 18v38h7q5 0 5-6V24q0-6-5-6Z"/>
                 <path id="letter-o" d="M0 21Q0 0 22 0h8q22 0 22 21v68q0 21-22 21h-8Q0 110 0 89Zm20 3v62q0 6 6 6t6-6V24q0-6-6-6t-6 6Z"/>
@@ -79,12 +84,12 @@
           </h1>
         </div>
         <div class="action">
-          <p>Расскажите, что случилось с машиной и при какой нагрузке вы это заметили.</p>
-          <a class="cta" href="#request">Описать поломку
+          <p data-ru="Расскажите, что случилось с машиной и при какой нагрузке вы это заметили.">Mashinada nima bo'lganini va buni qaysi yuklama paytida sezganingizni yozing.</p>
+          <a class="cta" href="#request"><span data-ru="Описать поломку">Nosozlikni yozish</span>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
         </div>
-        <svg class="rig" viewBox="0 0 900 670" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Белый трёхосный седельный тягач с открытой рамой, вид спереди и сбоку">
+        <svg class="rig" viewBox="0 0 900 670" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ochiq ramali oq uch o'qli tyagach, old va yon tomondan ko'rinishi" data-ru-aria="Белый трёхосный седельный тягач с открытой рамой, вид спереди и сбоку">
           <defs>
             <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
               <circle cx="1.5" cy="1.5" r="1.25" fill="#102522"/>
@@ -228,16 +233,16 @@
       <section class="request" id="request" aria-labelledby="request-title">
         <div class="wrap">
           <div class="section-title">
-            <h2 id="request-title">Заявка на ремонт</h2>
+            <h2 id="request-title" data-ru="Заявка на ремонт">Ta'mirga ariza</h2>
             <span class="tread" aria-hidden="true"></span>
           </div>
           <div class="desk">
             <div class="load" data-load="">
-              <h3>Когда заметна поломка?</h3>
-              <div class="choices" role="group" aria-label="Нагрузка на машину">
-                <button type="button" data-mode="empty" aria-pressed="false">Без груза</button>
-                <button type="button" data-mode="full" aria-pressed="false">С грузом</button>
-                <button type="button" data-mode="both" aria-pressed="false">В обоих случаях</button>
+              <h3 data-ru="Когда заметна поломка?">Nosozlik qachon seziladi?</h3>
+              <div class="choices" role="group" aria-label="Mashina yuklamasi" data-ru-aria="Нагрузка на машину">
+                <button type="button" data-mode="empty" aria-pressed="false" data-ru="Без груза">Yuksiz</button>
+                <button type="button" data-mode="full" aria-pressed="false" data-ru="С грузом">Yuk bilan</button>
+                <button type="button" data-mode="both" aria-pressed="false" data-ru="В обоих случаях">Ikkala holatda ham</button>
               </div>
               <svg class="scale" viewBox="0 0 520 184" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
                 <defs>
@@ -268,25 +273,25 @@
                 </g>
                 <use href="#hub" x="102" y="127"/><use href="#hub" x="353" y="127"/><use href="#hub" x="409" y="127"/>
               </svg>
-              <p class="load-note">Если пока не знаете, пропустите этот пункт.</p>
+              <p class="load-note" data-ru="Если пока не знаете, пропустите этот пункт.">Hozircha aniq bilmasangiz, bu bandni o'tkazib yuboring.</p>
             </div>
 
             <div class="details">
-              <label for="vehicle">Какая у вас машина?</label>
-              <input id="vehicle" type="text" maxlength="80" placeholder="Тип грузовика или модель" autocomplete="off">
-              <label for="issue">Что случилось?</label>
-              <textarea id="issue" rows="3" maxlength="600" placeholder="Например, при разгоне слышен стук в районе заднего моста"></textarea>
+              <label for="vehicle" data-ru="Какая у вас машина?">Mashinangiz qanaqa?</label>
+              <input id="vehicle" type="text" maxlength="80" placeholder="Yuk mashinasi turi yoki modeli" data-ru-placeholder="Тип грузовика или модель" autocomplete="off">
+              <label for="issue" data-ru="Что случилось?">Nima bo'ldi?</label>
+              <textarea id="issue" rows="3" maxlength="600" placeholder="Masalan, tezlashganda orqa ko'prik tomondan taqillash eshitiladi" data-ru-placeholder="Например, при разгоне слышен стук в районе заднего моста"></textarea>
               <details>
-                <summary>Текст заявки</summary>
+                <summary data-ru="Текст заявки">Ariza matni</summary>
                 <p id="message"></p>
               </details>
-              <div class="channels" aria-label="Передать заявку">
+              <div class="channels" aria-label="Arizani yuborish" data-ru-aria="Передать заявку">
                 <a id="wa" href="https://wa.me/998909766740" target="_blank" rel="noopener noreferrer">WhatsApp<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
                 <a id="tg" href="https://t.me/amortipro" target="_blank" rel="noopener noreferrer">Telegram<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
                 <a id="ig" href="https://www.instagram.com/amortipro" target="_blank" rel="noopener noreferrer">Instagram<svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
               </div>
-              <p class="hint" role="status">В WhatsApp текст появится в чате. Для Telegram и Instagram он скопируется — вставьте его в сообщение.</p>
-              <textarea id="manual" aria-label="Текст для копирования вручную" rows="5" readonly hidden></textarea>
+              <p class="hint" role="status">WhatsAppda matn chatda paydo bo'ladi. Telegram va Instagram uchun nusxalanadi — uni xabarga joylang.</p>
+              <textarea id="manual" aria-label="Qo'lda nusxalash uchun matn" data-ru-aria="Текст для копирования вручную" rows="5" readonly hidden></textarea>
             </div>
           </div>
         </div>
@@ -302,12 +307,12 @@
           Амортипро
         </div>
         <a class="rating" href="https://yandex.ru/maps/org/amortipro/239117911769/" target="_blank" rel="noopener noreferrer">
-          <strong>★ 4,4</strong> 6 оценок на Яндекс Картах
+          <strong>★ 4,4</strong> <span data-ru="6 оценок на Яндекс Картах">Yandex Xaritalarda 6 ta baho</span>
           <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
         <a class="phone" href="tel:+998909766740">+998 90 976 67 40</a>
       </div>
-      <div class="fine">Демо-концепт сайта для Амортипро</div>
+      <div class="fine" data-ru="Демо-концепт сайта для Амортипро">Амортипро uchun sayt demo-konsepti</div>
     </div>
   </footer>
 </body>

@@ -53,6 +53,24 @@ p { font-size: clamp(16px, 1.2vw, 22px); line-height: 1.5; }
 .monogram { display: block; flex-shrink: 0; width: 40px; height: 34px; color: var(--peach); }
 .monogram svg { display: block; width: 100%; height: 100%; stroke-width: 2.4; stroke-linejoin: miter; }
 nav { gap: 2.2vw; margin-inline: auto; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid #ffffff40;
+  border-radius: 3px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.lang-btn {
+  padding: 5px 8px;
+  min-height: 28px;
+  font: 600 12px/1 Arial, "Helvetica Neue", sans-serif;
+  letter-spacing: .03em;
+  color: white;
+}
+.lang-btn[aria-pressed="true"] { background: var(--peach); color: var(--plum); }
+.lang-btn:focus-visible { outline: 2px solid #bc6238; outline-offset: 2px; }
 nav a, .phone { padding-block: 12px; }
 .phone { gap: 9px; white-space: nowrap; }
 .phone svg { color: var(--peach); }
@@ -320,9 +338,10 @@ noscript a { color: var(--peach); text-decoration: underline; }
   .brand { gap: 8px; font-size: 24px; }
   .brand small { font-size: 7px; letter-spacing: .04em; }
   .monogram { width: 29px; height: 25px; }
+  .lang-btn { padding: 4px 6px; min-height: 26px; font-size: 11px; }
   .phone { padding: 12px 6px; }
   .phone span, .project-link svg { display: none; }
-  .project-link { gap: 7px; font-size: 13px; }
+  .project-link { gap: 7px; font-size: 12px; }
   .intro { display: block; padding-block: 32px; }
   h1 { font-size: 10.7vw; margin: 20px 0; }
   .intro p { font-size: 15px; max-width: 29em; }
@@ -352,6 +371,14 @@ noscript a { color: var(--peach); text-decoration: underline; }
   .credit { margin-top: 42px; }
   .drawer-head { padding-block: 12px; }
   .drawer-head h2 { font-size: 34px; }
+}
+
+@media (max-width: 420px) {
+  .brand { font-size: 20px; }
+  .brand small { display: none; }
+  .lang-switch { padding: 1px; }
+  .lang-btn { padding: 4px 5px; min-height: 24px; font-size: 10.5px; }
+  .project-link { font-size: 11px; }
 }
 
 @media (max-height: 540px) {

@@ -45,7 +45,17 @@ header { position: relative; z-index: 2; border-bottom: 1px solid #ececf7 }
 .brand svg { width: 40px; height: 40px; color: var(--accent); flex: none }
 nav { gap: clamp(24px, 2.7vw, 44px); font-size: 15px; font-weight: 500 }
 nav a, .number { padding-block: 12px; white-space: nowrap }
-.direct { gap: clamp(18px, 2vw, 34px) }
+.direct { gap: clamp(14px, 1.8vw, 28px); flex-shrink: 0 }
+.lang-switch {
+  display: flex; align-items: center; gap: 2px; padding: 2px;
+  border-radius: 100px; border: 1px solid var(--line); background: var(--paper); flex-shrink: 0
+}
+.lang-btn {
+  padding: 5px 8px; border-radius: 100px; font-size: 11.5px; font-weight: 700;
+  line-height: 1; letter-spacing: .04em; color: var(--muted)
+}
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: white }
+.lang-btn[aria-pressed="false"]:hover { background: var(--tint); color: var(--accent) }
 .number { font-weight: 600; font-size: 16px; gap: 9px; letter-spacing: -.02em }
 .number .icon { display: none }
 .channel-btn {
@@ -232,10 +242,11 @@ footer h2 { font-family: inherit; font-size: 18px; letter-spacing: -.02em; margi
   .brand > span span { font-size: 9.5px; letter-spacing: .075em }
   .brand svg { width: 32px; height: 32px }
   .direct { gap: 8px }
-  .number { padding: 10px }
+  .lang-btn { font-size: 11px; padding: 4px 6px }
+  .number { padding: 8px }
   .number .icon { display: block }
   .number span { display: none }
-  .channel-btn { padding: 11px 15px; font-size: 14px; gap: 7px }
+  .channel-btn { padding: 10px 14px; font-size: 13.5px; gap: 6px }
   .channel-btn .icon { width: 17px; height: 17px }
   .hero { --photo: clamp(230px, 65vw, 320px) }
   .intro { padding: 42px 0 var(--photo) }
@@ -282,7 +293,17 @@ footer h2 { font-family: inherit; font-size: 18px; letter-spacing: -.02em; margi
   .contact-links { display: flex; gap: 22px }
   .end { min-height: 78px; font-size: 14px }
 }
-@media (max-width: 420px) {
+@media (max-width: 440px) {
+  :root { --gutter: 14px }
+  .bar { gap: 6px }
+  .brand { font-size: 15px; gap: 6px }
+  .brand svg { width: 28px; height: 28px }
+  .brand > span span { font-size: 8.5px }
+  .direct { gap: 6px }
+  .lang-btn { font-size: 10.5px; padding: 4px 5px }
+  .number { padding: 6px }
+  .channel-btn { width: 34px; height: 34px; padding: 0; justify-content: center }
+  .channel-btn span { display: none }
   .actions { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px }
   .actions .button { padding-inline: 4px; gap: 6px }
 }

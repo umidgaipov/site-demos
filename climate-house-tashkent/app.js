@@ -33,9 +33,25 @@ for (let i = 0; i < 38; i++) {
   }
 }
 
+let currentLang = 'uz';
+const metaDesc = document.querySelector('meta[name="description"]');
+const uzTitle = document.title;
+const ruTitle = 'Climate House — кондиционеры и вентиляция в Ташкенте';
+const uzDesc = metaDesc ? metaDesc.content : '';
+const ruDesc = 'Кондиционеры и системы вентиляции в Ташкенте. Опишите свою задачу или позвоните в Climate House.';
+const i18nNodes = Array.from(document.querySelectorAll('[data-ru], [data-ru-html], [data-ru-placeholder], [data-ru-aria]'));
+i18nNodes.forEach(el => {
+  if (el.hasAttribute('data-ru')) el.dataset.uz = el.textContent;
+  if (el.hasAttribute('data-ru-html')) el.dataset.uzHtml = el.innerHTML;
+  if (el.hasAttribute('data-ru-placeholder')) el.dataset.uzPlaceholder = el.getAttribute('placeholder') || '';
+  if (el.hasAttribute('data-ru-aria')) el.dataset.uzAria = el.getAttribute('aria-label') || '';
+});
+
 function setRunning(running) {
   drawing.classList.toggle('running', running);
-  const label = running ? 'Остановить движение воздуха' : 'Показать движение воздуха';
+  const label = currentLang === 'ru'
+    ? (running ? 'Остановить движение воздуха' : 'Показать движение воздуха')
+    : (running ? "Havo harakatini to'xtatish" : "Havo harakatini ko'rsatish");
   motion.setAttribute('aria-label', label);
   motion.title = label;
 }
@@ -56,18 +72,49 @@ document.querySelector('.builder').hidden = false;
 function renderRequest() {
   const place = questions.querySelector('[name="place"]:checked');
   const stage = questions.querySelector('[name="stage"]:checked');
-  const needs = Array.from(questions.querySelectorAll('[name="need"]:checked'), input => input.value);
+  const isRu = currentLang === 'ru';
+  const getVal = el => (isRu && el.dataset.ruValue ? el.dataset.ruValue : el.value);
+  const needs = Array.from(questions.querySelectorAll('[name="need"]:checked'), getVal);
   const lastNeed = needs.pop();
-  const task = needs.length ? needs.join(', ') + ' и ' + lastNeed : lastNeed;
-  const lines = ['Здравствуйте!'];
-  if (place) lines.push('Объект: ' + place.value.toLowerCase() + ', Ташкент.');
-  lines.push(task ? 'Хочу обсудить ' + task + '.' : 'Нужна консультация по кондиционированию и вентиляции.');
-  if (stage) lines.push(stage.value);
+  const conj = isRu ? ' и ' : ' va ';
+  const task = needs.length ? needs.join(', ') + conj + lastNeed : lastNeed;
+  const lines = [isRu ? 'Здравствуйте!' : 'Assalomu alaykum!'];
+  if (place) {
+    lines.push(isRu
+      ? 'Объект: ' + getVal(place).toLowerCase() + ', Ташкент.'
+      : 'Obyekt: ' + getVal(place) + ', Toshkent.');
+  }
+  lines.push(task
+    ? (isRu ? 'Хочу обсудить ' + task + '.' : task + ' masalasini muhokama qilmoqchiman.')
+    : (isRu ? 'Нужна консультация по кондиционированию и вентиляции.' : "Konditsionerlash va ventilyatsiya bo'yicha maslahat kerak."));
+  if (stage) lines.push(getVal(stage));
   if (note.value.trim()) lines.push(note.value.trim());
-  lines.push('Какие данные вам нужны для начала работы?');
+  lines.push(isRu ? 'Какие данные вам нужны для начала работы?' : "Ishni boshlash uchun sizga qanday ma'lumotlar kerak?");
   message.textContent = lines.join('\n');
   statusLine.textContent = '';
 }
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  document.title = currentLang === 'ru' ? ruTitle : uzTitle;
+  if (metaDesc) metaDesc.setAttribute('content', currentLang === 'ru' ? ruDesc : uzDesc);
+  i18nNodes.forEach(el => {
+    if (el.hasAttribute('data-ru')) el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+    if (el.hasAttribute('data-ru-html')) el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+    if (el.hasAttribute('data-ru-placeholder')) el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+    if (el.hasAttribute('data-ru-aria')) el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  setRunning(drawing.classList.contains('running'));
+  renderRequest();
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
 
 questions.addEventListener('input', renderRequest);
 document.querySelectorAll('[data-need]').forEach(link => {
@@ -76,7 +123,7 @@ document.querySelectorAll('[data-need]').forEach(link => {
     renderRequest();
   });
 });
-renderRequest();
+setLang('uz');
 window.addEventListener('pageshow', renderRequest);
 
 function copySelection() {
@@ -101,8 +148,8 @@ function copyRequest() {
   function report(success) {
     if (draft === message.textContent) {
       statusLine.textContent = success
-        ? 'Заявка скопирована. Вставьте текст в сообщение.'
-        : 'Скопируйте текст заявки вручную — браузер не дал доступ к буферу.';
+        ? (currentLang === 'ru' ? 'Заявка скопирована. Вставьте текст в сообщение.' : "Ariza nusxalandi. Matnni xabarga joylashtiring.")
+        : (currentLang === 'ru' ? 'Скопируйте текст заявки вручную — браузер не дал доступ к буферу.' : "Ariza matnini qo'lda nusxalang — brauzer buferga ruxsat bermadi.");
     }
   }
   if (navigator.clipboard && window.isSecureContext) {

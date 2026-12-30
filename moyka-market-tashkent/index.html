@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#faf8f1">
-  <title>Moyka Market — детейлинг в Ташкенте</title>
-  <meta name="description" content="Отметьте на фото, какой уход нужен автомобилю, и обсудите стоимость и удобное время с Moyka Market в Ташкенте.">
+  <title data-ru="Moyka Market — детейлинг в Ташкенте">Moyka Market — Toshkentda deteyling</title>
+  <meta name="description" content="Suratda avtomobilga qanday parvarish kerakligini belgilang va narx hamda qulay vaqtni Toshkentdagi Moyka Market bilan muhokama qiling." data-ru-content="Отметьте на фото, какой уход нужен автомобилю, и обсудите стоимость и удобное время с Moyka Market в Ташкенте.">
   <link rel="canonical" href="https://umidgaipov.github.io/site-demos/moyka-market-tashkent/">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -26,13 +26,17 @@
   </svg>
   <header class="shell mast">
     <a href="#care" class="logo" aria-label="Moyka Market"><svg aria-hidden="true"><use href="#mark"/></svg><span>Moyka Market</span></a>
-    <nav aria-label="Навигация">
-      <a href="#care">Выбрать уход</a>
-      <a href="#contacts">Контакты</a>
+    <nav aria-label="Navigatsiya" data-ru-aria="Навигация">
+      <a href="#care" data-ru="Выбрать уход">Parvarish tanlash</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
     </nav>
-    <a class="channel-link" href="https://t.me/karcherservis" target="_blank" rel="noopener noreferrer" data-copy-contact>Telegram-канал</a>
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="channel-link" href="https://t.me/karcherservis" target="_blank" rel="noopener noreferrer" data-copy-contact data-ru="Telegram-канал">Telegram kanal</a>
     <div class="social">
-      <a href="https://t.me/karcherservis" target="_blank" rel="noopener noreferrer" aria-label="Telegram-канал Moyka Market" data-copy-contact><svg aria-hidden="true"><use href="#plane"/></svg></a>
+      <a href="https://t.me/karcherservis" target="_blank" rel="noopener noreferrer" aria-label="Moyka Market Telegram kanali" data-ru-aria="Telegram-канал Moyka Market" data-copy-contact><svg aria-hidden="true"><use href="#plane"/></svg></a>
     </div>
   </header>
 
@@ -41,30 +45,30 @@
       <div class="intro">
         <a class="rating" href="https://yandex.ru/maps/org/moyka_market/145412621487/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5 1.2-7-5-5 7-1Z"/></svg>
-          <b>4,9</b><span>17 оценок на Яндекс Картах</span>
+          <b>4,9</b><span data-ru="17 оценок на Яндекс Картах">17 ta baho Yandex Xaritalarda</span>
           <svg aria-hidden="true"><use href="#external"/></svg>
         </a>
-        <h1 id="title">Детейлинг<br>в Ташкенте</h1>
-        <p id="instruction">Что хочется привести в порядок? Отметьте на фото одну или несколько зон.</p>
+        <h1 id="title" data-ru-html="Детейлинг<br>в Ташкенте">Toshkentda<br>deteyling</h1>
+        <p id="instruction" data-ru="Что хочется привести в порядок? Отметьте на фото одну или несколько зон.">Nimani tartibga keltirmoqchisiz? Suratda bir yoki bir nechta hududni belgilang.</p>
       </div>
 
-      <div class="car" role="group" aria-label="Выбор ухода за автомобилем" aria-describedby="instruction">
-        <img class="overview" src="assets/detailing-hero.webp" alt="Чёрный внедорожник под световыми сотами" width="1344" height="756" fetchpriority="high">
-        <button class="spot bodywork" type="button" data-zone="body" aria-pressed="false"><span>Кузов</span></button>
-        <button class="spot interior" type="button" data-zone="interior" aria-pressed="false"><span>Салон</span></button>
-        <button class="spot rims" type="button" data-zone="rims" aria-pressed="false"><span>Диски</span></button>
+      <div class="car" role="group" aria-label="Avtomobil parvarishini tanlash" data-ru-aria="Выбор ухода за автомобилем" aria-describedby="instruction">
+        <img class="overview" src="assets/detailing-hero.webp" alt="Yoritish panjarasi ostidagi qora yo'ltanlamas" data-ru-alt="Чёрный внедорожник под световыми сотами" width="1344" height="756" fetchpriority="high">
+        <button class="spot bodywork" type="button" data-zone="body" aria-pressed="false"><span data-ru="Кузов">Kuzov</span></button>
+        <button class="spot interior" type="button" data-zone="interior" aria-pressed="false"><span data-ru="Салон">Salon</span></button>
+        <button class="spot rims" type="button" data-zone="rims" aria-pressed="false"><span data-ru="Диски">Disklar</span></button>
         <button class="lens" type="button" data-zone="polish" aria-pressed="false">
           <img src="assets/detailing-polish.webp" alt="" width="1344" height="756">
-          <span>Полировка</span>
+          <span data-ru="Полировка">Polirovka</span>
         </button>
       </div>
 
       <div class="invitation">
         <button class="action" id="discuss" type="button" aria-haspopup="dialog">
-          Обсудить уход
+          <span data-ru="Обсудить уход">Parvarishni muhokama qilish</span>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 11c0 4.6-3.8 8-8.5 8-1.1 0-2.1-.2-3-.5L3 21l1.4-5.2A7.5 7.5 0 0 1 3.5 11a8.5 8.5 0 0 1 17 0Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>
         </button>
-        <p id="selection" role="status">Можно попросить совет по уходу</p>
+        <p id="selection" role="status">Parvarish bo'yicha maslahat so'rashingiz mumkin</p>
       </div>
     </section>
 
@@ -74,47 +78,51 @@
         <path d="M30 15q1 16 16 17-15 1-16 17-1-16-16-17 15-1 16-17Z" fill="currentColor" stroke="none"/>
         <path d="M45 13v10m-5-5h10"/>
       </svg>
-      <h2 id="note-title">Как снять деталь</h2>
-      <p id="tip" aria-live="polite">Сделайте общий кадр, затем подойдите ближе. Прикрепите оба снимка в чате, чтобы показать, где именно нужен уход.</p>
+      <h2 id="note-title" data-ru="Как снять деталь">Qismni qanday suratga olish kerak</h2>
+      <p id="tip" aria-live="polite">Umumiy kadr oling, so'ng yaqinroq boring. Qayerga parvarish kerakligini ko'rsatish uchun ikkala suratni chatga biriktiring.</p>
     </aside>
   </main>
 
   <footer class="shell" id="contacts">
     <div class="directory">
       <div>
-        <h2>Детейлинг Moyka Market</h2>
+        <h2 data-ru="Детейлинг Moyka Market">Moyka Market deteyling</h2>
         <a class="map" href="https://yandex.ru/maps/org/moyka_market/145412621487/" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#location"/></svg>Ташкент · Яндекс Карты<svg aria-hidden="true"><use href="#external"/></svg>
+          <svg aria-hidden="true"><use href="#location"/></svg><span data-ru="Ташкент · Яндекс Карты">Toshkent · Yandex Xaritalar</span><svg aria-hidden="true"><use href="#external"/></svg>
         </a>
       </div>
-      <a class="contact" href="https://t.me/karcherservis" target="_blank" rel="noopener noreferrer" data-copy-contact><span>Telegram-канал</span>@karcherservis</a>
+      <a class="contact" href="https://t.me/karcherservis" target="_blank" rel="noopener noreferrer" data-copy-contact><span data-ru="Telegram-канал">Telegram kanal</span>@karcherservis</a>
     </div>
-    <p class="signature">Демо-концепт сайта для Moyka Market</p>
+    <p class="signature" data-ru="Демо-концепт сайта для Moyka Market">Moyka Market uchun sayt demo-konsepti</p>
   </footer>
 
   <dialog id="inquiry" aria-labelledby="inquiry-title">
-    <button class="close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
-    <h2 id="inquiry-title">Обсудить уход</h2>
+    <button class="close" type="button" aria-label="Yopish" data-ru-aria="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <h2 id="inquiry-title" data-ru="Обсудить уход">Parvarishni muhokama qilish</h2>
     <div class="chosen">
       <p id="subject"></p>
-      <button id="edit" type="button">Изменить</button>
+      <button id="edit" type="button" data-ru="Изменить">O'zgartirish</button>
     </div>
-    <label for="vehicle">Класс автомобиля</label>
+    <label for="vehicle" data-ru="Класс автомобиля">Avtomobil klassi</label>
     <select id="vehicle">
-      <option value="">Не указывать</option>
-      <option>Седан</option><option>Кроссовер</option><option>Внедорожник</option>
-      <option>Хэтчбек</option><option>Минивэн</option><option>Другой</option>
+      <option value="" data-ru="Не указывать">Ko'rsatmaslik</option>
+      <option value="sedan" data-ru="Седан">Sedan</option>
+      <option value="crossover" data-ru="Кроссовер">Krossover</option>
+      <option value="suv" data-ru="Внедорожник">Yo'ltanlamas</option>
+      <option value="hatchback" data-ru="Хэтчбек">Xetchbek</option>
+      <option value="minivan" data-ru="Минивэн">Miniven</option>
+      <option value="other" data-ru="Другой">Boshqa</option>
     </select>
-    <label for="question">Что вы заметили?</label>
-    <textarea id="question" rows="2" maxlength="320" placeholder="Например, на солнце видны мелкие царапины"></textarea>
-    <label for="visit">Когда удобно приехать?</label>
-    <input id="visit" type="text" maxlength="90" placeholder="Укажите день или время по желанию">
-    <p class="guide">Скопируем текст заявки и откроем Telegram-канал, чтобы вы могли вставить сообщение и приложить фото.</p>
+    <label for="question" data-ru="Что вы заметили?">Nima sezdingiz?</label>
+    <textarea id="question" rows="2" maxlength="320" placeholder="Masalan, quyoshda mayda tirnalishlar ko'rinyapti" data-ru-placeholder="Например, на солнце видны мелкие царапины"></textarea>
+    <label for="visit" data-ru="Когда удобно приехать?">Qachon kelish qulay?</label>
+    <input id="visit" type="text" maxlength="90" placeholder="Xohishga ko'ra kun yoki vaqtni kiriting" data-ru-placeholder="Укажите день или время по желанию">
+    <p class="guide" data-ru="Скопируем текст заявки и откроем Telegram-канал, чтобы вы могли вставить сообщение и приложить фото.">So'rov matnini nusxalab, Telegram kanalni ochamiz — xabarni joylashtirib, surat biriktira olasiz.</p>
     <div class="channels">
-      <a class="action" id="telegram" href="https://t.me/karcherservis" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#plane"/></svg>Открыть Telegram-канал</a>
+      <a class="action" id="telegram" href="https://t.me/karcherservis" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#plane"/></svg><span data-ru="Открыть Telegram-канал">Telegram kanalni ochish</span></a>
     </div>
     <p id="feedback" role="status"></p>
-    <textarea id="manual" aria-label="Сообщение для копирования" rows="4" readonly hidden></textarea>
+    <textarea id="manual" aria-label="Nusxalash uchun xabar" data-ru-aria="Сообщение для копирования" rows="4" readonly hidden></textarea>
   </dialog>
 </body>
 </html>

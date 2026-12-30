@@ -75,6 +75,38 @@ svg { display: block; }
   margin-left: auto;
   min-height: 44px;
 }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgb(32 23 43 / 45%);
+  border-radius: 99px;
+  padding: 2px;
+  gap: 2px;
+  background: rgb(255 243 218 / 22%);
+}
+.lang-btn {
+  font: 700 12px/1 var(--display);
+  letter-spacing: .04em;
+  padding: 6px 9px;
+  border-radius: 99px;
+  color: var(--ink);
+  min-height: 0;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--light);
+}
+.lang-btn:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+html[lang="uz"] .type-ru { display: none; }
+html[lang="ru"] .type-uz { display: none; }
+.type-uz {
+  display: block;
+  font: 800 6.5vw/0.94 var(--display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
 .score svg:first-child { width: 1.13em; fill: currentColor; }
 .score b { font-size: 1.2em; }
 .score span { font-weight: 400; margin-left: .28em; }
@@ -211,20 +243,23 @@ footer a { margin-left: auto; color: var(--light); }
 @media (max-width: 700px) {
   .mast {
     display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "brand phone" "city score";
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand brand phone" "city lang score";
     min-height: 0;
-    padding-top: 13px;
-    gap: 4px 8px;
+    padding: 13px 0 10px;
+    gap: 6px 8px;
     border: 0;
   }
   .identity { grid-area: brand; font-size: clamp(13px, 3.7vw, 18px); }
   .mast .call { grid-area: phone; justify-self: end; }
   .city { grid-area: city; }
-  .score { grid-area: score; gap: 4px; }
+  .lang-switch { grid-area: lang; justify-self: center; }
+  .lang-btn { font-size: 11px; padding: 4px 7px; }
+  .score { grid-area: score; gap: 4px; margin-left: 0; justify-self: end; }
   .scene { height: auto; padding-bottom: 81vw; }
   .intro { border-top: 1px solid rgb(32 23 43 / 40%); padding-top: 7vw; }
   .type { width: 100%; transform: scaleY(1.32); transform-origin: top; }
+  .type-uz { font-size: 10.6vw; line-height: 0.96; }
   .directions { margin-top: 12vw; gap: 2.4vw; }
   .directions a { flex: 1; padding: 0; gap: .55em; font-size: clamp(15px, 4vw, 20px); min-height: max(48px, 10vw); }
   .horizon { width: 153%; }
@@ -243,6 +278,7 @@ footer a { margin-left: auto; color: var(--light); }
 @media (max-width: 460px) {
   .mast .call { padding: 0 11px; font-size: 13px; }
   .mast .call svg { display: none; }
+  .score span { display: none; }
   .actions .call { width: 100%; }
 }
 @media (max-width: 350px) {
