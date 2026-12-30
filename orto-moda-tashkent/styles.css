@@ -63,6 +63,42 @@ button, a { -webkit-tap-highlight-color: transparent }
 .logo svg { color: var(--orange); width: 1.6em; height: 1.16em }
 .city { gap: .35em }
 nav { gap: min(2.7vw, 46px); margin-left: auto }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 50px;
+  border: 1px solid #17225630;
+  background: #ffffff99;
+  flex-shrink: 0;
+}
+.lang-btn {
+  padding: 6px 10px;
+  border-radius: 50px;
+  font: 700 12px/1 Verdana, sans-serif;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+html[lang="uz"] .title-ru { display: none }
+html[lang="ru"] .title-uz { display: none }
+.title-uz {
+  display: block;
+  font-family: system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -.06em;
+  line-height: .94;
+  color: var(--ink);
+}
+.title-top { display: block; font-size: clamp(36px, 5.2vw, 76px) }
+.title-bottom { display: inline-flex; align-items: center; gap: .12em; font-size: clamp(50px, 7.6vw, 114px) }
+.title-burst { width: .78em; height: .85em; flex-shrink: 0 }
+.foot-label { margin-top: 0 !important; border: 0 !important; padding: 0 !important; background: none !important; display: inline !important }
+.unit-cm { font-weight: normal }
 .call {
   gap: .65em;
   justify-content: center;
@@ -282,7 +318,8 @@ footer .logo { color: white; font-size: 21px }
 }
 @media (max-width: 920px) {
   nav { display: none }
-  .call { margin-left: auto }
+  .lang-switch { margin-left: auto }
+  .call { margin-left: 0 }
   .actions { gap: 16px; font-size: 12px }
   .primary { padding-inline: 1.2em; gap: .65em }
   .swatches { bottom: -4% }
@@ -319,13 +356,19 @@ footer .logo { color: white; font-size: 21px }
 }
 @media (max-width: 530px) {
   .call span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-  .call { width: 42px; height: 42px; font-size: 15px; padding: 0 }
-  .city { margin-left: auto; margin-right: 3px }
+  .call { width: 40px; height: 40px; font-size: 15px; padding: 0 }
+  .city { margin-left: auto; margin-right: 0; font-size: 11px }
+  .lang-switch { margin-left: 0; padding: 2px }
+  .lang-btn { font-size: 11px; padding: 5px 7px }
   .swatches { position: static; justify-content: flex-end; margin-top: -5% }
 }
-@media (max-width: 355px) {
-  .mast { gap: 7px }
-  .logo { font-size: 18px }
+@media (max-width: 400px) {
+  .wrap { width: calc(100% - 28px) }
+  .mast { gap: 6px }
+  .logo { font-size: 17px }
+  .city .icon { display: none }
+  .call { width: 36px; height: 36px }
+  .lang-btn { font-size: 10.5px; padding: 4px 6px }
   .actions { flex-direction: column }
   .primary { width: 100% }
   .for-whom span { padding-inline: 1em }

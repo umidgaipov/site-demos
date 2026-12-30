@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#061527">
-  <title>Установка ГБО в Ташкенте | Metan777Servis</title>
-  <meta name="description" content="Метан или пропан для вашего автомобиля. Посмотрите схему ГБО и задайте вопрос об установке в Metan777Servis в Ташкенте.">
+  <title>Toshkentda GBO o'rnatish | Metan777Servis</title>
+  <meta name="description" content="Avtomobilingiz uchun metan yoki propan. GBO sxemasini ko'ring va Toshkentdagi Metan777Servis'ga o'rnatish bo'yicha savol bering.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -57,11 +57,15 @@
         <svg viewBox="0 0 32 41" aria-hidden="true"><use href="#flame"/></svg>
         <span>Metan<b>777</b>Servis</span>
       </a>
-      <nav aria-label="Разделы">
-        <a href="#system">Схема ГБО</a>
-        <a href="#request">Подбор</a>
-        <a href="#contacts">Контакты</a>
+      <nav aria-label="Bo'limlar" data-ru-aria="Разделы">
+        <a href="#system" data-ru="Схема ГБО">GBO sxemasi</a>
+        <a href="#request" data-ru="Подбор">Tanlash</a>
+        <a href="#contacts" data-ru="Контакты">Aloqa</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
       <a class="call" href="tel:+998977480202">
         <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>
         +998 97 748 02 02
@@ -72,15 +76,15 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap console">
         <div class="intro">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент<span></span>Газовый сервис</p>
-          <h1 id="title">Установка <strong>ГБО<svg viewBox="0 0 96 80" aria-hidden="true"><path d="M30 0h14L14 80H0z"/><path d="M56 0h14L40 80H26z" opacity=".55"/><path d="M82 0h14L66 80H52z" opacity=".22"/></svg></strong></h1>
-          <p class="lead">Подбор и установка газобаллонного оборудования для вашего авто. Метан и&nbsp;пропан.</p>
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span class="eyebrow-text" data-ru="Ташкент">Toshkent</span><span></span><span class="eyebrow-text" data-ru="Газовый сервис">Gaz servisi</span></p>
+          <h1 id="title"><strong><span data-ru="ГБО">GBO</span><svg viewBox="0 0 96 80" aria-hidden="true"><path d="M30 0h14L14 80H0z"/><path d="M56 0h14L40 80H26z" opacity=".55"/><path d="M82 0h14L66 80H52z" opacity=".22"/></svg></strong><span class="h1-sub" data-ru="Установка">o'rnatish</span></h1>
+          <p class="lead" data-ru="Подбор и установка газобаллонного оборудования для вашего авто. Метан и пропан.">Avtomobilingiz uchun gazballon uskunalarini tanlash va o'rnatish. Metan va propan.</p>
         </div>
         <div class="actions">
-          <a href="#request" class="primary">Подобрать ГБО <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#request" class="primary"><span data-ru="Подобрать ГБО">GBO tanlash</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="rating" href="https://yandex.ru/maps/org/metan777servis/179030123262/" target="_blank" rel="noopener noreferrer">
-            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 0 3 6.4 7 1-5.1 5 1.3 7L10 16l-6.2 3.4 1.3-7L0 7.4l7-1Z"/></svg>4,6 <small>· 36 оценок</small></span>
-            Яндекс Карты ↗
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 0 3 6.4 7 1-5.1 5 1.3 7L10 16l-6.2 3.4 1.3-7L0 7.4l7-1Z"/></svg>4,6 <small data-ru="· 36 оценок">· 36 ta baho</small></span>
+            <span class="rating-src" data-ru="Яндекс Карты ↗">Yandex Xaritalar ↗</span>
           </a>
         </div>
         <div class="instrument">
@@ -156,11 +160,11 @@
               <circle r="7" fill="#152335" stroke="#526475"/>
             </g>
           </svg>
-          <div class="fuel-switch" role="group" aria-label="Выберите вид газа" aria-describedby="demo-note">
-            <button type="button" data-gas="cng" aria-pressed="true">Метан</button>
-            <button type="button" data-gas="lpg" aria-pressed="false">Пропан</button>
+          <div class="fuel-switch" role="group" aria-label="Gaz turini tanlang" data-ru-aria="Выберите вид газа" aria-describedby="demo-note">
+            <button type="button" data-gas="cng" aria-pressed="true" data-ru="Метан">Metan</button>
+            <button type="button" data-gas="lpg" aria-pressed="false" data-ru="Пропан">Propan</button>
           </div>
-          <small id="demo-note">Условная шкала</small>
+          <small id="demo-note" data-ru="Условная шкала">Shartli shkala</small>
         </div>
       </div>
     </section>
@@ -168,10 +172,10 @@
     <section id="system" aria-labelledby="system-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="system-title">Как устроено ГБО</h2>
-          <p>Выберите узел на схеме</p>
+          <h2 id="system-title" data-ru="Как устроено ГБО">GBO qanday tuzilgan</h2>
+          <p data-ru="Выберите узел на схеме">Sxemadagi qismni tanlang</p>
         </div>
-        <div class="circuit" role="group" aria-label="Узлы газовой системы">
+        <div class="circuit" role="group" aria-label="Gaz tizimi qismlari" data-ru-aria="Узлы газовой системы">
           <button type="button" data-part="tank" aria-pressed="true">
             <svg viewBox="0 0 200 120" aria-hidden="true">
               <rect x="148" y="52" width="44" height="16" rx="3" fill="url(#steel)"/>
@@ -185,7 +189,7 @@
               <rect x="117" y="20" width="10" height="80" fill="url(#steel)"/>
               <use href="#flame" transform="translate(74 45) scale(.65)" color="#d7faff"/>
             </svg>
-            <span>Баллон</span>
+            <span data-ru="Баллон">Ballon</span>
           </button>
           <button type="button" data-part="reducer" aria-pressed="false">
             <svg viewBox="0 0 200 120" aria-hidden="true">
@@ -208,7 +212,7 @@
               <use href="#screw" x="62" y="38"/><use href="#screw" x="62" y="82"/>
               <use href="#screw" x="138" y="38"/><use href="#screw" x="138" y="82"/>
             </svg>
-            <span>Редуктор</span>
+            <span data-ru="Редуктор">Reduktor</span>
           </button>
           <button type="button" data-part="injectors" aria-pressed="false">
             <svg viewBox="0 0 200 120" aria-hidden="true">
@@ -225,7 +229,7 @@
               </g>
               <use href="#jet" x="36"/><use href="#jet" x="72"/><use href="#jet" x="108"/>
             </svg>
-            <span>Форсунки</span>
+            <span data-ru="Форсунки">Forsunkalar</span>
           </button>
           <button type="button" data-part="selector" aria-pressed="false">
             <svg viewBox="0 0 200 120" aria-hidden="true">
@@ -238,57 +242,57 @@
               <path d="M116 71h23" stroke="#38525e" stroke-width="6" stroke-linecap="round"/>
               <circle cx="116" cy="83" r="3" fill="#ff7634"/>
             </svg>
-            <span>Переключатель</span>
+            <span data-ru="Переключатель">Almashtirgich</span>
           </button>
         </div>
         <div class="part-note">
-          <p id="explanation" aria-live="polite">В баллоне хранится газ. При подборе важно учесть, сколько места в багажнике вы хотите оставить свободным.</p>
-          <a href="#request" id="ask-part">Спросить о баллоне <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p id="explanation" aria-live="polite">Ballonda gaz saqlanadi. Tanlashda yukxonada qancha bo'sh joy qoldirmoqchi ekaningizni hisobga olish muhim.</p>
+          <a href="#request" id="ask-part">Ballon haqida so'rash <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
 
     <section id="request" aria-labelledby="request-title">
       <div class="wrap">
-        <h2 id="request-title">Вопрос мастеру</h2>
+        <h2 id="request-title" data-ru="Вопрос мастеру">Ustaga savol</h2>
         <div class="bench">
           <div class="settings">
-            <label for="car">Ваш автомобиль</label>
-            <input type="text" id="car" maxlength="90" placeholder="Марка, модель и год выпуска">
+            <label for="car" data-ru="Ваш автомобиль">Avtomobilingiz</label>
+            <input type="text" id="car" maxlength="90" placeholder="Marka, model va ishlab chiqarilgan yili" data-ru-placeholder="Марка, модель и год выпуска">
             <fieldset>
-              <legend>Вид газа</legend>
+              <legend data-ru="Вид газа">Gaz turi</legend>
               <div class="options">
-                <label><input type="radio" name="gas" value="cng" checked><span>Метан</span></label>
-                <label><input type="radio" name="gas" value="lpg"><span>Пропан</span></label>
-                <label><input type="radio" name="gas" value="help"><span>Не знаю</span></label>
+                <label><input type="radio" name="gas" value="cng" checked><span data-ru="Метан">Metan</span></label>
+                <label><input type="radio" name="gas" value="lpg"><span data-ru="Пропан">Propan</span></label>
+                <label><input type="radio" name="gas" value="help"><span data-ru="Не знаю">Bilmayman</span></label>
               </div>
             </fieldset>
-            <label for="job">Что вас интересует?</label>
+            <label for="job" data-ru="Что вас интересует?">Sizni nima qiziqtirmoqda?</label>
             <select id="job">
-              <option value="install">Подбор и установка ГБО</option>
-              <option value="service">Обслуживание ГБО</option>
-              <option value="diagnosis">Диагностика ГБО</option>
-              <optgroup label="Вопрос по узлу">
-                <option value="tank">Размещение баллона</option>
-                <option value="reducer">Проверка редуктора</option>
-                <option value="injectors">Проверка форсунок</option>
-                <option value="selector">Работа переключателя</option>
+              <option value="install" data-ru="Подбор и установка ГБО">GBO tanlash va o'rnatish</option>
+              <option value="service" data-ru="Обслуживание ГБО">GBOga texnik xizmat</option>
+              <option value="diagnosis" data-ru="Диагностика ГБО">GBO diagnostikasi</option>
+              <optgroup label="Qism bo'yicha savol" data-ru-label="Вопрос по узлу">
+                <option value="tank" data-ru="Размещение баллона">Ballonni joylashtirish</option>
+                <option value="reducer" data-ru="Проверка редуктора">Reduktorni tekshirish</option>
+                <option value="injectors" data-ru="Проверка форсунок">Forsunkalarni tekshirish</option>
+                <option value="selector" data-ru="Работа переключателя">Almashtirgich ishlashi</option>
               </optgroup>
             </select>
-            <label for="details">Подробности <small>по желанию</small></label>
-            <textarea id="details" rows="2" maxlength="500" placeholder="Что хотите уточнить?"></textarea>
+            <label for="details"><span data-ru="Подробности">Tafsilotlar</span> <small data-ru="по желанию">ixtiyoriy</small></label>
+            <textarea id="details" rows="2" maxlength="500" placeholder="Nimani aniqlashtirmoqchisiz?" data-ru-placeholder="Что хотите уточнить?"></textarea>
           </div>
           <div class="draft">
             <div class="draft-head">
-              <h3>Ваше сообщение</h3>
-              <button type="button" id="copy" aria-label="Скопировать сообщение" title="Скопировать сообщение">
+              <h3 data-ru="Ваше сообщение">Xabaringiz</h3>
+              <button type="button" id="copy" aria-label="Xabarni nusxalash" data-ru-aria="Скопировать сообщение" title="Xabarni nusxalash">
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15H3V5q0-2 2-2h10v1"/></svg>
               </button>
             </div>
             <p id="message" tabindex="0"></p>
-            <p id="status" role="status">По нажатию текст скопируется. Вставьте его в переписку с сервисом в Instagram.</p>
+            <p id="status" role="status">Bosganda matn nusxalanadi. Uni Instagram'dagi servis bilan yozishmaga joylashtiring.</p>
             <a class="primary" href="https://www.instagram.com/metan777servis" id="instagram" target="_blank" rel="noopener noreferrer">
-              <svg class="icon" aria-hidden="true"><use href="#ig"/></svg>Открыть Instagram
+              <svg class="icon" aria-hidden="true"><use href="#ig"/></svg><span data-ru="Открыть Instagram">Instagram'ni ochish</span>
               <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
             </a>
           </div>
@@ -301,11 +305,11 @@
       <div class="footer-links">
         <a href="#top" class="brand">Metan<b>777</b>Servis</a>
         <a href="https://yandex.ru/maps/org/metan777servis/179030123262/" target="_blank" rel="noopener noreferrer">
-          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент на Яндекс Картах ↗
+          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент на Яндекс Картах ↗">Toshkent Yandex Xaritalarda ↗</span>
         </a>
         <a class="call" href="tel:+998977480202"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 97 748 02 02</a>
       </div>
-      <p>Демо-концепт сайта для Metan777Servis</p>
+      <p data-ru="Демо-концепт сайта для Metan777Servis">Metan777Servis uchun sayt demo-konsepti</p>
     </div>
   </footer>
 </body>

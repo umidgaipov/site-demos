@@ -38,6 +38,27 @@ header { position: relative; z-index: 1; border-bottom: 1px solid var(--line); }
 nav { margin-inline: auto; gap: clamp(23px, 3vw, 48px); font-size: 16px; }
 .tel { gap: 10px; font-size: clamp(18px, 1.42vw, 23px); font-weight: bold; letter-spacing: -.035em; }
 .tel svg { color: var(--orange); }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #99aeb9;
+  border-radius: 5px;
+  padding: 2px;
+  gap: 2px;
+  margin-right: 16px;
+  background: #ffffff90;
+  flex-shrink: 0;
+}
+.lang-btn {
+  font: 600 12px/1 var(--mono);
+  letter-spacing: .04em;
+  padding: 5px 8px;
+  border-radius: 3px;
+  color: var(--ink);
+  transition: background .18s, color .18s;
+}
+.lang-btn:hover { background: #111d2614; }
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
 nav a, .tel, .copy, .rating, .credit a, .number { transition: color .2s; }
 nav a:hover, .tel:hover, .copy:hover, .rating:hover, .credit a:hover, .number:hover { color: #d5360a; }
 
@@ -246,7 +267,7 @@ footer a:hover { color: #ff875f; }
 }
 @media (max-width: 940px) {
   nav { display: none; }
-  .tel { margin-left: auto; }
+  .lang-switch { margin-left: auto; margin-right: 12px; }
   .lead { max-width: 40vw; }
   .services { grid-template-columns: 1fr 1fr 1fr; }
   .services a { display: grid; grid-template-columns: 1fr auto; row-gap: 15px; padding: 0 2.4vw; }
@@ -263,10 +284,12 @@ footer a:hover { color: #ff875f; }
 }
 @media (max-width: 740px) {
   :root { --gutter: 5vw; }
-  .mast { height: 68px; }
-  .brand { font-size: 23px; gap: 6px; }
-  .tel { font-size: 16px; gap: 6px; }
-  .tel svg { width: 17px; }
+  .mast { height: 68px; gap: 8px; }
+  .brand { font-size: 21px; gap: 6px; }
+  .lang-switch { margin-right: 0; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; }
+  .tel { font-size: 15px; gap: 5px; }
+  .tel svg { width: 16px; }
   .place { display: none; }
   .hero::before { mask-image: linear-gradient(transparent 20%, #000 78%); }
   .hero .wrap { min-height: 0; }
@@ -297,9 +320,12 @@ footer a:hover { color: #ff875f; }
   .credit { font-size: 13px; gap: 16px; }
   .credit a { white-space: nowrap; }
 }
-@media (max-width: 380px) {
-  .brand { font-size: 21px; }
-  .tel { font-size: 15px; }
+@media (max-width: 420px) {
+  :root { --gutter: 4vw; }
+  .brand { font-size: 18px; }
+  .tel { font-size: 13.5px; }
+  .tel svg { display: none; }
+  .lang-btn { font-size: 10.5px; padding: 4px 5px; }
   .services a { gap: 12px; }
   .diagram { width: 39px; }
   .services h2 { font-size: 18px; }

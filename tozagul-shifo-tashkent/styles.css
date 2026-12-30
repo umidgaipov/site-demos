@@ -45,20 +45,27 @@ header, nav, .brand, .phone, .location, .primary, .eyebrow,
 header {
   height: var(--header);
   justify-content: space-between;
+  gap: 16px;
   border-bottom: 1px solid #174c3426;
   position: relative;
   z-index: 1;
 }
-.brand { font-size: 25px; font-weight: bold; letter-spacing: -.055em; gap: 10px; }
+.brand { font-size: 25px; font-weight: bold; letter-spacing: -.055em; gap: 10px; margin-right: auto; white-space: nowrap; flex-shrink: 0; }
 .brand svg { color: var(--green); width: 43px; height: 43px; }
-nav { gap: 3.3vw; }
+nav { gap: 3.3vw; margin-right: 1vw; }
 nav a { padding-block: 12px; }
+.lang-switch { display: inline-flex; align-items: center; border: 1px solid #15493659; border-radius: 32px; padding: 2px; gap: 2px; flex-shrink: 0; }
+.lang-btn { border: 0; background: none; font: 700 12px/1 "Trebuchet MS", Arial, sans-serif; padding: 6px 9px; border-radius: 32px; color: var(--ink); letter-spacing: .04em; }
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: var(--light); }
+.lang-btn[aria-pressed="false"]:hover { background: #103f3514; }
 .phone {
   gap: 10px;
   border-radius: 32px;
   border: 1px solid #15493659;
   padding: 12px 19px;
   font-weight: bold;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .phone svg, .location svg { height: 19px; width: 19px; }
 .mobile { display: none; }
@@ -267,9 +274,11 @@ footer :focus-visible { outline-color: var(--lime); }
 }
 @media (max-width: 740px) {
   .cover { --header: 74px; }
-  .brand { font-size: 20px; gap: 6px; }
-  .brand svg { width: 32px; height: 32px; }
-  .phone { padding: 10px 12px; gap: 6px; font-size: 14px; }
+  header { gap: 8px; }
+  .brand { font-size: 19px; gap: 6px; }
+  .brand svg { width: 30px; height: 30px; }
+  .lang-btn { font-size: 11px; padding: 4px 7px; }
+  .phone { padding: 9px 11px; gap: 6px; font-size: 13px; }
   .phone span:first-of-type { display: none; }
   .mobile { display: inline; }
   .hero { min-height: 0; padding: 36px 0 0; }
@@ -297,9 +306,14 @@ footer :focus-visible { outline-color: var(--lime); }
   .contact-row { flex-direction: column; align-items: start; }
   .footnote { font-size: 12px; }
 }
-@media (max-width: 355px) {
-  .brand { font-size: 18px; }
-  .phone { padding-inline: 8px; }
+@media (max-width: 390px) {
+  .wrap { width: 93%; }
+  header { gap: 6px; }
+  .brand { font-size: 16.5px; gap: 5px; }
+  .brand svg { width: 26px; height: 26px; }
+  .lang-btn { font-size: 10.5px; padding: 4px 6px; }
+  .phone { padding: 8px 9px; font-size: 12px; gap: 4px; }
+  .phone svg { width: 15px; height: 15px; }
   .actions { flex-direction: column; align-items: stretch; }
   .goals label { gap: 8px; font-size: 16px; }
 }

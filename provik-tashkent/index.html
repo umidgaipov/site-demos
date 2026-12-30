@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#edf2f4">
-  <title>ПРОВиК — вентиляция и кондиционеры в Ташкенте</title>
-  <meta name="description" content="Проектирование систем вентиляции и кондиционирования в Ташкенте. Опишите свою задачу или позвоните в ПРОВиК.">
+  <title>ПРОВиК — Toshkentda ventilyatsiya va konditsionerlar</title>
+  <meta name="description" content="Toshkentda ventilyatsiya va konditsionerlash tizimlarini loyihalash. Vazifangizni yozib qoldiring yoki ПРОВиК'ga qo'ng'iroq qiling.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -39,13 +39,17 @@
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
           <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>
         </svg>
-        Ташкент
+        <span data-ru="Ташкент">Toshkent</span>
       </span>
-      <nav aria-label="Навигация">
-        <a href="#systems">Системы</a>
-        <a href="#brief">Заявка</a>
-        <a href="#contacts">Контакты</a>
+      <nav aria-label="Navigatsiya" data-ru-aria="Навигация">
+        <a href="#systems" data-ru="Системы">Tizimlar</a>
+        <a href="#brief" data-ru="Заявка">Ariza</a>
+        <a href="#contacts" data-ru="Контакты">Aloqa</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
       <a class="tel" href="tel:+998998884554">
         <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 99 888 45 54
       </a>
@@ -56,15 +60,15 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap">
         <div class="intro">
-          <p class="tag">Проектирование систем</p>
-          <h1 id="headline">Вентиляция<br>и кондиционеры</h1>
-          <p class="lead">Проектируем пути движения воздуха, выбираем места для кондиционеров в Ташкенте.</p>
-          <a class="primary" href="#brief">Составить заявку <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="tag" data-ru="Проектирование систем">Tizimlarni loyihalash</p>
+          <h1 id="headline"><span data-ru="Вентиляция">Ventilyatsiya</span><br><span data-ru="и кондиционеры">va konditsionerlar</span></h1>
+          <p class="lead" data-ru="Проектируем пути движения воздуха, выбираем места для кондиционеров в Ташкенте.">Toshkentda havo harakati yo'llarini loyihalaymiz, konditsionerlar uchun to'g'ri joy tanlaymiz.</p>
+          <a class="primary" href="#brief"><span data-ru="Составить заявку">Ariza tuzish</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <figure class="drawing">
         <svg class="machine" viewBox="0 0 960 720" role="img" aria-labelledby="diagramTitle" xmlns="http://www.w3.org/2000/svg">
-          <title id="diagramTitle">Схема движения воздуха через осевой вентилятор в круглом воздуховоде</title>
+          <title id="diagramTitle" data-ru="Схема движения воздуха через осевой вентилятор в круглом воздуховоде">Dumaloq havo o'tkazgichda o'qli ventilyator orqali havo harakati sxemasi</title>
           <defs>
             <linearGradient id="zinc" x2="0" y2="1">
               <stop stop-color="#abbcc6"/><stop offset=".025" stop-color="#deeaef"/>
@@ -199,22 +203,22 @@
           <g class="annotations">
             <path d="M174 100h137l81 81M677 498l91 91H917"/>
             <circle cx="392" cy="181" r="5"/><circle cx="677" cy="498" r="5"/>
-            <text x="174" y="85">Вентилятор</text><text x="917" y="574" text-anchor="end">Воздуховод</text>
+            <text x="174" y="85" data-ru="Вентилятор">Ventilyator</text><text x="917" y="574" text-anchor="end" data-ru="Воздуховод">Havo o'tkazgich</text>
           </g>
         </svg>
-        <button type="button" class="motion" hidden aria-label="Остановить движение воздуха">
+        <button type="button" class="motion" hidden aria-label="Havo harakatini to'xtatish">
           <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/><path class="play" d="M5 3l11 7-11 7Z"/></svg>
         </button>
       </figure>
     </section>
-    <section class="systems" id="systems" aria-label="Системы вентиляции и кондиционирования">
+    <section class="systems" id="systems" aria-label="Ventilyatsiya va konditsionerlash tizimlari" data-ru-aria="Системы вентиляции и кондиционирования">
       <div class="wrap services">
         <a href="#brief" data-need="supply">
           <svg class="diagram" viewBox="0 0 60 60" aria-hidden="true">
             <path d="M5 24h36a8 8 0 1 0-8-8M4 33h42a7 7 0 1 1-7 7M4 42h16a6 6 0 1 1-6 6"/>
             <path class="signal" d="M3 15h20m-6-6 6 6-6 6"/>
           </svg>
-          <div><h2>Приток воздуха</h2><p>Свежий воздух с улицы</p></div>
+          <div><h2 data-ru="Приток воздуха">Havo kiritish</h2><p data-ru="Свежий воздух с улицы">Ko'chadan toza havo</p></div>
           <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
         <a href="#brief" data-need="exhaust">
@@ -222,7 +226,7 @@
             <path d="M4 6h52v12H4zM10 12h40M12 51c-9-11 9-15 1-24M47 51c-9-11 9-15 1-24"/>
             <path class="signal" d="M30 54V26m-7 7 7-7 7 7"/>
           </svg>
-          <div><h2>Вытяжка</h2><p>Удаление запахов и влаги</p></div>
+          <div><h2 data-ru="Вытяжка">Havo chiqarish</h2><p data-ru="Удаление запахов и влаги">Hid va namlikni chiqarish</p></div>
           <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
         <a href="#brief" data-need="cooling">
@@ -231,7 +235,7 @@
             <path d="M10 34v-7h40v7M42 16h7"/>
             <path class="signal" d="M16 40q0 7-7 10m35-10q0 7 7 10M30 40v13m-5-5 5 5 5-5"/>
           </svg>
-          <div><h2>Кондиционирование</h2><p>Охлаждение помещений</p></div>
+          <div><h2 data-ru="Кондиционирование">Konditsionerlash</h2><p data-ru="Охлаждение помещений">Xonalarni sovutish</p></div>
           <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </div>
@@ -239,50 +243,50 @@
 
     <section id="brief" class="brief" aria-labelledby="briefTitle">
       <div class="wrap">
-        <p class="tag">Заявка в ПРОВиК</p>
-        <h2 id="briefTitle">Что нужно на объекте?</h2>
-        <noscript>Для составления заявки включите JavaScript или <a href="tel:+998998884554">позвоните нам</a>.</noscript>
+        <p class="tag" data-ru="Заявка в ПРОВиК">ПРОВиК'ga ariza</p>
+        <h2 id="briefTitle" data-ru="Что нужно на объекте?">Obyektda nima kerak?</h2>
+        <noscript>Ariza tuzish uchun JavaScript'ni yoqing yoki <a href="tel:+998998884554">bizga qo'ng'iroq qiling</a>.</noscript>
         <div class="builder" hidden>
           <div class="questions">
             <fieldset>
-              <legend>Тип помещения</legend>
+              <legend data-ru="Тип помещения">Xona turi</legend>
               <div class="options">
-                <label><input type="radio" name="place" value="Квартира"><span>Квартира</span></label>
-                <label><input type="radio" name="place" value="Дом"><span>Дом</span></label>
-                <label><input type="radio" name="place" value="Офис"><span>Офис</span></label>
-                <label><input type="radio" name="place" value="Другое помещение"><span>Другое</span></label>
+                <label><input type="radio" name="place" value="apartment"><span data-ru="Квартира">Kvartira</span></label>
+                <label><input type="radio" name="place" value="house"><span data-ru="Дом">Uy</span></label>
+                <label><input type="radio" name="place" value="office"><span data-ru="Офис">Ofis</span></label>
+                <label><input type="radio" name="place" value="other"><span data-ru="Другое">Boshqa</span></label>
               </div>
             </fieldset>
             <fieldset>
-              <legend>Задачи <small>Можно выбрать несколько</small></legend>
+              <legend><span data-ru="Задачи">Vazifalar</span> <small data-ru="Можно выбрать несколько">Bir nechtasini tanlash mumkin</small></legend>
               <div class="options needs">
-                <label><input type="checkbox" name="need" id="supply" value="приток свежего воздуха"><span>Приток</span></label>
-                <label><input type="checkbox" name="need" id="exhaust" value="вытяжку"><span>Вытяжка</span></label>
-                <label><input type="checkbox" name="need" id="cooling" value="кондиционирование"><span>Охлаждение</span></label>
+                <label><input type="checkbox" name="need" id="supply" value="supply"><span data-ru="Приток">Kiritish</span></label>
+                <label><input type="checkbox" name="need" id="exhaust" value="exhaust"><span data-ru="Вытяжка">Chiqarish</span></label>
+                <label><input type="checkbox" name="need" id="cooling" value="cooling"><span data-ru="Охлаждение">Sovutish</span></label>
               </div>
             </fieldset>
             <fieldset>
-              <legend>Этап работ</legend>
+              <legend data-ru="Этап работ">Ishlar bosqichi</legend>
               <div class="options">
-                <label><input type="radio" name="stage" value="Ремонт ещё не начался."><span>До ремонта</span></label>
-                <label><input type="radio" name="stage" value="Сейчас идёт ремонт."><span>Идёт ремонт</span></label>
-                <label><input type="radio" name="stage" value="Отделка уже готова."><span>После ремонта</span></label>
+                <label><input type="radio" name="stage" value="before"><span data-ru="До ремонта">Ta'mirdan oldin</span></label>
+                <label><input type="radio" name="stage" value="during"><span data-ru="Идёт ремонт">Ta'mir ketmoqda</span></label>
+                <label><input type="radio" name="stage" value="after"><span data-ru="После ремонта">Ta'mirdan keyin</span></label>
               </div>
             </fieldset>
-            <label class="note">Детали <small>По желанию</small>
-              <textarea rows="2" maxlength="500" placeholder="Например, в спальне душно при закрытых окнах"></textarea>
+            <label class="note"><span data-ru="Детали">Tafsilotlar</span> <small data-ru="По желанию">Ixtiyoriy</small>
+              <textarea rows="2" maxlength="500" placeholder="Masalan, derazalar yopiq bo'lganda yotoqxonada havo dim bo'ladi" data-ru-placeholder="Например, в спальне душно при закрытых окнах"></textarea>
             </label>
           </div>
           <div class="result">
             <div class="result-head">
-              <h3>Текст заявки</h3>
-              <button class="copy" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Копировать</button>
+              <h3 data-ru="Текст заявки">Ariza matni</h3>
+              <button class="copy" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span data-ru="Копировать">Nusxalash</span></button>
             </div>
             <p class="message" tabindex="0" aria-live="polite"></p>
-            <p class="hint">При переходе текст скопируется. Вставьте его в переписку в Instagram или откройте группу ПРОВиК в Telegram.</p>
+            <p class="hint" data-ru="При переходе текст скопируется. Вставьте его в переписку в Instagram или откройте группу ПРОВиК в Telegram.">O'tishda matn nusxalanadi. Uni Instagram yozishmasiga joylashtiring yoki Telegram'dagi ПРОВиК guruhini oching.</p>
             <div class="links">
               <a href="https://www.instagram.com/provik.uz" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-              <a href="https://t.me/PROViK_UZ" target="_blank" rel="noopener noreferrer">Telegram-группа <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a href="https://t.me/PROViK_UZ" target="_blank" rel="noopener noreferrer"><span data-ru="Telegram-группа">Telegram guruhi</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
             <p class="status" role="status"></p>
           </div>
@@ -294,18 +298,18 @@
     <div class="wrap">
       <div class="contact-line">
         <div>
-          <p class="tag">ПРОВиК / Ташкент</p>
+          <p class="tag" data-ru="ПРОВиК / Ташкент">ПРОВиК / Toshkent</p>
           <a class="number" href="tel:+998998884554">+998 99 888 45 54</a>
         </div>
         <a class="rating" href="https://yandex.ru/maps/org/provik_design_of_ventilation_and_air_conditioning_systems/108526625945/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 3.4 7 7.6 1-5.5 5.4 1.3 7.6-6.8-3.6L5.2 22l1.3-7.6L1 9l7.6-1Z"/></svg>
-          <strong>4,5</strong> · 7 оценок на Яндекс Картах
+          <strong>4,5</strong> · <span data-ru="7 оценок на Яндекс Картах">Yandex Xaritalarda 7 ta baho</span>
           <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </div>
       <div class="credit">
-        <span>Демо-концепт сайта для ПРОВиК</span>
-        <a href="#top">Наверх ↑</a>
+        <span data-ru="Демо-концепт сайта для ПРОВиК">ПРОВиК uchun sayt demo-konsepti</span>
+        <a href="#top" data-ru="Наверх ↑">Tepaga ↑</a>
       </div>
     </div>
   </footer>

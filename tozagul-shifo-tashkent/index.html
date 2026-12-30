@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#eff5ed">
-  <title>Tozagul shifo — медицинская реабилитация в Ташкенте</title>
-  <meta name="description" content="Связаться с центром медицинской реабилитации Tozagul shifo в Ташкенте. Подготовьте вопрос о восстановлении для себя или близкого человека.">
+  <title>Tozagul shifo — Toshkentda tibbiy reabilitatsiya</title>
+  <meta name="description" content="Toshkentdagi Tozagul shifo tibbiy reabilitatsiya markazi bilan bog'lanish. O'zingiz yoki yaqin insoningiz uchun tiklanish bo'yicha savol tayyorlang.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -28,21 +28,25 @@
     <div class="cover">
       <header class="wrap">
         <a class="brand" href="#home"><svg viewBox="0 0 46 46" aria-hidden="true"><use href="#mark"/></svg>Tozagul shifo</a>
-        <nav aria-label="Навигация по странице">
-          <a href="#start">Первое обращение</a>
-          <a href="#contacts">Контакты</a>
+        <nav aria-label="Sahifa bo'yicha navigatsiya" data-ru-aria="Навигация по странице">
+          <a href="#start" data-ru="Первое обращение">Birinchi murojaat</a>
+          <a href="#contacts" data-ru="Контакты">Aloqa</a>
         </nav>
-        <a class="phone" href="tel:+998977753474" aria-label="Позвонить в Tozagul shifo, +998 97 775 34 74">
+        <div class="lang-switch" role="group" aria-label="Til / Язык">
+          <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="phone" href="tel:+998977753474" aria-label="Tozagul shifoga qo'ng'iroq qilish, +998 97 775 34 74" data-ru-aria="Позвонить в Tozagul shifo, +998 97 775 34 74">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#call"/></svg>
-          <span>+998 97 775 34 74</span><span class="mobile">Позвонить</span>
+          <span>+998 97 775 34 74</span><span class="mobile" data-ru="Позвонить">Qo'ng'iroq</span>
         </a>
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <div class="intro">
-          <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg>Ташкент</p>
-          <h1 id="headline">Медицинская<br>реабилитация</h1>
-          <p class="lead">Узнайте, с чего начать восстановление для себя или близкого человека.</p>
-          <a class="primary" href="#start">Написать в центр <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span></p>
+          <h1 id="headline"><span data-ru="Медицинская">Tibbiy</span><br><span data-ru="реабилитация">reabilitatsiya</span></h1>
+          <p class="lead" data-ru="Узнайте, с чего начать восстановление для себя или близкого человека.">O'zingiz yoki yaqin insoningiz uchun tiklanishni nimadan boshlashni bilib oling.</p>
+          <a class="primary" href="#start"><span data-ru="Написать в центр">Markazga yozish</span> <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </section>
       <div class="study">
@@ -145,33 +149,33 @@
           <rect width="800" height="800" filter="url(#grain)" opacity=".21" style="mix-blend-mode:soft-light"/>
         </svg>
         <div class="motion" hidden>
-          <button type="button" class="play" aria-label="Показать движение руки">
+          <button type="button" class="play" aria-label="Qo'l harakatini ko'rsatish" data-ru-aria="Показать движение руки">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>
           </button>
-          <label for="motion-range">Движение руки</label>
-          <input type="range" id="motion-range" min="0" max="54" value="54" aria-label="Положение руки на иллюстрации">
+          <label for="motion-range" data-ru="Движение руки">Qo'l harakati</label>
+          <input type="range" id="motion-range" min="0" max="54" value="54" aria-label="Illyustratsiyadagi qo'l holati" data-ru-aria="Положение руки на иллюстрации">
         </div>
       </div>
     </div>
     <section class="request wrap" id="start" aria-labelledby="goal-title">
       <div>
-        <p class="eyebrow">Первое обращение</p>
-        <h2 id="goal-title">Что хочется вернуть?</h2>
-        <p class="explain">Выберите цель, чтобы начать разговор с центром.</p>
+        <p class="eyebrow" data-ru="Первое обращение">Birinchi murojaat</p>
+        <h2 id="goal-title" data-ru="Что хочется вернуть?">Nimani qaytarishni xohlaysiz?</h2>
+        <p class="explain" data-ru="Выберите цель, чтобы начать разговор с центром.">Markaz bilan suhbatni boshlash uchun maqsadni tanlang.</p>
         <fieldset class="goals" aria-labelledby="goal-title">
           <label>
             <input type="radio" name="goal" value="walk" checked>
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path d="M26 6c-5-2-10 5-10 11 0 3 8 8 10 4 5-8 4-14 0-15Zm-11 17q-3 7 2 8t6-5ZM33 17c5-1 9 7 7 13-1 4-10 5-10 1-2-10 0-13 3-14Zm-2 20q1 7 5 6t3-7Z"/>
             </svg>
-            <span>Прогулки пешком</span>
+            <span data-ru="Прогулки пешком">Piyoda sayr qilishni</span>
           </label>
           <label>
             <input type="radio" name="goal" value="stairs">
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path d="M5 40h12V30h10V20h10V10h7M6 26 25 7m-12 0h12v12"/>
             </svg>
-            <span>Подъём по лестнице</span>
+            <span data-ru="Подъём по лестнице">Zinadan ko'tarilishni</span>
           </label>
           <label>
             <input type="radio" name="goal" value="arm">
@@ -179,7 +183,7 @@
               <path d="M8 42V31c0-6 4-10 10-10h5l13-15a3.2 3.2 0 0 1 5 4L26 30v12M17 33v9M27 5a16 16 0 0 1 15 16"/>
               <circle cx="16" cy="12" r="5"/>
             </svg>
-            <span>Свободу движения руки</span>
+            <span data-ru="Свободу движения руки">Qo'l harakati erkinligini</span>
           </label>
           <label>
             <input type="radio" name="goal" value="other">
@@ -187,14 +191,14 @@
               <path d="M8 31C-4 6 37-3 42 19c3 14-11 21-24 17L7 41Z"/>
               <path d="M16 22h.1m7.9 0h.1m7.9 0h.1" stroke-width="4"/>
             </svg>
-            <span>У меня другой вопрос</span>
+            <span data-ru="У меня другой вопрос">Boshqa savolim bor</span>
           </label>
         </fieldset>
       </div>
       <div class="draft">
-        <fieldset class="person" aria-label="Для кого нужна реабилитация">
-          <label><input type="radio" name="person" value="me" checked><span>Для себя</span></label>
-          <label><input type="radio" name="person" value="family"><span>Для близкого</span></label>
+        <fieldset class="person" aria-label="Reabilitatsiya kim uchun kerak" data-ru-aria="Для кого нужна реабилитация">
+          <label><input type="radio" name="person" value="me" checked><span data-ru="Для себя">O'zim uchun</span></label>
+          <label><input type="radio" name="person" value="family"><span data-ru="Для близкого">Yaqin insonim uchun</span></label>
         </fieldset>
         <p class="message" id="message" aria-live="polite"></p>
         <div class="actions">
@@ -207,9 +211,9 @@
             WhatsApp
           </a>
         </div>
-        <p class="hint" id="copy-help">В Telegram вставьте скопированный текст. В WhatsApp он появится сразу. Отправляете сообщение вы.</p>
+        <p class="hint" id="copy-help" data-ru="В Telegram вставьте скопированный текст. В WhatsApp он появится сразу. Отправляете сообщение вы.">Telegramga nusxalangan matnni joylang. WhatsAppda esa u darhol paydo bo'ladi. Xabarni o'zingiz yuborasiz.</p>
         <p class="status" role="status"></p>
-        <noscript>Откройте чат и напишите вопрос самостоятельно. Для подготовки текста включите JavaScript.</noscript>
+        <noscript>Chatni ochib, savolingizni o'zingiz yozing. Matnni tayyorlash uchun JavaScriptni yoqing.</noscript>
       </div>
     </section>
   </main>
@@ -218,20 +222,20 @@
       <div class="contact-row">
         <div>
           <h2>Tozagul shifo</h2>
-          <p>Медицинская реабилитация в Ташкенте</p>
+          <p data-ru="Медицинская реабилитация в Ташкенте">Toshkentda tibbiy reabilitatsiya</p>
         </div>
         <div class="links">
           <a class="number" href="tel:+998977753474">+998 97 775 34 74</a>
           <a class="maps" href="https://yandex.ru/maps/org/tozagul_shifo/73194832803/" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="m12 1 3.4 7 7.6 1-5.5 5.5 1.3 7.5-6.8-3.6L5.2 22l1.3-7.5L1 9l7.6-1Z"/></svg>
-            4,2 · 7 оценок на Яндекс Картах
+            <span data-ru="4,2 · 7 оценок на Яндекс Картах">4,2 · Yandex Xaritalarda 7 ta baho</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
         </div>
       </div>
       <div class="footnote">
-        <span>Демо-концепт сайта для Tozagul shifo</span>
-        <a href="#home" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <span data-ru="Демо-концепт сайта для Tozagul shifo">Tozagul shifo uchun sayt demo-konsepti</span>
+        <a href="#home" aria-label="Tepaga" data-ru-aria="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </footer>

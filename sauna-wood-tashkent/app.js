@@ -229,30 +229,108 @@ const kind = document.querySelector('#kind');
 const site = document.querySelector('#site');
 const company = document.querySelector('#company');
 const statusText = document.querySelector('#status');
-const defaultStatus = statusText.textContent;
 const manual = document.querySelector('#manual');
-const siteNotes = [
-  'Прикиньте, сколько места во дворе можно отвести под баню.',
-  'Запишите длину, ширину и высоту комнаты, отметьте положение двери.',
-  'Подготовьте размеры пристройки и укажите, откуда будет вход в парную.'
-];
-const benchNotes = [
-  'Хотите два места лёжа или достаточно сидеть рядом?',
-  'Обсудите, нужно ли место, чтобы один человек мог лечь, пока двое сидят.',
-  'Подумайте, удобно ли будет всем четверым сидеть на одном уровне.',
-  'Прикиньте, сколько человек будут заходить в парную одновременно.'
-];
+const metaDesc = document.querySelector('meta[name="description"]');
+
+const I18N = {
+  uz: {
+    title: document.title,
+    desc: metaDesc ? metaDesc.content : '',
+    kind: ['hammom', 'sauna'],
+    site: ['hovlida', 'uyda', "qo'shimcha xonada"],
+    company: ['ikki kishi', 'uch kishi', "to'rt kishi", "ko'pchilik"],
+    siteNotes: [
+      'Hovlida hammom uchun qancha joy ajratish mumkinligini chamalab ko\'ring.',
+      'Xonaning uzunligi, eni va balandligini yozib oling, eshik joylashuvini belgilang.',
+      'Qo\'shimcha xona o\'lchamlarini tayyorlab qo\'ying va bug\'xonaga kirish qayerdan bo\'lishini ko\'rsating.'
+    ],
+    benchNotes: [
+      'Yotib dam olish uchun ikkita joy kerakmi yoki yonma-yon o\'tirish yetarlimi?',
+      'Ikki kishi o\'tirganda bir kishi yota oladigan joy kerakligini o\'ylab ko\'ring.',
+      'To\'rt kishining hammasi bir darajada o\'tirishi qulay bo\'lishi yoki bo\'lmasligini muhokama qiling.',
+      'Bug\'xonaga bir vaqtning o\'zida nechta odam kirishini chamalab ko\'ring.'
+    ],
+    replaceWord: 'hammom',
+    defaultStatus: statusText.textContent,
+    copiedStatus: "So'rov nusxalandi. Uni usta bilan yozishmada joylashtiring.",
+    failedStatus: "Avtomatik nusxalab bo'lmadi. Quyidagi matnni qo'lda nusxalang.",
+    request: () => `Assalomu alaykum! Toshkentda ${site.value} ${kind.value} qurmoqchiman. Odatda ${company.value} bug'lanamiz. Bug'xona rejasini qanday maslahat berasiz va sizga qaysi o'lchamlar kerak?`
+  },
+  ru: {
+    title: 'Строительство бань и саун в Ташкенте | Sauna Wood',
+    desc: 'Sauna Wood, Ташкент. Обсудите строительство бани или сауны, место для парной и расположение полков.',
+    kind: ['баню', 'сауну'],
+    site: ['на участке', 'в доме', 'в пристройке'],
+    company: ['вдвоём', 'втроём', 'вчетвером', 'компанией'],
+    siteNotes: [
+      'Прикиньте, сколько места во дворе можно отвести под баню.',
+      'Запишите длину, ширину и высоту комнаты, отметьте положение двери.',
+      'Подготовьте размеры пристройки и укажите, откуда будет вход в парную.'
+    ],
+    benchNotes: [
+      'Хотите два места лёжа или достаточно сидеть рядом?',
+      'Обсудите, нужно ли место, чтобы один человек мог лечь, пока двое сидят.',
+      'Подумайте, удобно ли будет всем четверым сидеть на одном уровне.',
+      'Прикиньте, сколько человек будут заходить в парную одновременно.'
+    ],
+    replaceWord: 'баню',
+    defaultStatus: 'При переходе скопируем ваш запрос. Сообщение не отправляется.',
+    copiedStatus: 'Запрос скопирован. Вставьте его при общении с мастером.',
+    failedStatus: 'Не удалось скопировать автоматически. Скопируйте текст ниже вручную.',
+    request: () => `Здравствуйте! Хочу построить ${kind.value} ${site.value} в Ташкенте. Будем париться ${company.value}. Какую планировку парной вы посоветуете и какие размеры вам нужны?`
+  }
+};
+
+document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+
+let currentLang = 'uz';
+function applyOptions(selectEl, values) {
+  const idx = selectEl.selectedIndex >= 0 ? selectEl.selectedIndex : 0;
+  Array.from(selectEl.options).forEach((opt, i) => {
+    opt.textContent = values[i];
+    opt.value = values[i];
+  });
+  selectEl.selectedIndex = idx;
+}
+
 function refresh() {
+  const pack = I18N[currentLang];
   for (const choice of [kind, site, company]) {
     choice.previousElementSibling.textContent = choice.value;
   }
-  const placeNote = siteNotes[site.selectedIndex].replace('баню', kind.value);
-  document.querySelector('.hint').textContent = placeNote + ' ' + benchNotes[company.selectedIndex];
+  const placeNote = pack.siteNotes[site.selectedIndex].replace(pack.replaceWord, kind.value);
+  document.querySelector('.hint').textContent = placeNote + ' ' + pack.benchNotes[company.selectedIndex];
   manual.hidden = true;
-  statusText.textContent = defaultStatus;
+  statusText.textContent = pack.defaultStatus;
 }
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  const pack = I18N[currentLang];
+  document.title = pack.title;
+  if (metaDesc) metaDesc.content = pack.desc;
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.getAttribute('data-ru-aria') : el.dataset.uzAria);
+  });
+  applyOptions(kind, pack.kind);
+  applyOptions(site, pack.site);
+  applyOptions(company, pack.company);
+  refresh();
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
 for (const choice of [kind, site, company]) choice.addEventListener('change', refresh);
-refresh();
+setLang('uz');
 
 function copyManually(text) {
   manual.value = text;
@@ -271,7 +349,8 @@ function copyManually(text) {
 
 // Let the link open the channel normally, without delaying navigation on a permission prompt.
 document.querySelector('#channel').addEventListener('click', async () => {
-  const request = `Здравствуйте! Хочу построить ${kind.value} ${site.value} в Ташкенте. Будем париться ${company.value}. Какую планировку парной вы посоветуете и какие размеры вам нужны?`;
+  const pack = I18N[currentLang];
+  const request = pack.request();
   let copied;
   try {
     await navigator.clipboard.writeText(request);
@@ -280,8 +359,6 @@ document.querySelector('#channel').addEventListener('click', async () => {
     copied = copyManually(request);
   }
   manual.hidden = copied;
-  statusText.textContent = copied
-    ? 'Запрос скопирован. Вставьте его при общении с мастером.'
-    : 'Не удалось скопировать автоматически. Скопируйте текст ниже вручную.';
+  statusText.textContent = copied ? pack.copiedStatus : pack.failedStatus;
 });
 

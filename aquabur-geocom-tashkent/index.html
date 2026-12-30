@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#c4bcff">
-  <title>Бурение скважин в Ташкенте · Aquabur Geocom</title>
-  <meta name="description" content="Буровые работы и скважины в Ташкенте. Посмотрите условный разрез скважины и задайте вопрос по своему участку в Aquabur Geocom.">
+  <title>Toshkentda quduq burg'ulash · Aquabur Geocom</title>
+  <meta name="description" content="Toshkentda burg'ulash ishlari va suv quduqlari. Quduqning shartli kesimini ko'ring va Aquabur Geocom'dan uchastkangiz bo'yicha maslahat oling.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -28,21 +28,25 @@
     <div class="surface">
       <header class="wrap">
         <div class="brand"><svg aria-hidden="true"><use href="#drop"/></svg>Aquabur Geocom</div>
+        <div class="lang-switch" role="group" aria-label="Til / Язык">
+          <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+        </div>
         <a class="phone" href="tel:+998330308888"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 33 030 88 88</a>
-        <a class="quick" href="https://wa.me/998330308888" aria-label="Написать в WhatsApp">
+        <a class="quick" href="https://wa.me/998330308888" aria-label="WhatsApp'da yozish" data-ru-aria="Написать в WhatsApp">
           <svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span>WhatsApp</span>
         </a>
       </header>
       <div class="wrap intro">
         <div class="location">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
-          Ташкент
+          <span data-ru="Ташкент">Toshkent</span>
         </div>
-        <h1><span>Бурение</span> <span>скважин</span></h1>
-        <p>Вода для дома, полива или стройки</p>
+        <h1><span data-ru="Бурение">Quduq</span> <span data-ru="скважин">burg'ulash</span></h1>
+        <p data-ru="Вода для дома, полива или стройки">Uy, sug'orish yoki qurilish uchun suv</p>
         <div class="actions">
-          <a class="button" href="#question">Обсудить участок <svg class="icon southeast" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="explore" href="#section"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg>К разрезу</a>
+          <a class="button" href="#question"><span data-ru="Обсудить участок">Uchastkani muhokama qilish</span> <svg class="icon southeast" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="explore" href="#section"><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg><span data-ru="К разрезу">Kesimga o'tish</span></a>
         </div>
       </div>
       <div class="sun" aria-hidden="true"></div>
@@ -167,53 +171,53 @@
             <path d="M10 42 24 58M50 42 36 58" stroke="#ffe9a6" stroke-width="4" stroke-dasharray="4 3"/>
           </svg>
         </div>
-        <input class="depth" type="range" aria-label="Положение бура на условном разрезе" aria-valuetext="Водоносный горизонт" min="0" max="3" step="1" value="3">
-        <div class="scale" aria-hidden="true"><span>Глубина →</span></div>
-        <div class="layers" role="group" aria-label="Переместить бур к слою">
-          <button type="button" aria-pressed="false">Песок</button>
-          <button type="button" aria-pressed="false">Глина</button>
-          <button type="button" aria-pressed="false">Известняк</button>
-          <button type="button" aria-pressed="true">Водоносный горизонт</button>
+        <input class="depth" type="range" aria-label="Shartli kesimda burg'u holati" data-ru-aria="Положение бура на условном разрезе" aria-valuetext="Suvli qatlam" min="0" max="3" step="1" value="3">
+        <div class="scale" aria-hidden="true"><span data-ru="Глубина →">Chuqurlik →</span></div>
+        <div class="layers" role="group" aria-label="Burg'uni qatlamga surish" data-ru-aria="Переместить бур к слою">
+          <button type="button" aria-pressed="false" data-ru="Песок">Qum</button>
+          <button type="button" aria-pressed="false" data-ru="Глина">Loy</button>
+          <button type="button" aria-pressed="false" data-ru="Известняк">Ohaktosh</button>
+          <button type="button" aria-pressed="true" data-ru="Водоносный горизонт">Suvli qatlam</button>
         </div>
       </div>
       <div class="wrap geology">
-        <h2 id="section-heading">Разрез скважины</h2>
-        <p class="hint">Потяните бур или выберите слой</p>
+        <h2 id="section-heading" data-ru="Разрез скважины">Quduq kesimi</h2>
+        <p class="hint" data-ru="Потяните бур или выберите слой">Burg'uni torting yoki qatlamni tanlang</p>
         <div class="reading">
           <div aria-live="polite" aria-atomic="true">
-            <h3 id="material">Водоносный горизонт</h3>
-            <p id="description">Вода заполняет поры или трещины в породе. Заранее назвать глубину этого слоя по одному адресу нельзя.</p>
+            <h3 id="material">Suvli qatlam</h3>
+            <p id="description">Suv jinsdagi g'ovaklar yoki yoriqlarni to'ldiradi. Bu qatlam chuqurligini faqat manzilga qarab oldindan aytib bo'lmaydi.</p>
           </div>
           <div class="steps">
-            <button type="button" id="up" aria-label="Поднять бур"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></button>
-            <button type="button" id="down" aria-label="Опустить бур" disabled><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" id="up" aria-label="Burg'uni ko'tarish" data-ru-aria="Поднять бур"><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" id="down" aria-label="Burg'uni tushirish" data-ru-aria="Опустить бур" disabled><svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></button>
           </div>
         </div>
-        <p class="note">Схема условная. Слои и их глубина на вашем участке могут отличаться.</p>
+        <p class="note" data-ru="Схема условная. Слои и их глубина на вашем участке могут отличаться.">Sxema shartli. Uchastkangizdagi qatlamlar va ularning chuqurligi farq qilishi mumkin.</p>
       </div>
     </section>
     <section class="inquiry" id="question" aria-labelledby="ask-heading">
       <div class="wrap compose">
         <div class="choices">
-          <h2 id="ask-heading">Ваш участок</h2>
+          <h2 id="ask-heading" data-ru="Ваш участок">Uchastkangiz</h2>
           <fieldset>
-            <legend>Для чего нужна вода?</legend>
+            <legend data-ru="Для чего нужна вода?">Suv nima uchun kerak?</legend>
             <div class="options">
-              <label><input type="radio" name="use" value="для дома"><span>Для дома</span></label>
-              <label><input type="radio" name="use" value="для полива"><span>Для полива</span></label>
-              <label><input type="radio" name="use" value="для стройки"><span>Для стройки</span></label>
-              <label><input type="radio" name="use" value="" checked><span>Другое</span></label>
+              <label><input type="radio" name="use" value="home"><span data-ru="Для дома">Uy uchun</span></label>
+              <label><input type="radio" name="use" value="garden"><span data-ru="Для полива">Sug'orish uchun</span></label>
+              <label><input type="radio" name="use" value="build"><span data-ru="Для стройки">Qurilish uchun</span></label>
+              <label><input type="radio" name="use" value="" checked><span data-ru="Другое">Boshqa</span></label>
             </div>
           </fieldset>
-          <label class="place" for="district">Где находится участок?</label>
-          <input id="district" type="text" maxlength="80" placeholder="Район или махалля" autocomplete="off">
-          <label class="access"><input type="checkbox" id="tight">К участку узкий подъезд</label>
+          <label class="place" for="district" data-ru="Где находится участок?">Uchastka qayerda joylashgan?</label>
+          <input id="district" type="text" maxlength="80" placeholder="Tuman yoki mahalla" data-ru-placeholder="Район или махалля" autocomplete="off">
+          <label class="access"><input type="checkbox" id="tight"><span data-ru="К участку узкий подъезд">Uchastkaga kirish yo'li tor</span></label>
         </div>
         <div class="draft">
-          <h3>Вопрос в WhatsApp</h3>
-          <p id="message" aria-live="polite">Здравствуйте! Хочу обсудить бурение скважины на воду в Ташкенте. Какие данные об участке нужны для оценки работ?</p>
-          <a class="button" id="send" href="https://wa.me/998330308888" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Открыть WhatsApp<svg class="icon northeast" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <p class="small">Отправку вы подтвердите в чате.</p>
+          <h3 data-ru="Вопрос в WhatsApp">WhatsApp'dagi savol</h3>
+          <p id="message" aria-live="polite">Assalomu alaykum! Toshkentda suv qudug'i burg'ulash masalasini muhokama qilmoqchiman. Ishlarni baholash uchun uchastka haqida qanday ma'lumotlar kerak?</p>
+          <a class="button" id="send" href="https://wa.me/998330308888" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span data-ru="Открыть WhatsApp">WhatsApp'ni ochish</span><svg class="icon northeast" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="small" data-ru="Отправку вы подтвердите в чате.">Yuborishni chatda tasdiqlaysiz.</p>
         </div>
       </div>
     </section>
@@ -222,10 +226,10 @@
     <div class="wrap">
       <div class="contacts">
         <div class="brand"><svg aria-hidden="true"><use href="#drop"/></svg>Aquabur Geocom</div>
-        <a href="https://yandex.ru/maps/org/aquabur_geocom/155310429521/" class="rating" target="_blank" rel="noopener"><span aria-hidden="true">★</span> 4,3 · 12 оценок на Яндекс Картах <svg class="icon northeast" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://yandex.ru/maps/org/aquabur_geocom/155310429521/" class="rating" target="_blank" rel="noopener"><span aria-hidden="true">★</span> <span class="rating-text" data-ru="4,3 · 12 оценок на Яндекс Картах">4,3 · Yandex Xaritalarda 12 ta baho</span> <svg class="icon northeast" aria-hidden="true"><use href="#arrow"/></svg></a>
         <a class="phone" href="tel:+998330308888"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 33 030 88 88</a>
       </div>
-      <p>Демо-концепт сайта для Aquabur Geocom</p>
+      <p data-ru="Демо-концепт сайта для Aquabur Geocom">Aquabur Geocom uchun sayt demo-konsepti</p>
     </div>
   </footer>
 </body>

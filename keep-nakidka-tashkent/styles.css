@@ -27,8 +27,12 @@ svg { display: block }
 .brand svg { width: 1.67em; fill: currentColor }
 .guide-link, .call { gap: 10px; letter-spacing: -.025em }
 .guide-link svg { transform: rotate(90deg); width: 1em }
-.call { border: 1.5px solid; border-radius: 40px; padding: 13px 22px }
+.call { border: 1.5px solid; border-radius: 40px; padding: 13px 22px; flex-shrink: 0; white-space: nowrap }
 .call b { display: none }
+.lang-switch { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 40px; padding: 2px; gap: 2px; flex-shrink: 0 }
+.lang-btn { font: 600 12px/1 var(--mono); padding: 6px 9px; border-radius: 40px; color: var(--ink); transition: background .15s, color .15s }
+.lang-btn[aria-pressed="true"] { background: var(--ink); color: var(--sun) }
+.lang-btn[aria-pressed="false"]:hover { background: #102e2c14 }
 .guide-link:hover, footer a:not(.brand):hover, .alternate:hover { text-decoration: underline; text-underline-offset: 4px }
 .call:hover, .primary { background: var(--ink); color: var(--sun) }
 .studio {
@@ -129,6 +133,7 @@ dialog h2 { font-size: 36px; margin: 18px 0 28px }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
 dialog label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 15px; min-width: 0 }
 dialog label span { color: #52635c; font-weight: 400 }
+dialog label .lbl-text { color: inherit; font-weight: 600 }
 dialog input, textarea, select {
   display: block; width: 100%; margin-top: 6px; border-radius: 10px; background: white;
   border: 1px solid var(--line); font-size: 16px; font-weight: 400; padding: 11px;
@@ -164,11 +169,14 @@ dialog .icon { flex-shrink: 0 }
   footer .brand { width: 100% }
 }
 @media (max-width: 739px) {
-  .wrap { width: min(90%, 510px) }
-  .mast { height: 70px }
-  .brand { font-size: clamp(18px, 5.4vw, 23px) }
+  .wrap { width: min(92%, 510px) }
+  .mast { height: 70px; gap: 8px }
+  .brand { font-size: clamp(16px, 4.7vw, 23px); gap: .3em; min-width: 0 }
+  .brand svg { width: 1.5em; flex-shrink: 0 }
+  .lang-switch { padding: 2px }
+  .lang-btn { font-size: 11px; padding: 4px 7px }
   .guide-link, .call span { display: none }
-  .call { font-size: 13px; padding: 10px 13px; gap: 6px }
+  .call { font-size: 12px; padding: 9px 11px; gap: 5px }
   .call b { display: block; font-weight: 600 }
   .studio { grid-template-columns: 100%; grid-template-rows: auto auto auto; padding-block: 30px 58px }
   .intro { text-align: center }

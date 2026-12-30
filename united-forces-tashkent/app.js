@@ -5,6 +5,76 @@ const display = get('#display');
 const lcd = get('.lcd');
 const keys = [...document.querySelectorAll('[data-key]')];
 const format = value => value.toLocaleString('ru-RU');
+const metaDesc = get('meta[name="description"]');
+const metaText = {
+  uz: {
+    title: document.title,
+    desc: metaDesc ? metaDesc.getAttribute('content') : ''
+  },
+  ru: {
+    title: 'Курсы бухгалтерии и 1С в Ташкенте — United forces',
+    desc: 'Бухгалтерский учёт и обучение работе в 1С в Ташкенте. Решите задачу на остаток в кассе и задайте вопрос учебному центру United forces.'
+  }
+};
+let currentLang = 'uz';
+
+const heroTitle = get('#hero-title');
+const heroAccentSvg = heroTitle.querySelector('svg');
+function renderHeroTitle() {
+  const accent = document.createElement('span');
+  accent.append(currentLang === 'uz' ? '1C' : '1С', heroAccentSvg);
+  heroTitle.replaceChildren();
+  if (currentLang === 'uz') {
+    heroTitle.append('Buxgalteriya', document.createElement('br'), 'va ', accent, document.createElement('br'), 'kurslari');
+  } else {
+    heroTitle.append('Курсы', document.createElement('br'), 'бухгалтерии', document.createElement('br'), 'и ', accent);
+  }
+}
+
+document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+document.querySelectorAll('[data-ru-alt]').forEach(el => { el.dataset.uzAlt = el.getAttribute('alt') || ''; });
+
+const i18n = {
+  uz: {
+    error: 'Xato',
+    progress: (i, n) => `O'quv masala: ${i + 1} / ${n}`,
+    question: (s, p, m) => `Ertalab kassada ${format(s)} so'm bor edi. ${format(p)} so'm kirim qilindi, ${format(m)} so'm chiqim qilindi. Kalkulyatorda qoldiqni hisoblang.`,
+    startFeedback: "Boshlang'ich summa allaqachon ekranda.",
+    check: 'Javobni tekshirish',
+    next: 'Keyingi masala',
+    finish: 'Kurslarga qaytish',
+    hint: "Ertalabki summa qaytarildi. Kirimni qo'shing, chiqimni ayiring va «=» tugmasini bosing.",
+    wrong: "Hozircha to'g'ri kelmayapti. Belgilarni tekshiring yoki boshidan boshlash uchun «Yordam» tugmasini bosing.",
+    correct: (s, p, m, a) => `To'g'ri! ${format(s)} + ${format(p)} − ${format(m)} = ${format(a)} so'm.`,
+    copied: "Nusxalandi. Savolni Telegram chatga joylang.",
+    manualCopy: "Belgilangan matnni qo'lda nusxalab, Telegram'ga joylang.",
+    topics: {
+      accounting: get('#draft').textContent,
+      software: "Assalomu alaykum! 1C dasturida ishlashni o'rganishga qiziqyapman. Qanday operatsiyalarni ko'rib chiqasizlar va boshlashdan oldin buxgalteriya bilimi kerakmi?",
+      terms: "Assalomu alaykum! Buxgalteriya va 1C kurslari narxi qancha, darslar qayerda va qaysi jadval bo'yicha o'tilishini aytib bera olasizmi?"
+    }
+  },
+  ru: {
+    error: 'Ошибка',
+    progress: (i, n) => `Учебная задача ${i + 1} из ${n}`,
+    question: (s, p, m) => `Утром в кассе было ${format(s)} сум. Получили ${format(p)} сум, выдали ${format(m)} сум. Посчитайте остаток на калькуляторе.`,
+    startFeedback: 'Начальная сумма уже на дисплее.',
+    check: 'Проверить ответ',
+    next: 'Следующая задача',
+    finish: 'Вернуться к курсам',
+    hint: 'Вернули сумму на утро. Прибавьте приход, вычтите расход и нажмите «=».',
+    wrong: 'Пока не сходится. Проверьте знаки или нажмите «Подсказка», чтобы начать заново.',
+    correct: (s, p, m, a) => `Верно! ${format(s)} + ${format(p)} − ${format(m)} = ${format(a)} сум.`,
+    copied: 'Скопировано. Вставьте вопрос в чат Telegram.',
+    manualCopy: 'Скопируйте выделенный текст вручную и вставьте в Telegram.',
+    topics: {
+      accounting: 'Здравствуйте! Хочу изучить бухгалтерский учёт. Можно ли начать с нуля и какие темы входят в программу?',
+      software: 'Здравствуйте! Интересует обучение работе в 1С. Какие операции вы разбираете и нужны ли знания бухучёта до начала занятий?',
+      terms: 'Здравствуйте! Подскажите, пожалуйста, сколько стоит обучение бухгалтерии и 1С, где проходят занятия и какое расписание?'
+    }
+  }
+};
 const examples = [
   { start: 125000, plus: 80000, minus: 45000 },
   { start: 310000, plus: 95000, minus: 128000 },
@@ -33,7 +103,7 @@ const cells = Array.from({ length: 9 }, (_, i) => shapes.map(path => {
 let entry, total, operation, replace;
 function paint() {
   display.classList.toggle('error', entry === null);
-  display.textContent = entry === null ? 'Ошибка' : entry.replace('.', ',');
+  display.textContent = entry === null ? i18n[currentLang].error : entry.replace('.', ',');
   const digits = (entry || '').replace('.', '').padStart(cells.length);
   const point = entry && entry.includes('.') ? digits.length - entry.split('.')[1].length - 1 : -1;
   cells.forEach((cell, i) => {
@@ -109,19 +179,30 @@ const hint = get('#hint');
 const launch = get('.try');
 let index = 0;
 let correct = false;
+let feedbackState = 'start';
+
+function renderExerciseText() {
+  const { start, plus, minus } = examples[index];
+  const t = i18n[currentLang];
+  get('#progress').textContent = t.progress(index, examples.length);
+  get('#question').textContent = t.question(start, plus, minus);
+  if (feedbackState === 'start') feedback.textContent = t.startFeedback;
+  else if (feedbackState === 'hint') feedback.textContent = t.hint;
+  else if (feedbackState === 'wrong') feedback.textContent = t.wrong;
+  else if (feedbackState === 'correct') feedback.textContent = t.correct(start, plus, minus, start + plus - minus);
+  check.textContent = correct ? (index < examples.length - 1 ? t.next : t.finish) : t.check;
+}
 
 function showExample(number) {
   index = number;
   correct = false;
+  feedbackState = 'start';
   const { start, plus, minus } = examples[index];
   get('#opening').textContent = format(start);
   get('#income').textContent = '+' + format(plus);
   get('#expense').textContent = '−' + format(minus);
   get('#balance').textContent = '?';
-  get('#progress').textContent = `Учебная задача ${index + 1} из ${examples.length}`;
-  get('#question').textContent = `Утром в кассе было ${format(start)} сум. Получили ${format(plus)} сум, выдали ${format(minus)} сум. Посчитайте остаток на калькуляторе.`;
-  feedback.textContent = 'Начальная сумма уже на дисплее.';
-  check.textContent = 'Проверить ответ';
+  renderExerciseText();
   hint.hidden = false;
   reset(start);
 }
@@ -144,7 +225,8 @@ get('.back').addEventListener('click', closeExample);
 hint.addEventListener('click', () => {
   const { start } = examples[index];
   reset(start);
-  feedback.textContent = 'Вернули сумму на утро. Прибавьте приход, вычтите расход и нажмите «=».';
+  feedbackState = 'hint';
+  feedback.textContent = i18n[currentLang].hint;
 });
 check.addEventListener('click', () => {
   if (correct) {
@@ -157,26 +239,23 @@ check.addEventListener('click', () => {
   const { start, plus, minus } = examples[index];
   const answer = start + plus - minus;
   if (entry === null || Number(entry) !== answer) {
-    feedback.textContent = 'Пока не сходится. Проверьте знаки или нажмите «Подсказка», чтобы начать заново.';
+    feedbackState = 'wrong';
+    feedback.textContent = i18n[currentLang].wrong;
     return;
   }
   correct = true;
+  feedbackState = 'correct';
   get('#balance').textContent = format(answer);
-  feedback.textContent = `Верно! ${format(start)} + ${format(plus)} − ${format(minus)} = ${format(answer)} сум.`;
+  feedback.textContent = i18n[currentLang].correct(start, plus, minus, answer);
   hint.hidden = true;
-  check.textContent = index < examples.length - 1 ? 'Следующая задача' : 'Вернуться к курсам';
+  check.textContent = index < examples.length - 1 ? i18n[currentLang].next : i18n[currentLang].finish;
 });
 
 const draft = get('#draft');
 const statusLine = get('#copy-status');
 const copy = get('.copy');
-const topics = {
-  accounting: draft.textContent,
-  software: 'Здравствуйте! Интересует обучение работе в 1С. Какие операции вы разбираете и нужны ли знания бухучёта до начала занятий?',
-  terms: 'Здравствуйте! Подскажите, пожалуйста, сколько стоит обучение бухгалтерии и 1С, где проходят занятия и какое расписание?'
-};
 function selectTopic() {
-  draft.textContent = topics[get('input[name="topic"]:checked').value];
+  draft.textContent = i18n[currentLang].topics[get('input[name="topic"]:checked').value];
   statusLine.textContent = '';
 }
 get('fieldset').addEventListener('change', selectTopic);
@@ -186,7 +265,7 @@ copy.addEventListener('click', async () => {
   const message = draft.textContent;
   try {
     await navigator.clipboard.writeText(message);
-    if (message === draft.textContent) statusLine.textContent = 'Скопировано. Вставьте вопрос в чат Telegram.';
+    if (message === draft.textContent) statusLine.textContent = i18n[currentLang].copied;
   } catch {
     if (message !== draft.textContent) return;
     const range = document.createRange();
@@ -194,6 +273,33 @@ copy.addEventListener('click', async () => {
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    statusLine.textContent = 'Скопируйте выделенный текст вручную и вставьте в Telegram.';
+    statusLine.textContent = i18n[currentLang].manualCopy;
   }
+});
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  document.title = metaText[currentLang].title;
+  if (metaDesc) metaDesc.setAttribute('content', metaText[currentLang].desc);
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-alt]').forEach(el => {
+    el.setAttribute('alt', currentLang === 'ru' ? el.dataset.ruAlt : el.dataset.uzAlt);
+  });
+  renderHeroTitle();
+  paint();
+  renderExerciseText();
+  selectTopic();
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
 });

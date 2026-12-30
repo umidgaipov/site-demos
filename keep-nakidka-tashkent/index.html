@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Keep Nakidka — авточехлы и накидки в Ташкенте</title>
-  <meta name="description" content="Примерьте цвет и строчку на эскизе автокресла. Обсудите чехлы и накидки для своей машины с Keep Nakidka в Ташкенте.">
+  <title>Keep Nakidka — Toshkentda avtochexollar va nakidkalar</title>
+  <meta name="description" content="Avto-o'rindiq eskizida rang va chokni sinab ko'ring. Toshkentdagi Keep Nakidka bilan avtomobilingiz uchun chexol va nakidkalarni muhokama qiling.">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Onest:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="./styles.css">
@@ -23,8 +23,12 @@
 
   <header class="wrap mast">
     <a class="brand" href="#studio"><svg viewBox="0 0 48 34" aria-hidden="true"><use href="#mark"/></svg>Keep Nakidka</a>
-    <a class="guide-link" href="#guide">Чехол или накидка?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
-    <a class="call" href="tel:+998909000809"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#phone"/></svg><span>+998 90 900 08 09</span><b>Позвонить</b></a>
+    <a class="guide-link" href="#guide"><span data-ru="Чехол или накидка?">Chexolmi yoki nakidka?</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="call" href="tel:+998909000809" aria-label="Qo'ng'iroq qilish +998 90 900 08 09" data-ru-aria="Позвонить +998 90 900 08 09"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#phone"/></svg><span>+998 90 900 08 09</span><b data-ru="Позвонить">Qo'ng'iroq</b></a>
   </header>
 
   <main>
@@ -32,14 +36,14 @@
       <div class="intro">
         <p class="label location">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          Автоателье в Ташкенте
+          <span data-ru="Автоателье в Ташкенте">Toshkentdagi avtoatelye</span>
         </p>
-        <h1 id="title">Авточехлы <br>и накидки</h1>
-        <p class="lead">Примерьте цвет и строчку на кресле.<br>Подберём вариант для вашей машины.</p>
+        <h1 id="title"><span data-ru="Авточехлы ">Avtochexollar </span><br><span data-ru="и накидки">va nakidkalar</span></h1>
+        <p class="lead"><span data-ru="Примерьте цвет и строчку на кресле.">O'rindiqda rang va chokni sinab ko'ring.</span><br><span data-ru="Подберём вариант для вашей машины.">Avtomobilingiz uchun mos variantni tanlab beramiz.</span></p>
       </div>
       <figure class="stage">
 
-        <svg class="chair" viewBox="0 0 640 760" role="img" aria-label="Эскиз автомобильного кресла с рельефными валиками, подголовником и простёганной вставкой">
+        <svg class="chair" viewBox="0 0 640 760" role="img" aria-label="Bo'rtma yon qismlar, bosh suyanchiq va naqshli qoplamaga ega avto-o'rindiq eskizi" data-ru-aria="Эскиз автомобильного кресла с рельефными валиками, подголовником и простёганной вставкой">
           <defs>
             <linearGradient id="skin" x1=".15" y1="0" x2=".8" y2=".9">
               <stop stop-color="var(--glint)"/><stop offset=".2" stop-color="var(--tone)"/>
@@ -192,51 +196,51 @@
             <path d="M-20 10Q-10 17 14 12L19 1Q-6 3-20 10" fill="url(#shell)" stroke="#65706d"/>
           </g>
         </svg>
-        <button class="thread" type="button" aria-pressed="true" title="Переключить цвет нити">
+        <button class="thread" type="button" aria-pressed="true" title="Ip rangini almashtirish" data-ru-title="Переключить цвет нити">
           <svg viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(28 18 18)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 6h18v3H9zm0 21h18v3H9zm2-18v18m14-18v18m-14-9 14-5m-14 1 13-5m-13 13 14-5m-14 9 14-5m-6 6 6-2M25 18q10-3 7 4t3 3"/>
           </g></svg>
-          <span>Контрастная нить</span><i></i>
+          <span data-ru="Контрастная нить">Kontrast ip</span><i></i>
         </button>
       </figure>
 
       <div class="options">
         <div class="samples">
           <fieldset>
-            <legend>Цвет <output id="colour">Хвоя</output></legend>
+            <legend><span data-ru="Цвет">Rang</span> <output id="colour">To'q yashil</output></legend>
             <div class="swatches">
-              <label data-tone="pine"><input type="radio" name="tone" value="pine" aria-label="Хвоя" checked><span></span></label>
-              <label data-tone="umber"><input type="radio" name="tone" value="umber" aria-label="Коньяк"><span></span></label>
-              <label data-tone="garnet"><input type="radio" name="tone" value="garnet" aria-label="Гранат"><span></span></label>
-              <label data-tone="ash"><input type="radio" name="tone" value="ash" aria-label="Графит"><span></span></label>
-              <label data-tone="mist"><input type="radio" name="tone" value="mist" aria-label="Жемчуг"><span></span></label>
+              <label data-tone="pine"><input type="radio" name="tone" value="pine" aria-label="To'q yashil" data-ru-aria="Хвоя" checked><span></span></label>
+              <label data-tone="umber"><input type="radio" name="tone" value="umber" aria-label="Konyak" data-ru-aria="Коньяк"><span></span></label>
+              <label data-tone="garnet"><input type="radio" name="tone" value="garnet" aria-label="Anor" data-ru-aria="Гранат"><span></span></label>
+              <label data-tone="ash"><input type="radio" name="tone" value="ash" aria-label="Grafit" data-ru-aria="Графит"><span></span></label>
+              <label data-tone="mist"><input type="radio" name="tone" value="mist" aria-label="Marvarid" data-ru-aria="Жемчуг"><span></span></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Строчка <output id="motif">Ромбы</output></legend>
+            <legend><span data-ru="Строчка">Chok</span> <output id="motif">Romb</output></legend>
             <div class="patterns">
-              <label><input type="radio" name="pattern" value="diamond" aria-label="Ромбы" checked>
+              <label><input type="radio" name="pattern" value="diamond" aria-label="Romb" data-ru-aria="Ромбы" checked>
                 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 25 16 16 27 7 16ZM7 16l-4-5m4 5-4 5m22-5 4-5m-4 5 4 5M16 5l-3-4m3 4 3-4m-3 26-3 4m3-4 3 4"/></svg>
               </label>
-              <label><input type="radio" name="pattern" value="rib" aria-label="Полосы">
+              <label><input type="radio" name="pattern" value="rib" aria-label="Chiziqli" data-ru-aria="Полосы">
                 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5v22M12 5v22M20 5v22M27 5v22"/></svg>
               </label>
-              <label><input type="radio" name="pattern" value="chevron" aria-label="Шеврон">
+              <label><input type="radio" name="pattern" value="chevron" aria-label="Shevron" data-ru-aria="Шеврон">
                 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 5 13 7L29 5M3 13l13 7 13-7M3 21l13 7 13-7"/></svg>
               </label>
             </div>
           </fieldset>
         </div>
-        <button type="button" class="primary" data-order="Помогите выбрать">Узнать стоимость <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
-        <p class="disclaimer">Это эскиз. Цвета и материалы уточняйте в ателье.</p>
+        <button type="button" class="primary" data-order="help"><span data-ru="Узнать стоимость">Narxini bilish</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="disclaimer" data-ru="Это эскиз. Цвета и материалы уточняйте в ателье.">Bu eskiz. Rang va materiallarni atelyeda aniqlashtiring.</p>
       </div>
     </section>
 
     <section class="guide" id="guide" aria-labelledby="question">
       <div class="wrap compare">
         <div>
-          <p class="label">Посадка на кресле</p>
-          <h2 id="question">Чехол или <br>накидка?</h2>
+          <p class="label" data-ru="Посадка на кресле">O'rindiqqa o'tirishi</p>
+          <h2 id="question"><span data-ru="Чехол или ">Chexolmi yoki </span><br><span data-ru="накидка?">nakidka?</span></h2>
         </div>
         <article>
           <svg viewBox="0 0 114 128" aria-hidden="true">
@@ -250,18 +254,18 @@
             <path fill="currentColor" opacity=".32" d="M23 41q2-10 14-10h40q12 0 14 10l6 46 11 19q5 16-10 16H16Q1 122 6 106l11-19Z"/>
             <use href="#outline"/>
           </svg>
-          <h3>Чехол</h3>
-          <p>Охватывает сиденье с боков. Если хотите изменить вид всей обивки, укажите модель и год выпуска машины.</p>
-          <button type="button" data-order="Чехол">Уточнить по чехлам <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <h3 data-ru="Чехол">Chexol</h3>
+          <p data-ru="Охватывает сиденье с боков. Если хотите изменить вид всей обивки, укажите модель и год выпуска машины.">O'rindiqni yon tomonlaridan ham qoplaydi. Agar butun qoplama ko'rinishini yangilamoqchi bo'lsangiz, avtomobil rusumi va yilini yozib qoldiring.</p>
+          <button type="button" data-order="cover"><span data-ru="Уточнить по чехлам">Chexollar bo'yicha bilish</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
         </article>
         <article>
           <svg viewBox="0 0 114 128" aria-hidden="true">
             <use href="#outline" opacity=".65"/>
             <path fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="2" d="M35 32h44l2 55 8 25q2 5-5 5H30q-7 0-5-5l8-25Z"/>
           </svg>
-          <h3>Накидка</h3>
-          <p>Ложится поверх спинки и подушки. Подойдёт, если хочется закрыть центральную часть и оставить боковины открытыми.</p>
-          <button type="button" data-order="Накидка">Уточнить по накидкам <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <h3 data-ru="Накидка">Nakidka</h3>
+          <p data-ru="Ложится поверх спинки и подушки. Подойдёт, если хочется закрыть центральную часть и оставить боковины открытыми.">Suyanchiq va o'tirgich ustidan yoziladi. Markaziy qismni yopib, yon qismlarini ochiq qoldirishni istasangiz, mos keladi.</p>
+          <button type="button" data-order="cape"><span data-ru="Уточнить по накидкам">Nakidkalar bo'yicha bilish</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
         </article>
       </div>
     </section>
@@ -269,34 +273,43 @@
 
   <footer class="wrap">
     <a class="brand" href="#studio"><svg viewBox="0 0 48 34" aria-hidden="true"><use href="#mark"/></svg>Keep Nakidka</a>
-    <a class="map" href="https://yandex.ru/maps/org/keep_nakidka/159347260467/" target="_blank" rel="noopener noreferrer">★ 4,2 · 3 оценки на Яндекс Картах ↗</a>
+    <a class="map" href="https://yandex.ru/maps/org/keep_nakidka/159347260467/" target="_blank" rel="noopener noreferrer" data-ru="★ 4,2 · 3 оценки на Яндекс Картах ↗">★ 4,2 · Yandex Xaritalarda 3 ta baho ↗</a>
     <a href="tel:+998909000809">+998 90 900 08 09</a>
-    <small>Демо-концепт сайта для Keep Nakidka</small>
+    <small data-ru="Демо-концепт сайта для Keep Nakidka">Keep Nakidka uchun sayt demo-konsepti</small>
   </footer>
 
   <dialog aria-labelledby="request-title">
-    <button type="button" class="close" aria-label="Закрыть">×</button>
-    <p class="label">Keep Nakidka · Ташкент</p>
-    <h2 id="request-title">Узнать стоимость</h2>
+    <button type="button" class="close" aria-label="Yopish" data-ru-aria="Закрыть">×</button>
+    <p class="label" data-ru="Keep Nakidka · Ташкент">Keep Nakidka · Toshkent</p>
+    <h2 id="request-title" data-ru="Узнать стоимость">Narxini bilish</h2>
     <div class="fields">
-      <label>Что нужно
-        <select id="product"><option>Помогите выбрать</option><option>Чехол</option><option>Накидка</option></select>
+      <label><span class="lbl-text" data-ru="Что нужно">Nima kerak</span>
+        <select id="product">
+          <option value="help" data-ru="Помогите выбрать">Tanlashda yordam bering</option>
+          <option value="cover" data-ru="Чехол">Chexol</option>
+          <option value="cape" data-ru="Накидка">Nakidka</option>
+        </select>
       </label>
-      <label>Для каких мест
-        <select id="seats"><option>Передний ряд</option><option>Место водителя</option><option>Задний ряд</option><option>Оба ряда</option></select>
+      <label><span class="lbl-text" data-ru="Для каких мест">Qaysi o'rindiqlar uchun</span>
+        <select id="seats">
+          <option value="front" data-ru="Передний ряд">Old qator</option>
+          <option value="driver" data-ru="Место водителя">Haydovchi o'rindig'i</option>
+          <option value="rear" data-ru="Задний ряд">Orqa qator</option>
+          <option value="both" data-ru="Оба ряда">Ikkala qator</option>
+        </select>
       </label>
     </div>
-    <label>Автомобиль <span>по желанию</span>
-      <input id="car" type="text" maxlength="75" placeholder="Марка, модель и год выпуска">
+    <label><span class="lbl-text" data-ru="Автомобиль">Avtomobil</span> <span data-ru="по желанию">ixtiyoriy</span>
+      <input id="car" type="text" maxlength="75" placeholder="Markasi, modeli va yili" data-ru-placeholder="Марка, модель и год выпуска">
     </label>
-    <label>Текст для сообщения
+    <label><span class="lbl-text" data-ru="Текст для сообщения">Xabar matni</span>
       <textarea id="message" readonly rows="5"></textarea>
     </label>
     <p class="hint" role="status"></p>
     <a class="primary" id="send" href="https://instagram.com/keep_nakidka" target="_blank" rel="noopener noreferrer">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg>Скопировать и открыть Instagram
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg><span data-ru="Скопировать и открыть Instagram">Nusxalab, Instagramni ochish</span>
     </a>
-    <a class="alternate" href="tel:+998909000809">Позвонить +998 90 900 08 09</a>
+    <a class="alternate" href="tel:+998909000809" data-ru="Позвонить +998 90 900 08 09">Qo'ng'iroq qilish +998 90 900 08 09</a>
   </dialog>
 </body>
 </html>

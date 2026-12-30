@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#daeef1">
-  <title>Заборы и ограждения в Ташкенте | Toshkent Euro Setka</title>
-  <meta name="description" content="Посчитайте длину ограждения с учётом ворот и калитки. Обсудите свой участок с Toshkent Euro Setka по телефону или в Telegram.">
+  <title>Toshkentda panjara va to'siqlar | Toshkent Euro Setka</title>
+  <meta name="description" content="Darvoza va eshikchani hisobga olib to'siq uzunligini hisoblang. O'z uchastkangizni Toshkent Euro Setka bilan telefon yoki Telegram orqali muhokama qiling.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -28,15 +28,19 @@
           <svg viewBox="0 0 40 42" aria-hidden="true"><use href="#mark"/></svg>
           <span>Toshkent<br>Euro Setka</span>
         </a>
-        <nav aria-label="Разделы">
-          <a href="#measure">Замер участка</a>
-          <a href="#contacts">Контакты</a>
+        <nav aria-label="Bo'limlar" data-ru-aria="Разделы">
+          <a href="#measure" data-ru="Замер участка">Uchastka o'lchovi</a>
+          <a href="#contacts" data-ru="Контакты">Aloqa</a>
         </nav>
-        <a class="phone" href="tel:+998981433331" aria-label="Позвонить +998 98 143 33 31">
+        <div class="lang-switch" role="group" aria-label="Til / Язык">
+          <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="phone" href="tel:+998981433331" aria-label="Qo'ng'iroq qilish +998 98 143 33 31" data-ru-aria="Позвонить +998 98 143 33 31">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#call"/></svg>
           <span>+998 98 143 33 31</span>
         </a>
-        <a class="chat" href="https://t.me/+998981433331" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+        <a class="chat" href="https://t.me/+998981433331" target="_blank" rel="noopener" aria-label="Telegramda yozish" data-ru-aria="Написать в Telegram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg>
         </a>
       </header>
@@ -44,10 +48,11 @@
       <div class="intro wrap">
         <div class="place">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.8"/></svg>
-          Ташкент
+          <span data-ru="Ташкент">Toshkent</span>
         </div>
-        <h1><span class="sr-only">Заборы и ограждения</span>
-          <svg viewBox="0 0 471 217" fill-rule="evenodd" aria-hidden="true">
+        <h1><span class="sr-only" data-ru="Заборы и ограждения">Panjara va to'siqlar</span>
+          <span class="title-uz" aria-hidden="true"><span>PANJARA VA</span><span>TO'SIQLAR</span></span>
+          <svg class="title-ru" viewBox="0 0 471 217" fill-rule="evenodd" aria-hidden="true">
             <defs>
               <path id="a" d="M0 100 20 0h35l20 100H50l-3-19H27l-3 19zm30-38h14l-7-43z"/>
               <path id="o" d="M35 0Q69 0 69 31v38q0 31-34 31T1 69V31Q1 0 35 0Zm0 19q-9 0-9 11v40q0 11 9 11t9-11V30q0-11-9-11Z"/>
@@ -76,14 +81,14 @@
             </g>
           </svg>
         </h1>
-        <p>Сколько метров забора нужно для вашего участка? Учтём ширину ворот и&nbsp;калитки.</p>
+        <p data-ru="Сколько метров забора нужно для вашего участка? Учтём ширину ворот и калитки.">Uchastkangizga necha metr to'siq kerak? Darvoza va eshikcha kengligini hisobga olamiz.</p>
         <div class="actions">
-          <a class="button" href="#measure">Рассчитать длину
+          <a class="button" href="#measure"><span data-ru="Рассчитать длину">Uzunlikni hisoblash</span>
             <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
           </a>
           <a class="rating" href="https://yandex.ru/maps/org/tashkent_euro_setka/173532780874/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>
-            <strong>4,9</strong><span>Яндекс Карты<br>34 оценки</span>
+            <strong>4,9</strong><span><span data-ru="Яндекс Карты">Yandex Xaritalar</span><br><span data-ru="34 оценки">34 ta baho</span></span>
           </a>
         </div>
       </div>
@@ -91,43 +96,43 @@
 
     <section id="measure" class="wrap">
       <div class="measure-head">
-        <h2>Длина ограждения</h2>
-        <p>Измерьте каждую сторону от угла до угла. Ворота и калитку включите в замер, а ширину проёмов укажите отдельно.</p>
+        <h2 data-ru="Длина ограждения">To'siq uzunligi</h2>
+        <p data-ru="Измерьте каждую сторону от угла до угла. Ворота и калитку включите в замер, а ширину проёмов укажите отдельно.">Har bir tomonni burchakdan burchakkacha o'lchang. Darvoza va eshikchani o'lchovga qo'shing, ochiq joylar kengligini esa alohida kiriting.</p>
       </div>
-      <noscript>Включите JavaScript для расчёта или позвоните по номеру внизу страницы.</noscript>
+      <noscript data-ru="Включите JavaScript для расчёта или позвоните по номеру внизу страницы.">Hisob-kitob uchun JavaScript-ni yoqing yoki sahifa pastidagi raqamga qo'ng'iroq qiling.</noscript>
       <div class="workbench" hidden>
         <div class="measurements">
           <div id="sides"></div>
-          <button type="button" id="add"><span aria-hidden="true">+</span> Добавить сторону</button>
-          <label class="entry" for="gap">Все проёмы вместе
-            <span class="unit"><input id="gap" inputmode="decimal" placeholder="0" maxlength="10" autocomplete="off">м</span>
+          <button type="button" id="add"><span aria-hidden="true">+</span> <span data-ru="Добавить сторону">Tomon qo'shish</span></button>
+          <label class="entry" for="gap"><span data-ru="Все проёмы вместе">Barcha ochiq joylar jami</span>
+            <span class="unit"><input id="gap" inputmode="decimal" placeholder="0" maxlength="10" autocomplete="off"><b class="unit-m" data-ru="м">m</b></span>
           </label>
-          <p class="hint">Если проёмов нет, оставьте поле пустым.</p>
+          <p class="hint" data-ru="Если проёмов нет, оставьте поле пустым.">Agar ochiq joylar bo'lmasa, maydonni bo'sh qoldiring.</p>
           <p id="error" role="alert"></p>
         </div>
         <div class="result">
-          <div class="result-head">Без проёмов <button type="button" id="reset">Сбросить</button></div>
-          <output id="net" aria-live="polite">— м</output>
+          <div class="result-head"><span data-ru="Без проёмов">Ochiq joylarsiz</span> <button type="button" id="reset" data-ru="Сбросить">Tozalash</button></div>
+          <output id="net" aria-live="polite">— m</output>
           <div class="tape" aria-hidden="true"><div id="strips"></div></div>
-          <div class="caption" id="formula">Здесь появится сумма длин за вычетом проёмов.</div>
-          <button type="button" class="button" id="prepare" aria-expanded="false" aria-controls="message">Составить запрос
+          <div class="caption" id="formula">Bu yerda ochiq joylar ayirib tashlangan umumiy uzunlik chiqadi.</div>
+          <button type="button" class="button" id="prepare" aria-expanded="false" aria-controls="message"><span>So'rov tuzish</span>
             <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
           </button>
           <div id="message" hidden>
-            <label for="draft">Текст для Telegram</label>
+            <label for="draft" data-ru="Текст для Telegram">Telegram uchun matn</label>
             <textarea id="draft" rows="5" readonly></textarea>
             <a class="button" id="send" href="https://t.me/+998981433331" target="_blank" rel="noopener">
-              Скопировать и открыть чат
+              <span data-ru="Скопировать и открыть чат">Nusxalash va chatni ochish</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#plane"/></svg>
             </a>
-            <p id="status" role="status">Вставьте текст в чат и отправьте его сами.</p>
+            <p id="status" role="status">Matnni chatga joylashtiring va o'zingiz yuboring.</p>
           </div>
         </div>
       </div>
       <template id="side">
         <div class="entry">
           <label></label>
-          <span class="unit"><input inputmode="decimal" placeholder="0" maxlength="10" autocomplete="off">м</span>
+          <span class="unit"><input inputmode="decimal" placeholder="0" maxlength="10" autocomplete="off"><b class="unit-m" data-ru="м">m</b></span>
           <button type="button" class="remove">×</button>
         </div>
       </template>
@@ -136,13 +141,13 @@
   <footer id="contacts">
     <div class="wrap">
       <div class="contact-line">
-        <h2>Обсудим забор?</h2>
+        <h2 data-ru="Обсудим забор?">Panjarani muhokama qilamizmi?</h2>
         <a href="tel:+998981433331">+998 98 143 33 31</a>
         <a href="https://t.me/+998981433331" target="_blank" rel="noopener">Telegram ↗</a>
       </div>
       <div class="credit">
-        <span>Демо-концепт сайта для Toshkent Euro Setka</span>
-        <a href="https://yandex.ru/maps/org/tashkent_euro_setka/173532780874/" target="_blank" rel="noopener">Яндекс Карты · 4,9 · 34 оценки ↗</a>
+        <span data-ru="Демо-концепт сайта для Toshkent Euro Setka">Toshkent Euro Setka uchun sayt demo-konsepti</span>
+        <a href="https://yandex.ru/maps/org/tashkent_euro_setka/173532780874/" target="_blank" rel="noopener" data-ru="Яндекс Карты · 4,9 · 34 оценки ↗">Yandex Xaritalar · 4,9 · 34 ta baho ↗</a>
       </div>
     </div>
   </footer>

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#edf4ff">
-  <title>Курсы бухгалтерии и 1С в Ташкенте — United forces</title>
-  <meta name="description" content="Бухгалтерский учёт и обучение работе в 1С в Ташкенте. Решите задачу на остаток в кассе и задайте вопрос учебному центру United forces.">
+  <title>Toshkentda buxgalteriya va 1C kurslari — United forces</title>
+  <meta name="description" content="Toshkentda buxgalteriya hisobi va 1C dasturida ishlashni o'rgatamiz. Kassadagi qoldiq bo'yicha masalani yeching va United forces o'quv markaziga savol bering.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Inter+Tight:wght@500..700&amp;display=swap" rel="stylesheet">
@@ -35,15 +35,19 @@
   <header>
     <div class="wrap masthead">
       <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>United forces</a>
-      <nav aria-label="Навигация">
-        <a href="#courses">О курсах</a>
-        <a href="#contacts">Контакты</a>
+      <nav aria-label="Navigatsiya" data-ru-aria="Навигация">
+        <a href="#courses" data-ru="О курсах">Kurslar haqida</a>
+        <a href="#contacts" data-ru="Контакты">Aloqa</a>
       </nav>
       <div class="quick">
-        <a class="call" href="tel:+998911914411" aria-label="Позвонить +998 91 191 44 11">
+        <div class="lang-switch" role="group" aria-label="Til / Язык">
+          <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+          <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="call" href="tel:+998911914411" aria-label="Qo'ng'iroq qilish +998 91 191 44 11" data-ru-aria="Позвонить +998 91 191 44 11">
           <svg aria-hidden="true"><use href="#phone"/></svg><span>+998 91 191 44 11</span>
         </a>
-        <a class="telegram" href="https://t.me/+998911914411" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+        <a class="telegram" href="https://t.me/+998911914411" target="_blank" rel="noopener" aria-label="Telegram'da yozish" data-ru-aria="Написать в Telegram">
           <svg aria-hidden="true"><use href="#send"/></svg>
         </a>
       </div>
@@ -51,109 +55,109 @@
   </header>
 
   <main>
-    <section class="cover" aria-label="Курсы и учебная задача">
+    <section class="cover" aria-label="Kurslar va o'quv masalasi" data-ru-aria="Курсы и учебная задача">
       <div class="wrap workspace">
         <div class="intro">
-          <div class="location"><svg aria-hidden="true"><use href="#pin"/></svg>Учебный центр в Ташкенте</div>
-          <h1>Курсы<br>бухгалтерии<br>и <span>1С<svg aria-hidden="true" viewBox="0 0 134 17">
+          <div class="location"><svg aria-hidden="true"><use href="#pin"/></svg><span data-ru="Учебный центр в Ташкенте">Toshkentdagi o'quv markazi</span></div>
+          <h1 id="hero-title">Buxgalteriya<br>va <span>1C<svg aria-hidden="true" viewBox="0 0 134 17">
             <path d="M3 14Q55-1 130 5Q65 6 28 15"/>
-          </svg></span></h1>
-          <p>Попробуйте посчитать остаток в кассе за день или сразу спросите, как проходят занятия.</p>
+          </svg></span><br>kurslari</h1>
+          <p data-ru="Попробуйте посчитать остаток в кассе за день или сразу спросите, как проходят занятия.">Kun yakunidagi kassa qoldig'ini hisoblab ko'ring yoki mashg'ulotlar qanday o'tishini darhol so'rang.</p>
           <div class="actions">
-            <a class="button" href="#courses">Узнать о курсах <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button" href="#courses"><span data-ru="Узнать о курсах">Kurslar haqida bilish</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <button class="try" type="button" hidden>
               <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2"/></svg>
-              Решить задачу
+              <span data-ru="Решить задачу">Masalani yechish</span>
             </button>
           </div>
         </div>
 
         <div class="exercise" hidden>
-          <button class="back" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg>К курсам</button>
+          <button class="back" type="button"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-ru="К курсам">Kurslarga qaytish</span></button>
           <p class="kicker" id="progress"></p>
-          <h2 tabindex="-1">Сколько в кассе?</h2>
+          <h2 tabindex="-1" data-ru="Сколько в кассе?">Kassada qancha pul bor?</h2>
           <p id="question"></p>
           <div class="actions">
-            <button class="button" type="button" id="check">Проверить ответ</button>
-            <button type="button" id="hint">Подсказка</button>
+            <button class="button" type="button" id="check">Javobni tekshirish</button>
+            <button type="button" id="hint" data-ru="Подсказка">Yordam</button>
           </div>
           <p role="status" id="feedback"></p>
         </div>
 
         <div class="scene">
           <div class="slip" aria-hidden="true">
-            <b>Касса / сум</b>
+            <b data-ru="Касса / сум">Kassa / so'm</b>
             <dl>
-              <dt>На начало</dt><dd id="opening">125 000</dd>
-              <dt>Приход</dt><dd id="income">+80 000</dd>
-              <dt>Расход</dt><dd id="expense">−45 000</dd>
-              <dt>Остаток</dt><dd id="balance">?</dd>
+              <dt data-ru="На начало">Boshlanishi</dt><dd id="opening">125 000</dd>
+              <dt data-ru="Приход">Kirim</dt><dd id="income">+80 000</dd>
+              <dt data-ru="Расход">Chiqim</dt><dd id="expense">−45 000</dd>
+              <dt data-ru="Остаток">Qoldiq</dt><dd id="balance">?</dd>
             </dl>
             <svg viewBox="0 0 120 52">
               <path d="M92 6C69 0 2 12 3 34c1 26 112 8 113-16C117 4 77 4 50 10"/>
             </svg>
           </div>
 
-          <div class="machine" role="group" aria-label="Калькулятор">
+          <div class="machine" role="group" aria-label="Kalkulyator" data-ru-aria="Калькулятор">
             <div class="maker" aria-hidden="true"><svg><use href="#mark"/></svg>United forces<i></i></div>
             <div class="screen">
-              <output aria-label="На дисплее" id="display">125 000</output>
+              <output aria-label="Ekranda" data-ru-aria="На дисплее" id="display">125 000</output>
               <svg class="lcd" viewBox="0 0 335 54" aria-hidden="true"></svg>
             </div>
             <div class="keys">
-              <button type="button" class="clear" data-key="AC" aria-label="Очистить">AC</button>
-              <button type="button" class="op" data-key="Backspace" aria-label="Стереть цифру">
+              <button type="button" class="clear" data-key="AC" aria-label="Tozalash" data-ru-aria="Очистить">AC</button>
+              <button type="button" class="op" data-key="Backspace" aria-label="Raqamni o'chirish" data-ru-aria="Стереть цифру">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11q2 0 2 2v10q0 2-2 2H9l-7-7Zm3 4 6 6m-6 0 6-6"/></svg>
               </button>
-              <button type="button" class="op" data-key="/" aria-label="Разделить">÷</button>
-              <button type="button" class="op" data-key="*" aria-label="Умножить">×</button>
+              <button type="button" class="op" data-key="/" aria-label="Bo'lish" data-ru-aria="Разделить">÷</button>
+              <button type="button" class="op" data-key="*" aria-label="Ko'paytirish" data-ru-aria="Умножить">×</button>
               <button type="button" data-key="7">7</button>
               <button type="button" data-key="8">8</button>
               <button type="button" data-key="9">9</button>
-              <button type="button" class="op" data-key="-" aria-label="Вычесть">−</button>
+              <button type="button" class="op" data-key="-" aria-label="Ayirish" data-ru-aria="Вычесть">−</button>
               <button type="button" data-key="4">4</button>
               <button type="button" data-key="5">5</button>
               <button type="button" data-key="6">6</button>
-              <button type="button" class="op" data-key="+" aria-label="Прибавить">+</button>
+              <button type="button" class="op" data-key="+" aria-label="Qo'shish" data-ru-aria="Прибавить">+</button>
               <button type="button" data-key="1">1</button>
               <button type="button" data-key="2">2</button>
               <button type="button" data-key="3">3</button>
-              <button type="button" class="equals" data-key="=" aria-label="Равно">=</button>
+              <button type="button" class="equals" data-key="=" aria-label="Teng" data-ru-aria="Равно">=</button>
               <button type="button" data-key="0">0</button>
               <button type="button" data-key="00">00</button>
-              <button type="button" data-key="." aria-label="Запятая">,</button>
+              <button type="button" data-key="." aria-label="Vergul" data-ru-aria="Запятая">,</button>
             </div>
           </div>
-          <span class="caption">Учебный пример</span>
+          <span class="caption" data-ru="Учебный пример">O'quv namunasi</span>
         </div>
       </div>
     </section>
 
     <section id="courses" class="wrap courses" aria-labelledby="course-title">
       <div class="photos">
-        <img src="assets/accounting-studio.webp" width="1344" height="756" alt="Светлый учебный класс с ноутбуками на общем столе" loading="lazy">
-        <img src="assets/accounting-desk.webp" width="1024" height="1024" alt="Рабочий стол с блокнотом, ручкой и калькулятором" loading="lazy">
+        <img src="assets/accounting-studio.webp" width="1344" height="756" alt="Umumiy stolda noutbuklar turgan yorug' o'quv xonasi" data-ru-alt="Светлый учебный класс с ноутбуками на общем столе" loading="lazy">
+        <img src="assets/accounting-desk.webp" width="1024" height="1024" alt="Bloknot, ruchka va kalkulyator turgan ish stoli" data-ru-alt="Рабочий стол с блокнотом, ручкой и калькулятором" loading="lazy">
       </div>
       <div class="inquiry">
-        <p class="kicker">Обучение в United forces</p>
-        <h2 id="course-title">О чём спросить?</h2>
-        <p>Выберите тему, скопируйте вопрос и вставьте его в чат с учебным центром.</p>
+        <p class="kicker" data-ru="Обучение в United forces">United forces'da ta'lim</p>
+        <h2 id="course-title" data-ru="О чём спросить?">Nima haqida so'rash kerak?</h2>
+        <p data-ru="Выберите тему, скопируйте вопрос и вставьте его в чат с учебным центром.">Mavzuni tanlang, savolni nusxalang va o'quv markazi bilan Telegram chatga joylang.</p>
         <fieldset>
-          <legend class="sr-only">Тема вопроса</legend>
-          <label><input type="radio" name="topic" value="accounting" checked><span>Бухучёт</span></label>
-          <label><input type="radio" name="topic" value="software"><span>1С</span></label>
-          <label><input type="radio" name="topic" value="terms"><span>Условия</span></label>
+          <legend class="sr-only" data-ru="Тема вопроса">Savol mavzusi</legend>
+          <label><input type="radio" name="topic" value="accounting" checked><span data-ru="Бухучёт">Buxgalteriya</span></label>
+          <label><input type="radio" name="topic" value="software"><span data-ru="1С">1C</span></label>
+          <label><input type="radio" name="topic" value="terms"><span data-ru="Условия">Shartlar</span></label>
         </fieldset>
         <div class="message">
-          <p id="draft" aria-live="polite">Здравствуйте! Хочу изучить бухгалтерский учёт. Можно ли начать с нуля и какие темы входят в программу?</p>
+          <p id="draft" aria-live="polite">Assalomu alaykum! Buxgalteriya hisobini o'rganmoqchiman. Noldan boshlash mumkinmi va dasturga qanday mavzular kiradi?</p>
           <button type="button" class="copy" hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
-            Скопировать вопрос
+            <span data-ru="Скопировать вопрос">Savolni nusxalash</span>
           </button>
           <small id="copy-status" role="status"></small>
         </div>
         <a class="button" href="https://t.me/+998911914411" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#send"/></svg>Открыть Telegram
+          <svg aria-hidden="true"><use href="#send"/></svg><span data-ru="Открыть Telegram">Telegram'ni ochish</span>
         </a>
       </div>
     </section>
@@ -164,17 +168,17 @@
       <div class="connections">
         <div>
           <h2>United forces</h2>
-          <p>Бухгалтерские курсы в Ташкенте</p>
+          <p data-ru="Бухгалтерские курсы в Ташкенте">Toshkentdagi buxgalteriya kurslari</p>
         </div>
         <a class="number" href="tel:+998911914411">+998 91 191 44 11</a>
         <a class="map" href="https://yandex.ru/maps/org/united_forces/177972234939/" target="_blank" rel="noopener">
-          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 3.3 6.9 7.7 1.2-5.5 5.4 1.3 7.5-6.8-3.6L5.2 22l1.3-7.5L1 9.1l7.7-1.2Z"/></svg>4,5 · 12 оценок</span>
-          Яндекс Карты ↗
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 3.3 6.9 7.7 1.2-5.5 5.4 1.3 7.5-6.8-3.6L5.2 22l1.3-7.5L1 9.1l7.7-1.2Z"/></svg><span data-ru="4,5 · 12 оценок">4,5 · 12 baho</span></span>
+          <span data-ru="Яндекс Карты ↗">Yandex Xaritalar ↗</span>
         </a>
       </div>
       <div class="baseline">
-        <span>Демо-концепт сайта для United forces</span>
-        <a href="#top">Наверх ↑</a>
+        <span data-ru="Демо-концепт сайта для United forces">United forces uchun sayt demo-konsepti</span>
+        <a href="#top" data-ru="Наверх ↑">Tepaga ↑</a>
       </div>
     </div>
   </footer>

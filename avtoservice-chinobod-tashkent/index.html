@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f2f4f5">
-  <title>Кузовной ремонт и покраска авто в Ташкенте · Avtoservice chinobod</title>
+  <title>Toshkentda kuzov ta'miri va avtomobil bo'yash · Avtoservice chinobod</title>
+  <meta name="description" content="Toshkentdagi Avtoservice chinobod: kuzov ta'miri va avtomobilni bo'yash. Shikastlanish turini tanlang va ustaga yuborish uchun xabar tayyorlang.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -31,27 +32,33 @@
   </svg>
   <header class="wrap mast">
     <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Avtoservice chinobod</div>
-    <div class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент</div>
-    <a class="score" href="https://yandex.ru/maps/org/avtoservis_chinobod/55099677261/" target="_blank" rel="noopener noreferrer" aria-label="Яндекс Карты, рейтинг 5,0, 53 оценки">
-      <svg aria-hidden="true"><use href="#star"/></svg><b>5,0</b><span>53 оценки</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+    <div class="place"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span></div>
+    <a class="score" href="https://yandex.ru/maps/org/avtoservis_chinobod/55099677261/" target="_blank" rel="noopener noreferrer" aria-label="Yandex Xaritalar, reyting 5,0, 53 baho" data-ru-aria="Яндекс Карты, рейтинг 5,0, 53 оценки">
+      <svg aria-hidden="true"><use href="#star"/></svg><b>5,0</b><span data-ru="53 оценки">53 baho</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
     </a>
-    <a class="call" href="tel:+998953888161" aria-label="Позвонить +998 95 388 81 61">
-      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 95 388 81 61</span>
-    </a>
+    <div class="mast-actions">
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="call" href="tel:+998953888161" aria-label="Qo'ng'iroq qilish +998 95 388 81 61" data-ru-aria="Позвонить +998 95 388 81 61">
+        <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span>+998 95 388 81 61</span>
+      </a>
+    </div>
   </header>
 
   <main>
     <section aria-labelledby="title">
       <div class="wrap intro">
-        <h1 id="title"><span>Кузовной ремонт</span> <span>и покраска авто</span></h1>
+        <h1 id="title"><span data-ru="Кузовной ремонт">Kuzov ta'miri</span> <span data-ru="и покраска авто">va avto bo'yash</span></h1>
         <div class="lead">
-          <p>Задели крыло или поцарапали дверь? Покажите повреждение мастеру в чате.</p>
-          <a href="#damage" class="action">Обсудить ремонт<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p data-ru="Задели крыло или поцарапали дверь? Покажите повреждение мастеру в чате.">Qanotga tegib ketdingizmi yoki eshik qirildimi? Shikastlanishni chatda ustaga ko'rsating.</p>
+          <a href="#damage" class="action"><span data-ru="Обсудить ремонт">Ta'mirni muhokama qilish</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
 
       <div class="studio">
-        <svg class="car" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Иллюстрация заднего крыла автомобиля с бликами на лаке">
+        <svg class="car" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Lakda jilolangan avtomobil orqa qanotining illyustratsiyasi" data-ru-aria="Иллюстрация заднего крыла автомобиля с бликами на лаке">
           <defs>
             <linearGradient id="body" x1="0" y1="0" x2=".042" y2="1">
               <stop stop-color="var(--deep)"/><stop offset=".018" stop-color="var(--shine)"/>
@@ -217,26 +224,26 @@
           </g>
         </svg>
         <fieldset class="paints">
-          <legend class="sr">Цвет автомобиля на иллюстрации</legend>
+          <legend class="sr" data-ru="Цвет автомобиля на иллюстрации">Illyustratsiyadagi avtomobil rangi</legend>
           <div class="chips">
-            <label class="chip" data-tone="ruby"><input type="radio" name="paint" value="Рубин" aria-label="Рубин" title="Рубин" checked><i></i></label>
-            <label class="chip" data-tone="ocean"><input type="radio" name="paint" value="Океан" aria-label="Океан" title="Океан"><i></i></label>
-            <label class="chip" data-tone="titan"><input type="radio" name="paint" value="Титан" aria-label="Титан" title="Титан"><i></i></label>
-            <label class="chip" data-tone="amber"><input type="radio" name="paint" value="Янтарь" aria-label="Янтарь" title="Янтарь"><i></i></label>
-            <label class="chip" data-tone="cobalt"><input type="radio" name="paint" value="Кобальт" aria-label="Кобальт" title="Кобальт"><i></i></label>
+            <label class="chip" data-tone="ruby"><input type="radio" name="paint" value="Yoqut" data-ru-value="Рубин" aria-label="Yoqut" data-ru-aria="Рубин" title="Yoqut" data-ru-title="Рубин" checked><i></i></label>
+            <label class="chip" data-tone="ocean"><input type="radio" name="paint" value="Okean" data-ru-value="Океан" aria-label="Okean" data-ru-aria="Океан" title="Okean" data-ru-title="Океан"><i></i></label>
+            <label class="chip" data-tone="titan"><input type="radio" name="paint" value="Titan" data-ru-value="Титан" aria-label="Titan" data-ru-aria="Титан" title="Titan" data-ru-title="Титан"><i></i></label>
+            <label class="chip" data-tone="amber"><input type="radio" name="paint" value="Qahrabo" data-ru-value="Янтарь" aria-label="Qahrabo" data-ru-aria="Янтарь" title="Qahrabo" data-ru-title="Янтарь"><i></i></label>
+            <label class="chip" data-tone="cobalt"><input type="radio" name="paint" value="Kobalt" data-ru-value="Кобальт" aria-label="Kobalt" data-ru-aria="Кобальт" title="Kobalt" data-ru-title="Кобальт"><i></i></label>
           </div>
-          <div class="caption">Цвет на макете <output id="finish">Рубин</output></div>
+          <div class="caption"><span data-ru="Цвет на макете">Maketdagi rang</span> <output id="finish">Yoqut</output></div>
         </fieldset>
       </div>
     </section>
 
     <section id="damage" class="wrap consult" aria-labelledby="damage-title">
       <div class="selection">
-        <h2 id="damage-title">Что с кузовом?</h2>
-        <p>Отметьте одно или несколько повреждений.</p>
+        <h2 id="damage-title" data-ru="Что с кузовом?">Kuzovga nima bo'lgan?</h2>
+        <p data-ru="Отметьте одно или несколько повреждений.">Bitta yoki bir nechta shikastlanishni belgilang.</p>
         <div class="samples" role="group" aria-labelledby="damage-title">
           <label>
-            <input type="checkbox" value="царапина">
+            <input type="checkbox" value="scratch">
             <span class="panel scratch">
               <svg viewBox="0 0 180 160" preserveAspectRatio="none" aria-hidden="true">
                 <path d="m14 112 67-31-6-1 86-30-75 31 7-1Z" fill="#270810"/>
@@ -244,34 +251,34 @@
                 <path d="m42 105 84-34-57 25Zm18-26 81-34-26 14Zm61-9 41-14-20 8Z" fill="#d4d3ce"/>
               </svg>
             </span>
-            <span class="choice">Царапина<i></i></span>
+            <span class="choice"><span data-ru="Царапина">Tirnalish</span><i></i></span>
           </label>
           <label>
-            <input type="checkbox" value="вмятина">
+            <input type="checkbox" value="dent">
             <span class="panel dent"></span>
-            <span class="choice">Вмятина<i></i></span>
+            <span class="choice"><span data-ru="Вмятина">Botiqlik</span><i></i></span>
           </label>
           <label>
-            <input type="checkbox" value="скол">
+            <input type="checkbox" value="chip">
             <span class="panel chipmark">
               <svg viewBox="0 0 180 160" aria-hidden="true">
                 <path d="m92 84 7-10 6 2 5-7 8 6-1 10-7 3-8 9-9-3Zm-20-4 4-7 6-3 1 6-7 6Zm5 19 6-4 3 3-5 5Z" fill="url(#chrome)" stroke="#241d25" stroke-width="2"/>
                 <path d="m92 93 10 5 9-9 6-3M71 80l5 3 8-6" fill="none" stroke="#fff" stroke-width="1.8"/>
               </svg>
             </span>
-            <span class="choice">Скол<i></i></span>
+            <span class="choice"><span data-ru="Скол">Qirindi</span><i></i></span>
           </label>
         </div>
       </div>
       <div class="contact">
-        <h3>Сообщение мастеру</h3>
+        <h3 data-ru="Сообщение мастеру">Ustaga xabar</h3>
         <div class="draft">
-          <p id="message" aria-live="polite">Здравствуйте! Хочу обсудить кузовной ремонт и покраску авто. Когда можно подъехать на осмотр?</p>
-          <button type="button" id="copy" aria-label="Скопировать сообщение" title="Скопировать сообщение">
+          <p id="message" aria-live="polite">Assalomu alaykum! Kuzov ta'miri va avtomobilni bo'yashni muhokama qilmoqchiman. Ko'rikka qachon kelsam bo'ladi?</p>
+          <button type="button" id="copy" aria-label="Xabarni nusxalash" data-ru-aria="Скопировать сообщение" title="Xabarni nusxalash" data-ru-title="Скопировать сообщение">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></svg>
           </button>
         </div>
-        <p id="hint" role="status">В Telegram и Instagram вставьте скопированный текст. В чате добавьте фото детали и модель авто.</p>
+        <p id="hint" role="status">Telegram va Instagram'da nusxalangan matnni joylang. Chatda detal surati va avtomobil modelini ham yuboring.</p>
         <div class="channels">
           <a href="https://t.me/+998953888161" target="_blank" rel="noopener noreferrer" data-copy>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 3.4c.6.3.5 1.5.3 2.4L19 20.2q-.3 1.8-2.2.9l-6.6-4.9q-1-.8.1-1.8l6.7-6.6q.6-.9-.6-.2L7.8 13q-1 .8-2.3.4L1.9 12q-1.5-.7.1-1.4L19.7 3.5q1.2-.5 2-.1Z"/></svg>
@@ -290,8 +297,8 @@
     </section>
   </main>
   <footer class="wrap">
-    <span>Демо-концепт сайта для Avtoservice chinobod</span>
-    <a href="https://yandex.ru/maps/org/avtoservis_chinobod/55099677261/" target="_blank" rel="noopener noreferrer">Яндекс Карты<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <span data-ru="Демо-концепт сайта для Avtoservice chinobod">Avtoservice chinobod uchun sayt demo-konsepti</span>
+    <a href="https://yandex.ru/maps/org/avtoservis_chinobod/55099677261/" target="_blank" rel="noopener noreferrer"><span data-ru="Яндекс Карты">Yandex Xaritalar</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     <a href="tel:+998953888161">+998 95 388 81 61</a>
   </footer>
 </body>

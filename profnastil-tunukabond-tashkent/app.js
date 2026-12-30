@@ -71,4 +71,44 @@
       buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     });
   });
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const META = {
+    uz: { title: document.title, desc: metaDesc ? metaDesc.content : '' },
+    ru: {
+      title: 'Кровельные работы в Ташкенте · Профнастил Тунукабонд',
+      desc: 'Обсудите кровельные работы в Ташкенте с Профнастил Тунукабонд. Отправьте эскиз или фото крыши в Telegram или позвоните.'
+    }
+  };
+  document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+  document.querySelectorAll('[data-ru-html]').forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+  document.querySelectorAll('[data-ru-href]').forEach(el => { el.dataset.uzHref = el.getAttribute('href') || ''; });
+
+  let currentLang = 'uz';
+  function setLang(lang) {
+    currentLang = lang === 'ru' ? 'ru' : 'uz';
+    document.documentElement.lang = currentLang;
+    document.title = META[currentLang].title;
+    if (metaDesc) metaDesc.content = META[currentLang].desc;
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+    });
+    document.querySelectorAll('[data-ru]').forEach(el => {
+      el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.dataset.uz;
+    });
+    document.querySelectorAll('[data-ru-html]').forEach(el => {
+      el.innerHTML = currentLang === 'ru' ? el.getAttribute('data-ru-html') : el.dataset.uzHtml;
+    });
+    document.querySelectorAll('[data-ru-aria]').forEach(el => {
+      el.setAttribute('aria-label', currentLang === 'ru' ? el.getAttribute('data-ru-aria') : el.dataset.uzAria);
+    });
+    document.querySelectorAll('[data-ru-href]').forEach(el => {
+      el.setAttribute('href', currentLang === 'ru' ? el.getAttribute('data-ru-href') : el.dataset.uzHref);
+    });
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+  });
+  setLang('uz');
 })();

@@ -3,6 +3,69 @@
 const find = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 
+let currentLang = 'uz';
+let copyState = 'idle'; // 'idle' | 'copied' | 'failed'
+
+const PAGE_META = {
+  uz: {
+    title: 'Toshkentda avtoelektrika va razval-sxojdeniye — AvtoPitStop',
+    description: "Toshkentda avtomobil elektr jihozlari diagnostikasi va ta'miri, razval-sxojdeniye. AvtoPitStop ustasi bilan bog'laning yoki Yandex Xaritalarda marshrutni oching."
+  },
+  ru: {
+    title: 'Автоэлектрика и развал-схождение в Ташкенте — AvtoPitStop',
+    description: 'Диагностика и ремонт электрооборудования автомобиля, развал-схождение в Ташкенте. Свяжитесь с мастером AvtoPitStop или откройте маршрут на Яндекс Картах.'
+  }
+};
+
+const HINTS = {
+  uz: {
+    idle: 'WhatsAppda matn darhol ochiladi. Telegram va Instagram uchun nusxalanadi — uni chatga joylashingiz kifoya.',
+    copied: 'Matn nusxalandi. Uni usta bilan chatga joylang.',
+    failed: "Avtomatik nusxalab bo'lmadi. Yuqoridagi matnni belgilab, qo'lda nusxalang."
+  },
+  ru: {
+    idle: 'В WhatsApp текст откроется сразу. Для Telegram и Instagram он скопируется, останется вставить его в чат.',
+    copied: 'Текст скопирован. Вставьте его в чат с мастером.',
+    failed: 'Скопировать автоматически не удалось. Выделите текст выше и скопируйте его вручную.'
+  }
+};
+
+const REQUESTS = {
+  uz: {
+    greet: 'Assalomu alaykum! ',
+    any: 'Usta bilan maslahatlashmoqchi edim.',
+    electric: 'Avtomobil elektrikasini tekshirtirmoqchiman.',
+    wheels: 'Razval-sxojdeniye qiziqtiryapti.',
+    both: 'Elektrikani tekshirtirish va razval-sxojdeniye qildirish kerak.',
+    car: 'Avtomobil: ',
+    end: "Qachon olib kelsam bo'ladi?"
+  },
+  ru: {
+    greet: 'Здравствуйте! ',
+    any: 'Хочу посоветоваться с мастером.',
+    electric: 'Хочу проверить электрику автомобиля.',
+    wheels: 'Интересует развал-схождение.',
+    both: 'Хочу проверить электрику и сделать развал-схождение.',
+    car: 'Автомобиль: ',
+    end: 'Подскажите, когда можно приехать?'
+  }
+};
+
+function cacheUzTexts() {
+  all('[data-ru]').forEach(el => {
+    el.dataset.uz = el.textContent;
+  });
+  all('[data-ru-html]').forEach(el => {
+    el.dataset.uzHtml = el.innerHTML;
+  });
+  all('[data-ru-placeholder]').forEach(el => {
+    el.dataset.uzPlaceholder = el.getAttribute('placeholder') || '';
+  });
+  all('[data-ru-aria]').forEach(el => {
+    el.dataset.uzAria = el.getAttribute('aria-label') || '';
+  });
+}
+
 function drawWheel() {
   // Unroll each tread block, then project its edges onto the visible half-cylinder.
   const p = (x, angle) => {
@@ -76,10 +139,19 @@ services.forEach(button => button.addEventListener('click', () => {
 }));
 
 const lamp = find('.toggle');
+function updateLampLabel() {
+  const on = find('#electric').classList.contains('on');
+  if (currentLang === 'ru') {
+    find('.toggle span').textContent = on ? 'Выключить фару' : 'Включить фару';
+  } else {
+    find('.toggle span').textContent = on ? "Farani o'chirish" : 'Farani yoqish';
+  }
+}
+
 lamp.addEventListener('click', () => {
   const on = find('#electric').classList.toggle('on');
   lamp.setAttribute('aria-pressed', String(on));
-  find('.toggle span').textContent = on ? 'Выключить фару' : 'Включить фару';
+  updateLampLabel();
 });
 
 const dialog = find('dialog');
@@ -89,23 +161,57 @@ const message = find('#message');
 const whatsapp = find('#wa');
 const base = whatsapp.href;
 const hint = find('.hint');
-const instructions = hint.textContent;
-const requests = {
-  any: 'Хочу посоветоваться с мастером.',
-  electric: 'Хочу проверить электрику автомобиля.',
-  wheels: 'Интересует развал-схождение.',
-  both: 'Хочу проверить электрику и сделать развал-схождение.'
-};
 
-function compose() {
-  const lines = ['Здравствуйте! ' + requests[topic.value]];
-  if (car.value.trim()) lines.push('Автомобиль: ' + car.value.trim());
+function updateHint() {
+  hint.textContent = HINTS[currentLang][copyState];
+}
+
+function compose(keepCopyState) {
+  const r = REQUESTS[currentLang];
+  const lines = [r.greet + r[topic.value]];
+  if (car.value.trim()) lines.push(r.car + car.value.trim());
   if (issue.value.trim()) lines.push(issue.value.trim());
-  lines.push('Подскажите, когда можно приехать?');
+  lines.push(r.end);
   message.textContent = lines.join('\n');
   whatsapp.href = base + '?text=' + encodeURIComponent(message.textContent);
-  hint.textContent = instructions;
+  if (!keepCopyState) copyState = 'idle';
+  updateHint();
 }
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  const meta = PAGE_META[currentLang];
+  document.title = meta.title;
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute('content', meta.description);
+
+  all('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  all('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  all('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  all('[data-ru-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  });
+  all('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+
+  updateLampLabel();
+  compose(true);
+}
+
+cacheUzTexts();
+all('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
+updateLampLabel();
+compose();
 
 all('[data-contact]').forEach(button => button.addEventListener('click', () => {
   if (button.classList.contains('discuss')) {
@@ -122,8 +228,8 @@ dialog.addEventListener('click', event => {
   if (event.clientX < bounds.left || event.clientX > bounds.right ||
       event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
 });
-dialog.addEventListener('input', compose);
-topic.addEventListener('change', compose);
+dialog.addEventListener('input', () => compose());
+topic.addEventListener('change', () => compose());
 
 function copySelected() {
   const selection = window.getSelection();
@@ -141,8 +247,8 @@ function copySelected() {
 
 function copyDraft() {
   const report = copied => {
-    hint.textContent = copied ? 'Текст скопирован. Вставьте его в чат с мастером.' :
-      'Скопировать автоматически не удалось. Выделите текст выше и скопируйте его вручную.';
+    copyState = copied ? 'copied' : 'failed';
+    updateHint();
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(message.textContent).then(() => report(true), () => report(copySelected()));

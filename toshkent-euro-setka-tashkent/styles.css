@@ -44,6 +44,37 @@ header {
 }
 .brand svg { width: 1.8em; height: 1.92em; }
 nav { gap: 3vw; margin-inline: auto; font-size: clamp(15px, 1.13vw, 20px); }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 7px;
+  border: 1px solid #10392f42;
+  background: #f7faf5b8;
+  flex-shrink: 0;
+}
+.lang-btn {
+  padding: 6px 10px;
+  border-radius: 5px;
+  font: 700 12px/1 var(--display);
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+html[lang="uz"] .title-ru { display: none; }
+html[lang="ru"] .title-uz { display: none; }
+.title-uz {
+  display: block;
+  font: 700 clamp(44px, 6.2vw, 108px)/.92 var(--display);
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+.title-uz span { display: block; }
+.unit-m { font-weight: normal; }
 .phone { gap: 10px; font: 700 clamp(18px, 1.52vw, 26px)/1 var(--display); letter-spacing: -.025em; }
 .phone svg { width: 18px; }
 .chat { justify-content: center; background: var(--ink); color: white; width: 46px; height: 46px; border-radius: 50%; }
@@ -144,7 +175,8 @@ footer { background: #092a23; color: #f7faf5; padding: 60px 0 34px; }
 }
 @media (max-width: 940px) {
   nav { display: none; }
-  .phone { margin-left: auto; }
+  .lang-switch { margin-left: auto; }
+  .phone { margin-left: 0; }
   .panorama { min-height: 650px; }
   .intro p { font-size: 16px; width: 43vw; }
   .workbench { grid-template-columns: 1fr; gap: 28px; }
@@ -153,9 +185,11 @@ footer { background: #092a23; color: #f7faf5; padding: 60px 0 34px; }
 }
 @media (max-width: 700px) {
   :root { --gutter: max(20px, 5vw); }
-  header { min-height: 72px; gap: 12px; }
+  header { min-height: 72px; gap: 10px; }
   .brand { font-size: 19px; gap: 8px; }
-  .phone, .chat { width: 42px; height: 42px; border-radius: 50%; justify-content: center; }
+  .lang-switch { padding: 2px; }
+  .lang-btn { font-size: 11px; padding: 5px 7px; }
+  .phone, .chat { width: 42px; height: 42px; border-radius: 50%; justify-content: center; flex-shrink: 0; }
   .phone { border: 1px solid #10392f70; }
   .phone span { display: none; }
   .panorama { min-height: clamp(740px, 134vw, 860px); }
@@ -163,6 +197,7 @@ footer { background: #092a23; color: #f7faf5; padding: 60px 0 34px; }
   .place { font-size: 12px; }
   .place svg { width: 16px; height: 18px; }
   h1 { width: min(100%, 445px); margin: 17px 0 16px; }
+  .title-uz { font-size: clamp(42px, 11.8vw, 68px); }
   .intro p { width: 100%; max-width: 25em; font-size: 16px; line-height: 1.38; }
   .actions { margin-top: 21px; }
   .button { min-height: 53px; }
@@ -177,6 +212,13 @@ footer { background: #092a23; color: #f7faf5; padding: 60px 0 34px; }
   .contact-line, .credit { flex-direction: column; align-items: flex-start; }
   .credit { gap: 12px; }
   footer { padding: 44px 0 26px; }
+}
+@media (max-width: 400px) {
+  :root { --gutter: 14px; }
+  header { gap: 7px; }
+  .brand { font-size: 16px; gap: 6px; }
+  .phone, .chat { width: 36px; height: 36px; }
+  .lang-btn { font-size: 10.5px; padding: 4px 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

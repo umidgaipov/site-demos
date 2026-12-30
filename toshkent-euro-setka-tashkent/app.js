@@ -252,8 +252,66 @@ function landscape(canvas) {
 }
 
 
+const metaDesc = document.querySelector('meta[name="description"]');
+const I18N = {
+  uz: {
+    title: document.title,
+    desc: metaDesc ? metaDesc.content : '',
+    unit: 'm',
+    emptyNet: '— m',
+    errPos: "Noldan katta uzunlikni kiriting (verguldan keyin ko'pi bilan ikkita raqam).",
+    errEmpty: "Tomon uzunligini kiriting yoki bo'sh qatorni o'chiring.",
+    errGap: "Ochiq joylar kengligini metrda kiriting (verguldan keyin ko'pi bilan ikkita raqam).",
+    errGapBig: "Ochiq joylar kengligi tomonlar umumiy uzunligidan kichik bo'lishi kerak.",
+    reqHead: 'Assalomu alaykum! Toshkentda panjara kerak.',
+    reqOne: 'Tomon uzunligi — ',
+    reqMany: 'Tomonlar uzunligi — ',
+    reqGap: 'Ochiq joylar umumiy kengligi — ',
+    reqNoGap: 'Ochiq joylarni ayirmasdan hisoblandi.',
+    reqNet: "To'siq uzunligi — ",
+    reqEnd: "Qaysi variantlar mos keladi va narxi qancha bo'ladi?",
+    formulaEmpty: "Bu yerda ochiq joylar ayirib tashlangan umumiy uzunlik chiqadi.",
+    formula: (t, g) => 'Tomonlar ' + t + '  −  ochiq joylar ' + g,
+    prepareOpen: "So'rov tuzish",
+    prepareClose: "So'rovni yashirish",
+    sideLabel: i => (i + 1) + '-tomon',
+    sideRemove: i => (i + 1) + "-tomonni o'chirish",
+    statusDefault: "Matnni chatga joylashtiring va o'zingiz yuboring.",
+    statusCopied: 'Matn nusxalandi. Uni chatga joylashtiring va yuboring.',
+    statusFail: "Avtomatik nusxalab bo'lmadi. Ajratilgan matnni qo'lda nusxalang va chatga joylashtiring."
+  },
+  ru: {
+    title: 'Заборы и ограждения в Ташкенте | Toshkent Euro Setka',
+    desc: 'Посчитайте длину ограждения с учётом ворот и калитки. Обсудите свой участок с Toshkent Euro Setka по телефону или в Telegram.',
+    unit: 'м',
+    emptyNet: '— м',
+    errPos: 'Укажите длину больше нуля, до двух знаков после запятой.',
+    errEmpty: 'Введите длину стороны или удалите пустую строку.',
+    errGap: 'Укажите ширину проёмов в метрах, до двух знаков после запятой.',
+    errGapBig: 'Ширина проёмов должна быть меньше общей длины сторон.',
+    reqHead: 'Здравствуйте! Нужен забор в Ташкенте.',
+    reqOne: 'Длина стороны — ',
+    reqMany: 'Длины сторон — ',
+    reqGap: 'Общая ширина проёмов — ',
+    reqNoGap: 'Расчёт без вычета проёмов.',
+    reqNet: 'Длина ограждения — ',
+    reqEnd: 'Какие варианты подойдут и сколько это будет стоить?',
+    formulaEmpty: 'Здесь появится сумма длин за вычетом проёмов.',
+    formula: (t, g) => 'Стороны ' + t + '  −  проёмы ' + g,
+    prepareOpen: 'Составить запрос',
+    prepareClose: 'Скрыть запрос',
+    sideLabel: i => 'Сторона ' + (i + 1),
+    sideRemove: i => 'Удалить сторону ' + (i + 1),
+    statusDefault: 'Вставьте текст в чат и отправьте его сами.',
+    statusCopied: 'Текст скопирован. Вставьте его в чат и отправьте.',
+    statusFail: 'Не удалось скопировать автоматически. Скопируйте выделенный текст вручную и вставьте в чат.'
+  }
+};
+let currentLang = 'uz';
+
 // Store measurements in centimetres to avoid fractional rounding in sums.
 function calculate(values, opening) {
+  const pack = I18N[currentLang];
   const parse = raw => {
     const clean = raw.trim().replace(',', '.');
     return /^\d{1,10}(?:\.\d{1,2})?$/.test(clean) ? Math.round(Number(clean)*100) : NaN;
@@ -262,31 +320,30 @@ function calculate(values, opening) {
   const gap = opening.trim() ? parse(opening) : 0;
   const bad = sides.findIndex(side => !(side > 0));
   if (bad >= 0) {
-    return {field: bad, error: values[bad].trim() ?
-      'Укажите длину больше нуля, до двух знаков после запятой.' :
-      'Введите длину стороны или удалите пустую строку.'};
+    return {field: bad, error: values[bad].trim() ? pack.errPos : pack.errEmpty};
   }
   if (!Number.isFinite(gap)) {
-    return {field: sides.length, error: 'Укажите ширину проёмов в метрах, до двух знаков после запятой.'};
+    return {field: sides.length, error: pack.errGap};
   }
   const total = sides.reduce((sum, side) => sum + side, 0);
   if (gap >= total) {
-    return {field: sides.length, error: 'Ширина проёмов должна быть меньше общей длины сторон.'};
+    return {field: sides.length, error: pack.errGapBig};
   }
   return {sides, gap, total, net: total-gap};
 }
 
 function metres(cm) {
-  return (cm/100).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' м';
+  return (cm/100).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' ' + I18N[currentLang].unit;
 }
 
 function requestText({sides, gap, net}) {
+  const pack = I18N[currentLang];
   const lengths = sides.map(metres).join(' + ');
-  return ['Здравствуйте! Нужен забор в Ташкенте.',
-    (sides.length === 1 ? 'Длина стороны — ' : 'Длины сторон — ') + lengths + '.',
-    gap ? 'Общая ширина проёмов — ' + metres(gap) + '.' : 'Расчёт без вычета проёмов.',
-    'Длина ограждения — ' + metres(net) + '.',
-    'Какие варианты подойдут и сколько это будет стоить?'].join('\n');
+  return [pack.reqHead,
+    (sides.length === 1 ? pack.reqOne : pack.reqMany) + lengths + '.',
+    gap ? pack.reqGap + metres(gap) + '.' : pack.reqNoGap,
+    pack.reqNet + metres(net) + '.',
+    pack.reqEnd].join('\n');
 }
 
 function setupMeasure() {
@@ -302,6 +359,7 @@ function setupMeasure() {
   let current;
 
   function update(validate = false) {
+    const pack = I18N[currentLang];
     const inputs = fields();
     const values = inputs.map(input => input.value);
     const result = calculate(values, gap.value);
@@ -310,13 +368,13 @@ function setupMeasure() {
     byId('error').textContent = '';
     byId('strips').textContent = '';
     message.hidden = true;
-    prepare.firstChild.textContent = 'Составить запрос ';
+    prepare.querySelector('span').textContent = pack.prepareOpen;
     prepare.setAttribute('aria-expanded', 'false');
     draft.value = '';
     current = result;
     if (result.error) {
-      net.textContent = '— м';
-      byId('formula').textContent = 'Здесь появится сумма длин за вычетом проёмов.';
+      net.textContent = pack.emptyNet;
+      byId('formula').textContent = pack.formulaEmpty;
       if (validate || all[result.field].value.trim()) {
         byId('error').textContent = result.error;
         all[result.field].setAttribute('aria-invalid', 'true');
@@ -327,7 +385,7 @@ function setupMeasure() {
 
     net.textContent = metres(result.net);
     net.classList.toggle('long', net.textContent.length > 7);
-    byId('formula').textContent = 'Стороны ' + metres(result.total) + '  −  проёмы ' + metres(result.gap);
+    byId('formula').textContent = pack.formula(metres(result.total), metres(result.gap));
     result.sides.forEach(side => {
       const strip = document.createElement('span');
       strip.style.width = (side/result.total * result.net/result.total * 100) + '%';
@@ -336,16 +394,21 @@ function setupMeasure() {
   }
 
   function numberSides() {
+    const pack = I18N[currentLang];
     Array.from(sides.children).forEach((row, i) => {
       const id = 'side-' + (i+1);
       row.querySelector('label').htmlFor = id;
-      row.querySelector('label').textContent = 'Сторона ' + (i+1);
+      row.querySelector('label').textContent = pack.sideLabel(i);
       row.querySelector('input').id = id;
-      row.querySelector('button').setAttribute('aria-label', 'Удалить сторону ' + (i+1));
+      row.querySelector('button').setAttribute('aria-label', pack.sideRemove(i));
     });
   }
   function addSide(focus) {
     const row = byId('side').content.firstElementChild.cloneNode(true);
+    row.querySelectorAll('[data-ru]').forEach(el => {
+      el.dataset.uz = el.textContent;
+      el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.dataset.uz;
+    });
     sides.appendChild(row);
     row.querySelector('button').addEventListener('click', () => {
       const next = row.nextElementSibling || row.previousElementSibling;
@@ -368,31 +431,64 @@ function setupMeasure() {
     addSide(true);
   });
   prepare.addEventListener('click', () => {
+    const pack = I18N[currentLang];
     const opening = message.hidden;
     update(true);
     if (!opening || current.error) return;
     draft.value = requestText(current);
-    status.textContent = 'Вставьте текст в чат и отправьте его сами.';
+    status.textContent = pack.statusDefault;
     message.hidden = false;
-    prepare.firstChild.textContent = 'Скрыть запрос ';
+    prepare.querySelector('span').textContent = pack.prepareClose;
     prepare.setAttribute('aria-expanded', 'true');
     draft.focus();
   });
 
   // Leave the anchor's navigation synchronous so opening the chat stays a user action.
   byId('send').addEventListener('click', async () => {
+    const pack = I18N[currentLang];
     const text = draft.value;
     try {
       await navigator.clipboard.writeText(text);
-      if (text === draft.value) status.textContent = 'Текст скопирован. Вставьте его в чат и отправьте.';
+      if (text === draft.value) status.textContent = pack.statusCopied;
     } catch {
       if (text !== draft.value) return;
       draft.focus();
       draft.select();
-      status.textContent = 'Не удалось скопировать автоматически. Скопируйте выделенный текст вручную и вставьте в чат.';
+      status.textContent = pack.statusFail;
     }
   });
+
+  document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+  document.querySelectorAll('[data-ru-html]').forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+
+  function setLang(lang) {
+    currentLang = lang === 'ru' ? 'ru' : 'uz';
+    document.documentElement.lang = currentLang;
+    const pack = I18N[currentLang];
+    document.title = pack.title;
+    if (metaDesc) metaDesc.content = pack.desc;
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+    });
+    document.querySelectorAll('[data-ru]').forEach(el => {
+      el.textContent = currentLang === 'ru' ? el.getAttribute('data-ru') : el.dataset.uz;
+    });
+    document.querySelectorAll('[data-ru-html]').forEach(el => {
+      el.innerHTML = currentLang === 'ru' ? el.getAttribute('data-ru-html') : el.dataset.uzHtml;
+    });
+    document.querySelectorAll('[data-ru-aria]').forEach(el => {
+      el.setAttribute('aria-label', currentLang === 'ru' ? el.getAttribute('data-ru-aria') : el.dataset.uzAria);
+    });
+    numberSides();
+    update();
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+  });
+
   addSide(false);
+  setLang('uz');
   document.querySelector('.workbench').hidden = false;
 }
 

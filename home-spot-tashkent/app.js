@@ -8,33 +8,80 @@ surface.width = surface.height = size;
 surface.setAttribute('aria-hidden', 'true');
 
 const samples = {
-  oak:   { rgb: [201, 150, 96], name: 'дуб' },
-  nut:   { rgb: [125, 78, 53], name: 'орех' },
-  stone: { rgb: [181, 182, 175], name: 'камень' },
-  cork:  { rgb: [185, 118, 65], name: 'пробка' }
+  oak:   { rgb: [201, 150, 96], name: { uz: 'eman', ru: 'дуб' } },
+  nut:   { rgb: [125, 78, 53], name: { uz: "yong'oq", ru: 'орех' } },
+  stone: { rgb: [181, 182, 175], name: { uz: 'tosh', ru: 'камень' } },
+  cork:  { rgb: [185, 118, 65], name: { uz: "po'kak", ru: 'пробка' } }
 };
 const rooms = {
   bedroom: {
-    place: 'спальни',
-    tip: 'Пройдитесь по образцу босиком. Если под спальней есть жилая комната, уточните, какая подложка подходит к покрытию и как она приглушает шаги.',
-    ask: 'Какой вариант будет приятным босиком и тише при ходьбе?'
+    uz: {
+      place: 'yotoqxona',
+      tip: "Namuna ustida yalangoyoq yurib ko'ring. Agar yotoqxona ostida yashash xonasi bo'lsa, qoplamaga qaysi ostlik mos kelishi va u qadam tovushini qanday pasaytirishini aniqlashtiring.",
+      ask: "Yalangoyoq yurish uchun yoqimli va qadam tovushi pastroq bo'ladigan variant qaysi?"
+    },
+    ru: {
+      place: 'спальни',
+      tip: 'Пройдитесь по образцу босиком. Если под спальней есть жилая комната, уточните, какая подложка подходит к покрытию и как она приглушает шаги.',
+      ask: 'Какой вариант будет приятным босиком и тише при ходьбе?'
+    }
   },
   kitchen: {
-    place: 'кухни',
-    tip: 'Рассмотрите стык двух планок. Спросите, как он переносит брызги у мойки и чем можно мыть покрытие. Уточните, нужна ли дополнительная защита швов.',
-    ask: 'Что подойдёт для зоны у мойки и как защитить стыки от воды?'
+    uz: {
+      place: 'oshxona',
+      tip: "Ikki planka tutashgan chokni sinchiklab ko'ring. Rakovina yonidagi suv sachrashiga qanday chidashini va qoplamani nima bilan yuvish mumkinligini so'rang. Choklarni qo'shimcha himoyalash kerakmi, aniqlashtiring.",
+      ask: 'Rakovina atrofi uchun qaysi variant mos keladi va choklarni suvdan qanday himoyalash mumkin?'
+    },
+    ru: {
+      place: 'кухни',
+      tip: 'Рассмотрите стык двух планок. Спросите, как он переносит брызги у мойки и чем можно мыть покрытие. Уточните, нужна ли дополнительная защита швов.',
+      ask: 'Что подойдёт для зоны у мойки и как защитить стыки от воды?'
+    }
   },
   living: {
-    place: 'гостиной',
-    tip: $('#tip').textContent,
-    ask: 'Можно посмотреть несколько планок рядом, чтобы сравнить рисунок и стыки?'
+    uz: {
+      place: 'mehmonxona',
+      tip: $('#tip').textContent,
+      ask: "Naqsh va choklarni solishtirish uchun bir nechta plankani yonma-yon ko'rsa bo'ladimi?"
+    },
+    ru: {
+      place: 'гостиной',
+      tip: 'Положите рядом несколько планок и посмотрите на них от окна. На боковом свету лучше видно, как выделяются стыки и повторяется рисунок.',
+      ask: 'Можно посмотреть несколько планок рядом, чтобы сравнить рисунок и стыки?'
+    }
   },
   hall: {
-    place: 'прихожей',
-    tip: 'Проверьте зазор под входной дверью. Уточните общую толщину покрытия с подложкой и посмотрите, как будет устроен переход к полу в соседней комнате.',
-    ask: 'Что посоветуете для зоны у входа и какой будет толщина пола с подложкой?'
+    uz: {
+      place: 'dahliz',
+      tip: "Kirish eshigi ostidagi oraliqni tekshiring. Qoplamaning ostlik bilan birgalikdagi umumiy qalinligini aniqlashtiring va qo'shni xona poliga o'tish qismi qanday ulanishini ko'rib oling.",
+      ask: "Kirish qismi uchun nimani tavsiya qilasiz va ostlik bilan polning umumiy qalinligi qancha bo'ladi?"
+    },
+    ru: {
+      place: 'прихожей',
+      tip: 'Проверьте зазор под входной дверью. Уточните общую толщину покрытия с подложкой и посмотрите, как будет устроен переход к полу в соседней комнате.',
+      ask: 'Что посоветуете для зоны у входа и какой будет толщина пола с подложкой?'
+    }
   }
 };
+
+const metaDesc = $('meta[name="description"]');
+const metaText = {
+  uz: {
+    title: document.title,
+    desc: metaDesc ? metaDesc.getAttribute('content') : ''
+  },
+  ru: {
+    title: 'Напольные покрытия в Ташкенте · Home spot',
+    desc: 'Сравните рисунки укладки и фактуры пола на объёмном образце. Выберите комнату и подготовьте вопрос для Home spot в Ташкенте.'
+  }
+};
+let currentLang = 'uz';
+
+document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+document.querySelectorAll('[data-ru-html]').forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+document.querySelectorAll('[data-ru-placeholder]').forEach(el => { el.dataset.uzPlaceholder = el.getAttribute('placeholder') || ''; });
+document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
+document.querySelectorAll('[data-ru-title]').forEach(el => { el.dataset.uzTitle = el.getAttribute('title') || ''; });
 
 // Reproducible grain keeps a plank's character when the sample is turned.
 function generator(seed) {
@@ -281,7 +328,7 @@ function update(repaint) {
   const finish = selected('[data-wood]');
   const pattern = selected('[data-pattern]');
   const room = selected('[data-room]');
-  const info = rooms[room.dataset.room];
+  const info = rooms[room.dataset.room][currentLang];
   const wood = finish.dataset.wood;
   const label = finish.getAttribute('aria-label');
   const style = pattern.textContent.trim().toLowerCase();
@@ -289,7 +336,9 @@ function update(repaint) {
     paintFloor(wood, pattern.dataset.pattern, turn);
     project(wood);
     $('#finish').textContent = label;
-    const description = label + ', укладка «' + style + '», поворот ' + turn * 90 + '°';
+    const description = currentLang === 'uz'
+      ? label + ', «' + style + '» terish usuli, ' + turn * 90 + '° burilish'
+      : label + ', укладка «' + style + '», поворот ' + turn * 90 + '°';
     board.setAttribute('aria-label', description);
     $('#selection').textContent = description;
     board.classList.remove('changed');
@@ -298,17 +347,51 @@ function update(repaint) {
   room.appendChild(surface);
   $('#room-name').textContent = room.querySelector('span').textContent;
   $('#tip').textContent = info.tip;
-  $('#question').textContent = 'Здравствуйте! Подбираю пол для ' + info.place +
-    '. Нравится фактура «' + samples[wood].name + '» и укладка «' + style +
-    '». Есть ли похожие варианты? ' + info.ask;
+  $('#question').textContent = currentLang === 'uz'
+    ? 'Assalomu alaykum! ' + info.place.charAt(0).toUpperCase() + info.place.slice(1) +
+      ' uchun pol tanlayapman. «' + samples[wood].name.uz + '» fakturasi va «' + style +
+      "» usulida terilishi yoqdi. Shunga o'xshash variantlar bormi? " + info.ask
+    : 'Здравствуйте! Подбираю пол для ' + info.place +
+      '. Нравится фактура «' + samples[wood].name.ru + '» и укладка «' + style +
+      '». Есть ли похожие варианты? ' + info.ask;
   notice.textContent = '';
 }
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  document.title = metaText[currentLang].title;
+  if (metaDesc) metaDesc.setAttribute('content', metaText[currentLang].desc);
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-ru-title]').forEach(el => {
+    el.setAttribute('title', currentLang === 'ru' ? el.dataset.ruTitle : el.dataset.uzTitle);
+  });
+  update(true);
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
 
 document.querySelectorAll('[data-wood]').forEach(button => {
   const ctx = button.querySelector('canvas').getContext('2d');
   ctx.drawImage(texture(button.dataset.wood, 5, 180, 132), 0, 0);
 });
-document.querySelectorAll('[role="group"]').forEach(group => {
+document.querySelectorAll('[role="group"]:not(.lang-switch)').forEach(group => {
   group.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button || button.getAttribute('aria-pressed') === 'true') return;
@@ -350,7 +433,9 @@ async function copyQuestion() {
   } catch {
     copied = manualCopy();
   }
-  notice.textContent = copied ? 'Вопрос скопирован' : 'Скопируйте выделенный текст вручную';
+  notice.textContent = currentLang === 'uz'
+    ? (copied ? 'Savol nusxalandi' : "Belgilangan matnni qo'lda nusxalang")
+    : (copied ? 'Вопрос скопирован' : 'Скопируйте выделенный текст вручную');
 }
 
 document.querySelectorAll('.copy, [data-copy]').forEach(link => {

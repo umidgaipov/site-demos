@@ -5,12 +5,39 @@ const depth = find('.depth');
 const layers = Array.from(document.querySelectorAll('.layers button'));
 const material = find('#material');
 const description = find('#description');
-const notes = [
-  'Между песчинками остаются поры. По ним может проходить вода, но сам по себе песок ещё не означает, что до воды добрались.',
-  'Плотная глина плохо пропускает воду. Такой пласт может отделять один водоносный слой от другого.',
-  'В твёрдом известняке вода может двигаться по трещинам. Их расположение меняется даже на соседних участках.',
-  description.textContent
-];
+const metaDesc = find('meta[name="description"]');
+
+const TITLE_UZ = document.title;
+const TITLE_RU = 'Бурение скважин в Ташкенте · Aquabur Geocom';
+const DESC_UZ = metaDesc ? metaDesc.content : '';
+const DESC_RU = 'Буровые работы и скважины в Ташкенте. Посмотрите условный разрез скважины и задайте вопрос по своему участку в Aquabur Geocom.';
+
+let currentLang = 'uz';
+
+const notesByLang = {
+  uz: [
+    "Qum donachalari orasida g'ovaklar qoladi. Ular orqali suv o'tishi mumkin, biroq qum chiqqani hali suvga yetilganini bildirmaydi.",
+    "Zich loy suvni yomon o'tkazadi. Bunday qatlam bir suvli qatlamni boshqasidan ajratib turishi mumkin.",
+    "Qattiq ohaktoshda suv yoriqlar bo'ylab harakatlanishi mumkin. Ularning joylashuvi hatto qo'shni uchastkalarda ham farq qiladi.",
+    description.textContent
+  ],
+  ru: [
+    'Между песчинками остаются поры. По ним может проходить вода, но сам по себе песок ещё не означает, что до воды добрались.',
+    'Плотная глина плохо пропускает воду. Такой пласт может отделять один водоносный слой от другого.',
+    'В твёрдом известняке вода может двигаться по трещинам. Их расположение меняется даже на соседних участках.',
+    'Вода заполняет поры или трещины в породе. Заранее назвать глубину этого слоя по одному адресу нельзя.'
+  ]
+};
+
+const purposeByLang = {
+  uz: { home: 'uy uchun', garden: "sug'orish uchun", build: 'qurilish uchun', '': '' },
+  ru: { home: 'для дома', garden: 'для полива', build: 'для стройки', '': '' }
+};
+
+document.querySelectorAll('[data-ru]').forEach(el => { el.dataset.uz = el.textContent; });
+document.querySelectorAll('[data-ru-html]').forEach(el => { el.dataset.uzHtml = el.innerHTML; });
+document.querySelectorAll('[data-ru-placeholder]').forEach(el => { el.dataset.uzPlaceholder = el.getAttribute('placeholder') || ''; });
+document.querySelectorAll('[data-ru-aria]').forEach(el => { el.dataset.uzAria = el.getAttribute('aria-label') || ''; });
 
 function moveBit(index) {
   const level = Math.max(0, Math.min(index, layers.length - 1));
@@ -20,7 +47,7 @@ function moveBit(index) {
   find('.strata').style.setProperty('--level', (16 + 22 * level) + '%');
   layers.forEach((button, i) => button.setAttribute('aria-pressed', String(i === level)));
   material.textContent = title;
-  description.textContent = notes[level];
+  description.textContent = notesByLang[currentLang][level];
   find('#up').disabled = level === 0;
   find('#down').disabled = level === layers.length - 1;
 }
@@ -29,25 +56,72 @@ depth.addEventListener('input', () => moveBit(Number(depth.value)));
 layers.forEach((button, i) => button.addEventListener('click', () => moveBit(i)));
 find('#up').addEventListener('click', () => moveBit(Number(depth.value) - 1));
 find('#down').addEventListener('click', () => moveBit(Number(depth.value) + 1));
-moveBit(Number(depth.value));
 
 const send = find('#send');
 const whatsapp = send.href;
 
 function prepareQuestion() {
-  const purpose = find('input[name="use"]:checked').value;
+  const purposeKey = find('input[name="use"]:checked').value;
+  const purpose = purposeByLang[currentLang][purposeKey] || '';
   const district = find('#district').value.trim();
-  const lines = ['Здравствуйте! Хочу обсудить бурение скважины на воду в Ташкенте.'];
-  if (purpose) lines.push('Вода нужна ' + purpose + '.');
-  if (district) lines.push('Место: ' + district + '.');
-  if (find('#tight').checked) lines.push('Подъезд узкий. Как проверить, сможет ли проехать техника?');
-  lines.push('Какие данные об участке нужны для оценки работ?');
+  const lines = currentLang === 'ru'
+    ? ['Здравствуйте! Хочу обсудить бурение скважины на воду в Ташкенте.']
+    : ["Assalomu alaykum! Toshkentda suv qudug'i burg'ulash masalasini muhokama qilmoqchiman."];
+  if (purpose) {
+    lines.push(currentLang === 'ru'
+      ? 'Вода нужна ' + purpose + '.'
+      : 'Suv ' + purpose + ' kerak.');
+  }
+  if (district) {
+    lines.push(currentLang === 'ru'
+      ? 'Место: ' + district + '.'
+      : 'Manzil: ' + district + '.');
+  }
+  if (find('#tight').checked) {
+    lines.push(currentLang === 'ru'
+      ? 'Подъезд узкий. Как проверить, сможет ли проехать техника?'
+      : "Kirish yo'li tor. Texnika kira olishini qanday tekshirish mumkin?");
+  }
+  lines.push(currentLang === 'ru'
+    ? 'Какие данные об участке нужны для оценки работ?'
+    : "Ishlarni baholash uchun uchastka haqida qanday ma'lumotlar kerak?");
   const message = lines.join(' ');
   find('#message').textContent = message;
   send.href = whatsapp + '?text=' + encodeURIComponent(message);
 }
 
 find('.choices').addEventListener('input', prepareQuestion);
+
+function setLang(lang) {
+  currentLang = lang === 'ru' ? 'ru' : 'uz';
+  document.documentElement.lang = currentLang;
+  document.title = currentLang === 'ru' ? TITLE_RU : TITLE_UZ;
+  if (metaDesc) metaDesc.content = currentLang === 'ru' ? DESC_RU : DESC_UZ;
+  document.querySelectorAll('[data-ru]').forEach(el => {
+    el.textContent = currentLang === 'ru' ? el.dataset.ru : el.dataset.uz;
+  });
+  document.querySelectorAll('[data-ru-html]').forEach(el => {
+    el.innerHTML = currentLang === 'ru' ? el.dataset.ruHtml : el.dataset.uzHtml;
+  });
+  document.querySelectorAll('[data-ru-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', currentLang === 'ru' ? el.dataset.ruPlaceholder : el.dataset.uzPlaceholder);
+  });
+  document.querySelectorAll('[data-ru-aria]').forEach(el => {
+    el.setAttribute('aria-label', currentLang === 'ru' ? el.dataset.ruAria : el.dataset.uzAria);
+  });
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.setLang === currentLang));
+  });
+  moveBit(Number(depth.value));
+  prepareQuestion();
+  if (typeof fitHeadings === 'function') fitHeadings();
+}
+
+document.querySelectorAll('[data-set-lang]').forEach(btn => {
+  btn.addEventListener('click', () => setLang(btn.dataset.setLang));
+});
+
+moveBit(Number(depth.value));
 prepareQuestion();
 
 // Fixed seeds keep the outcrops in place when the window is resized.

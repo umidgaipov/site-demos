@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#043f40">
-  <title>Напольные покрытия в Ташкенте · Home spot</title>
-  <meta name="description" content="Сравните рисунки укладки и фактуры пола на объёмном образце. Выберите комнату и подготовьте вопрос для Home spot в Ташкенте.">
+  <title>Toshkentda pol qoplamalari · Home spot</title>
+  <meta name="description" content="Hajmli namunada pol terish chizmalari va fakturalarini solishtiring. Xonani tanlang va Toshkentdagi Home spot do'koni uchun savol tayyorlang.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -26,12 +26,16 @@
 
   <header class="wrap">
     <a class="logo" href="#sample"><svg aria-hidden="true"><use href="#logo"/></svg>Home spot</a>
-    <span class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Ташкент</span>
-    <nav aria-label="По странице">
-      <a href="#rooms">Подбор по комнате</a>
-      <a href="#contacts">Контакты</a>
+    <span class="place"><svg aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент">Toshkent</span></span>
+    <nav aria-label="Sahifa bo'ylab" data-ru-aria="По странице">
+      <a href="#rooms" data-ru="Подбор по комнате">Xona bo'yicha tanlov</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
     </nav>
-    <a class="call" href="tel:+998781486666" aria-label="Позвонить +998 78 148 66 66">
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="call" href="tel:+998781486666" aria-label="Qo'ng'iroq qilish +998 78 148 66 66" data-ru-aria="Позвонить +998 78 148 66 66">
       <svg aria-hidden="true"><use href="#phone"/></svg><span>+998 78 148 66 66</span>
     </a>
   </header>
@@ -39,42 +43,42 @@
   <main>
     <section class="workshop wrap" id="sample" aria-labelledby="title">
       <div class="intro">
-        <h1 id="title">Напольные<br>покрытия</h1>
-        <p>Меняйте фактуру и рисунок укладки. Сравните, как выглядит один и тот же пол с разным направлением планок.</p>
+        <h1 id="title" data-ru-html="Напольные&lt;br&gt;покрытия">Pol<br>qoplamalari</h1>
+        <p data-ru="Меняйте фактуру и рисунок укладки. Сравните, как выглядит один и тот же пол с разным направлением планок.">Faktura va terish chizmasini o'zgartiring. Bir xil pol plankalar yo'nalishiga qarab qanday ko'rinishini solishtiring.</p>
       </div>
       <div class="viewer">
         <div class="stage">
-          <canvas width="1200" height="850" id="board" role="img" aria-label="Образец пола"></canvas>
-          <button class="rotate" type="button" title="Повернуть на 90°" aria-label="Повернуть образец на 90 градусов">
+          <canvas width="1200" height="850" id="board" role="img" aria-label="Pol namunasi"></canvas>
+          <button class="rotate" type="button" title="90° ga aylantirish" data-ru-title="Повернуть на 90°" aria-label="Namunani 90 darajaga aylantirish" data-ru-aria="Повернуть образец на 90 градусов">
             <svg viewBox="0 0 32 32" aria-hidden="true">
               <path d="m16 9 11 6-11 6-11-6zM5 9c-5 4-6 13 9 16h9m-4-4 4 4-4 4M27 9q3 2 3 5"/>
             </svg>
           </button>
         </div>
-        <div class="patterns" role="group" aria-label="Рисунок укладки">
+        <div class="patterns" role="group" aria-label="Terish chizmasi" data-ru-aria="Рисунок укладки">
           <button type="button" data-pattern="herringbone" aria-pressed="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 1l4 4L6 15zm4 4 4 4 8-8m-8 8 4 4 8-8M14 7l8 8M16 5l6 6M2 15l8 8"/></svg>
-            Ёлочка
+            <span data-ru="Ёлочка">Archa</span>
           </button>
           <button type="button" data-pattern="deck" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20v18H2zM2 9h20M2 15h20M9 3v6m7 0v6m-9 0v6"/></svg>
-            Палуба
+            <span data-ru="Палуба">Paluba</span>
           </button>
           <button type="button" data-pattern="chevron" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-7 10 7M2 15l10-7 10 7M2 21l10-7 10 7M12 2v12"/></svg>
-            Шеврон
+            <span data-ru="Шеврон">Shevron</span>
           </button>
         </div>
       </div>
       <div class="materials">
-        <p>Фактура <strong id="finish">Дуб</strong></p>
-        <div class="swatches" role="group" aria-label="Фактура">
-          <button type="button" data-wood="oak" aria-pressed="true" aria-label="Дуб" title="Дуб"><canvas width="180" height="132"></canvas></button>
-          <button type="button" data-wood="nut" aria-pressed="false" aria-label="Орех" title="Орех"><canvas width="180" height="132"></canvas></button>
-          <button type="button" data-wood="stone" aria-pressed="false" aria-label="Камень" title="Камень"><canvas width="180" height="132"></canvas></button>
-          <button type="button" data-wood="cork" aria-pressed="false" aria-label="Пробка" title="Пробка"><canvas width="180" height="132"></canvas></button>
+        <p><span data-ru="Фактура">Faktura</span> <strong id="finish">Eman</strong></p>
+        <div class="swatches" role="group" aria-label="Faktura" data-ru-aria="Фактура">
+          <button type="button" data-wood="oak" aria-pressed="true" aria-label="Eman" data-ru-aria="Дуб" title="Eman" data-ru-title="Дуб"><canvas width="180" height="132"></canvas></button>
+          <button type="button" data-wood="nut" aria-pressed="false" aria-label="Yong'oq" data-ru-aria="Орех" title="Yong'oq" data-ru-title="Орех"><canvas width="180" height="132"></canvas></button>
+          <button type="button" data-wood="stone" aria-pressed="false" aria-label="Tosh" data-ru-aria="Камень" title="Tosh" data-ru-title="Камень"><canvas width="180" height="132"></canvas></button>
+          <button type="button" data-wood="cork" aria-pressed="false" aria-label="Po'kak" data-ru-aria="Пробка" title="Po'kak" data-ru-title="Пробка"><canvas width="180" height="132"></canvas></button>
         </div>
-        <a class="action" href="#rooms">Подобрать для комнаты <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="action" href="#rooms"><span data-ru="Подобрать для комнаты">Xona uchun tanlash</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <p class="sr-only" role="status" id="selection"></p>
     </section>
@@ -82,19 +86,19 @@
     <section class="rooms" id="rooms" aria-labelledby="room-title">
       <div class="wrap room-grid">
         <div class="guide">
-          <h2 id="room-title">Где будет<br>лежать пол?</h2>
-          <p>Выберите комнату на плане, чтобы узнать, на что обратить внимание в магазине.</p>
+          <h2 id="room-title" data-ru-html="Где будет&lt;br&gt;лежать пол?">Pol qayerga<br>yotqiziladi?</h2>
+          <p data-ru="Выберите комнату на плане, чтобы узнать, на что обратить внимание в магазине.">Do'konda nimalarga e'tibor berish kerakligini bilish uchun rejada xonani tanlang.</p>
         </div>
-        <div class="plan" role="group" aria-label="План квартиры">
-          <button type="button" data-room="bedroom" aria-pressed="false"><span>Спальня</span></button>
-          <button type="button" data-room="kitchen" aria-pressed="false"><span>Кухня</span></button>
-          <button type="button" data-room="living" aria-pressed="true"><span>Гостиная</span></button>
-          <button type="button" data-room="hall" aria-pressed="false"><span>Прихожая</span></button>
+        <div class="plan" role="group" aria-label="Kvartira rejasi" data-ru-aria="План квартиры">
+          <button type="button" data-room="bedroom" aria-pressed="false"><span data-ru="Спальня">Yotoqxona</span></button>
+          <button type="button" data-room="kitchen" aria-pressed="false"><span data-ru="Кухня">Oshxona</span></button>
+          <button type="button" data-room="living" aria-pressed="true"><span data-ru="Гостиная">Mehmonxona</span></button>
+          <button type="button" data-room="hall" aria-pressed="false"><span data-ru="Прихожая">Dahliz</span></button>
         </div>
         <div class="advice" aria-live="polite" aria-atomic="true">
-          <h3 id="room-name">Гостиная</h3>
-          <p id="tip">Положите рядом несколько планок и посмотрите на них от окна. На боковом свету лучше видно, как выделяются стыки и повторяется рисунок.</p>
-          <a class="jump" href="#contacts">К вопросу для магазина <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <h3 id="room-name">Mehmonxona</h3>
+          <p id="tip">Bir nechta plankani yonma-yon qo'yib, deraza tomondan qarab ko'ring. Yon yorug'likda choklar qanday ko'rinishi va naqsh qanday takrorlanishi aniqroq seziladi.</p>
+          <a class="jump" href="#contacts"><span data-ru="К вопросу для магазина">Do'kon uchun savolga o'tish</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -102,19 +106,19 @@
     <section class="contacts" id="contacts" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <div>
-          <h2 id="contact-title">Вопрос для магазина</h2>
+          <h2 id="contact-title" data-ru="Вопрос для магазина">Do'kon uchun savol</h2>
           <p id="question" aria-live="polite"></p>
           <button type="button" class="copy">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></svg>
-            Скопировать вопрос
+            <span data-ru="Скопировать вопрос">Savolni nusxalash</span>
           </button>
           <p role="status" id="notice"></p>
         </div>
         <div class="links">
           <a href="tel:+998781486666"><svg aria-hidden="true"><use href="#phone"/></svg>+998 78 148 66 66</a>
           <a href="https://www.instagram.com/homespot.uz" target="_blank" rel="noopener noreferrer" data-copy>Instagram<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a href="https://t.me/homespotuz" target="_blank" rel="noopener noreferrer" data-copy>Telegram-канал<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <p>При переходе в соцсеть вопрос скопируется. Вставьте его в переписку с магазином. В Telegram откроется публичный канал.</p>
+          <a href="https://t.me/homespotuz" target="_blank" rel="noopener noreferrer" data-copy><span data-ru="Telegram-канал">Telegram-kanal</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p data-ru="При переходе в соцсеть вопрос скопируется. Вставьте его в переписку с магазином. В Telegram откроется публичный канал.">Ijtimoiy tarmoqqa o'tganingizda savol nusxalanadi. Uni do'kon bilan yozishmaga joylang. Telegram'da ommaviy kanal ochiladi.</p>
         </div>
       </div>
     </section>
@@ -122,15 +126,15 @@
   <footer class="wrap">
     <div>
       <a class="logo" href="#sample"><svg aria-hidden="true"><use href="#logo"/></svg>Home spot</a>
-      <p>Строительный гипермаркет · Ташкент</p>
+      <p data-ru="Строительный гипермаркет · Ташкент">Qurilish gipermarketi · Toshkent</p>
     </div>
     <a class="rating" href="https://yandex.ru/maps/org/homespot/106167380416/" target="_blank" rel="noopener noreferrer">
-      <strong><span aria-hidden="true">★</span> 5,0</strong> 854 оценки на Яндекс Картах
+      <strong><span aria-hidden="true">★</span> 5,0</strong> <span data-ru="854 оценки на Яндекс Картах">Yandex Xaritalarda 854 baho</span>
       <svg aria-hidden="true"><use href="#arrow"/></svg>
     </a>
     <div class="note">
-      <span>Демо-концепт сайта для Home spot</span>
-      <span>Фактуры показаны для примера. Наличие уточняйте в магазине.</span>
+      <span data-ru="Демо-концепт сайта для Home spot">Home spot uchun sayt demo-konsepti</span>
+      <span data-ru="Фактуры показаны для примера. Наличие уточняйте в магазине.">Fakturalar namuna sifatida ko'rsatilgan. Mavjudligini do'kondan aniqlashtiring.</span>
     </div>
   </footer>
 </body>

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="uz">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#ffd6e4">
-  <title>Прокат автомобилей в Ташкенте — Es Rent Car</title>
-  <meta name="description" content="Выберите даты и уточните наличие машин и стоимость аренды в Es Rent Car. Ташкент, ул. Карасу, 11.">
+  <title>Toshkentda avtomobil ijarasi — Es Rent Car</title>
+  <meta name="description" content="Sanalarni tanlang va Es Rent Car'da bo'sh mashinalar hamda ijara narxini aniqlashtiring. Toshkent, Qorasuv ko'chasi, 11.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -46,8 +46,12 @@
         Es Rent Car
       </div>
       <a class="address" href="https://yandex.ru/maps/org/es_rent_car/214343679948/" target="_blank" rel="noopener noreferrer">
-        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент, ул. Карасу, 11
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент, ул. Карасу, 11">Toshkent, Qorasuv ko'chasi, 11</span>
       </a>
+      <div class="lang-switch" role="group" aria-label="Til / Язык">
+        <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+        <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+      </div>
       <a class="call" href="tel:+998900001130">
         <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+998 90 000 11 30
       </a>
@@ -58,11 +62,11 @@
     <div class="wrap layout">
       <a class="rating" href="https://yandex.ru/maps/org/es_rent_car/214343679948/" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 3.4 7 7.7 1.1-5.6 5.5 1.4 7.7-6.9-3.6-6.9 3.6 1.4-7.7L.9 9.1 8.6 8Z"/></svg>
-        <strong>4,7</strong> 9 оценок на Яндекс Картах
+        <strong>4,7</strong> <span data-ru="9 оценок на Яндекс Картах">Yandex Xaritalarda 9 ta baho</span>
         <svg class="icon" aria-hidden="true"><use href="#out"/></svg>
       </a>
-      <h1>Прокат <span>автомобилей</span> <span>в Ташкенте</span></h1>
-      <p class="intro">Выберите даты и узнайте в чате, какие машины свободны и сколько стоит аренда.</p>
+      <h1><span data-ru="Прокат">Toshkentda</span> <span data-ru="автомобилей">avtomobil</span> <span data-ru="в Ташкенте">ijarasi</span></h1>
+      <p class="intro" data-ru="Выберите даты и узнайте в чате, какие машины свободны и сколько стоит аренда.">Sanalarni tanlang va chatda qaysi mashinalar bo'shligini hamda ijara narxini bilib oling.</p>
 
       <div class="map" aria-hidden="true">
         <svg viewBox="0 0 800 800" class="art">
@@ -157,48 +161,48 @@
         </svg>
       </div>
 
-      <form id="rental" aria-label="Запрос автомобиля">
+      <form id="rental" aria-label="Avtomobil so'rovi" data-ru-aria="Запрос автомобиля">
         <div class="dates">
           <label class="field">
             <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
-            <span>Получение</span>
+            <span data-ru="Получение">Olish</span>
             <strong id="start-label" aria-hidden="true"></strong>
-            <input type="date" id="start" aria-label="Дата получения" required>
+            <input type="date" id="start" aria-label="Olish sanasi" data-ru-aria="Дата получения" required>
           </label>
-          <output for="start end" id="duration" aria-label="Срок аренды"></output>
+          <output for="start end" id="duration" aria-label="Ijara muddati" data-ru-aria="Срок аренды"></output>
           <label class="field">
             <svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>
-            <span>Возврат</span>
+            <span data-ru="Возврат">Qaytarish</span>
             <strong id="end-label" aria-hidden="true"></strong>
-            <input type="date" id="end" aria-label="Дата возврата" required>
+            <input type="date" id="end" aria-label="Qaytarish sanasi" data-ru-aria="Дата возврата" required>
           </label>
         </div>
         <label class="field purpose">
           <svg class="icon" aria-hidden="true"><use href="#route"/></svg>
-          <span>Формат поездки</span>
+          <span data-ru="Формат поездки">Safar formati</span>
           <strong id="trip-label" aria-hidden="true"></strong>
-          <select id="trip" aria-label="Формат поездки">
-            <option value="для поездок по городу">По городу</option>
-            <option value="для поездки за город">За город</option>
-            <option value="для поездки с семьёй">С семьёй</option>
-            <option value="для деловых поездок">По делам</option>
-            <option value="">Пока не знаю</option>
+          <select id="trip" aria-label="Safar formati" data-ru-aria="Формат поездки">
+            <option value="city" data-ru="По городу">Shahar bo'ylab</option>
+            <option value="country" data-ru="За город">Shahar tashqarisiga</option>
+            <option value="family" data-ru="С семьёй">Oila bilan</option>
+            <option value="business" data-ru="По делам">Ish yuzasidan</option>
+            <option value="" data-ru="Пока не знаю">Hozircha aniq emas</option>
           </select>
           <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
         </label>
         <button class="ask" type="submit" aria-haspopup="dialog">
-          Узнать наличие
+          <span data-ru="Узнать наличие">Bo'sh mashinalarni bilish</span>
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
         </button>
       </form>
-      <noscript>Для выбора дат нужен JavaScript. Позвоните в прокат по номеру вверху страницы.</noscript>
+      <noscript>Sanalarni tanlash uchun JavaScript kerak. Sahifa tepasidagi raqam orqali ijaraga qo'ng'iroq qiling.</noscript>
     </div>
   </main>
 
   <footer>
     <div class="wrap foot">
       <a class="address" href="https://yandex.ru/maps/org/es_rent_car/214343679948/" target="_blank" rel="noopener noreferrer">
-        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Ташкент, ул. Карасу, 11
+        <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-ru="Ташкент, ул. Карасу, 11">Toshkent, Qorasuv ko'chasi, 11</span>
       </a>
       <div class="social">
         <a href="https://t.me/+998900001130" data-chat target="_blank" rel="noopener noreferrer">
@@ -208,21 +212,21 @@
           <svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>Instagram
         </a>
       </div>
-      <small>Демо-концепт сайта для Es Rent Car</small>
+      <small data-ru="Демо-концепт сайта для Es Rent Car">Es Rent Car uchun sayt demo-konsepti</small>
     </div>
     <p id="feedback" role="status"></p>
   </footer>
 
   <dialog id="request" aria-labelledby="request-title">
-    <button class="close" type="button" aria-label="Закрыть">
+    <button class="close" type="button" aria-label="Yopish" data-ru-aria="Закрыть">
       <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-    <h2 id="request-title">Запрос в прокат</h2>
+    <h2 id="request-title" data-ru="Запрос в прокат">Ijaraga so'rov</h2>
     <div class="preview">
       <p id="message"></p>
       <button type="button" id="copy">
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 15H3V3h12v1"/></svg>
-        Скопировать текст
+        <span data-ru="Скопировать текст">Matnni nusxalash</span>
       </button>
     </div>
     <p id="status" role="status"></p>
@@ -235,7 +239,7 @@
       </a>
     </div>
     <a class="direct" href="tel:+998900001130">
-      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить +998 90 000 11 30
+      <svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span data-ru="Позвонить +998 90 000 11 30">Qo'ng'iroq qilish +998 90 000 11 30</span>
     </a>
   </dialog>
 </body>

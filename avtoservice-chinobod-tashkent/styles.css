@@ -39,16 +39,38 @@ svg { display: block; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.mast, .brand, .place, .score, .call, .action, .choice, .channels a, footer, footer a {
+.mast, .mast-actions, .brand, .place, .score, .call, .action, .choice, .channels a, footer, footer a {
   display: flex;
   align-items: center;
 }
 .mast {
   min-height: clamp(76px, 6.6vw, 108px);
   border-bottom: 1px solid var(--line);
-  gap: clamp(18px, 4.2vw, 88px);
+  gap: clamp(16px, 3.4vw, 68px);
   font-size: clamp(14px, 1.1vw, 17px);
   white-space: nowrap;
+}
+.mast-actions { gap: 14px; flex-shrink: 0; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  padding: 2px;
+  gap: 2px;
+  background: white;
+  flex-shrink: 0;
+}
+.lang-btn {
+  font: 700 12px/1 var(--display);
+  padding: 5px 8px;
+  border-radius: 50px;
+  color: var(--muted);
+  min-width: 30px;
+}
+.lang-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
 }
 .brand, .call, h1, h2, h3, .action, .choice, .channels, footer a {
   font-family: var(--display);
@@ -317,6 +339,7 @@ footer a { color: var(--ink); gap: 5px; font-size: 16px; white-space: nowrap; }
 footer span { margin-right: auto; }
 @media (hover:hover) {
   .call:hover { background: var(--ink); color: white; }
+  .lang-btn[aria-pressed="false"]:hover { color: var(--ink); background: var(--paper); }
   .score:hover, .channels a:hover, footer a:hover, #copy:hover { color: var(--signal); }
   .action:hover { background: #b52016; }
   .action:hover svg { transform: translate(3px,3px) rotate(90deg); }
@@ -360,10 +383,11 @@ footer span { margin-right: auto; }
     gap: 12px 0;
     padding-block: 14px;
   }
-  .brand { grid-area: 1 / 1 / 2 / -1; font-size: clamp(16px, 4.6vw, 22px); }
+  .brand { grid-area: 1 / 1 / 2 / -1; font-size: clamp(15px, 4.4vw, 22px); }
   .place, .score { font-size: 13px; }
-  .score, .call { justify-self: end; }
-  .call { grid-row: 1; grid-column: 2; }
+  .score, .mast-actions { justify-self: end; }
+  .mast-actions { grid-row: 1; grid-column: 2; gap: 8px; }
+  .lang-btn { font-size: 11px; padding: 4px 7px; min-width: 26px; }
   .intro { display: block; padding-block: 8vw 7vw; }
   h1 { font-size: 10.85vw; line-height: 1.02; }
   .lead { margin: 20px 0 0; max-width: 25em; font-size: 16px; }
@@ -395,13 +419,19 @@ footer span { margin-right: auto; }
   footer span { order: 1; width: 100%; }
 }
 @media (max-width: 520px) {
-  .call { height: 44px; width: 44px; padding: 0; justify-content: center; font-size: 19px; }
+  .mast-actions { gap: 6px; }
+  .call { height: 38px; width: 38px; padding: 0; justify-content: center; font-size: 18px; }
   .call span { display: none; }
   .car { width: 173%; margin-left: -70%; height: 60.55vw; }
   .samples { gap: 3%; }
   .panel { aspect-ratio: .84; }
   .choice i { width: 18px; height: 18px; }
   .choice i::before, .choice i::after { height: 1.5px; }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 14.5px; gap: .3em; }
+  .lang-btn { font-size: 10.5px; padding: 4px 6px; min-width: 24px; }
+  .call { height: 36px; width: 36px; }
 }
 @media (max-width: 359px) {
   .choice { flex-direction: column; gap: 8px; }

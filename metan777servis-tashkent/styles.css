@@ -36,6 +36,26 @@ nav { gap: clamp(28px, 3vw, 52px); font-size: 16px; color: #c9d9e6; }
 .call { display: inline-flex; align-items: center; gap: .55em; font-size: clamp(17px, 1.45vw, 21px); font-weight: 600; white-space: nowrap; }
 .call .icon { width: 1em; }
 .call:hover { color: var(--sky); }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #32556f;
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+  background: #081e33;
+  flex-shrink: 0;
+}
+.lang-btn {
+  font: 600 12px/1 var(--display);
+  letter-spacing: .05em;
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: #a3bace;
+  transition: background-color .18s, color .18s;
+}
+.lang-btn:hover { color: #fff; background: #10324f; }
+.lang-btn[aria-pressed="true"] { background: var(--sky); color: #042238; }
 .hero {
   position: relative;
   overflow: hidden;
@@ -69,7 +89,9 @@ nav { gap: clamp(28px, 3vw, 52px); font-size: 16px; color: #c9d9e6; }
   margin-bottom: clamp(22px, 2.2vw, 34px);
 }
 .eyebrow span { width: 34px; height: 1px; background: #39a6c2; margin-inline: .45em; }
-h1 { font-size: min(8.1vw, 115px); line-height: .95; letter-spacing: -.061em; }
+.eyebrow .eyebrow-text { width: auto; height: auto; background: none; margin-inline: 0; }
+h1 { display: flex; flex-direction: column; font-size: min(8.1vw, 115px); line-height: .95; letter-spacing: -.061em; }
+html[lang="ru"] h1 { flex-direction: column-reverse; }
 h1 strong {
   display: flex;
   align-items: center;
@@ -104,6 +126,7 @@ h1 svg { width: .84em; fill: currentColor; margin: -.048em 0 0 .21em; }
 .rating span { display: flex; align-items: center; gap: .32em; color: var(--white); font: 700 20px/1.2 var(--display); }
 .rating svg { width: .96em; fill: #ffb64b; }
 .rating small { font: 14px var(--body); color: #cbd8e5; }
+.rating .rating-src { display: inline; font: 400 14px/1.3 var(--body); color: var(--muted); }
 .instrument {
   width: 102%;
   margin-left: 1%;
@@ -243,9 +266,10 @@ footer p { margin-top: 28px; font-size: 14px; color: var(--muted); }
 @media (max-width: 740px) {
   .wrap { width: calc(100% - 36px); }
   nav { display: none; }
-  .topbar { min-height: 66px; }
-  .brand { font-size: clamp(17px, 4.9vw, 24px); }
-  .call { font-size: clamp(14px, 4vw, 17px); gap: .35em; }
+  .topbar { min-height: 66px; gap: 8px; }
+  .brand { font-size: clamp(16px, 4.6vw, 23px); margin-right: auto; }
+  .lang-btn { font-size: 11px; padding: 4px 6px; }
+  .call { font-size: clamp(13px, 3.6vw, 16px); gap: .32em; }
   .console { display: flex; flex-direction: column; align-items: center; padding: 38px 0 12px; }
   .hero { background: radial-gradient(ellipse 68% 42% at 50% 72%, #08567a, #082641 60%, transparent), #07192e; }
   .hero::before { mask-image: linear-gradient(#0002, #000); background-size: 34px 34px; }
@@ -276,9 +300,15 @@ footer p { margin-top: 28px; font-size: 14px; color: var(--muted); }
   .footer-links .call { font-size: 18px; }
   footer p { font-size: 13px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 420px) {
+  .wrap { width: calc(100% - 24px); }
+  .topbar { gap: 6px; }
+  .brand { font-size: 15.5px; }
+  .call { font-size: 12.5px; }
+  .call .icon { display: none; }
+  .lang-btn { font-size: 10.5px; padding: 4px 5px; }
   .actions { gap: 4%; }
-  .rating, .rating small { font-size: 12px; }
+  .rating, .rating small, .rating .rating-src { font-size: 12px; }
   .rating span { font-size: 17px; }
   .options, select, #car, textarea { font-size: 16px; }
 }
