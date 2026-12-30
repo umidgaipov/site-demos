@@ -1,0 +1,155 @@
+'use strict';
+
+const find = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+
+function drawWheel() {
+  // Unroll each tread block, then project its edges onto the visible half-cylinder.
+  const p = (x, angle) => {
+    const t = angle * Math.PI / 180;
+    return (x + 193 * Math.cos(t)).toFixed(2) + ' ' + (247 * Math.sin(t)).toFixed(2);
+  };
+  const blocks = [];
+  for (let row = 0; row < 36; row++) {
+    const start = row * 5 - 90;
+    const light = (1 - Math.sin(start * Math.PI / 180)) / 2;
+    for (let band = 0; band < 5; band++) {
+      const left = [0, 30, 57, 82, 110][band];
+      const right = [26, 53, 78, 106, 134][band];
+      const skew = [1.2, 1, 0, -1, -1.2][band];
+      const a = start + Math.max(0, -skew);
+      const b = start + Math.max(0, skew);
+      const h = 4.56 - Math.abs(skew);
+      const top = 'M' + p(left, a) + 'L' + p(left + 5, a) + 'L' + p(right, b);
+      const face = top + 'L' + p(right, b + h) + 'L' + p(left + 5, a + h) + 'L' + p(left, a + h) + 'Z';
+      const slit = 'M' + p(left, a + h * .5) + 'L' + p(left + 7, a + h * .5) + 'L' + p(right - 5, b + h * .54);
+      const grey = Math.round(12 + light * light * 55 + (band === 0 ? 9 : 0));
+      blocks.push('<path d="' + face + '" fill="rgb(' + grey + ',' + grey + ',' + (grey + 7) + ')" stroke="#07070e" stroke-width="1.4"/>',
+        '<path d="' + top + '" fill="none" stroke="#cdc9ed" stroke-opacity="' + (.09 + light * .28) + '"/>',
+        '<path d="' + slit + '" fill="none" stroke="#09090f" stroke-width="1.3"/>');
+    }
+  }
+  find('#tread').innerHTML = blocks.join('');
+  const ticks = [];
+  for (let i = 0; i < 180; i++) {
+    const length = i % 15 === 0 ? 21 : i % 5 === 0 ? 13 : 6;
+    ticks.push('<path transform="rotate(' + (2 * i) + ' 352 326)" d="M352 30v' + length + '"/>');
+  }
+  find('#scale').innerHTML = ticks.join('');
+}
+
+drawWheel();
+
+const steps = all('[data-step]');
+let minutes = 90;
+function showCamber() {
+  const magnitude = Math.abs(minutes);
+  const sign = minutes < 0 ? '−' : minutes > 0 ? '+' : '';
+  find('#angle').textContent = sign + Math.floor(magnitude / 60) + '°' + (magnitude % 60 ? '30' : '00') + '′';
+  // Magnify the example sixfold, keeping the hub on the vertical datum.
+  find('#tilt').setAttribute('transform', 'rotate(' + (-minutes / 10) + ' 285 326)');
+  find('#left-wheel').setAttribute('transform', 'rotate(' + (-minutes / 10) + ' 43 70)');
+  find('#right-wheel').setAttribute('transform', 'rotate(' + (minutes / 10) + ' 169 70)');
+  const radians = minutes * Math.PI / 1800;
+  const x = 285 - 205 * Math.sin(radians);
+  const y = 326 - 205 * Math.cos(radians);
+  const sweep = minutes < 0 ? 1 : 0;
+  find('#sector').setAttribute('d', minutes ? 'M285 121A205 205 0 0 ' + sweep + ' ' + x + ' ' + y + 'L285 326Z' : '');
+  steps.forEach(button => {
+    button.disabled = Math.abs(minutes + Number(button.dataset.step) * 30) > 180;
+  });
+}
+steps.forEach(button => button.addEventListener('click', () => {
+  minutes += Number(button.dataset.step) * 30;
+  showCamber();
+}));
+showCamber();
+
+const services = all('[data-service]');
+const topic = find('#topic');
+services.forEach(button => button.addEventListener('click', () => {
+  services.forEach(item => {
+    item.setAttribute('aria-pressed', String(item === button));
+    find('#' + item.dataset.service).hidden = item !== button;
+  });
+  topic.value = button.dataset.service;
+}));
+
+const lamp = find('.toggle');
+lamp.addEventListener('click', () => {
+  const on = find('#electric').classList.toggle('on');
+  lamp.setAttribute('aria-pressed', String(on));
+  find('.toggle span').textContent = on ? 'Выключить фару' : 'Включить фару';
+});
+
+const dialog = find('dialog');
+const car = find('#car');
+const issue = find('#issue');
+const message = find('#message');
+const whatsapp = find('#wa');
+const base = whatsapp.href;
+const hint = find('.hint');
+const instructions = hint.textContent;
+const requests = {
+  any: 'Хочу посоветоваться с мастером.',
+  electric: 'Хочу проверить электрику автомобиля.',
+  wheels: 'Интересует развал-схождение.',
+  both: 'Хочу проверить электрику и сделать развал-схождение.'
+};
+
+function compose() {
+  const lines = ['Здравствуйте! ' + requests[topic.value]];
+  if (car.value.trim()) lines.push('Автомобиль: ' + car.value.trim());
+  if (issue.value.trim()) lines.push(issue.value.trim());
+  lines.push('Подскажите, когда можно приехать?');
+  message.textContent = lines.join('\n');
+  whatsapp.href = base + '?text=' + encodeURIComponent(message.textContent);
+  hint.textContent = instructions;
+}
+
+all('[data-contact]').forEach(button => button.addEventListener('click', () => {
+  if (button.classList.contains('discuss')) {
+    topic.value = services.find(item => item.getAttribute('aria-pressed') === 'true').dataset.service;
+  }
+  compose();
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}));
+find('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const bounds = dialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+});
+dialog.addEventListener('input', compose);
+topic.addEventListener('change', compose);
+
+function copySelected() {
+  const selection = window.getSelection();
+  selection.selectAllChildren(message);
+  try {
+    if (document.execCommand('copy')) {
+      selection.removeAllRanges();
+      return true;
+    }
+  } catch (error) {
+    // Leave the draft selected for manual copying.
+  }
+  return false;
+}
+
+function copyDraft() {
+  const report = copied => {
+    hint.textContent = copied ? 'Текст скопирован. Вставьте его в чат с мастером.' :
+      'Скопировать автоматически не удалось. Выделите текст выше и скопируйте его вручную.';
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(message.textContent).then(() => report(true), () => report(copySelected()));
+  } else {
+    report(copySelected());
+  }
+}
+
+// Native link navigation preserves the original phone and profile URLs.
+all('[data-copy], #copy').forEach(item => item.addEventListener('click', copyDraft));

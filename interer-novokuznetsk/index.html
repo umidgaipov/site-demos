@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Интерьер — двери и мебель в Новокузнецке</title>
+  <meta name="description" content="Двери, мебель для кухни и корпусная мебель. Составьте запрос на замер или загляните в «Интерьер» в Новокузнецке на проспекте Шахтёров, 19А.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;family=Unbounded:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast wrap">
+    <a class="brand" href="#showroom" aria-label="Интерьер — к выбору дверей и мебели">
+      <span class="mark" aria-hidden="true"></span>Интерьер
+    </a>
+    <a class="location" href="https://yandex.ru/maps/org/interyer/50747673967/" target="_blank" rel="noopener">
+      <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+        <path d="M16 8c0 5-7 11-7 11S2 13 2 8a7 7 0 1 1 14 0Z"/><circle cx="9" cy="8" r="2.4"/>
+      </svg>
+      Новокузнецк, просп. Шахтёров, 19А
+    </a>
+    <a class="phone" href="tel:+79069208381">+7 (906) 920-83-81</a>
+    <a class="jump" href="#salon">Контакты <span class="arrow down" aria-hidden="true"></span></a>
+  </header>
+
+  <main>
+    <section class="showroom" id="showroom" aria-labelledby="title">
+      <div class="intro wrap">
+        <h1 id="title">Двери и <span>мебель</span></h1>
+        <div class="selector-head" hidden>
+          <p>Кнопками «+» и «−» на фото отметьте, что нужно.</p>
+          <a class="action" href="#request">К заявке на замер <span class="arrow down" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="panels">
+        <article class="panel interior" data-name="Межкомнатные двери">
+          <div class="photo">
+            <img src="assets/hero-doors.webp" width="1344" height="756" fetchpriority="high" alt="Две межкомнатные двери с отделкой под тёмное дерево в светлом коридоре">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h7V3h23v29h16M8 32h23M8 3l14 5v27L8 32M17 21h3"/>
+              </svg>
+              <h2>Межкомнатные</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+        <article class="panel entrance" data-name="Входные двери">
+          <div class="photo">
+            <img src="assets/entrance-door.webp" width="1344" height="756" alt="Входная дверь с вертикальными деревянными рейками и тёмной рамой">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h46M10 32V2h24v30M13 32V5h18v27M25 5v27m3-16v7"/>
+              </svg>
+              <h2>Входные</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+        <article class="panel furniture" data-name="Мебель для кухни и корпусная">
+          <div class="photo">
+            <img src="assets/kitchen-furniture.webp" width="1344" height="756" alt="Кухонный гарнитур с тёмными фасадами, каменным островом и обеденным столом">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h46M5 32V3h38v29M5 15h38M24 3v12M24 15v17M20 8v3m8-3v3m-8 10v5m8-5v5"/>
+              </svg>
+              <h2>Мебель</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="request" class="request wrap" aria-labelledby="request-title">
+      <div>
+        <p class="kicker" id="total" role="status">Общий запрос</p>
+        <h2 id="request-title">Заявка на замер</h2>
+        <p class="lead">Откройте чат и отправьте сообщение. В чате можно добавить фото и уточнить детали.</p>
+        <div class="messengers">
+          <a class="action" href="https://wa.me/79069208381" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="message">
+        <div class="draft-head">
+          <label for="draft">Ваше сообщение</label>
+          <button id="copy" type="button" hidden>Скопировать</button>
+        </div>
+        <textarea id="draft" rows="5" readonly>Здравствуйте! Подскажите, пожалуйста, как договориться о замере?</textarea>
+        <p class="notice" role="status"></p>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="guide-layout wrap">
+        <div class="tips">
+          <p class="kicker">До замера</p>
+          <h2 id="guide-title">Что прислать <br>для начала?</h2>
+          <p class="lead">Для первого разговора хватит фотографии. Если под рукой есть размеры или план квартиры, приложите их к сообщению.</p>
+          <details open>
+            <summary>Как сфотографировать проём</summary>
+            <p>Отойдите на пару шагов, чтобы в кадр попали пол, верх проёма и стены по бокам. Для мебели покажите всю стену и углы, где она будет стоять.</p>
+          </details>
+          <details>
+            <summary>Какие размеры указать</summary>
+            <p>Запишите ширину и высоту каждого проёма в сантиметрах, для мебели укажите длину стены и высоту потолка. Если пол ещё без чистового покрытия, упомяните это в сообщении.</p>
+          </details>
+          <details>
+            <summary>Куда будет открываться дверь</summary>
+            <p>Отметьте на плане, в какую сторону хочется открывать дверь. Если рядом будет кухня или шкаф, покажите и их место, чтобы створки не мешали друг другу.</p>
+          </details>
+        </div>
+        <figure>
+          <img src="assets/bedroom-furniture.webp" width="1344" height="756" loading="lazy" alt="Спальня с высоким корпусным шкафом из тёмных реек и подвесными тумбами">
+          <figcaption>Шкаф во всю стену <span>Корпусная мебель</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer id="salon" class="wrap">
+    <div class="contacts">
+      <div>
+        <h2>Ждём вас <br>в Новокузнецке</h2>
+        <address>Новокузнецк, микрорайон Новобайдаевский, просп. Шахтёров, 19А</address>
+        <a class="map" href="https://yandex.ru/maps/org/interyer/50747673967/" target="_blank" rel="noopener">
+          <span class="star" aria-hidden="true">★</span> 4,1 · 19 оценок на Яндекс Картах <span class="arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="direct">
+        <a class="number" href="tel:+79069208381">+7 (906) 920-83-81</a>
+        <div class="social">
+          <a href="https://wa.me/79069208381" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Демо-концепт сайта для Интерьер</span>
+      <a href="#showroom" aria-label="Наверх">Наверх <span class="arrow up" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+
+</body>
+</html>
