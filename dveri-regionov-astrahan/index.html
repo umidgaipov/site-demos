@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f7f8f6">
+  <title>Двери регионов — входные и межкомнатные двери в Астрахани</title>
+  <meta name="description" content="Входные и межкомнатные двери в Астрахани. Укажите число проёмов и отправьте запрос в «Двери регионов». Боевая ул., 132лит6, ТЦ «Домашний».">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;family=Unbounded:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast wrap">
+    <a class="brand" href="#showroom" aria-label="Двери регионов — к выбору дверей">
+      <span class="mark" aria-hidden="true"></span>Двери регионов
+    </a>
+    <a class="location" href="https://yandex.ru/maps/?text=%D0%94%D0%B2%D0%B5%D1%80%D0%B8%20%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%20%D0%90%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%B0%D0%BD%D1%8C%20%D0%91%D0%BE%D0%B5%D0%B2%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%20132" target="_blank" rel="noopener">
+      <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+        <path d="M16 8c0 5-7 11-7 11S2 13 2 8a7 7 0 1 1 14 0Z"/><circle cx="9" cy="8" r="2.4"/>
+      </svg>
+      Астрахань, Боевая ул., 132лит6
+    </a>
+    <a class="phone" href="tel:+79608538000">+7 (960) 853-80-00</a>
+    <a class="jump" href="#salon">Контакты <span class="arrow down" aria-hidden="true"></span></a>
+  </header>
+
+  <main>
+    <section class="showroom" id="showroom" aria-labelledby="title">
+      <div class="intro wrap">
+        <h1 id="title">Входные и <span>межкомнатные</span></h1>
+        <div class="selector-head" hidden>
+          <p>Кнопками «+» и «−» на фото укажите число проёмов.</p>
+          <a class="action" href="#request">К сообщению <span class="arrow down" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="panels">
+        <article class="panel interior" data-name="Межкомнатные двери">
+          <div class="photo">
+            <img src="assets/hero-doors.webp" width="1344" height="756" fetchpriority="high" alt="Две межкомнатные двери с отделкой под тёмное дерево в светлом коридоре">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h7V3h23v29h16M8 32h23M8 3l14 5v27L8 32M17 21h3"/>
+              </svg>
+              <h2>Межкомнатные</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+        <article class="panel entrance" data-name="Входные двери">
+          <div class="photo">
+            <img src="assets/entrance-door.webp" width="1344" height="756" alt="Входная дверь с вертикальными деревянными рейками и тёмной рамой">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h46M10 32V2h24v30M13 32V5h18v27M25 5v27m3-16v7"/>
+              </svg>
+              <h2>Входные</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+        <article class="panel divider" data-name="Нужен совет по выбору дверей">
+          <div class="photo">
+            <img src="assets/partition-fluted.webp" width="1344" height="756" alt="Современный проём в интерьере">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M5 3h38v24H21l-9 7v-7H5zM20 12c0-5 9-5 9 0 0 3-5 3-5 7m0 3v2"/>
+              </svg>
+              <h2>Нужен совет</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="request" class="request wrap" aria-labelledby="request-title">
+      <div>
+        <p class="kicker" id="total" role="status">Общий запрос</p>
+        <h2 id="request-title">Ваш запрос</h2>
+        <p class="lead">Нажмите кнопку ниже — текст появится сразу в чате WhatsApp. К сообщению можно приложить фото проёма.</p>
+        <div class="messengers">
+          <a class="action" href="https://wa.me/79608538000" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="message">
+        <div class="draft-head">
+          <label for="draft">Ваше сообщение</label>
+          <button id="copy" type="button" hidden>Скопировать</button>
+        </div>
+        <textarea id="draft" rows="5" readonly>Здравствуйте! Подскажите, пожалуйста, какие входные и межкомнатные двери можно у вас подобрать?</textarea>
+        <p class="notice" role="status"></p>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="guide-layout wrap">
+        <div class="tips">
+          <p class="kicker">Перед выбором</p>
+          <h2 id="guide-title">Что добавить <br>к запросу?</h2>
+          <p class="lead">Для первого разговора хватит фотографии. Если под рукой есть размеры или план квартиры, приложите их к сообщению.</p>
+          <details open>
+            <summary>Как сфотографировать проём</summary>
+            <p>Отойдите на пару шагов, чтобы в кадр попали пол, верх проёма и стены по бокам.</p>
+          </details>
+          <details>
+            <summary>Какие размеры указать</summary>
+            <p>Запишите ширину и высоту каждого проёма в сантиметрах. Если пол ещё без чистового покрытия, упомяните это в сообщении.</p>
+          </details>
+          <details>
+            <summary>Куда будет открываться дверь</summary>
+            <p>Отметьте на плане, в какую сторону хочется открывать дверь. Если пока не уверены, напишите об этом в сообщении.</p>
+          </details>
+        </div>
+        <figure>
+          <img src="assets/glass-partition.webp" width="1344" height="756" loading="lazy" alt="Пример современного интерьера с зонированием">
+          <figcaption>Проём в интерьере <span>Покажите пол, верх и стены по бокам</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer id="salon" class="wrap">
+    <div class="contacts">
+      <div>
+        <h2>Двери регионов</h2>
+        <p class="lead">Входные и межкомнатные двери</p>
+        <address>Астрахань, Боевая ул., 132лит6 (ТЦ «Домашний», этаж 1, левое крыло)<br>Пн–Сб 09:00–19:00, Вс 10:00–19:00</address>
+        <a class="map" href="https://yandex.ru/maps/?text=%D0%94%D0%B2%D0%B5%D1%80%D0%B8%20%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%BE%D0%B2%20%D0%90%D1%81%D1%82%D1%80%D0%B0%D1%85%D0%B0%D0%BD%D1%8C%20%D0%91%D0%BE%D0%B5%D0%B2%D0%B0%D1%8F%20%D1%83%D0%BB.%2C%20132" target="_blank" rel="noopener">
+          <span class="star" aria-hidden="true">★</span> 5,0 · 65 оценок на Яндекс Картах <span class="arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="direct">
+        <a class="number" href="tel:+79608538000">+7 (960) 853-80-00</a>
+        <div class="social">
+          <a href="https://wa.me/79608538000" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Демо-концепт сайта для Двери регионов</span>
+      <a href="#showroom" aria-label="Наверх">Наверх <span class="arrow up" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+
+</body>
+</html>
