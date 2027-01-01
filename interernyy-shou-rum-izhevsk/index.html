@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Интерьерный шоу-рум — мебель, свет, текстиль, декор и дизайн-студия в Ижевске</title>
+  <meta name="description" content="Интерьерный шоу-рум в Ижевске, ул. Максима Горького, 155: мебель собственного производства, освещение, текстиль, декор и дизайн-студия.">
+  <link rel="canonical" href="https://umidgaipov.github.io/site-demos/interernyy-shou-rum-izhevsk/">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Интерьерный шоу-рум, наверх">
+      <span class="monogram" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span><small>Интерьерный</small>шоу-рум</span>
+    </a>
+    <nav aria-label="Разделы сайта">
+      <a href="#wardrobe">Мебель</a>
+      <a href="#bedroom">Спальни</a>
+      <a href="#details">Текстиль и декор</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone" href="tel:+79124416534" aria-label="Позвонить по номеру +7 (912) 441-65-34">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.6 17.6 17.6 0 0 0 19.4 21a1.5 1.5 0 0 0 1.6-1.5V17l-5-2-1.8 2a15 15 0 0 1-7.1-7.1L9 8Z"/></svg>
+      <span>+7 (912) 441-65-34</span>
+    </a>
+    <button class="project-link" data-project aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>
+      Мой проект <span id="count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <div class="kicker"><span class="measure" aria-hidden="true"></span>Ижевск</div>
+        <h1 id="headline">Мебель, свет <br>и&nbsp;декор <br><span>для интерьера</span></h1>
+        <p>Мебель собственного производства, освещение, текстиль, декор и дизайн-студия. Отметьте детали на фото и отправьте пожелания в WhatsApp или Telegram.</p>
+        <button class="action" data-project aria-haspopup="dialog">Обсудить проект <span class="arrow" aria-hidden="true"></span></button>
+        <noscript><a href="https://wa.me/79124416534">Обсудить проект в WhatsApp</a></noscript>
+      </div>
+      <figure class="room closet" id="wardrobe">
+        <div class="scene">
+          <img src="assets/furniture-wardrobe.webp" width="1344" height="756" fetchpriority="high" alt="Встроенный шкаф до потолка с рифлёными дубовыми и гладкими матовыми фасадами">
+          <button class="pin" style="--x:30%;--y:55%" data-choice="Рифлёный дуб" data-facade></button>
+          <button class="pin featured" style="--x:50%;--y:32%" data-choice="Освещение и подсветка"></button>
+          <button class="pin" style="--x:62%;--y:68%" data-choice="Матовая эмаль" data-facade></button>
+        </div>
+        <figcaption>Мебель собственного производства</figcaption>
+        <button class="expand" aria-label="Увеличить фото мебели" aria-haspopup="dialog"></button>
+      </figure>
+    </section>
+
+    <section class="bedroom" id="bedroom" aria-labelledby="bed-title">
+      <figure class="room bed">
+        <div class="scene">
+          <img src="assets/furniture-bedroom.webp" width="1152" height="864" loading="lazy" alt="Спальня с мягким изголовьем, деревянными рейками и подвесными тумбами">
+          <button class="pin" style="--x:35%;--y:28%" data-choice="Декор стен"></button>
+          <button class="pin" style="--x:57%;--y:54%" data-choice="Текстиль и изголовье"></button>
+          <button class="pin" style="--x:77%;--y:68%" data-choice="Подвесные тумбы"></button>
+        </div>
+        <button class="expand" aria-label="Увеличить фото спальни" aria-haspopup="dialog"></button>
+      </figure>
+      <div class="bed-copy">
+        <div class="kicker"><span class="measure" aria-hidden="true"></span>Дизайн-студия и шоу-рум</div>
+        <h2 id="bed-title">Спальня</h2>
+        <p>Выберите, что важно для комнаты: мебель собственного производства, свет, текстиль или помощь дизайн-студии с общим решением.</p>
+        <div class="choices" aria-label="Детали спальни" role="group">
+          <button data-choice="Декор стен">Декор стен</button>
+          <button data-choice="Текстиль и изголовье">Текстиль и изголовье</button>
+          <button data-choice="Подвесные тумбы">Подвесные тумбы</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="details" id="details" aria-labelledby="detail-title">
+      <div class="detail-heading">
+        <h2 id="detail-title">Фактуры и детали</h2>
+        <p>Какие решения хочется сочетать в интерьере? Выберите отделку фасадов, освещение, текстиль или декор.</p>
+      </div>
+      <div class="materials">
+        <article class="finish">
+          <figure>
+            <img src="assets/furniture-swatches.webp" width="1024" height="1024" loading="lazy" alt="Лён, рифлёный дуб, матовая эмаль и бронзовая ручка на светлом камне">
+            <button class="expand" aria-label="Увеличить фото образцов" aria-haspopup="dialog"></button>
+          </figure>
+          <h3>Отделка и текстиль</h3>
+          <div class="choices">
+            <button data-choice="Рифлёный дуб" data-facade>Рифлёный дуб</button>
+            <button data-choice="Матовая эмаль" data-facade>Матовая эмаль</button>
+          </div>
+        </article>
+        <article class="filling">
+          <figure>
+            <img src="assets/furniture-drawer.webp" width="864" height="1152" loading="lazy" alt="Выдвижной ящик из ясеня с разделителями и бронзовой ручкой">
+            <button class="expand" aria-label="Увеличить фото ящика" aria-haspopup="dialog"></button>
+          </figure>
+          <h3>Хранение и фурнитура</h3>
+          <div class="choices">
+            <button data-choice="Органайзер для ящика">Органайзер для ящика</button>
+            <button data-choice="Фурнитура и ручки">Фурнитура и ручки</button>
+          </div>
+        </article>
+      </div>
+      <button class="action" data-project aria-haspopup="dialog">Добавить размеры <span class="arrow" aria-hidden="true"></span></button>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="contact-grid">
+      <div>
+        <div class="kicker">Интерьерный шоу-рум</div>
+        <a class="big-number" href="tel:+79124416534">+7 (912) 441-65-34</a>
+        <div class="extra-row">
+          <a class="out" href="tel:+79090531081">+7 (909) 053-10-81</a>
+        </div>
+        <div class="extra-row">
+          <a class="out" id="whatsapp" href="https://wa.me/79124416534" target="_blank" rel="noopener noreferrer">Написать в WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+          <a class="out" id="telegram" href="https://t.me/interiorshowroom18" target="_blank" rel="noopener noreferrer">Telegram-канал <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">Шоу-рум и дизайн-студия</div>
+        <address>г. Ижевск,<br>ул. Максима Горького, 155</address>
+        <p class="hours">Пн–Пт 10:00–18:00</p>
+      </div>
+    </div>
+    <div class="credit">Демо-концепт сайта для Интерьерный шоу-рум</div>
+  </footer>
+
+  <div class="notice" role="status" aria-atomic="true"></div>
+  <dialog id="project" aria-labelledby="project-title">
+    <div class="drawer-head">
+      <h2 id="project-title">Мой проект</h2>
+      <button class="close" aria-label="Закрыть проект" autofocus></button>
+    </div>
+    <div class="drawer-content">
+      <label for="kind">Что вас интересует?</label>
+      <select id="kind">
+        <option value="">Пока выбираю</option>
+        <option>Мебель собственного производства</option>
+        <option>Освещение</option>
+        <option>Текстиль и декор</option>
+        <option>Дизайн-студия</option>
+      </select>
+      <label for="size">Примерные размеры</label>
+      <input type="text" id="size" maxlength="100" aria-describedby="size-hint">
+      <small id="size-hint">Укажите ширину, высоту и глубину с единицами измерения. Если размеров ещё нет, оставьте поле пустым.</small>
+      <fieldset>
+        <legend>Фасады и отделка</legend>
+        <div class="choices">
+          <button data-choice="Рифлёный дуб" data-facade>Рифлёный дуб</button>
+          <button data-choice="Матовая эмаль" data-facade>Матовая эмаль</button>
+        </div>
+      </fieldset>
+      <div class="selected">
+        <h3>Детали с фото</h3>
+        <div id="selection"></div>
+        <button class="back">Вернуться к выбору деталей</button>
+      </div>
+      <label for="note">Пожелания</label>
+      <textarea id="note" rows="3" maxlength="400"></textarea>
+      <details>
+        <summary>Текст сообщения</summary>
+        <p id="message"></p>
+      </details>
+    </div>
+    <div class="drawer-foot">
+      <a id="send" class="action" href="https://wa.me/79124416534" target="_blank" rel="noopener noreferrer">Открыть WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+      <a id="send-tg" class="action action-alt" href="https://t.me/interiorshowroom18" target="_blank" rel="noopener noreferrer">Скопировать и открыть Telegram <span class="arrow" aria-hidden="true"></span></a>
+      <small id="send-status">Для WhatsApp текст подставится сам. Для Telegram скопируется в буфер.</small>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-label="Фото крупным планом">
+    <button class="close" aria-label="Закрыть фото" autofocus></button>
+  </dialog>
+</body>
+</html>
