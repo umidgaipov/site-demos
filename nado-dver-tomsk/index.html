@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>Надо дверь — двери и комплектующие в Томске</title>
+  <meta name="description" content="Входные, межкомнатные и уличные двери и комплектующие в Томске. Салон Надо дверь на ул. Карла Маркса, 36, этаж 1.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;family=Unbounded:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast wrap">
+    <a class="brand" href="#showroom" aria-label="Надо дверь — к выбору дверей и комплектующих">
+      <span class="mark" aria-hidden="true"></span>Надо дверь
+    </a>
+    <a class="location" href="#salon">
+      <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true">
+        <path d="M16 8c0 5-7 11-7 11S2 13 2 8a7 7 0 1 1 14 0Z"/><circle cx="9" cy="8" r="2.4"/>
+      </svg>
+      г. Томск, ул. Карла Маркса, 36, этаж 1
+    </a>
+    <a class="phone" href="tel:+73822609069">+7 (3822) 60-90-69</a>
+    <a class="jump" href="#salon">Контакты <span class="arrow down" aria-hidden="true"></span></a>
+  </header>
+
+  <main>
+    <section class="showroom" id="showroom" aria-labelledby="title">
+      <div class="intro wrap">
+        <h1 id="title">Двери и <span>комплектующие</span></h1>
+        <div class="selector-head" hidden>
+          <p>Кнопками «+» и «−» на фото укажите нужное количество.</p>
+          <a class="action" href="#request">К заявке <span class="arrow down" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="panels">
+        <article class="panel interior" data-name="Межкомнатные двери">
+          <div class="photo">
+            <img src="assets/hero-doors.webp" width="1344" height="756" fetchpriority="high" alt="Две межкомнатные двери с отделкой под тёмное дерево в светлом коридоре">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h7V3h23v29h16M8 32h23M8 3l14 5v27L8 32M17 21h3"/>
+              </svg>
+              <h2>Межкомнатные</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+        <article class="panel entrance" data-name="Входные двери">
+          <div class="photo">
+            <img src="assets/entrance-door.webp" width="1344" height="756" alt="Входная дверь с вертикальными деревянными рейками и тёмной рамой">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h46M10 32V2h24v30M13 32V5h18v27M25 5v27m3-16v7"/>
+              </svg>
+              <h2>Входные</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+        <article class="panel hardware" data-name="Комплектующие">
+          <div class="photo">
+            <img src="assets/doors-oak.webp" width="1344" height="756" alt="Светлая дубовая дверь с современной ручкой и аккуратной фурнитурой">
+            <div class="caption">
+              <svg width="48" height="36" viewBox="0 0 48 36" aria-hidden="true">
+                <path d="M1 32h46M12 32V3h24v29M12 9h4m-4 14h4M29 16a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm-9 3h9m0 6v3"/>
+              </svg>
+              <h2>Комплектующие</h2>
+            </div>
+          </div>
+          <div class="stepper" hidden></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="request" class="request wrap" aria-labelledby="request-title">
+      <div>
+        <p class="kicker" id="total" role="status">Общий запрос</p>
+        <h2 id="request-title">Заявка в салон</h2>
+        <p class="lead">Отправьте сообщение в WhatsApp или скопируйте текст для Telegram. В чате можно уточнить входные, межкомнатные и уличные двери и комплектующие.</p>
+        <div class="messengers">
+          <a class="action" data-copy="true" href="https://t.me/NadoDver" target="_blank" rel="noopener">Telegram <span class="arrow" aria-hidden="true"></span></a>
+          <a class="action" data-wa-text="true" href="https://wa.me/79526868091" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <div class="message">
+        <div class="draft-head">
+          <label for="draft">Ваше сообщение</label>
+          <button id="copy" type="button" hidden>Скопировать</button>
+        </div>
+        <textarea id="draft" rows="5" readonly>Здравствуйте! Подскажите, пожалуйста, по наличию дверей и комплектующих?</textarea>
+        <p class="notice" role="status"></p>
+      </div>
+    </section>
+
+    <section class="guide" aria-labelledby="guide-title">
+      <div class="guide-layout wrap">
+        <div class="tips">
+          <p class="kicker">Перед обращением</p>
+          <h2 id="guide-title">Что прислать <br>в салон?</h2>
+          <p class="lead">Для первого разговора хватит фотографии. Если под рукой есть размеры или план квартиры, приложите их к сообщению.</p>
+          <details open>
+            <summary>Как сфотографировать проём</summary>
+            <p>Отойдите на пару шагов, чтобы в кадр попали пол, верх проёма и стены по бокам. Если нужна уличная дверь или комплектующие к готовому полотну, снимите проём и короб ближе.</p>
+          </details>
+          <details>
+            <summary>Какие размеры указать</summary>
+            <p>Запишите ширину и высоту каждого проёма в сантиметрах. Если пол ещё без чистового покрытия, упомяните это в сообщении.</p>
+          </details>
+          <details>
+            <summary>Куда будет открываться дверь</summary>
+            <p>Отметьте на плане, в какую сторону хочется открывать дверь, и укажите нужные комплектующие.</p>
+          </details>
+        </div>
+        <figure>
+          <img src="assets/entrance-door.webp" width="1344" height="756" loading="lazy" alt="Входная дверь с вертикальными деревянными рейками и тёмной рамой">
+          <figcaption>Входная группа <span>Подготовка к замеру</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer id="salon" class="wrap">
+    <div class="contacts">
+      <div>
+        <h2>Надо дверь в Томске</h2>
+        <address>г. Томск, ул. Карла Маркса, 36, этаж 1<br>Пн–Пт 10:00–19:00, Сб 10:00–18:00, Вс 11:00–17:00</address>
+        <p class="map"><span class="star" aria-hidden="true">★</span> 4,3 · 26 отзывов на Яндекс Картах</p>
+      </div>
+      <div class="direct">
+        <a class="number" href="tel:+73822609069">+7 (3822) 60-90-69</a>
+        <div class="social">
+          <a href="tel:+73822489637">+7 (3822) 48-96-37</a>
+          <a href="tel:+73822936736">+7 (3822) 93-67-36</a>
+        </div>
+        <div class="social">
+          <a data-copy="true" href="https://t.me/NadoDver" target="_blank" rel="noopener">Telegram <span class="arrow" aria-hidden="true"></span></a>
+          <a href="https://wa.me/79526868091" target="_blank" rel="noopener">WhatsApp <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="credit">
+      <span>Демо-концепт сайта для Надо дверь</span>
+      <a href="#showroom" aria-label="Наверх">Наверх <span class="arrow up" aria-hidden="true"></span></a>
+    </div>
+  </footer>
+
+</body>
+</html>
