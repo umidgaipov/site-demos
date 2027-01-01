@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title data-ru="Hvan — архитектура и дизайн интерьера в Ташкенте">Hvan — Toshkentda arxitektura va interyer dizayni</title>
+  <meta name="description" content="Toshkentdagi Hvan arxitektura byurosi va interyer dizayni studiyasi. 2008-yildan beri faoliyat yuritadi. Palitra tanlang va byuroga o'z so'rovingizni tayyorlang." data-ru-content="Архитектурное бюро и студия дизайна интерьера Hvan в Ташкенте. Работает с 2008 года. Подберите палитру и соберите свой запрос в бюро.">
+  <link rel="canonical" href="https://umidgaipov.github.io/site-demos/hvan-tashkent/">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 64 56">
+      <path d="M10 6h12v16h20V6h12v44H42V32H22v18H10z"/>
+    </symbol>
+    <symbol id="out" viewBox="0 0 24 24">
+      <path d="M4 20 20 4M4 4h16v16" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="tick" viewBox="0 0 20 20">
+      <path d="m3 10 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <header class="frame mast" id="top">
+    <div class="identity">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span data-ru-html="Архитектура и&lt;br&gt;дизайн интерьера">Arxitektura va<br>interyer dizayni</span>
+    </div>
+    <span class="city" data-ru="Ташкент">Toshkent</span>
+    <nav aria-label="Sahifa bo'limlari" data-ru-aria="Разделы страницы">
+      <a href="#project" data-ru="Направления">Yo'nalishlar</a>
+      <a href="#contacts" data-ru="Контакты">Aloqa</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Til / Язык">
+      <button type="button" class="lang-btn" data-set-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-set-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="phone" href="tel:+998977135999">+998 97 713 59 99</a>
+    <a class="primary" href="#project"><span class="cta-full" data-ru="Обсудить проект">Loyihani muhokama qilish</span><span class="cta-short" data-ru="Связаться">Aloqa</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+  </header>
+
+  <main>
+    <section class="frame cover" aria-labelledby="title">
+      <h1 id="title">Hvan</h1>
+      <div class="index">
+        <div class="disciplines">
+          <a href="#architecture" data-ru="Архитектура">Arxitektura</a>
+          <a href="#interior" data-ru="Дизайн интерьера">Interyer dizayni</a>
+          <a href="#contacts" data-ru="С 2008 года">2008-yildan beri</a>
+        </div>
+        <a class="maps" href="https://yandex.ru/maps/?text=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB.%20%D0%A8%D0%B0%D1%85%D1%80%D0%B8%D1%81%D0%B0%D0%B1%D0%B7%2C%2013%2F1" target="_blank" rel="noopener noreferrer">
+          <b aria-hidden="true">★</b> <span data-ru-html="4,1 &lt;span&gt;на Яндекс Картах&lt;/span&gt;">4,1 <span>Yandex Xaritalarda</span></span>
+          <svg aria-hidden="true"><use href="#out"/></svg>
+        </a>
+      </div>
+
+      <div class="montage" data-tone="original">
+        <div class="room">
+          <img src="assets/design-atelier.webp" alt="Baland kaminli va oq haykaltarosh kresloli mehmonxona" data-ru-alt="Гостиная с высоким камином и скульптурным белым креслом" width="1344" height="756" fetchpriority="high">
+        </div>
+        <div class="exterior">
+          <img src="assets/design-landscape.webp" alt="Beton fasadli, panoramali oynali va ochiq ayvonli zamonaviy uy" data-ru-alt="Современный дом с бетонным фасадом, панорамным остеклением и открытой террасой" width="1344" height="756">
+        </div>
+        <div class="kitchen">
+          <img src="assets/design-kitchen.webp" alt="Deraza yonidagi to'q toshli orolcha va ovqatlanish stoli bor oshxona" data-ru-alt="Кухня с тёмным каменным островом и обеденным столом у окна" width="1344" height="756">
+        </div>
+        <div class="palette" role="group" aria-label="Palitrani uchta suratning barchasida sinab ko'rish" data-ru-aria="Примерить палитру ко всем трём фотографиям">
+          <svg class="fan" viewBox="0 0 160 88" aria-hidden="true">
+            <path d="m4 56 72 28 80-28-72-28z"/>
+            <path d="m4 44 72 28 80-28-72-28z"/>
+            <path d="m4 32 72 28 80-28L84 4z"/>
+            <path d="m24 25 72 28m-52-35 72 28M64 11l72 28"/>
+          </svg>
+          <div class="palette-title" data-ru="Палитра">Palitra</div>
+          <output id="chosen" aria-live="polite">Asl rang</output>
+          <div class="samples">
+            <button type="button" data-key="original" aria-pressed="true" aria-label="Asl rang" data-ru-aria="Оригинал" title="Asl rang" data-ru-title="Оригинал"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="ice" aria-pressed="false" aria-label="Muzlik" data-ru-aria="Ледник" title="Muzlik" data-ru-title="Ледник"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="leaf" aria-pressed="false" aria-label="Evkalipt" data-ru-aria="Эвкалипт" title="Evkalipt" data-ru-title="Эвкалипт"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+            <button type="button" data-key="ink" aria-pressed="false" aria-label="Tush" data-ru-aria="Тушь" title="Tush" data-ru-title="Тушь"><svg aria-hidden="true"><use href="#tick"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="planner frame" id="project" aria-labelledby="tasks">
+      <div class="lead">
+        <h2 id="tasks" data-ru="Что хочется изменить?">Nimani o'zgartirishni xohlaysiz?</h2>
+        <p data-ru="Отметьте задачи для бюро. Можно объединить архитектурное проектирование и дизайн интерьера в одном сообщении.">Byuro uchun vazifalarni belgilang. Arxitektura loyihalash va interyer dizaynini bitta xabarda birlashtirish mumkin.</p>
+      </div>
+
+      <div class="blueprints">
+        <section class="drawing" id="interior" aria-labelledby="interior-title">
+          <svg viewBox="0 0 320 164" aria-hidden="true">
+            <path class="guide" d="M5 98 137 32l178 89M5 112l96 48m108 0 106-53M33 27v105M278 21v104"/>
+            <path class="plane" d="m33 106 106-53 139 70-106 36z"/>
+            <path d="M33 106V61l106-53 139 70v45M139 8v45M58 93V60l47-23v33m-23-22v34M173 70V39l68 34v31"/>
+            <path class="solid" d="m82 104 77-38 67 34-76 38z"/>
+            <path d="M82 104v13m68 21v13m76-51v13m-117-22 67 34m-42-46 67 34"/>
+            <path class="plane" d="m128 99 34-17 34 17-34 17z"/>
+            <path d="M128 99v11l34 17 34-17V99m-34 17v11M162 21v33m-13 6 13-6 13 6-13 6z"/>
+          </svg>
+          <h3 id="interior-title" data-ru="Дизайн интерьера">Interyer dizayni</h3>
+          <label><input type="checkbox" value="interyer dizaynini ishlab chiqish" data-ru-val="разработать дизайн интерьера"><span data-ru="Разработать дизайн интерьера">Interyer dizaynini ishlab chiqish</span></label>
+          <label><input type="checkbox" value="rejalashtirish va makonni zonalash" data-ru-val="продумать планировку и зонирование"><span data-ru="Продумать планировку и зонирование">Rejalashtirish va makonni zonalash</span></label>
+          <label><input type="checkbox" value="pardoz va yoritishni tanlash" data-ru-val="подобрать отделку и свет"><span data-ru="Подобрать отделку и свет">Pardoz va yoritishni tanlash</span></label>
+        </section>
+
+        <section class="drawing" id="architecture" aria-labelledby="architecture-title">
+          <svg viewBox="0 0 320 164" aria-hidden="true">
+            <path class="guide" d="M5 91 144 22l171 86M5 112l96 48m108 0 106-53M50 23v112M282 50v80"/>
+            <path class="plane" d="m22 99 108-54 164 82-107 33z"/>
+            <path class="solid" d="M50 101V65l92-46 140 70v34l-92 30z"/>
+            <path d="M50 65l140 70 92-46m-92 46v18M67 109V83l102 51v12M92 96v26m24-14v26m24-14v22m76-20v23m24-35v27m24-39v32"/>
+            <path class="plane" d="m38 65 104-52 151 75-103 52z"/>
+            <path class="solid" d="M100 68V42l64-32 78 39v26l-64 32z"/>
+            <path d="m100 42 78 39 64-32m-64 32v26m-64-58v26m32-10v26m55-21v26m24-38v26"/>
+            <path class="plane" d="m89 42 75-37 89 44-75 37z"/>
+          </svg>
+          <h3 id="architecture-title" data-ru="Архитектура">Arxitektura</h3>
+          <label><input type="checkbox" value="arxitektura loyihasini tayyorlash" data-ru-val="архитектурное проектирование"><span data-ru="Архитектурное проектирование">Arxitektura loyihasini tayyorlash</span></label>
+          <label><input type="checkbox" value="rejalashtirish va fasadni o'zgartirish" data-ru-val="изменить планировку и фасад"><span data-ru="Изменить планировку и фасад">Rejalashtirish va fasadni o'zgartirish</span></label>
+          <label><input type="checkbox" value="ayvon (terrasa) qo'shish" data-ru-val="добавить террасу"><span data-ru="Добавить террасу">Ayvon (terrasa) qo'shish</span></label>
+        </section>
+      </div>
+
+      <div class="review">
+        <p id="summary" aria-live="polite">O'z savolingizdan boshlashingiz mumkin.</p>
+        <button class="primary" id="open" type="button" aria-haspopup="dialog" data-ru-html="Собрать сообщение &lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#out&quot;/&gt;&lt;/svg&gt;">Xabar tayyorlash <svg aria-hidden="true"><use href="#out"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="frame">
+      <div class="reach">
+        <h2 data-ru="Связаться с бюро">Byuro bilan bog'lanish</h2>
+        <div>
+          <a href="tel:+998977135999">+998 97 713 59 99</a>
+          <a class="extra-phone" href="tel:+998901868076">+998 90 186 80 76</a>
+          <a class="external" href="https://t.me/hvan_uz" target="_blank" rel="noopener noreferrer" data-ru-html="Telegram &lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#out&quot;/&gt;&lt;/svg&gt;">Telegram <svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="external" href="https://www.instagram.com/hvan_uz/" target="_blank" rel="noopener noreferrer" data-ru-html="Instagram &lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#out&quot;/&gt;&lt;/svg&gt;">Instagram <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div>
+          <address data-ru="г. Ташкент, Мирабадский район, ул. Шахрисабз, 13/1">Toshkent, Mirobod tumani, Shahrisabz ko'chasi, 13/1</address>
+          <p class="hours-note" data-ru="Ориентир: м. Мингурюк">Mo'ljal: Ming O'rik m.</p>
+          <p class="hours-note" data-ru="Пн–Пт 10:00–18:00, Сб–Вс — выходной">Du–Ju 10:00–18:00, Sh–Ya — dam olish kuni</p>
+          <a class="external" href="https://yandex.ru/maps/?text=%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB.%20%D0%A8%D0%B0%D1%85%D1%80%D0%B8%D1%81%D0%B0%D0%B1%D0%B7%2C%2013%2F1" target="_blank" rel="noopener noreferrer" data-ru-html="4,1 на Яндекс Картах &lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#out&quot;/&gt;&lt;/svg&gt;">Yandex Xaritalarda 4,1 <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <div class="foot">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        <span data-ru="Демо-концепт сайта для «Hvan»">«Hvan» uchun demo-konsept</span>
+        <a href="#top" data-ru="Наверх ↑">Yuqoriga ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="letter" aria-labelledby="letter-title">
+    <div class="sheet">
+      <button type="button" id="close" aria-label="Xabarni yopish" data-ru-aria="Закрыть сообщение">×</button>
+      <h2 id="letter-title" data-ru="Письмо в бюро">Byuroga xat</h2>
+      <p id="body"></p>
+      <label for="personal" data-ru="Добавьте пару слов от себя">O'zingizdan bir-ikki og'iz qo'shing</label>
+      <textarea id="personal" maxlength="500" rows="4" placeholder="Masalan, kvartira interyeri yoki uy loyihasi kerak…" data-ru-placeholder="Например, нужен дизайн интерьера квартиры или архитектурный проект дома…"></textarea>
+      <div class="send-stack">
+        <a class="primary" id="send-tg" href="https://t.me/hvan_uz" target="_blank" rel="noopener noreferrer" data-ru-html="Скопировать и открыть Telegram &lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#out&quot;/&gt;&lt;/svg&gt;">Nusxalab Telegramni ochish <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="primary primary-alt" id="send" href="https://www.instagram.com/hvan_uz/" target="_blank" rel="noopener noreferrer" data-ru-html="Скопировать и открыть Instagram &lt;svg aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#out&quot;/&gt;&lt;/svg&gt;">Nusxalab Instagramni ochish <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <p class="info" data-ru="При переходе в Telegram или Instagram текст скопируется в буфер обмена — просто вставьте его в чат.">Telegram yoki Instagramga o'tishda matn buferga nusxalanadi — uni chatga joylashtirib yuboring.</p>
+      <button type="button" id="copy" data-ru="Скопировать текст">Matnni nusxalash</button>
+      <span id="status" role="status"></span>
+      <textarea id="manual" hidden readonly aria-label="Qo'lda nusxalash uchun matn" data-ru-aria="Текст для ручного копирования"></textarea>
+    </div>
+  </dialog>
+</body>
+</html>
